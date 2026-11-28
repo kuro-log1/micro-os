@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 372" width="612" height="372" role="img" aria-labelledby="process-lifecycle-title process-lifecycle-desc" font-family="SUIT, 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="process-lifecycle-title">micro-os 프로세스 생애 주기</title>
+  <desc id="process-lifecycle-desc">프로세스는 fork나 process_create_user로 READY가 되고, schedule()과 타이머 인터럽트로 READY와 RUNNING을 오가며, exit하면 DEAD(좀비)로 남았다가 부모의 wait가 종료 코드를 받은 뒤 자원이 해제된다.</desc>
+  <defs>
+    <marker id="pl-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#111111"/></marker>
+  </defs>
+
+  <rect width="612" height="372" fill="#ffffff"/>
+
+  <!-- 전이 (상자보다 먼저) -->
+  <!-- 시작 → READY -->
+  <line x1="88" y1="30" x2="88" y2="111" stroke="#111111" stroke-width="1.2" marker-end="url(#pl-arrow)"/>
+  <!-- READY → RUNNING -->
+  <line x1="152" y1="128" x2="351" y2="128" stroke="#111111" stroke-width="1.2" marker-end="url(#pl-arrow)"/>
+  <!-- RUNNING → READY -->
+  <line x1="352" y1="152" x2="153" y2="152" stroke="#111111" stroke-width="1.2" marker-end="url(#pl-arrow)"/>
+  <!-- RUNNING 자기 루프 (exec) -->
+  <path d="M 396 112 L 396 92 Q 396 84 404 84 L 436 84 Q 444 84 444 92 L 444 111" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#pl-arrow)"/>
+  <!-- RUNNING → DEAD -->
+  <line x1="420" y1="168" x2="420" y2="235" stroke="#111111" stroke-width="1.2" marker-end="url(#pl-arrow)"/>
+  <!-- DEAD → 끝 -->
+  <line x1="300" y1="280" x2="49" y2="280" stroke="#111111" stroke-width="1.2" marker-end="url(#pl-arrow)"/>
+
+  <!-- 전이 라벨 -->
+  <g font-size="12">
+    <!-- 시작 -->
+    <text x="100" y="64" fill="#111111" font-weight="600">fork /</text>
+    <text x="100" y="80" fill="#111111" font-weight="600">process_create_user</text>
+
+    <!-- READY → RUNNING -->
+    <text x="252" y="102" fill="#111111" font-weight="600" text-anchor="middle">schedule()가 고름</text>
+    <text x="252" y="118" fill="#555555" text-anchor="middle">CR3·TSS.rsp0 교체 후 swtch</text>
+
+    <!-- RUNNING → READY -->
+    <text x="252" y="172" fill="#111111" font-weight="600" text-anchor="middle">타이머 인터럽트 /</text>
+    <text x="252" y="188" fill="#111111" font-weight="600" text-anchor="middle">schedule() 양보</text>
+
+    <!-- exec 자기 루프 -->
+    <text x="420" y="56" fill="#111111" font-weight="600" text-anchor="middle">exec: 유저 메모리만 교체</text>
+    <text x="420" y="72" fill="#555555" text-anchor="middle">상태·pid·fd 유지</text>
+
+    <!-- RUNNING → DEAD -->
+    <text x="432" y="198" fill="#111111" font-weight="600">exit(code)</text>
+    <text x="432" y="214" fill="#555555">fd 닫기, exit_code 저장</text>
+
+    <!-- DEAD → 끝 -->
+    <text x="64" y="256" fill="#111111" font-weight="600">부모의 wait(pid)</text>
+    <text x="64" y="272" fill="#555555">exit_code 받고 차례로 해제</text>
+    <text x="64" y="300" fill="#555555">1<tspan x="78">scheduler_remove</tspan></text>
+    <text x="64" y="316" fill="#555555">2<tspan x="78">vmm_free_user</tspan></text>
+    <text x="64" y="332" fill="#555555">3<tspan x="78">PML4 프레임</tspan></text>
+    <text x="64" y="348" fill="#555555">4<tspan x="78">커널 스택</tspan></text>
+    <text x="64" y="364" fill="#555555">5<tspan x="78">PCB</tspan></text>
+  </g>
+
+  <!-- 시작 점 -->
+  <circle cx="88" cy="24" r="6" fill="#111111"/>
+
+  <!-- 상태: READY -->
+  <rect x="24" y="112" width="128" height="56" rx="8" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="88" y="145" fill="#111111" font-size="14" font-weight="700" text-anchor="middle">PROC_READY</text>
+
+  <!-- 상태: RUNNING -->
+  <rect x="352" y="112" width="136" height="56" rx="8" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="420" y="145" fill="#111111" font-size="14" font-weight="700" text-anchor="middle">PROC_RUNNING</text>
+
+  <!-- 상태: DEAD (강조) -->
+  <rect x="300" y="236" width="240" height="88" rx="8" fill="rgba(47,111,208,0.08)" stroke="#2f6fd0" stroke-width="1.2"/>
+  <text x="420" y="264" fill="#111111" font-size="14" font-weight="700" text-anchor="middle">PROC_DEAD (좀비)</text>
+  <text x="420" y="290" fill="#555555" font-size="12" text-anchor="middle">PCB·커널 스택·페이지 테이블이</text>
+  <text x="420" y="306" fill="#555555" font-size="12" text-anchor="middle">아직 남아 있음</text>
+
+  <!-- 끝 점 (해제) -->
+  <circle cx="40" cy="280" r="8" fill="none" stroke="#111111" stroke-width="1"/>
+  <circle cx="40" cy="280" r="5" fill="#111111"/>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 376" width="612" height="376" role="img" aria-labelledby="boot-flow-title boot-flow-desc" style="max-width:100%;height:auto;font-family:'SUIT','Noto Sans KR','Apple SD Gothic Neo',sans-serif">
+  <title id="boot-flow-title">전원을 켠 뒤 kernel_main까지 가는 부팅 흐름</title>
+  <desc id="boot-flow-desc">BIOS가 부트로더를 실행하고, GRUB이 커널을 메모리 1MB에 올려 32비트 보호 모드로 넘기면, micro-os의 _start가 64비트 롱 모드로 전환하고 start64가 C 함수 kernel_main을 호출하는 흐름을 CPU 모드와 함께 보여 준다.</desc>
+  <defs>
+    <marker id="boot-flow-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <rect width="612" height="376" fill="#ffffff"/>
+
+  <!-- 누가 실행하나: 왼쪽 괄호 -->
+  <g fill="none" stroke="#bdbdbd" stroke-width="1">
+    <path d="M14,4 H6 V148 H14"/>
+    <path d="M14,172 H6 V372 H14"/>
+  </g>
+  <g font-size="12" font-weight="700" fill="#111111">
+    <text x="18" y="74">남이 만든</text>
+    <text x="18" y="90">코드</text>
+    <text x="18" y="270">micro-os</text>
+    <text x="18" y="286">코드</text>
+  </g>
+
+  <!-- 화살표: 상자보다 먼저 -->
+  <g stroke="#555555" stroke-width="1" fill="none" marker-end="url(#boot-flow-arrow)">
+    <line x1="112" y1="48" x2="112" y2="72"/>
+    <line x1="112" y1="148" x2="112" y2="172"/>
+    <line x1="112" y1="248" x2="112" y2="272"/>
+    <line x1="112" y1="316" x2="112" y2="340"/>
+  </g>
+
+  <!-- 화살표 라벨: CPU 모드 -->
+  <g fill="#ffffff">
+    <rect x="120" y="52" width="108" height="16"/>
+    <rect x="120" y="152" width="108" height="16"/>
+    <rect x="120" y="252" width="100" height="16"/>
+    <rect x="120" y="320" width="212" height="16"/>
+  </g>
+  <g font-size="12">
+    <text x="124" y="64" font-weight="700" fill="#111111">16비트 리얼 모드</text>
+    <text x="124" y="164" font-weight="700" fill="#111111">32비트 보호 모드</text>
+    <text x="124" y="264" font-weight="700" fill="#111111">64비트 롱 모드</text>
+    <text x="124" y="332" font-weight="500" fill="#555555">call kernel_main(magic, info)</text>
+  </g>
+
+  <!-- 상자 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="84" y="4" width="524" height="44" rx="6"/>
+    <rect x="84" y="72" width="524" height="76" rx="6"/>
+    <rect x="84" y="272" width="524" height="44" rx="6"/>
+    <rect x="84" y="340" width="524" height="32" rx="6"/>
+  </g>
+  <!-- _start: 직접 64비트로 넘어가는 곳, 유일한 강조 -->
+  <rect x="84" y="172" width="524" height="76" rx="6" fill="rgba(47,111,208,0.08)" stroke="#2F6FD0" stroke-width="1.2"/>
+
+  <g font-size="12" font-weight="500" fill="#555555">
+    <!-- 1 BIOS -->
+    <text x="96" y="22" font-weight="700" fill="#111111">BIOS <tspan font-weight="500" fill="#555555">메인보드 ROM의 펌웨어</tspan></text>
+    <text x="96" y="38">장치를 점검하고, 부팅할 디스크·CD에서 부트로더를 읽어 실행</text>
+    <!-- 2 GRUB -->
+    <text x="96" y="90" font-weight="700" fill="#111111">GRUB <tspan font-weight="500" fill="#555555">부트로더</tspan></text>
+    <text x="96" y="106">grub.cfg를 읽고, kernel.elf 앞쪽에서 multiboot2 헤더(매직 0xE85250D6)를 찾음</text>
+    <text x="96" y="122">커널을 메모리 1MB 위치에 올리고, CPU를 32비트 보호 모드로 바꿔 넘김</text>
+    <text x="96" y="138">넘길 때 eax = 0x36D76289 (multiboot2 매직), ebx = 부팅 정보 주소</text>
+    <!-- 3 _start -->
+    <text x="96" y="190" font-weight="700" fill="#111111">_start <tspan font-weight="500" fill="#555555">boot/boot.s · 32비트</tspan></text>
+    <text x="96" y="206">GRUB 값 저장 · 스택 설정 · 페이지 테이블 만들기(1GB)</text>
+    <text x="96" y="222">PAE 켜기(CR4) · CR3에 PML4 주소 · EFER.LME 켜기 · 페이징 켜기(CR0.PG)</text>
+    <text x="96" y="238">GDT 로드, ljmp로 64비트 코드로 점프</text>
+    <!-- 4 start64 -->
+    <text x="96" y="290" font-weight="700" fill="#111111">start64 <tspan font-weight="500" fill="#555555">64비트</tspan></text>
+    <text x="96" y="306">세그먼트 레지스터 설정 · 64비트 스택</text>
+    <!-- 5 kernel_main -->
+    <text x="96" y="360" font-weight="700" fill="#111111">kernel_main <tspan font-weight="500" fill="#555555">kernel/main.c · C 언어</tspan></text>
+  </g>
+</svg>

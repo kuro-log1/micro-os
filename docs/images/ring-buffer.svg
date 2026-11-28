@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 380" width="612" height="380" role="img" aria-labelledby="ring-buffer-title ring-buffer-desc" style="max-width:100%;height:auto">
+  <title id="ring-buffer-title">키보드 링 버퍼 kb_buf의 head와 tail</title>
+  <desc id="ring-buffer-desc">비었을 때는 head와 tail이 모두 0이고, h와 i를 치면 칸 0과 1에 들어가 head가 2가 되며, getchar가 h를 꺼내면 tail이 1이 되어 i만 남는다. 칸 255 다음은 % 256으로 칸 0이다.</desc>
+  <defs>
+    <marker id="ring-buffer-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#555555"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="612" height="380" fill="#ffffff"/>
+
+  <g font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+
+    <!-- 범례: head / tail 뜻 -->
+    <text x="24" y="20" font-size="12" font-weight="500" fill="#555555"><tspan font-weight="700" fill="#111111">head</tspan> = 넣을 자리 (keyboard_handler)</text>
+    <text x="316" y="20" font-size="12" font-weight="500" fill="#555555"><tspan font-weight="700" fill="#111111">tail</tspan> = 꺼낼 자리 (keyboard_getchar)</text>
+
+    <!-- 끝에서 처음으로: % 256 -->
+    <path d="M456 62 V44 Q456 36 448 36 H192 Q184 36 184 44 V58" fill="none" stroke="#555555" stroke-width="1" marker-end="url(#ring-buffer-arrow)"/>
+    <rect x="240" y="28" width="160" height="16" fill="#ffffff"/>
+    <text x="320" y="40" text-anchor="middle" font-size="12" font-weight="500" fill="#555555">255 다음은 칸 0 (% 256)</text>
+
+    <!-- 칸 번호 -->
+    <text x="24" y="76" font-size="12" font-weight="600" fill="#6b6b6b">kb_buf 칸 번호</text>
+    <g font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">
+      <text x="184" y="76">0</text>
+      <text x="224" y="76">1</text>
+      <text x="264" y="76">2</text>
+      <text x="304" y="76">3</text>
+      <text x="344" y="76">4</text>
+      <text x="384" y="76">5</text>
+      <text x="420" y="76">…</text>
+      <text x="456" y="76">255</text>
+    </g>
+
+    <!-- 줄 구분선 -->
+    <g stroke="#e4e4e4" stroke-width="1">
+      <line x1="24" y1="172" x2="588" y2="172"/>
+      <line x1="24" y1="264" x2="588" y2="264"/>
+    </g>
+
+    <!-- ① 비었음 -->
+    <g>
+      <text x="24" y="116" font-size="13" font-weight="700" fill="#111111">① 비었음</text>
+      <text x="24" y="134" font-size="12" font-weight="700" fill="#2f6fd0">head == tail</text>
+      <text x="24" y="150" font-size="12" font-weight="500" fill="#555555">getchar는 hlt로 대기</text>
+
+      <text x="184" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#111111">head</text>
+      <polygon points="179,100 189,100 184,106" fill="#111111"/>
+      <g fill="#ffffff" stroke="#111111" stroke-width="1">
+        <rect x="164" y="108" width="40" height="32"/>
+        <rect x="204" y="108" width="40" height="32"/>
+        <rect x="244" y="108" width="40" height="32"/>
+        <rect x="284" y="108" width="40" height="32"/>
+        <rect x="324" y="108" width="40" height="32"/>
+        <rect x="364" y="108" width="40" height="32"/>
+        <rect x="436" y="108" width="40" height="32"/>
+      </g>
+      <text x="420" y="129" text-anchor="middle" font-size="14" font-weight="600" fill="#6b6b6b">…</text>
+      <polygon points="179,150 189,150 184,144" fill="#111111"/>
+      <text x="184" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="#111111">tail</text>
+
+      <text x="500" y="120" font-size="12" font-weight="500" fill="#6b6b6b">남은 글자</text>
+      <text x="500" y="138" font-size="13" font-weight="600" fill="#111111">없음</text>
+    </g>
+
+    <!-- ② h, i를 친 뒤 -->
+    <g>
+      <text x="24" y="208" font-size="13" font-weight="700" fill="#111111">② h, i를 친 뒤</text>
+      <text x="24" y="226" font-size="12" font-weight="500" fill="#555555">head 자리에 넣고</text>
+      <text x="24" y="242" font-size="12" font-weight="500" fill="#555555">head 한 칸 앞으로</text>
+
+      <text x="264" y="188" text-anchor="middle" font-size="12" font-weight="700" fill="#111111">head</text>
+      <polygon points="259,192 269,192 264,198" fill="#111111"/>
+      <g fill="#ffffff" stroke="#111111" stroke-width="1">
+        <rect x="164" y="200" width="40" height="32"/>
+        <rect x="204" y="200" width="40" height="32"/>
+        <rect x="244" y="200" width="40" height="32"/>
+        <rect x="284" y="200" width="40" height="32"/>
+        <rect x="324" y="200" width="40" height="32"/>
+        <rect x="364" y="200" width="40" height="32"/>
+        <rect x="436" y="200" width="40" height="32"/>
+      </g>
+      <g font-size="16" font-weight="700" fill="#111111" text-anchor="middle">
+        <text x="184" y="222">h</text>
+        <text x="224" y="222">i</text>
+      </g>
+      <text x="420" y="221" text-anchor="middle" font-size="14" font-weight="600" fill="#6b6b6b">…</text>
+      <polygon points="179,242 189,242 184,236" fill="#111111"/>
+      <text x="184" y="256" text-anchor="middle" font-size="12" font-weight="700" fill="#111111">tail</text>
+
+      <text x="500" y="212" font-size="12" font-weight="500" fill="#6b6b6b">남은 글자</text>
+      <text x="500" y="230" font-size="13" font-weight="600" fill="#111111">h, i</text>
+    </g>
+
+    <!-- ③ h를 꺼낸 뒤 -->
+    <g>
+      <text x="24" y="300" font-size="13" font-weight="700" fill="#111111">③ h를 꺼낸 뒤</text>
+      <text x="24" y="318" font-size="12" font-weight="500" fill="#555555">tail 자리에서 꺼내고</text>
+      <text x="24" y="334" font-size="12" font-weight="500" fill="#555555">tail 한 칸 앞으로</text>
+
+      <text x="264" y="280" text-anchor="middle" font-size="12" font-weight="700" fill="#111111">head</text>
+      <polygon points="259,284 269,284 264,290" fill="#111111"/>
+      <g fill="#ffffff" stroke="#111111" stroke-width="1">
+        <rect x="164" y="292" width="40" height="32"/>
+        <rect x="204" y="292" width="40" height="32"/>
+        <rect x="244" y="292" width="40" height="32"/>
+        <rect x="284" y="292" width="40" height="32"/>
+        <rect x="324" y="292" width="40" height="32"/>
+        <rect x="364" y="292" width="40" height="32"/>
+        <rect x="436" y="292" width="40" height="32"/>
+      </g>
+      <g font-size="16" font-weight="700" text-anchor="middle">
+        <text x="184" y="314" fill="#bdbdbd">h</text>
+        <text x="224" y="314" fill="#111111">i</text>
+      </g>
+      <text x="420" y="313" text-anchor="middle" font-size="14" font-weight="600" fill="#6b6b6b">…</text>
+      <polygon points="219,334 229,334 224,328" fill="#111111"/>
+      <text x="224" y="348" text-anchor="middle" font-size="12" font-weight="700" fill="#111111">tail</text>
+
+      <text x="500" y="304" font-size="12" font-weight="500" fill="#6b6b6b">남은 글자</text>
+      <text x="500" y="322" font-size="13" font-weight="600" fill="#111111">i</text>
+    </g>
+
+    <!-- 메모 -->
+    <text x="24" y="372" font-size="12" font-weight="500" fill="#555555">가득 참: head 다음 칸이 tail이면 새 글자는 버림</text>
+  </g>
+</svg>

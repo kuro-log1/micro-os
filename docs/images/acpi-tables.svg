@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 376" width="612" height="376" role="img" aria-labelledby="acpi-tables-title acpi-tables-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="acpi-tables-title">ACPI 표의 포인터 연결 (QEMU -smp 2)</title>
+  <desc id="acpi-tables-desc">BIOS 영역에서 찾은 RSDP가 RSDT를 가리키고, RSDT의 주소 네 개가 FACP, APIC(MADT), HPET, WAET 표를 가리키며, MADT에는 Local APIC 주소와 CPU 두 개, I/O APIC, IRQ0 재지정 항목이 들어 있다.</desc>
+  <defs>
+    <marker id="acpi-tables-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#555555"/>
+    </marker>
+  </defs>
+  <rect width="612" height="376" fill="#ffffff"/>
+
+  <!-- BIOS 영역 (경계) -->
+  <rect x="12" y="8" width="236" height="160" rx="8" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="24" y="27" font-size="12" fill="#111111" font-weight="600">BIOS 영역 <tspan fill="#555555" font-weight="500">0xE0000~0xFFFFF</tspan></text>
+  <text x="24" y="142" font-size="12" fill="#555555" font-weight="500">16바이트 간격으로 서명을</text>
+  <text x="24" y="158" font-size="12" fill="#555555" font-weight="500">찾아 발견</text>
+
+  <!-- 화살표 (상자보다 먼저) -->
+  <g fill="none" stroke="#555555" stroke-width="1" marker-end="url(#acpi-tables-arrow)">
+    <line x1="212" y1="122" x2="212" y2="187"/>
+    <path d="M248 294 H252 A8 8 0 0 0 260 286 V28 A8 8 0 0 1 268 20 H311"/>
+    <path d="M248 314 H264 A8 8 0 0 0 272 306 V64 A8 8 0 0 1 280 56 H311"/>
+    <path d="M248 334 H276 A8 8 0 0 0 284 326 V308 A8 8 0 0 1 292 300 H311"/>
+    <path d="M248 354 H288 A8 8 0 0 0 296 346 V340 A8 8 0 0 1 304 332 H311"/>
+  </g>
+
+  <!-- RSDP -->
+  <rect x="24" y="36" width="212" height="86" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="36" y="55" font-size="13" font-weight="700" fill="#111111">RSDP</text>
+  <text x="224" y="55" font-size="12" font-weight="500" fill="#555555" text-anchor="end">0xF64F0</text>
+  <line x1="24" y1="64" x2="236" y2="64" stroke="#e4e4e4" stroke-width="1"/>
+  <g font-size="12" font-weight="500">
+    <text x="36" y="82" fill="#555555">서명</text>
+    <text x="112" y="82" fill="#111111" xml:space="preserve">"RSD PTR "</text>
+    <text x="36" y="98" fill="#555555">revision</text>
+    <text x="112" y="98" fill="#111111">0</text>
+    <text x="36" y="114" fill="#555555">rsdt_addr</text>
+    <text x="112" y="114" fill="#111111">RSDT의 주소</text>
+  </g>
+
+  <!-- RSDT -->
+  <rect x="12" y="188" width="236" height="176" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="24" y="207" font-size="13" font-weight="700" fill="#111111">RSDT</text>
+  <text x="236" y="207" font-size="12" font-weight="500" fill="#555555" text-anchor="end">0x1FFE2xxx · RAM 끝 근처</text>
+  <line x1="12" y1="216" x2="248" y2="216" stroke="#e4e4e4" stroke-width="1"/>
+  <text x="24" y="234" font-size="12" font-weight="600" fill="#111111">공통 머리 36바이트</text>
+  <text x="24" y="250" font-size="12" font-weight="500" fill="#555555">서명 "RSDT", 길이, 체크섬…</text>
+  <line x1="12" y1="260" x2="248" y2="260" stroke="#e4e4e4" stroke-width="1"/>
+  <text x="24" y="278" font-size="12" font-weight="600" fill="#111111">다른 표의 32비트 주소 4개</text>
+  <g stroke="#e4e4e4" stroke-width="1">
+    <line x1="12" y1="284" x2="248" y2="284"/>
+    <line x1="12" y1="304" x2="248" y2="304"/>
+    <line x1="12" y1="324" x2="248" y2="324"/>
+    <line x1="12" y1="344" x2="248" y2="344"/>
+  </g>
+  <g font-size="12" font-weight="500" fill="#111111">
+    <text x="24" y="298">FACP 주소</text>
+    <text x="24" y="318">APIC 주소</text>
+    <text x="24" y="338">HPET 주소</text>
+    <text x="24" y="358">WAET 주소</text>
+  </g>
+
+  <!-- FACP -->
+  <rect x="312" y="8" width="120" height="24" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="324" y="24" font-size="12" font-weight="600" fill="#111111">FACP</text>
+
+  <!-- APIC = MADT (강조 한 곳) -->
+  <rect x="312" y="40" width="292" height="240" rx="6" fill="#ffffff" stroke="#2F6FD0" stroke-width="1.2"/>
+  <text x="324" y="61" font-size="13" font-weight="700" fill="#2F6FD0">APIC <tspan fill="#555555" font-size="12" font-weight="500">= MADT</tspan></text>
+  <line x1="312" y1="72" x2="604" y2="72" stroke="#e4e4e4" stroke-width="1"/>
+  <g font-size="12" font-weight="500">
+    <text x="324" y="90" fill="#555555">Local APIC 주소</text>
+    <text x="436" y="90" fill="#111111">0xFEE00000</text>
+    <text x="324" y="108" fill="#555555">flags</text>
+    <text x="436" y="108" fill="#111111">옛 PIC 있음</text>
+  </g>
+  <line x1="312" y1="120" x2="604" y2="120" stroke="#e4e4e4" stroke-width="1"/>
+  <text x="324" y="138" font-size="12" font-weight="600" fill="#111111">가변 길이 항목</text>
+  <g fill="none" stroke="#bdbdbd" stroke-width="0.8">
+    <rect x="324" y="146" width="268" height="20" rx="4"/>
+    <rect x="324" y="170" width="268" height="20" rx="4"/>
+    <rect x="324" y="194" width="268" height="36" rx="4"/>
+    <rect x="324" y="234" width="268" height="36" rx="4"/>
+  </g>
+  <g font-size="12" font-weight="500">
+    <text x="332" y="160" fill="#555555">종류 0</text>
+    <text x="380" y="160" fill="#111111">CPU · apic_id=0 · enabled</text>
+    <text x="332" y="184" fill="#555555">종류 0</text>
+    <text x="380" y="184" fill="#111111">CPU · apic_id=1 · enabled</text>
+    <text x="332" y="208" fill="#555555">종류 1</text>
+    <text x="380" y="208" fill="#111111">I/O APIC · id=0</text>
+    <text x="380" y="224" fill="#111111">주소 0xFEC00000 · gsi_base 0</text>
+    <text x="332" y="248" fill="#555555">종류 2</text>
+    <text x="380" y="248" fill="#111111">IRQ0을 GSI 2로</text>
+    <text x="380" y="264" fill="#555555">인터럽트 번호 재지정</text>
+  </g>
+
+  <!-- HPET, WAET -->
+  <rect x="312" y="288" width="120" height="24" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="324" y="304" font-size="12" font-weight="600" fill="#111111">HPET</text>
+  <rect x="312" y="320" width="120" height="24" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="324" y="336" font-size="12" font-weight="600" fill="#111111">WAET</text>
+
+  <!-- 메모 -->
+  <text x="312" y="366" font-size="12" font-weight="500" fill="#555555">모든 표는 바이트 합이 0이 되는 체크섬으로 검사</text>
+</svg>

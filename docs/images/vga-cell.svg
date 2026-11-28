@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 376" width="612" height="376" role="img" aria-labelledby="vga-cell-title vga-cell-desc" style="max-width:100%;height:auto">
+  <title id="vga-cell-title">VGA 텍스트 모드 화면 칸과 메모리 0xB8000</title>
+  <desc id="vga-cell-desc">화면의 칸 하나는 메모리 2바이트(글자 ASCII와 색)이며, 0xB8000부터 O, 색, K, 색 바이트가 놓이고, 리틀 엔디언 때문에 movl 값 0x2F4B2F4F가 4F 2F 4B 2F 순서로 들어간다.</desc>
+  <defs>
+    <marker id="vga-cell-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#555555"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="612" height="376" fill="#ffffff"/>
+
+  <g font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+
+    <!-- ① 화면 격자 -->
+    <text x="24" y="20" font-size="13" font-weight="700" fill="#111111">화면 80칸 × 25줄 중 왼쪽 위</text>
+
+    <g font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">
+      <text x="88" y="42">칸 0</text>
+      <text x="120" y="42">칸 1</text>
+      <text x="152" y="42">칸 2</text>
+    </g>
+    <g font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="end">
+      <text x="64" y="64">줄 0</text>
+      <text x="64" y="88">줄 1</text>
+      <text x="64" y="112">줄 2</text>
+    </g>
+
+    <!-- 격자: 7칸 × 3줄, 오른쪽 두 칸은 흐리게 -->
+    <g fill="none" stroke-width="1">
+      <g stroke="#bdbdbd">
+        <line x1="72" y1="48" x2="232" y2="48"/>
+        <line x1="72" y1="72" x2="232" y2="72"/>
+        <line x1="72" y1="96" x2="232" y2="96"/>
+        <line x1="72" y1="120" x2="232" y2="120"/>
+        <line x1="72" y1="48" x2="72" y2="120"/>
+        <line x1="104" y1="48" x2="104" y2="120"/>
+        <line x1="136" y1="48" x2="136" y2="120"/>
+        <line x1="168" y1="48" x2="168" y2="120"/>
+        <line x1="200" y1="48" x2="200" y2="120"/>
+        <line x1="232" y1="48" x2="232" y2="120"/>
+      </g>
+      <g stroke="#e4e4e4">
+        <line x1="232" y1="48" x2="296" y2="48"/>
+        <line x1="232" y1="72" x2="296" y2="72"/>
+        <line x1="232" y1="96" x2="296" y2="96"/>
+        <line x1="232" y1="120" x2="296" y2="120"/>
+        <line x1="264" y1="48" x2="264" y2="120"/>
+      </g>
+      <rect x="72" y="48" width="64" height="24" stroke="#111111" stroke-width="1.2"/>
+      <line x1="104" y1="48" x2="104" y2="72" stroke="#111111" stroke-width="1.2"/>
+    </g>
+    <text x="312" y="90" font-size="14" font-weight="600" fill="#6b6b6b">…</text>
+    <g font-size="16" font-weight="700" fill="#111111" text-anchor="middle">
+      <text x="88" y="66">O</text>
+      <text x="120" y="66">K</text>
+    </g>
+
+    <!-- 위치 공식 -->
+    <text x="356" y="60" font-size="13" font-weight="700" fill="#111111">칸 위치로 주소 찾기</text>
+    <text x="356" y="84" font-size="13" font-weight="500" fill="#111111">주소 = 0xB8000</text>
+    <text x="396" y="104" font-size="13" font-weight="500" fill="#111111">+ (줄 × 80 + 칸) × 2</text>
+    <text x="356" y="128" font-size="12" font-weight="500" fill="#555555">줄 0, 칸 1의 주소는 0xB8002</text>
+
+    <!-- 화면 칸 → 메모리 연결선 -->
+    <line x1="88" y1="120" x2="88" y2="158" stroke="#555555" stroke-width="1" marker-end="url(#vga-cell-arrow)"/>
+    <path d="M120 120 V128 Q120 136 128 136 H208 Q216 136 216 144 V158" fill="none" stroke="#555555" stroke-width="1" marker-end="url(#vga-cell-arrow)"/>
+
+    <!-- 칸별 묶음 괄호 -->
+    <path d="M28 166 V160 H148 V166" fill="none" stroke="#555555" stroke-width="1"/>
+    <path d="M156 166 V160 H276 V166" fill="none" stroke="#555555" stroke-width="1"/>
+
+    <!-- ② 메모리 바이트 줄 -->
+    <g fill="#ffffff" stroke="#111111" stroke-width="1">
+      <rect x="24" y="172" width="64" height="64"/>
+      <rect x="88" y="172" width="64" height="64"/>
+      <rect x="152" y="172" width="64" height="64"/>
+      <rect x="216" y="172" width="64" height="64"/>
+    </g>
+    <g text-anchor="middle">
+      <g font-size="12" font-weight="500" fill="#6b6b6b">
+        <text x="56" y="191">0xB8000</text>
+        <text x="120" y="191">0xB8001</text>
+        <text x="184" y="191">0xB8002</text>
+        <text x="248" y="191">0xB8003</text>
+      </g>
+      <g font-size="16" font-weight="700" fill="#111111">
+        <text x="56" y="213">4F</text>
+        <text x="120" y="213">2F</text>
+        <text x="184" y="213">4B</text>
+        <text x="248" y="213">2F</text>
+      </g>
+      <g font-size="12" font-weight="500" fill="#555555">
+        <text x="56" y="229">글자 'O'</text>
+        <text x="120" y="229">색</text>
+        <text x="184" y="229">글자 'K'</text>
+        <text x="248" y="229">색</text>
+      </g>
+    </g>
+
+    <!-- 강조(한 곳): 칸 하나 = 2바이트 -->
+    <path d="M28 244 V250 H148 V244" fill="none" stroke="#2f6fd0" stroke-width="1.4"/>
+    <text x="28" y="268" font-size="13" font-weight="700" fill="#2f6fd0">칸 하나 = 2바이트 (글자 + 색)</text>
+
+    <!-- ③ 색 바이트 0x2F 분해 -->
+    <text x="320" y="162" font-size="12" font-weight="600" fill="#555555">색 바이트 0x2F</text>
+    <line x1="280" y1="204" x2="318" y2="204" stroke="#555555" stroke-width="1" marker-end="url(#vga-cell-arrow)"/>
+    <g fill="#ffffff" stroke="#111111" stroke-width="1">
+      <rect x="320" y="172" width="96" height="64"/>
+      <rect x="416" y="172" width="96" height="64"/>
+    </g>
+    <g text-anchor="middle">
+      <g font-size="12" font-weight="500" fill="#6b6b6b">
+        <text x="368" y="191">상위 4비트</text>
+        <text x="464" y="191">하위 4비트</text>
+      </g>
+      <g font-size="16" font-weight="700" fill="#111111">
+        <text x="368" y="213">2</text>
+        <text x="464" y="213">F</text>
+      </g>
+      <g font-size="12" font-weight="500" fill="#6b6b6b">
+        <text x="368" y="229">0010</text>
+        <text x="464" y="229">1111</text>
+      </g>
+      <g font-size="13" font-weight="600" fill="#111111">
+        <text x="368" y="256">배경 = 초록</text>
+        <text x="464" y="256">글자 = 흰색</text>
+      </g>
+    </g>
+
+    <!-- ④ boot.s 한 줄과 리틀 엔디언 -->
+    <text x="24" y="296" font-size="12" font-weight="600" fill="#6b6b6b">boot.s</text>
+    <text x="72" y="296" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#111111">movl $0x2F4B2F4F, 0xB8000</text>
+
+    <text x="352" y="310" font-size="12" font-weight="500" fill="#6b6b6b">메모리 0xB8000 ~ 0xB8003</text>
+
+    <!-- 화살표 + 라벨 (라벨 마스크는 박스보다 먼저) -->
+    <line x1="192" y1="330" x2="342" y2="330" stroke="#555555" stroke-width="1" marker-end="url(#vga-cell-arrow)"/>
+    <rect x="228" y="306" width="80" height="16" fill="#ffffff"/>
+    <text x="268" y="318" text-anchor="middle" font-size="12" font-weight="600" fill="#111111">리틀 엔디언</text>
+
+    <g fill="#ffffff" stroke="#111111" stroke-width="1">
+      <rect x="24" y="316" width="40" height="28"/>
+      <rect x="64" y="316" width="40" height="28"/>
+      <rect x="104" y="316" width="40" height="28"/>
+      <rect x="144" y="316" width="40" height="28"/>
+      <rect x="352" y="316" width="40" height="28"/>
+      <rect x="392" y="316" width="40" height="28"/>
+      <rect x="432" y="316" width="40" height="28"/>
+      <rect x="472" y="316" width="40" height="28"/>
+    </g>
+    <g font-size="14" font-weight="700" fill="#111111" text-anchor="middle">
+      <text x="44" y="335">2F</text>
+      <text x="84" y="335">4B</text>
+      <text x="124" y="335">2F</text>
+      <text x="164" y="335">4F</text>
+      <text x="372" y="335">4F</text>
+      <text x="412" y="335">2F</text>
+      <text x="452" y="335">4B</text>
+      <text x="492" y="335">2F</text>
+    </g>
+    <text x="24" y="362" font-size="12" font-weight="500" fill="#6b6b6b">값 0x2F4B2F4F</text>
+    <text x="268" y="362" text-anchor="middle" font-size="12" font-weight="500" fill="#555555">끝 바이트 4F부터 낮은 주소에</text>
+  </g>
+</svg>

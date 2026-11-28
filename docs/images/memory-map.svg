@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 380" width="612" height="380" role="img" aria-labelledby="memory-map-title memory-map-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="memory-map-title">1단계가 만나는 물리 주소 지도 (QEMU -m 512M)</title>
+  <desc id="memory-map-desc">0부터 4GB까지의 물리 주소 가운데 커널, 쓸 수 있는 RAM, ACPI 표, APIC, BIOS ROM의 위치와 처음 1MB의 세부 구성을 보이고, boot.s의 아이덴티티 매핑이 1GB까지만 닿아 그 위의 APIC와 BIOS ROM은 1단계에서 매핑되지 않음을 나타낸다.</desc>
+  <rect width="612" height="380" fill="#ffffff"/>
+
+  <!-- 머리글 -->
+  <text x="112" y="16" font-size="13" font-weight="700" fill="#111111">전체 0 ~ 4GB</text>
+  <text x="324" y="172" font-size="13" font-weight="700" fill="#111111">처음 1MB 확대</text>
+
+  <!-- 확대 연결 점선 (상자보다 먼저) -->
+  <line x1="284" y1="324" x2="324" y2="180" stroke="#555555" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="284" y1="372" x2="324" y2="372" stroke="#555555" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- ===== 전체 막대 ===== -->
+  <rect x="112" y="28" width="172" height="344" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <!-- 1GB 위 -->
+  <line x1="112" y1="64" x2="284" y2="64" stroke="#111111" stroke-width="1"/>
+  <line x1="112" y1="72" x2="284" y2="72" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="112" y1="96" x2="284" y2="96" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="112" y1="104" x2="284" y2="104" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="112" y1="128" x2="284" y2="128" stroke="#bdbdbd" stroke-width="1"/>
+  <!-- 1GB 아래 -->
+  <line x1="112" y1="184" x2="284" y2="184" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="112" y1="232" x2="284" y2="232" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="112" y1="276" x2="284" y2="276" stroke="#e4e4e4" stroke-width="1"/>
+  <line x1="112" y1="324" x2="284" y2="324" stroke="#111111" stroke-width="1"/>
+
+  <text x="124" y="43" font-size="12" font-weight="600" fill="#111111">BIOS ROM (256KB)</text>
+  <text x="124" y="58" font-size="12" font-weight="500" fill="#555555">전원 직후 CPU가 여기서 시작</text>
+  <text x="124" y="89" font-size="12" font-weight="600" fill="#111111">Local APIC</text>
+  <text x="124" y="121" font-size="12" font-weight="600" fill="#111111">I/O APIC</text>
+
+  <text x="124" y="171" font-size="12" font-weight="500" fill="#555555">RAM 없음 (512MB만 꽂음)</text>
+  <text x="124" y="204" font-size="12" font-weight="600" fill="#111111">예약 · ACPI 표</text>
+  <text x="124" y="220" font-size="12" font-weight="500" fill="#555555">RSDT 0x1FFE2xxx</text>
+  <text x="124" y="258" font-size="12" font-weight="600" fill="#111111">쓸 수 있는 RAM (510MB)</text>
+  <text x="124" y="296" font-size="12" font-weight="600" fill="#111111">커널</text>
+  <text x="124" y="312" font-size="12" font-weight="500" fill="#555555">linker.ld가 여기에 놓음</text>
+  <text x="124" y="344" font-size="12" font-weight="600" fill="#111111">처음 1MB</text>
+  <text x="124" y="360" font-size="12" font-weight="500" fill="#555555">오른쪽에 확대</text>
+
+  <!-- 전체 주소 (왼쪽) -->
+  <g font-size="12" font-weight="500" fill="#555555" text-anchor="end" style="font-variant-numeric: tabular-nums">
+    <text x="104" y="32">0xFFFFFFFF</text>
+    <text x="104" y="68">0xFFFC0000</text>
+    <text x="104" y="100">0xFEE00000</text>
+    <text x="104" y="132">0xFEC00000</text>
+    <text x="104" y="152">0x40000000</text>
+    <text x="104" y="188">0x20000000</text>
+    <text x="104" y="236">0x1FFE0000</text>
+    <text x="104" y="328">0x100000</text>
+    <text x="104" y="376">0x0</text>
+  </g>
+  <g font-size="12" font-weight="700" fill="#111111">
+    <text x="4" y="32">4GB</text>
+    <text x="4" y="152">1GB</text>
+    <text x="4" y="328">1MB</text>
+  </g>
+
+  <!-- 1GB 위 메모 -->
+  <path d="M292,28 H298 V128 H292" fill="none" stroke="#555555" stroke-width="1"/>
+  <text x="308" y="74" font-size="12" font-weight="600" fill="#111111">1단계에서는 매핑 안 됨</text>
+  <text x="308" y="90" font-size="12" font-weight="500" fill="#555555">읽으면 페이지 폴트</text>
+
+  <!-- 1GB 경계 (파랑은 여기 한 곳) -->
+  <line x1="112" y1="148" x2="296" y2="148" stroke="#2f6fd0" stroke-width="2.4"/>
+  <text x="304" y="152" font-size="12" font-weight="700" fill="#2f6fd0">boot.s 아이덴티티 매핑은 여기까지</text>
+
+  <!-- ===== 처음 1MB 확대 막대 ===== -->
+  <rect x="324" y="180" width="208" height="192" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <g stroke="#bdbdbd" stroke-width="1">
+    <line x1="324" y1="216" x2="532" y2="216"/>
+    <line x1="324" y1="240" x2="532" y2="240"/>
+    <line x1="324" y1="264" x2="532" y2="264"/>
+    <line x1="324" y1="288" x2="532" y2="288"/>
+    <line x1="324" y1="312" x2="532" y2="312"/>
+    <line x1="324" y1="348" x2="532" y2="348"/>
+  </g>
+
+  <text x="336" y="195" font-size="12" font-weight="600" fill="#111111">BIOS ROM 영역</text>
+  <text x="336" y="210" font-size="12" font-weight="500" fill="#555555">ACPI RSDP 찾는 곳 · 0xF64F0</text>
+  <text x="336" y="232" font-size="12" font-weight="600" fill="#111111">확장 ROM 자리</text>
+  <text x="336" y="256" font-size="12" font-weight="600" fill="#111111">화면 메모리 · <tspan font-weight="800">0xB8000 VGA 텍스트</tspan></text>
+  <text x="336" y="280" font-size="12" font-weight="600" fill="#111111">EBDA <tspan font-weight="500" fill="#555555">· BIOS 확장 데이터 (1KB)</tspan></text>
+  <text x="336" y="304" font-size="12" font-weight="600" fill="#111111">쓸 수 있는 RAM <tspan font-weight="500" fill="#555555">· 약 639KB</tspan></text>
+  <text x="336" y="327" font-size="12" font-weight="600" fill="#111111">BIOS 데이터 영역</text>
+  <text x="336" y="342" font-size="12" font-weight="500" fill="#555555">0x40E에 EBDA 위치가 적힘</text>
+  <text x="336" y="364" font-size="12" font-weight="600" fill="#111111">리얼 모드 인터럽트 표</text>
+
+  <!-- 확대 주소 (오른쪽) -->
+  <g font-size="12" font-weight="500" fill="#555555" style="font-variant-numeric: tabular-nums">
+    <text x="540" y="184">0x100000</text>
+    <text x="540" y="220">0xE0000</text>
+    <text x="540" y="244">0xC0000</text>
+    <text x="540" y="268">0xA0000</text>
+    <text x="540" y="292">0x9FC00</text>
+    <text x="540" y="316">0x00500</text>
+    <text x="540" y="352">0x00400</text>
+    <text x="540" y="376">0x00000</text>
+  </g>
+</svg>

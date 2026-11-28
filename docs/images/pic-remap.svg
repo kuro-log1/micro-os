@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 320" width="612" height="320" role="img" aria-labelledby="pic-remap-title pic-remap-desc" style="max-width:100%;height:auto;font-family:'SUIT','Noto Sans KR','Apple SD Gothic Neo',sans-serif">
+  <title id="pic-remap-title">PIC 리매핑: 인터럽트 번호 겹침과 해결</title>
+  <desc id="pic-remap-desc">BIOS 기본값에서는 PIC 마스터의 IRQ0~7이 CPU 예외 번호 8~15로 들어가 겹치고, pic_init 뒤에는 IRQ0~7이 32~39, IRQ8~15가 40~47로 옮겨져 비어 있던 번호를 쓰므로 겹치지 않는다.</desc>
+  <defs>
+    <marker id="pic-remap-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <rect width="612" height="320" fill="#ffffff"/>
+
+  <!-- 화살표: 상자보다 먼저 -->
+  <g stroke="#555555" stroke-width="1" fill="none" marker-end="url(#pic-remap-arrow)">
+    <line x1="176" y1="80" x2="176" y2="112"/>
+    <line x1="410" y1="236" x2="410" y2="200"/>
+    <line x1="542" y1="236" x2="542" y2="200"/>
+    <line x1="124" y1="256" x2="144" y2="256"/>
+    <line x1="124" y1="280" x2="144" y2="280"/>
+    <line x1="124" y1="304" x2="144" y2="304"/>
+  </g>
+
+  <!-- ===== 바꾸기 전 ===== -->
+  <text x="16" y="18" font-size="13" font-weight="700" fill="#111111">바꾸기 전 (BIOS 기본값)</text>
+  <rect x="116" y="32" width="120" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="176" y="52" font-size="12" font-weight="600" fill="#111111" text-anchor="middle">마스터 IRQ0~7</text>
+  <text x="176" y="70" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">8부터</text>
+
+  <text x="256" y="52" font-size="12" font-weight="600" fill="#111111">CPU 예외 8~15와 번호가 겹친다</text>
+  <text x="256" y="70" font-size="12" font-weight="500" fill="#555555">예: 타이머 IRQ0이 8번으로 들어오면 더블 폴트로 착각</text>
+
+  <!-- ===== 번호 띠 ===== -->
+  <text x="16" y="104" font-size="12" font-weight="600" fill="#111111">CPU 예외 자리</text>
+  <text x="344" y="104" font-size="12" font-weight="600" fill="#111111">비어 있음 <tspan font-weight="500" fill="#555555">· </tspan><tspan font-weight="500" fill="#555555">커널이 쓸 수 있음</tspan></text>
+
+  <!-- 0~31: 실선 -->
+  <rect x="16" y="112" width="320" height="88" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="240" y1="112" x2="240" y2="200" stroke="#bdbdbd" stroke-width="1"/>
+  <!-- 8~15: 유일한 강조 (겹치는 곳) -->
+  <rect x="112" y="112" width="128" height="88" fill="rgba(47,111,208,0.08)" stroke="#2F6FD0" stroke-width="1.2"/>
+
+  <!-- 32~47: 점선 (비어 있음) -->
+  <rect x="344" y="112" width="264" height="88" rx="6" fill="#ffffff" stroke="#555555" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="476" y1="112" x2="476" y2="200" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <g font-size="13" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="64" y="134">0~7</text>
+    <text x="176" y="134" fill="#2F6FD0">8~15</text>
+    <text x="288" y="134">16~31</text>
+    <text x="410" y="134">32~39</text>
+    <text x="542" y="134">40~47</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555" text-anchor="middle">
+    <text x="64" y="156"><tspan font-weight="600" fill="#111111">0</tspan> 0으로 나누기</text>
+    <text x="176" y="156"><tspan font-weight="600" fill="#111111">8</tspan> 더블 폴트</text>
+    <text x="176" y="172"><tspan font-weight="600" fill="#111111">13</tspan> 일반 보호 오류</text>
+    <text x="176" y="188"><tspan font-weight="600" fill="#111111">14</tspan> 페이지 폴트</text>
+  </g>
+
+  <!-- ===== 바꾼 뒤 ===== -->
+  <text x="16" y="232" font-size="13" font-weight="700" fill="#111111">바꾼 뒤 (pic_init)</text>
+
+  <rect x="348" y="236" width="124" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="410" y="256" font-size="12" font-weight="600" fill="#111111" text-anchor="middle">마스터 IRQ0~7</text>
+  <text x="410" y="274" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0x20부터</text>
+
+  <rect x="480" y="236" width="124" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="542" y="256" font-size="12" font-weight="600" fill="#111111" text-anchor="middle">슬레이브 IRQ8~15</text>
+  <text x="542" y="274" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0x28부터</text>
+
+  <!-- 작은 표: IRQ → 번호 -->
+  <g font-size="12">
+    <text x="16" y="260" font-weight="600" fill="#111111">IRQ0</text>
+    <text x="68" y="260" font-weight="500" fill="#555555">타이머</text>
+    <text x="152" y="260" font-weight="600" fill="#111111">32</text>
+
+    <text x="16" y="284" font-weight="600" fill="#111111">IRQ1</text>
+    <text x="68" y="284" font-weight="500" fill="#555555">키보드</text>
+    <text x="152" y="284" font-weight="600" fill="#111111">33</text>
+
+    <text x="16" y="308" font-weight="600" fill="#111111">IRQ12</text>
+    <text x="68" y="308" font-weight="500" fill="#555555">마우스</text>
+    <text x="152" y="308" font-weight="600" fill="#111111">44</text>
+  </g>
+  <g stroke="#e4e4e4" stroke-width="1">
+    <line x1="16" y1="268" x2="176" y2="268"/>
+    <line x1="16" y1="292" x2="176" y2="292"/>
+  </g>
+</svg>
