@@ -75,7 +75,11 @@ for (;;)
 
 1-6부터는 부팅 정보를 두 화면에 나눠 찍고, 화면마다 `-- press any key to continue --`에서 멈춰요. 아무 키나 누르면 다음으로 넘어가요.
 
-> 이 문서는 `main` 브랜치에 있고, 코드는 단계별 브랜치에 있어요. 코드 브랜치로 checkout하면 `docs/`가 사라지니, 문서는 GitHub에서 열어 두거나 `git worktree add ../micro-os-stage1-boot-interrupt stage1-boot-interrupt`로 코드를 다른 폴더에 꺼내 놓고 따라가면 편해요. 처음이면 `git fetch origin` 뒤 `git switch stage1-boot-interrupt`로 로컬 브랜치를 먼저 만들어야 `stage1-boot-interrupt~7` 같은 표기가 먹혀요.
+> 이 문서는 `main` 브랜치에 있고, 코드는 단계별 브랜치에 있어요. 코드 브랜치로 checkout하면 `docs/`가 사라지니, 문서는 GitHub에서 열어 두거나 아래처럼 코드를 다른 폴더에 꺼내 놓고 따라가면 편해요. 처음이면 `git fetch origin` 뒤 `git switch stage1-boot-interrupt`로 로컬 브랜치를 먼저 만들어야 `stage1-boot-interrupt~7` 같은 표기가 먹혀요.
+
+```sh
+git worktree add ../micro-os-stage1-boot-interrupt stage1-boot-interrupt
+```
 
 스텝마다 그 커밋으로 옮겨 가서, 바로 앞 커밋과 비교하고, 빌드해서 띄워 보면 돼요.
 
