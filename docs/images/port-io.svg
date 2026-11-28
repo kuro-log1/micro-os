@@ -28,7 +28,7 @@
     <text x="24" y="182" font-weight="600" fill="#111111">0xB8000</text>
     <text x="124" y="182" font-weight="500" fill="#111111">VGA 텍스트 화면</text>
     <text x="24" y="206" font-weight="600" fill="#111111">ACPI 표</text>
-    <text x="124" y="206" font-weight="500" fill="#555555">(1-9에서 읽음)</text>
+    <text x="124" y="206" font-weight="500" fill="#555555">(1-10에서 읽음)</text>
   </g>
   <line x1="12" y1="288" x2="292" y2="288" stroke="#e4e4e4" stroke-width="1"/>
   <text x="24" y="309" font-size="12" font-family="'JetBrains Mono', 'SUIT', monospace" fill="#111111" xml:space="preserve">*(uint16_t*)0xB8000 = 0x0F41;</text>
