@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 380" width="612" height="380" role="img" aria-labelledby="dsdt-kbd-bytes-title dsdt-kbd-bytes-desc" style="max-width:100%;height:auto" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+<title id="dsdt-kbd-bytes-title">DSDT 속 키보드 장치 KBD_의 54바이트</title>
+<desc id="dsdt-kbd-bytes-desc">QEMU DSDT에서 덤프한 키보드 장치 KBD_의 54바이트를 장치 시작과 이름, _HID(PNP0303, PS/2 키보드), _STA(0x0F), _CRS 버퍼로 나누고, 버퍼 안의 I/O 포트 0x60, I/O 포트 0x64, IRQ 1, 목록 끝 서술자를 풀어 1-10 출력과 이어 준다.</desc>
+<rect width="612" height="380" fill="#ffffff"/>
+<rect x="48" y="8" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="72" y="8" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="60" y="25" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">5B</text>
+<text x="84" y="25" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">82</text>
+<line x1="48" y1="38" x2="96" y2="38" stroke="#bdbdbd" stroke-width="1"/>
+<text x="72" y="54" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">장치 시작</text>
+<rect x="116" y="8" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="128" y="25" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">34</text>
+<line x1="116" y1="38" x2="140" y2="38" stroke="#bdbdbd" stroke-width="1"/>
+<text x="128" y="54" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">길이 52</text>
+<rect x="160" y="8" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="184" y="8" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="208" y="8" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="232" y="8" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="172" y="25" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">4B</text>
+<text x="196" y="25" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">42</text>
+<text x="220" y="25" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">44</text>
+<text x="244" y="25" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">5F</text>
+<line x1="160" y1="38" x2="256" y2="38" stroke="#bdbdbd" stroke-width="1"/>
+<text x="208" y="54" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">이름 KBD_</text>
+<text x="352" y="25" font-size="13" font-weight="700" fill="#111111">키보드 장치 KBD_</text>
+<text x="352" y="52" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" xml:space="preserve">Device (KBD_)</text>
+<rect x="48" y="68" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="60" y="85" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">08</text>
+<line x1="48" y1="98" x2="72" y2="98" stroke="#bdbdbd" stroke-width="1"/>
+<text x="60" y="114" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">이름 붙이기</text>
+<rect x="88" y="68" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="112" y="68" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="136" y="68" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="160" y="68" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="100" y="85" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">5F</text>
+<text x="124" y="85" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">48</text>
+<text x="148" y="85" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">49</text>
+<text x="172" y="85" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">44</text>
+<line x1="88" y1="98" x2="184" y2="98" stroke="#bdbdbd" stroke-width="1"/>
+<text x="136" y="114" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">_HID</text>
+<rect x="200" y="68" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="224" y="68" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="248" y="68" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="272" y="68" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="296" y="68" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="212" y="85" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0C</text>
+<text x="236" y="85" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">41</text>
+<text x="260" y="85" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">D0</text>
+<text x="284" y="85" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">03</text>
+<text x="308" y="85" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">03</text>
+<line x1="200" y1="98" x2="320" y2="98" stroke="#bdbdbd" stroke-width="1"/>
+<text x="260" y="114" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">4바이트 값 PNP0303</text>
+<text x="352" y="85" font-size="13" font-weight="700" fill="#111111">장치 종류 · PS/2 키보드</text>
+<text x="352" y="112" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" xml:space="preserve">Name (_HID, EisaId(&quot;PNP0303&quot;))</text>
+<rect x="48" y="128" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="60" y="145" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">08</text>
+<line x1="48" y1="158" x2="72" y2="158" stroke="#bdbdbd" stroke-width="1"/>
+<text x="60" y="174" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">이름 붙이기</text>
+<rect x="88" y="128" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="112" y="128" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="136" y="128" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="160" y="128" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="100" y="145" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">5F</text>
+<text x="124" y="145" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">53</text>
+<text x="148" y="145" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">54</text>
+<text x="172" y="145" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">41</text>
+<line x1="88" y1="158" x2="184" y2="158" stroke="#bdbdbd" stroke-width="1"/>
+<text x="136" y="174" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">_STA</text>
+<rect x="200" y="128" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="224" y="128" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="212" y="145" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0A</text>
+<text x="236" y="145" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0F</text>
+<line x1="200" y1="158" x2="248" y2="158" stroke="#bdbdbd" stroke-width="1"/>
+<text x="224" y="174" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">1바이트 값 0x0F</text>
+<text x="352" y="145" font-size="13" font-weight="700" fill="#111111">장치 상태 · 있음, 켜짐, 보임, 정상</text>
+<text x="352" y="172" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" xml:space="preserve">Name (_STA, 0x0F)</text>
+<rect x="48" y="188" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="60" y="205" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">08</text>
+<line x1="48" y1="218" x2="72" y2="218" stroke="#bdbdbd" stroke-width="1"/>
+<text x="60" y="234" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">이름 붙이기</text>
+<rect x="88" y="188" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="112" y="188" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="136" y="188" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="160" y="188" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="100" y="205" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">5F</text>
+<text x="124" y="205" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">43</text>
+<text x="148" y="205" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">52</text>
+<text x="172" y="205" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">53</text>
+<line x1="88" y1="218" x2="184" y2="218" stroke="#bdbdbd" stroke-width="1"/>
+<text x="136" y="234" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">_CRS</text>
+<rect x="200" y="188" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="224" y="188" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="248" y="188" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="272" y="188" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="212" y="205" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">11</text>
+<text x="236" y="205" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">18</text>
+<text x="260" y="205" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0A</text>
+<text x="284" y="205" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">15</text>
+<line x1="200" y1="218" x2="296" y2="218" stroke="#bdbdbd" stroke-width="1"/>
+<text x="248" y="234" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">버퍼 시작, 길이 24, 크기 21</text>
+<text x="352" y="205" font-size="13" font-weight="700" fill="#111111">쓰는 자원 · 아래 21바이트</text>
+<text x="352" y="232" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" xml:space="preserve">Name (_CRS, ResourceTemplate)</text>
+<rect x="36" y="244" width="564" height="100" rx="8" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+<text x="48" y="262" font-size="12" font-weight="600" fill="#555555">_CRS 버퍼 안의 21바이트</text>
+<rect x="48" y="270" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="72" y="270" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="96" y="270" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="120" y="270" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="144" y="270" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="168" y="270" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="192" y="270" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="216" y="270" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="60" y="287" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">47</text>
+<text x="84" y="287" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">01</text>
+<text x="108" y="287" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">60</text>
+<text x="132" y="287" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">00</text>
+<text x="156" y="287" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">60</text>
+<text x="180" y="287" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">00</text>
+<text x="204" y="287" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">01</text>
+<text x="228" y="287" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">01</text>
+<line x1="48" y1="300" x2="240" y2="300" stroke="#bdbdbd" stroke-width="1"/>
+<text x="144" y="316" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="middle">0x60</text>
+<text x="144" y="332" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">I/O 포트</text>
+<rect x="252" y="270" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="276" y="270" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="300" y="270" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="324" y="270" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="348" y="270" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="372" y="270" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="396" y="270" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="420" y="270" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="264" y="287" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">47</text>
+<text x="288" y="287" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">01</text>
+<text x="312" y="287" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">64</text>
+<text x="336" y="287" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">00</text>
+<text x="360" y="287" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">64</text>
+<text x="384" y="287" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">00</text>
+<text x="408" y="287" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">01</text>
+<text x="432" y="287" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">01</text>
+<line x1="252" y1="300" x2="444" y2="300" stroke="#bdbdbd" stroke-width="1"/>
+<text x="348" y="316" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="middle">0x64</text>
+<text x="348" y="332" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">I/O 포트</text>
+<rect x="456" y="270" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="480" y="270" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="504" y="270" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="468" y="287" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">22</text>
+<text x="492" y="287" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">02</text>
+<text x="516" y="287" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">00</text>
+<line x1="456" y1="300" x2="528" y2="300" stroke="#bdbdbd" stroke-width="1"/>
+<text x="492" y="316" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="middle">IRQ 1</text>
+<text x="492" y="332" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">비트마스크 0x0002</text>
+<rect x="540" y="270" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="564" y="270" width="24" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="552" y="287" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">79</text>
+<text x="576" y="287" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">00</text>
+<line x1="540" y1="300" x2="588" y2="300" stroke="#bdbdbd" stroke-width="1"/>
+<text x="564" y="316" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">목록 끝</text>
+<text x="48" y="368" font-size="12" font-weight="600" fill="#555555">1-10 출력</text>
+<text x="116" y="368" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#111111">KBD_: PNP0303 PS/2 keyboard io 0x60 io 0x64 irq 1</text>
+</svg>

@@ -3,9 +3,9 @@
 > 유형: 학습 정리 · 1단계 (부팅과 인터럽트) · 브랜치 `stage1-boot-interrupt` · 작성일 2026-11-28
 
 이 글을 다 읽으면, 전원을 켠 순간부터 키보드로 친 글자가 화면에 찍히기까지 무슨 일이 일어나는지 순서대로 말할 수 있어요.
-결론은 이 한 줄이에요. **BIOS와 GRUB이 커널을 메모리에 올려 주면, 커널은 스스로 64비트로 넘어가서 화면과 시리얼에 글자를 쓰는 법을 만들고, IDT로 CPU 예외와 장치 신호를 받고, ACPI 표와 GRUB이 넘겨준 부팅 정보에서 이 컴퓨터의 구성을 읽어요.**
+결론은 이 한 줄이에요. **BIOS와 GRUB이 커널을 메모리에 올려 주면, 커널은 스스로 64비트로 넘어가서 화면과 시리얼에 글자를 쓰는 법을 만들고, GRUB과 펌웨어가 남긴 부팅 정보를 읽고, IDT로 CPU 예외와 장치 신호를 받고, ACPI 표에서 코어와 장치 구성을 읽어요.**
 
-1단계는 커밋 열 개로 나뉘어 있어요. 3~6장이 커밋 하나씩을 따라가요.
+1단계는 커밋 열 개로 나뉘어 있어요. 3~7장이 커밋 하나씩을 따라가요.
 
 | 스텝 | 커밋 | 내용 | 이 글 | 화면에서 확인할 것 |
 |---|---|---|---|---|
@@ -14,11 +14,13 @@
 | 1-3 | `stage1-boot-interrupt~7` | 64비트 롱 모드와 첫 C 함수 | 3.3 | `Hello from 64-bit C! (magic OK)` |
 | 1-4 | `stage1-boot-interrupt~6` | VGA와 시리얼 드라이버 | 4.1 | `vga + serial ready` |
 | 1-5 | `stage1-boot-interrupt~5` | printf | 4.2 | `micro-os booted!` |
-| 1-6 | `stage1-boot-interrupt~4` | IDT와 CPU 예외 | 5.1 | 0으로 나누면 `KERNEL PANIC` |
-| 1-7 | `stage1-boot-interrupt~3` | PIC와 타이머 | 5.2 | 1초마다 `[timer] N s` |
-| 1-8 | `stage1-boot-interrupt~2` | 키보드와 마우스 | 5.3 | 친 글자가 화면에 찍힘 |
-| 1-9 | `stage1-boot-interrupt~1` | ACPI 표 읽기 | 6.1 | 코어 수와 APIC 주소 |
-| 1-10 | `stage1-boot-interrupt` | 부팅 정보 읽기 | 6.2 | 부트로더 이름과 메모리 지도 |
+| 1-6 | `stage1-boot-interrupt~4` | 부팅 정보 읽기 (multiboot2 태그, SMBIOS) | 5.1 | 부팅 정보 두 화면, 화면마다 키를 누를 때까지 멈춤 |
+| 1-7 | `stage1-boot-interrupt~3` | IDT와 CPU 예외 | 6.1 | 0으로 나누면 `KERNEL PANIC` |
+| 1-8 | `stage1-boot-interrupt~2` | PIC와 타이머 | 6.2 | 1초마다 `[timer] N s` |
+| 1-9 | `stage1-boot-interrupt~1` | 키보드와 마우스 | 6.3 | 친 글자가 화면에 찍힘 |
+| 1-10 | `stage1-boot-interrupt` | ACPI 표 읽기 | 7.1 | 코어 수, APIC 주소, 키보드·마우스가 있는지 |
+
+1-6부터는 부팅 정보를 두 화면에 나눠 찍고, 화면마다 `-- press any key to continue --`에서 멈춰요. 아무 키나 누르면 다음으로 넘어가요.
 
 ## 직접 돌려 보는 법
 
@@ -189,9 +191,15 @@ SECTIONS {
 
 *그림 4. 1-1에서 빌드한 kernel.elf. GRUB은 ELF 헤더에서 프로그램 헤더를 찾고, LOAD 세그먼트를 0x100000에 복사한 뒤 진입점 _start(0x100018)로 뛴다. 값은 1-1 커밋의 실제 빌드 결과(readelf)와 같다.*
 
-1MB 아래(`0x00000~0xFFFFF`)는 옛 PC가 정해 둔 자리라서 피해요. BIOS 코드, 화면 메모리(`0xB8000`), 3.3과 6장에서 쓰는 BIOS 데이터가 거기 있어요(그림 1의 오른쪽 막대).
+1MB 아래(`0x00000~0xFFFFF`)는 옛 PC가 정해 둔 자리라서 피해요. BIOS 코드, 화면 메모리(`0xB8000`), 3.3과 5장, 7장에서 쓰는 BIOS 데이터가 거기 있어요(그림 1의 오른쪽 막대).
 
 **GRUB 설정과 ISO.** `grub.cfg`는 메뉴 하나를 만들어요. 3초 기다렸다가 `multiboot2 /boot/kernel.elf`로 커널을 올리고 `boot`해요. `make`는 커널을 빌드해서 `iso/boot/` 아래에 놓고, `grub-mkrescue`로 GRUB과 커널이 든 부팅 가능한 CD 이미지 `micro.iso`를 만들어요. QEMU는 이 ISO를 CD처럼 넣고 부팅해요.
+
+**GRUB이 커널에 넘겨주는 것.** GRUB은 커널을 메모리에 올린 뒤 `_start`로 뛰어들면서 레지스터 두 개에 값을 넣어 줘요. 1단계 전체에서 중요한 약속이라 여기서 먼저 알아 둘게요.
+- **`eax` = `0x36D76289`**: "multiboot2 방식으로 부팅했다"는 확인 값이에요. 커널은 이 값을 보고 정말 GRUB이 올려 줬는지 확인해요(1-3).
+- **`ebx` = 부팅 정보의 주소**: GRUB이 메모리 어딘가에 만들어 둔 정보 묶음의 위치예요. 가장 중요한 내용은 **메모리 지도**예요. 어느 주소 범위가 쓸 수 있는 RAM이고, 어디가 BIOS나 장치 몫인지 적혀 있어요. 원래 BIOS에게 16비트 호출로 물어봐야 하는 정보인데, 64비트 커널은 그 호출을 할 수 없어서 GRUB이 대신 받아 넘겨줘요.
+
+이 두 값은 1-2에서 메모리에 저장하고, 1-3에서 `kernel_main(magic, info)`의 인자로 넘기고, 1-6에서 처음으로 안을 읽어요. 1-1에서는 아직 받기만 하고 쓰지 않아요.
 
 **`_start`는 아직 멈추기만 해요.**
 
@@ -353,6 +361,122 @@ uint8_t s = inb(0x3FD);  // 포트 0x3FD에서 1바이트 읽기 → 시리얼 �
 ============================
 ```
 
+## 부팅 정보
+
+출력이 생기면 커널이 가장 먼저 할 일은 "이 컴퓨터가 어떻게 생겼는지"를 읽는 거예요. GRUB이 넘겨준 부팅 정보와 펌웨어의 SMBIOS 표를 읽어서, 글자가 지나가 버리지 않게 화면마다 키를 누를 때까지 멈춰서 보여 줘요.
+
+### 부팅 정보 읽기 (1-6)
+
+1-1에서 소개한 대로, GRUB은 `ebx`에 부팅 정보의 주소를 넣어 줘요. 1-5까지는 이 주소를 받아서 `kernel_main`의 두 번째 인자 `info`로 넘기기만 하고 쓰지 않았어요. 1-6은 그 안을 처음으로 읽어요. `printf`가 생겨서 이제 숫자와 글자를 화면에 찍을 수 있으니까요.
+
+**태그 구조.** 부팅 정보는 8바이트 머리(전체 크기) 뒤에 **태그**가 줄지어 있는 모양이에요. 태그마다 앞 8바이트가 종류(`type`)와 길이(`size`)이고, 다음 태그는 8바이트 경계에서 시작해요. 종류가 0인 태그가 나오면 끝이에요. `kernel/bootinfo.c`는 태그를 하나씩 건너뛰면서 QEMU+GRUB이 주는 태그를 모두 풀어서 출력해요.
+
+| 종류 | 내용 | 누가 아는 정보 |
+|---|---|---|
+| 4 | 1MB 아래와 위의 메모리 크기(KB) | 펌웨어 |
+| 5 | 부팅한 장치 (BIOS 장치 번호. `0x80`대는 하드디스크, `0xE0`대는 CD) | 펌웨어 |
+| 6 | 메모리 지도 (BIOS E820 표). 항목마다 시작 주소, 길이, 종류(1 쓸 수 있음, 2 예약, 3 ACPI 표, 4 ACPI NVS, 5 불량) | 펌웨어 |
+| 8 | 화면 정보: 화면 메모리 주소, 가로·세로 크기, 텍스트/그래픽 종류 | 펌웨어 |
+| 10 | APM 정보 (ACPI 이전의 옛 전원 관리) | 펌웨어 |
+| 14, 15 | ACPI 입구(RSDP)의 사본 (1.0용, 2.0 이상용) | 펌웨어 |
+| 1 | 커널 명령줄 (`grub.cfg`에서 커널 뒤에 적은 글자) | GRUB |
+| 2 | 부트로더 이름 | GRUB |
+| 9 | 커널 ELF의 섹션 목록 (어디에 무엇을 올렸나) | GRUB |
+| 21 | 커널이 실제로 올라간 물리 주소 | GRUB |
+
+**첫 화면, 펌웨어가 알려 준 것.** `bootinfo_print_firmware`가 종류 4, 5, 6, 8, 10, 14/15를 찍어요. QEMU를 `-m 512M -smp 2`로 띄웠을 때의 실제 출력이에요.
+
+```
+============================
+  micro-os booted!
+============================
+[boot] multiboot2 info at 0x10b010, 1056 bytes
+[boot] From the firmware (BIOS):
+[boot] APM 1.2 power management (old, replaced by ACPI)
+[boot] memory map (from BIOS E820):
+[boot]   0x0000000000000000 - 0x000000000009fbff  usable
+[boot]   0x000000000009fc00 - 0x000000000009ffff  reserved
+[boot]   0x00000000000f0000 - 0x00000000000fffff  reserved
+[boot]   0x0000000000100000 - 0x000000001ffdffff  usable
+[boot]   0x000000001ffe0000 - 0x000000001fffffff  reserved
+[boot]   0x00000000fffc0000 - 0x00000000ffffffff  reserved
+[boot]   0x000000fd00000000 - 0x000000ffffffffff  reserved
+[boot]   usable RAM: 523775 KB
+[boot] memory: 639 KB below 1MB, 523136 KB above 1MB
+[boot] boot device: BIOS drive 0xe0 (CD-ROM)
+[boot] display: EGA text 80x25 at 0xb8000, 160 bytes per line
+[boot] ACPI 1.0 RSDP copy, rsdt_addr=0x1ffe2384
+
+-- press any key to continue --
+```
+
+![1-6 첫 화면](images/screen-1-6-page1.png)
+
+*그림 10. 1-6의 첫 화면. GRUB이 펌웨어에게서 받아 넘겨준 정보다. 키를 누르면 화면을 지우고 둘째 화면으로 넘어간다.*
+
+읽는 법은 이래요(그림 1의 주소 지도와 같이 보면 좋아요).
+- **쓸 수 있는 RAM은 두 덩어리예요.** 0~약 640KB와 1MB~약 512MB예요. 그 사이(`0xA0000~0xFFFFF`)는 화면 메모리와 BIOS 몫이라 빠져 있어요. 커널이 1MB에 놓인 이유가 여기서도 보여요.
+- **`0xF0000` 구역**은 BIOS 영역이에요. 아래 SMBIOS와 1-10의 ACPI 입구(RSDP)를 여기서 찾아요.
+- **`0x1FFE0000` 구역**은 RAM 끝의 예약 구역이에요. 1-10에서 읽을 ACPI 표가 여기 있어요. QEMU의 BIOS는 이 구역을 종류 3(ACPI 표)이 아니라 종류 2(예약)로 알려 줘요. 메모리 지도는 "여기는 쓰지 마"까지만 알려 주고, 그 안에 뭐가 있는지는 표를 직접 읽어야 알 수 있어요.
+- **`display` 줄**은 화면이 80×25 텍스트 모드이고 화면 메모리가 `0xB8000`에 있다고 알려 줘요. 3.2와 4.1에서 코드에 박아 둔 값을 펌웨어 쪽에서 확인해 준 거예요.
+- **`boot device 0xe0`**은 CD에서 부팅했다는 뜻이에요. QEMU에 ISO를 CD로 넣었으니까요.
+- **마지막 줄**은 ACPI 입구(RSDP)의 사본이에요. 1-10에서 메모리를 직접 뒤져서 찾는 값과 같아요.
+
+**둘째 화면, GRUB과 커널 자신에 대한 것, 그리고 SMBIOS.** `bootinfo_print_kernel`이 종류 1, 2, 9, 21을 찍고, `smbios_print`가 SMBIOS 표를 읽어요.
+
+```
+[boot] From GRUB, about the kernel itself:
+[boot] kernel loaded at physical 0x100000
+[boot] command line: ""
+[boot] bootloader: GRUB 2.16
+[boot] kernel sections in memory:
+[boot]   code   at 0x100000, 5821 bytes
+[boot]   rodata at 0x102000, 2312 bytes
+[boot]   rodata at 0x102908, 48 bytes
+[boot]   data   at 0x103000, 42 bytes
+[boot]   bss    at 0x104000, 28680 bytes
+[boot] SMBIOS 2.8 at 0x00000000000f6510: 9 structures, 390 bytes at 0xf6530
+[boot]   BIOS: SeaBIOS, version Arch Linux 1.17.0-2-2 (04/01/2014)
+[boot]   system: QEMU Standard PC (i440FX + PIIX, 1996), version pc-i440fx-11.1
+[boot]   chassis: QEMU, type 1
+[boot]   CPU socket CPU 0: QEMU pc-i440fx-11.1, max 2000 MHz
+[boot]   memory array: max 512 MB, 1 slot(s)
+[boot]   memory module DIMM 0: 512 MB, maker QEMU
+[boot]   structure types: 0 1 3 4 16 17 19 32 127
+
+-- press any key to continue --
+```
+
+![1-6 둘째 화면](images/screen-1-6-page2.png)
+
+*그림 11. 1-6의 둘째 화면. 커널이 1MB에 어떻게 놓였는지와, 펌웨어의 SMBIOS 표가 알려 주는 제조사·제품·RAM 모듈 정보다.*
+
+- **커널 섹션**은 그림 4의 ELF가 실제로 메모리에 놓인 모습이에요. 코드가 `0x100000`(1MB)부터 시작하고, 그 뒤로 읽기 전용 데이터, 데이터, bss(0으로 채운 변수 공간)가 4KB 경계에 맞춰 이어져요. 섹션 이름표는 GRUB이 메모리에 올리지 않아서, 이름 대신 플래그(실행 가능, 쓰기 가능, 파일에 내용 없음)로 종류를 판단해서 찍었어요. 크기는 커밋마다 조금씩 달라요.
+- **SMBIOS**는 펌웨어가 "이 컴퓨터가 무엇인지"를 사람이 읽을 글자로 적어 둔 표예요. 리눅스의 `dmidecode` 명령이 보여 주는 내용이 이거예요. ACPI처럼 BIOS 영역 `0xF0000~0xFFFFF`를 16바이트 간격으로 훑어서 서명 `_SM_`을 찾고, 그 안의 주소를 따라가 구조체들을 읽어요(`kernel/smbios.c`). 구조체마다 종류 번호가 있어요. 0은 BIOS, 1은 시스템, 3은 본체, 4는 CPU, 16은 메모리 슬롯 묶음, 17은 메모리 모듈이에요. 실제 PC라면 여기에 메인보드 제조사와 RAM 칩 제조사가 나와요.
+- **SMBIOS에는 주소가 없어요.** 장치를 다루는 데 쓰는 정보가 아니라 설명서에 가까워요.
+
+**키를 누를 때까지 멈추기.** 리눅스가 부팅할 때처럼 글자가 빠르게 지나가 버리면 읽을 수가 없어요. VGA 화면은 25줄뿐이라, 그대로 찍으면 첫 화면 내용이 위로 밀려나요. 그래서 한 화면을 찍을 때마다 `bootinfo_next_page`가 키를 기다렸다가 화면을 지워요.
+
+이 시점에는 인터럽트가 아직 없어요(IDT는 1-7, 키보드 인터럽트는 1-9). 그래서 **폴링**으로 기다려요. 키보드 컨트롤러의 상태 포트 `0x64`를 계속 읽다가, 0번 비트가 1이 되면(읽을 값이 있다) 포트 `0x60`에서 스캔코드를 꺼내요.
+
+```c
+static int kbc_try_read(uint8_t *out) {
+    if (!(inb(0x64) & 0x01)) return 0;   // 아직 읽을 값이 없음
+    *out = inb(0x60);                    // 스캔코드 꺼내기
+    return 1;
+}
+```
+
+- **버퍼를 꼭 비워요.** 누를 때(make)와 뗄 때(break) 두 값을 다 꺼내 둬요. 값을 남겨 두면 1-9에서 키보드 인터럽트를 켰을 때 컨트롤러가 새 신호를 보내지 못할 수 있어요.
+- **컨트롤러가 없으면 기다리지 않아요.** 장치가 없는 포트는 늘 `0xFF`로 읽혀서 "읽을 값 있음" 비트가 영원히 켜져 있어요. 그래서 버퍼를 비우다가 16번 넘게 값이 계속 나오면 "컨트롤러 없음"으로 판단하고 넘어가요. 리눅스의 `i8042_controller_check()`와 같은 판단이에요. QEMU를 `-machine pc,i8042=off`로 띄우면 `-- no keyboard controller, not waiting --`이 찍히고 멈추지 않는 걸 확인했어요.
+- **폴링과 인터럽트.** 폴링은 CPU가 "왔나? 왔나?"를 쉬지 않고 묻는 방식이라, 기다리는 동안 CPU가 다른 일을 못 해요. 1-9에서 만드는 인터럽트 방식은 `hlt`로 쉬다가 키가 눌릴 때만 깨어나요. 같은 키보드를 두 방식으로 다뤄 보면 인터럽트가 왜 필요한지 바로 보여요.
+
+멈추는 건 1단계에서만이에요. 2단계부터는 같은 정보를 찍고 멈추지 않고 지나가요.
+
+**펌웨어가 알려 주지 않는 것.** 부팅 정보와 SMBIOS, 1-10의 ACPI 표는 장치가 **어디 있는지**(주소, 크기, 개수)까지 알려 줘요. 장치를 **어떻게 다루는지**(포트 `0x60`의 값이 스캔코드라는 것, PIC를 초기화하는 명령 순서, 롱 모드를 켜는 순서)는 어떤 표에도 없어요. 그건 장치 데이터시트와 Intel 매뉴얼을 보고 코드에 담은 거예요. 1단계 코드의 상수 대부분이 그렇게 문서에서 왔어요.
+
+**이 화면에 없는 것.** 키보드(`0x60`, `0x64`), 시리얼(`0x3F8`), PIC(`0x20`) 같은 장치는 메모리 지도에 나오지 않아요. 메모리 주소가 아니라 I/O 포트 공간(그림 9)에 있어서, 메모리 지도에는 원래 들어갈 수 없어요. 키보드와 마우스가 어디 있는지는 1-10에서 ACPI에게 물어봐요.
+
 ## 인터럽트
 
 CPU는 예외나 장치 신호가 오면 하던 일을 멈추고, IDT라는 표에서 그 번호의 함수 주소를 찾아 뛰어들어요. 커널은 그 자리에 어셈블리 스텁을 놓아서 레지스터를 저장한 뒤 C 함수로 넘겨요.
@@ -365,11 +489,11 @@ CPU는 예외나 장치 신호가 오면 하던 일을 멈추고, IDT라는 표�
 
 ![인터럽트 흐름](images/interrupt-flow.svg)
 
-*그림 10. 장치 신호는 PIC가 번호를 붙여 CPU에 전하고, CPU는 IDT에서 그 번호의 스텁을 찾아 실행한다. 스텁이 레지스터를 저장한 뒤 C 함수로 넘긴다.*
+*그림 12. 장치 신호는 PIC가 번호를 붙여 CPU에 전하고, CPU는 IDT에서 그 번호의 스텁을 찾아 실행한다. 스텁이 레지스터를 저장한 뒤 C 함수로 넘긴다.*
 
-### IDT와 CPU 예외 (1-6)
+### IDT와 CPU 예외 (1-7)
 
-IDT는 인터럽트 번호(0~255)마다 "이 번호가 오면 여기로 가라"를 적은 256칸짜리 표예요. 1-6은 이 표를 만들고 예외 0~31번을 채워서, 예외가 나면 레지스터를 보여 주고 멈추게 해요.
+IDT는 인터럽트 번호(0~255)마다 "이 번호가 오면 여기로 가라"를 적은 256칸짜리 표예요. 1-7은 이 표를 만들고 예외 0~31번을 채워서, 예외가 나면 레지스터를 보여 주고 멈추게 해요.
 
 **게이트.** IDT 칸 하나는 16바이트이고, 게이트라고 불러요(`kernel/idt.c:7-15`). 핵심은 두 가지예요.
 - **핸들러 주소**: 64비트 주소를 `offset_low`(16비트), `offset_mid`(16비트), `offset_high`(32비트) 세 조각으로 나눠 적어요. 옛 형식과 호환하려고 이렇게 쪼개져 있어요. `idt_set_gate`(`kernel/idt.c:62-70`)가 `>>`와 `&`로 주소를 잘라 넣어요.
@@ -403,7 +527,7 @@ isr_common:
 
 **panic.** `exception_handler`는 예외 이름을 찾아 `panic`을 불러요. `panic`(`kernel/panic.c`)은 레지스터를 찍고, 인터럽트를 끄고, 영원히 멈춰요.
 
-**확인하기.** 이 커밋의 `kernel/main.c`에 실습용 주석이 있어요. 주석을 풀고 빌드하면 0으로 나누기 예외가 나요. (QEMU에서 확인했어요.)
+**확인하기.** 이 커밋의 `kernel/main.c`에 실습용 주석이 있어요. 주석을 풀고 빌드한 뒤, 부팅 정보 두 화면에서 키를 누르면 0으로 나누기 예외가 나요. (QEMU에서 확인했어요. `rip` 값은 빌드마다 조금씩 달라요.)
 
 ```c
 /* volatile int one = 1, zero = 0; printf("%d\n", one / zero); */
@@ -412,13 +536,13 @@ isr_common:
 ```
 *** KERNEL PANIC: Divide by Zero ***
   int=0  err=0x0
-  rip=0x0000000000100221  rflags=0x10046
+  rip=0x000000000010024e  rflags=0x10046
   ...
 ```
 
 `one`까지 `volatile`로 만든 데는 이유가 있어요. `1 / zero`라고 쓰면 gcc가 `-O2` 최적화로 "1을 나누면 결과는 zero가 1일 때 1, -1일 때 -1, 나머지는 0"이라는 계산으로 바꿔 버려요. 나눗셈 명령이 아예 안 생겨서 예외도 안 나고 `0`이 찍혀요. 실제로 그렇게 돼서 커밋의 주석을 고쳤어요.
 
-### PIC와 타이머 (1-7)
+### PIC와 타이머 (1-8)
 
 장치들의 신호(IRQ)는 PIC라는 칩이 모아서 번호를 붙여 CPU에 전해요. 그런데 PIC의 기본 번호가 CPU 예외 번호와 겹쳐서, 커널은 먼저 PIC의 번호를 32번 이후로 옮겨요. 그다음 타이머가 1초에 100번 신호를 보내게 설정해요.
 
@@ -434,7 +558,7 @@ isr_common:
 
 ![PIC 번호 리매핑](images/pic-remap.svg)
 
-*그림 11. PIC의 기본 번호 8~15는 CPU 예외 번호와 겹친다. pic_init은 IRQ를 32~47로 옮겨 겹치지 않게 한다.*
+*그림 13. PIC의 기본 번호 8~15는 CPU 예외 번호와 겹친다. pic_init은 IRQ를 32~47로 옮겨 겹치지 않게 한다.*
 **IRQ 스텁과 EOI.** 예외 때와 같은 방식으로 32~47번 스텁(`irq0`~`irq15`)을 만들어 IDT에 넣어요(`kernel/idt.c:101-104`). C 쪽 `irq_handler`(`kernel/idt.c:94-99`)는 두 가지를 해요.
 1. **EOI 보내기**: PIC에 "처리 끝났어"(End Of Interrupt, `0x20`)를 알려요. 이걸 안 보내면 PIC가 다음 신호를 보내지 않아요.
 2. **등록된 함수 부르기**: `irq_table[irq번호]`에 등록된 함수가 있으면 불러요. 장치 드라이버는 `irq_install_handler(번호, 함수)`로 자기 함수를 등록해요.
@@ -445,7 +569,7 @@ isr_common:
 
 **확인하기.** 이 커밋의 타이머 핸들러는 100틱마다 한 줄씩 찍어요. 1초마다 `[timer] 1 s`, `[timer] 2 s`, …가 나와요. (QEMU 시리얼 출력으로 확인했어요. 다음 커밋에서는 이 출력을 지워요.)
 
-### 키보드와 마우스 (1-8)
+### 키보드와 마우스 (1-9)
 
 키를 누르면 IRQ1이 오고, 핸들러는 포트 `0x60`에서 키 번호(스캔코드)를 읽어 글자로 바꾼 뒤 링 버퍼에 넣어요. `keyboard_getchar`는 버퍼가 빌 때마다 `hlt`로 쉬다가 글자가 생기면 꺼내요.
 
@@ -458,7 +582,7 @@ isr_common:
 
 ![키보드 링 버퍼](images/ring-buffer.svg)
 
-*그림 12. 인터럽트 핸들러는 head 자리에 넣고, getchar는 tail 자리에서 꺼낸다. 둘이 같으면 비어 있다.*
+*그림 14. 인터럽트 핸들러는 head 자리에 넣고, getchar는 tail 자리에서 꺼낸다. 둘이 같으면 비어 있다.*
 인터럽트 핸들러와 일반 코드 사이에 버퍼를 두는 이유가 있어요. 키는 아무 때나 눌리지만, 커널이 글자를 원하는 시점은 정해져 있거든요. 핸들러는 짧게 넣기만 하고, 꺼내 쓰는 쪽은 자기 차례에 꺼내요.
 
 **기다리기.** `keyboard_getchar`는 버퍼가 비어 있으면 `sti; hlt`로 쉬어요(`drivers/keyboard.c:44-47`). 다음 인터럽트가 오면 깨어나서 다시 확인해요. 그래서 키를 기다리는 동안 CPU가 헛돌지 않아요.
@@ -467,31 +591,58 @@ isr_common:
 
 **확인하기.** 부팅 후 키를 치면 그 글자가 화면과 시리얼에 찍혀요. `h`, `i`를 보내면 `hi`가 나와요. (QEMU에 키 입력을 넣어서 확인했어요. 마우스 커서는 실행 안 해봄.)
 
-## 펌웨어가 알려 주는 정보
+## ACPI
 
-코어 수, APIC 주소, 쓸 수 있는 RAM의 범위처럼 컴퓨터마다 다른 구성은 펌웨어가 알려 줘요. 커널은 펌웨어가 메모리에 깔아 둔 ACPI 표를 서명으로 찾아 읽고(1-9), GRUB이 펌웨어에게서 대신 받아 넘겨준 부팅 정보를 읽어요(1-10).
+코어 수나 APIC 주소, 어떤 장치가 메인보드에 달려 있는지 같은 하드웨어 구성은 펌웨어가 메모리에 깔아 둔 ACPI 표에 적혀 있어요. 커널은 서명으로 입구를 찾고, 표에서 표로 주소를 따라가며 읽어요.
 
-다만 펌웨어가 알려 주는 건 장치가 **어디 있는지**(주소, 개수, 연결)까지예요. 장치를 **어떻게 다루는지**(포트 `0x60`의 값이 스캔코드라는 것, PIC를 초기화하는 명령 순서, 롱 모드를 켜는 순서)는 어떤 표에도 없어요. 그건 장치 데이터시트와 Intel 매뉴얼을 보고 코드에 담은 거예요. 1단계 코드의 상수 대부분이 그렇게 문서에서 왔어요.
-
-### ACPI 표 읽기 (1-9)
+### ACPI 표 읽기 (1-10)
 
 지금까지 커널은 장치 주소를 코드에 박아 뒀어요. 화면은 `0xB8000`, 시리얼은 `0x3F8`, PIC는 `0x20`처럼요. 옛 PC는 이 자리가 늘 같아서 그래도 됐어요. 하지만 "코어가 몇 개인지", "인터럽트 컨트롤러가 어디 있는지"는 컴퓨터마다 달라요. 그래서 요즘 PC는 펌웨어가 부팅 때 그 정보를 **ACPI 표**로 메모리에 깔아 두고, OS는 그걸 읽어서 알아내요. ACPI 표는 CPU가 만드는 게 아니라 BIOS(QEMU에서는 QEMU의 BIOS)가 만들어요.
 
-1-9는 표를 읽어서 출력만 해요. PIC와 타이머는 그대로 써요. 여기서 읽은 정보는 나중에 멀티코어를 만들 때 써요.
+1-10은 표를 읽어서 출력만 해요. PIC와 타이머는 그대로 써요. 여기서 읽은 정보는 나중에 멀티코어를 만들 때 써요.
+
+**ACPI는 누가 정했나.** ACPI(Advanced Configuration and Power Interface)는 1996년에 Intel, Microsoft, Toshiba가 함께 만든 산업 표준이고, 지금은 UEFI Forum이라는 업계 단체가 명세를 관리해요. 펌웨어를 만드는 회사는 명세에 맞춰 표를 메모리에 깔아 두고, OS를 만드는 쪽은 같은 명세를 보고 읽어요. 그래서 Windows든 리눅스든 micro-os든 같은 길로 찾아요. 리눅스만의 방법이 아니라, 모든 OS가 따르는 약속이에요.
+
+**표 이름표.** ACPI에는 비슷한 네 글자 이름이 많아서 처음에 헷갈려요. 1-10에서 만나는 것만 정리하면 이래요. 책에 비유하면 RSDP는 "표지에 적힌 목차 쪽수", RSDT는 "목차", 나머지는 "각 장"이에요.
+
+| 이름 | 풀 이름 | 서명 | 하는 일 | QEMU에서 찾은 위치 |
+|---|---|---|---|---|
+| RSDP | Root System Description **Pointer** | `RSD PTR ` | 입구. 표가 아니라 RSDT(와 XSDT)의 주소를 담은 20바이트(2.0부터 36바이트) 구조체예요. 어디 있는지 정해지지 않아서 BIOS 영역을 뒤져서 찾아요 | `0xF64F0` |
+| RSDT | Root System Description **Table** | `RSDT` | 목차. 다른 표들의 32비트 주소 목록이에요 | `0x1FFE2384` |
+| XSDT | eXtended System Description Table | `XSDT` | 64비트 주소로 된 목차. ACPI 2.0부터 있어요. QEMU는 1.0이라 없어요 | 없음 |
+| FADT | Fixed ACPI Description Table | `FACP` | 전원 관리의 고정된 설정. DSDT의 주소도 여기 있어요. 서명이 이름과 달리 `FACP`예요 | RSDT 목록 첫째 |
+| MADT | Multiple APIC Description Table | `APIC` | 코어와 인터럽트 컨트롤러(APIC) 목록 | RSDT 목록 둘째 |
+| DSDT | Differentiated System Description Table | `DSDT` | 메인보드 장치 목록 (AML 프로그램). RSDT 목록에는 없고 FADT를 거쳐서 찾아요 | `0x1FFE0040` |
+| HPET | High Precision Event Timer | `HPET` | 고정밀 타이머의 주소 | RSDT 목록 셋째 |
+| WAET | Windows ACPI Emulated devices Table | `WAET` | 가상 머신이라는 힌트 (Microsoft가 정한 표) | RSDT 목록 넷째 |
+
+**16바이트씩 훑는 건 누구 방식인가.** RSDP를 "EBDA 첫 1KB와 `0xE0000~0xFFFFF`에서 16바이트 간격으로" 찾는 건 ACPI 명세가 정한 규칙이에요. 리눅스도 같은 값을 써요(`include/acpi/acconfig.h`의 `ACPI_RSDP_SCAN_STEP 16`, 훑는 함수는 `drivers/acpi/acpica/tbxfroot.c`의 `acpi_find_root_pointer()`). 다만 리눅스는 이걸 **마지막 수단**으로만 써요. `drivers/acpi/osl.c`의 `acpi_os_get_root_pointer()`는 이 순서로 찾아요.
+
+1. 부트 파라미터 `acpi_rsdp=주소`로 직접 지정했으면 그 주소
+2. 부트로더가 넘겨준 주소 (x86에서는 `boot_params.acpi_rsdp_addr`)
+3. UEFI로 부팅했으면 UEFI가 알려 준 주소 (`efi.acpi20`, 없으면 `efi.acpi`)
+4. 그래도 없고 UEFI 부팅이 아니면 메모리를 16바이트 간격으로 훑기
+
+요즘 PC는 거의 UEFI로 부팅해서 3번에서 끝나요. 1-10은 4번(옛 BIOS 방식)을 직접 해 보는 거고, 1-6에서 GRUB이 넘겨준 RSDP 사본이 2번에 해당해요. (2026-11-28 torvalds/linux master에서 확인)
+
+**왜 사슬로 이어져 있나.** 표가 몇 개인지, 메모리 어디에 둘지는 펌웨어마다 달라요. 그래서 명세는 "입구 하나(RSDP)를 정해진 범위 안에 두고, 나머지는 주소로 따라가게" 정했어요. OS는 입구 찾는 법 하나만 알면 나머지는 모두 따라갈 수 있어요. 그리고 RSDP와 몇몇 예외(FACS 등)를 빼면 모든 표가 똑같은 36바이트 머리(서명, 길이, 체크섬 등)로 시작해서, 처음 보는 표도 서명과 길이는 읽을 수 있어요.
+
 
 ![ACPI 표 연결 구조](images/acpi-tables.svg)
 
-*그림 13. 펌웨어가 메모리에 깔아 둔 ACPI 표는 RSDP에서 시작해 주소로 이어진다. 커널은 MADT에서 코어 목록과 APIC 주소를 읽는다 (QEMU -smp 2 기준).*
+*그림 15. ACPI 표는 RSDP에서 시작해 주소로 이어진다. MADT에서 코어와 APIC를, FADT를 거쳐 찾은 DSDT에서 키보드·마우스 장치를 읽는다 (QEMU -smp 2 기준).*
 
 `acpi_init`(`kernel/acpi.c`)은 네 단계로 읽어요.
 
-1. **입구(RSDP) 찾기**: RSDP는 `"RSD PTR "`이라는 8글자 서명으로 시작하는 구조체예요. 위치가 정해져 있지 않아서, 정해진 두 범위를 16바이트 간격으로 훑어요(`kernel/acpi.c:87-107`). 하나는 EBDA(BIOS 확장 데이터 영역, 시작 위치가 `0x40E`에 적혀 있음)의 첫 1KB이고, 다른 하나는 BIOS 영역 `0xE0000~0xFFFFF`예요. 1MB 아래 영역이라 3.3의 아이덴티티 매핑으로 그냥 읽혀요.
+1. **입구(RSDP) 찾기**: RSDP는 `"RSD PTR "`이라는 8글자 서명으로 시작하는 구조체예요. 위치가 정해져 있지 않아서, 정해진 두 범위를 16바이트 간격으로 훑어요(`kernel/acpi.c:90-110`). 하나는 EBDA(BIOS 확장 데이터 영역, 시작 위치가 `0x40E`에 적혀 있음)의 첫 1KB이고, 다른 하나는 BIOS 영역 `0xE0000~0xFFFFF`예요. 1MB 아래 영역이라 3.3의 아이덴티티 매핑으로 그냥 읽혀요.
 2. **체크섬 확인**: 우연히 같은 글자가 있을 수 있으니, 구조체의 바이트를 모두 더한 값의 아래 8비트가 0인지 확인해요(`checksum_ok`). 모든 ACPI 표가 이 규칙을 따라요.
 3. **목록(RSDT/XSDT) 따라가기**: RSDP에는 다음 표의 주소가 적혀 있어요. ACPI 1.0이면 RSDT(주소가 32비트), 2.0 이상이면 XSDT(64비트)예요. 목록 표는 공통 머리 36바이트 뒤에 다른 표들의 주소가 줄지어 있는 모양이에요. 각 표 머리의 4글자 서명을 보고 `APIC`를 찾아요. `APIC` 서명의 표가 **MADT**예요.
-4. **MADT 해석**: MADT는 Local APIC 주소와 플래그 뒤에, 길이가 제각각인 항목들이 이어져 있어요(`kernel/acpi.c:109-151`). 항목마다 앞 두 바이트가 종류와 길이라서, 길이만큼 건너뛰며 읽어요.
+4. **MADT 해석**: MADT는 Local APIC 주소와 플래그 뒤에, 길이가 제각각인 항목들이 이어져 있어요(`kernel/acpi.c:112-155`). 항목마다 앞 두 바이트가 종류와 길이라서, 길이만큼 건너뛰며 읽어요.
    - **종류 0, CPU**: 코어 하나예요. 그 코어의 Local APIC ID와 켜져 있는지가 적혀 있어요.
    - **종류 1, I/O APIC**: 장치 인터럽트를 코어들에 나눠 주는 칩의 주소예요.
    - **종류 2, 인터럽트 재지정**: "옛 IRQ 몇 번이 APIC에서는 몇 번(GSI)이다"라는 정보예요.
+
+1-6에서 GRUB이 넘겨준 RSDP 사본의 `rsdt_addr`(`0x1ffe2384`)와, 여기서 메모리를 뒤져 찾은 RSDP의 RSDT 주소가 같아요. 같은 펌웨어 표를 두 경로로 찾은 거예요.
 
 표가 1GB 위에 있으면 지금은 매핑이 없어서 읽지 않고 건너뛰어요(`IDENTITY_LIMIT`). QEMU를 512MB로 띄우면 표가 RAM 끝 근처(`0x1FFE2xxx`)에 있어서 읽혀요. 그림 1에서 1GB 경계 아래쪽이에요.
 
@@ -510,58 +661,125 @@ isr_common:
 [acpi]   IRQ10 -> GSI 10
 [acpi]   IRQ11 -> GSI 11
 [acpi] 2 CPU(s), 1 I/O APIC(s)
+[acpi] FADT rev 1 (ACPI 1.0): 8042 flag not defined until rev 2
+[acpi] DSDT at 0x000000001ffe0040, 8688 bytes of AML. Devices with a PNP ID:
+[acpi]   KBD_: PNP0303 PS/2 keyboard io 0x60 io 0x64 irq 1
+[acpi]   MOU_: PNP0F13 PS/2 mouse irq 12
+[acpi]   (+12 other PNP devices)
+[acpi] keyboard: present, mouse: present (according to DSDT)
+[acpi] 8042 at port 0x64: controller answers (status 0x1c)
 ```
 
 읽는 법은 이래요.
 - `revision=0`이라 ACPI 1.0 형식이고, 그래서 XSDT가 아니라 RSDT를 따라갔어요.
-- 표는 네 개예요. FACP(전원 관리), APIC(MADT), HPET(고정밀 타이머), WAET(가상 머신용 힌트)예요.
-- `legacy PIC present`는 옛 PIC(8259)도 함께 있다는 뜻이에요. 그래서 1-7의 PIC가 그대로 동작해요.
+- 목록에 있는 표는 네 개예요. FACP(FADT라고도 불러요. 전원 관리 설정과 다른 표의 주소), APIC(MADT), HPET(고정밀 타이머), WAET(가상 머신용 힌트)예요. 장치 목록인 DSDT는 이 목록에 없어요. 이유는 바로 다음 절에서 설명해요.
+- `legacy PIC present`는 옛 PIC(8259)도 함께 있다는 뜻이에요. 그래서 1-8의 PIC가 그대로 동작해요.
 - `IRQ0 -> GSI 2`는 "타이머(IRQ0)가 I/O APIC에서는 2번 입력선에 연결돼 있다"는 뜻이에요. 나중에 PIC 대신 APIC를 쓰면 타이머를 0번이 아니라 2번으로 받아야 해요.
 - `-smp 4`로 띄우면 CPU 줄이 네 개가 되고, 마지막 줄이 `4 CPU(s)`가 돼요.
 
-### 부팅 정보 읽기 (1-10)
+### DSDT
 
-GRUB은 커널로 넘어올 때 `ebx`에 부팅 정보의 주소를 넣어 줘요(3.2). 1-9까지는 이 주소를 받아서 `kernel_main`의 두 번째 인자 `info`로 넘기기만 하고 쓰지 않았어요. 1-10은 그 안을 처음으로 읽어요.
+DSDT는 메인보드에 달린 장치들을 모두 적어 둔 ACPI 표예요. 다른 표들과 달리 RSDT 목록에는 없고, FADT 안에 적힌 주소를 따라가야 찾을 수 있어요. 내용은 숫자 칸이 줄지어 있는 표가 아니라 **AML이라는 작은 프로그램**이에요.
 
-부팅 정보에는 GRUB이 펌웨어에게서 대신 받아 온 정보가 들어 있어요. 대표적인 게 **메모리 지도**예요. BIOS는 "어느 주소 범위가 쓸 수 있는 RAM이고, 어디가 BIOS나 장치 몫인지"를 표로 알려 주는데(E820 표), 이걸 받으려면 16비트 BIOS 호출(`int 0x15`)을 해야 해요. 64비트 커널은 그 호출을 직접 할 수 없어서, 아직 BIOS를 부를 수 있는 GRUB이 대신 받아서 넘겨줘요.
-
-**태그 구조.** 부팅 정보는 8바이트 머리(전체 크기) 뒤에 **태그**가 줄지어 있는 모양이에요. 태그마다 앞 8바이트가 종류(`type`)와 길이(`size`)이고, 다음 태그는 8바이트 경계에서 시작해요. 종류가 0인 태그가 나오면 끝이에요. `bootinfo_print`(`kernel/bootinfo.c`)는 태그를 하나씩 건너뛰면서 아는 종류만 출력해요.
-
-| 종류 | 내용 |
-|---|---|
-| 1 | 커널 명령줄 (`grub.cfg`에서 커널 뒤에 적은 글자) |
-| 2 | 부트로더 이름 |
-| 4 | 1MB 아래와 위의 메모리 크기(KB) |
-| 6 | 메모리 지도 (BIOS E820 표). 항목마다 시작 주소, 길이, 종류(1 쓸 수 있음, 2 예약, 3 ACPI 표, 4 ACPI NVS, 5 불량) |
-| 14, 15 | ACPI RSDP의 사본 (1.0용, 2.0 이상용) |
-
-1-9의 ACPI 표와 비교하면 둘 다 "펌웨어가 만든 정보"라는 점은 같아요. 차이는 받는 방법이에요. ACPI 표는 커널이 메모리를 뒤져서 직접 찾고, 부팅 정보는 GRUB이 주소를 손에 쥐여 줘요.
-
-**확인하기.** QEMU를 `-m 512M -smp 2`로 띄웠을 때의 실제 출력이에요.
+**DSDT는 어디 있나.** 1-10이 따라가는 길을 글자로 다시 쓰면 이래요. 그림 15의 왼쪽 위 RSDP에서 시작해 맨 아래 DSDT까지 가는 길과 같아요.
 
 ```
-[boot] multiboot2 info at 0x000000000010cf50, 1056 bytes
-[boot] command line: ""
-[boot] bootloader: GRUB 2.16
-[boot] memory map (from BIOS E820):
-[boot]   0x0000000000000000 - 0x000000000009fbff  usable
-[boot]   0x000000000009fc00 - 0x000000000009ffff  reserved
-[boot]   0x00000000000f0000 - 0x00000000000fffff  reserved
-[boot]   0x0000000000100000 - 0x000000001ffdffff  usable
-[boot]   0x000000001ffe0000 - 0x000000001fffffff  reserved
-[boot]   0x00000000fffc0000 - 0x00000000ffffffff  reserved
-[boot]   0x000000fd00000000 - 0x000000ffffffffff  reserved
-[boot]   usable RAM: 523775 KB
-[boot] memory: 639 KB below 1MB, 523136 KB above 1MB
-[boot] ACPI 1.0 RSDP copy, rsdt_addr=0x1ffe2384
+RSDP (0xF64F0, BIOS 영역)
+ └─ RSDT (0x1FFE2384)          목록: FACP, APIC, HPET, WAET
+     ├─ APIC = MADT             코어, APIC 주소           ← 앞 절에서 읽은 것
+     └─ FACP = FADT
+         └─ 40번째 바이트에 DSDT 주소 (0x1FFE0040)
+             └─ DSDT (8688바이트)  메인보드 장치 목록      ← 이 절에서 읽는 것
 ```
 
-읽는 법은 이래요.
-- **쓸 수 있는 RAM은 두 덩어리예요.** 0~약 640KB와 1MB~약 512MB예요. 그 사이(`0xA0000~0xFFFFF`)는 화면 메모리(`0xB8000`)와 BIOS 몫이라 빠져 있어요. 커널이 1MB에 놓인 이유가 여기서도 보여요.
-- **`0xF0000` 구역**은 1-9가 RSDP를 찾은 BIOS 영역이에요(RSDP는 `0xF64F0`).
-- **`0x1FFE0000` 구역**은 RAM 끝의 예약 구역이고, 1-9의 RSDT(`0x1FFE2384`)가 그 안에 있어요. QEMU의 BIOS는 이 구역을 종류 3(ACPI 표)이 아니라 종류 2(예약)로 알려 줘요. 메모리 지도는 "여기는 쓰지 마"까지만 알려 주고, 그 안에 뭐가 있는지는 ACPI 표를 직접 읽어야 알 수 있어요.
-- **GRUB이 넘겨준 RSDP 사본**의 `rsdt_addr`가 1-9에서 메모리를 뒤져 찾은 값(`0x1ffe2384`)과 같아요. 그래서 GRUB을 쓰면 RSDP를 뒤지지 않고 이 태그로 바로 찾을 수도 있어요.
-- **이 메모리 지도는 2단계의 출발점이에요.** 2단계의 물리 메모리 할당기(PMM)가 이 지도에서 "usable" 구역만 골라 4KB 단위로 빌려줘요.
+- **DSDT의 이름**은 Differentiated System Description Table이에요. "이 메인보드만의(차별화된) 시스템 설명"이라는 뜻이에요.
+- **FADT를 거쳐야 하는 이유**는 ACPI 명세가 그렇게 정했기 때문이에요. FADT는 "전원 관리의 고정된 부분"을 적는 표이고, DSDT 주소도 그 고정된 칸 중 하나예요(40번째 바이트, 4바이트). 그래서 RSDT 목록을 아무리 봐도 DSDT는 안 나와요.
+- **DSDT의 위치** `0x1FFE0040`은 1-6에서 본 메모리 지도의 `0x1FFE0000` 예약 구역 안이에요. 펌웨어가 RAM 끝을 떼어 ACPI 표들을 넣어 둔 거예요.
+- **DSDT의 앞 36바이트**는 다른 ACPI 표와 같은 공통 머리(서명 `DSDT`, 길이, 체크섬 등)예요. 찾는 법과 검사하는 법도 다른 표와 같아요(`kernel/acpi.c`의 `parse_fadt`).
+
+**AML은 무엇인가.** 머리 36바이트 뒤가 AML(ACPI Machine Language)이에요. 펌웨어 개발자가 ASL이라는 사람이 읽는 언어로 장치 목록을 쓰면, 컴파일러가 이걸 바이트코드로 바꿔 DSDT에 넣어요. DSDT가 "표"라기보다 "실행할 수 있는 장치 설명 프로그램"에 가까운 이유예요.
+- **나무 구조예요.** 장치 안에 장치가 들어 있어요. QEMU의 키보드는 `\_SB`(시스템 버스) 안의 `PCI0`(PCI 버스) 안의 `S08_`(PCI에 달린 ISA 브리지) 안에 있는 `KBD_`예요. 이 경로는 바이트를 거꾸로 따라가서 찾았어요.
+- **값이 고정된 것도, 계산하는 것도 있어요.** `Name(...)`은 고정된 값이고, `Method(...)`는 실행해야 값이 나오는 함수예요. 리눅스는 ACPICA라는 큰 인터프리터로 DSDT를 통째로 실행해요. 1-10은 인터프리터 없이 **고정된 `Name`만 바이트 모양으로 찾아 읽어요.** 이게 1-10 방식의 한계예요.
+
+**키보드 장치 하나를 바이트로 읽기.** QEMU의 DSDT에서 `KBD_` 장치는 4985번째 바이트부터 54바이트예요. 그림 16은 실제로 덤프한 54바이트를 덩어리별로 나눈 거예요. 덩어리는 크게 넷이에요. 장치 이름, 장치 종류(`_HID`), 장치 상태(`_STA`), 장치가 쓰는 자원(`_CRS`)이에요.
+
+![DSDT 속 키보드 장치의 바이트](images/dsdt-kbd-bytes.svg)
+
+*그림 16. DSDT 속 키보드 장치 KBD_의 54바이트. _HID가 장치 종류, _STA가 상태, _CRS가 쓰는 포트와 IRQ를 알려 준다 (QEMU에서 덤프한 실제 바이트).*
+
+같은 바이트를 ASL(사람이 쓰는 원래 모양)과 나란히 놓으면 이래요.
+
+| 바이트 | 뜻 | ASL로 쓰면 |
+|---|---|---|
+| `5B 82` | 장치 시작 (DeviceOp) | `Device (KBD_) {` |
+| `34` | 장치 전체 길이 52바이트 (PkgLength, 이 바이트부터 셈) | |
+| `4B 42 44 5F` | 이름 `KBD_` (이름은 항상 4글자, 모자라면 `_`로 채움) | |
+| `08 5F 48 49 44` | 이름 붙이기 (NameOp) + `_HID` | `Name (_HID,` |
+| `0C 41 D0 03 03` | 4바이트 값(DWordPrefix) `0x0303D041` = `PNP0303` | `EisaId ("PNP0303"))` |
+| `08 5F 53 54 41 0A 0F` | `_STA`에 1바이트 값(BytePrefix) `0x0F` | `Name (_STA, 0x0F)` |
+| `08 5F 43 52 53` | `_CRS` | `Name (_CRS,` |
+| `11 18 0A 15` | 버퍼 시작(BufferOp), 길이 24, 버퍼 크기 21바이트 | `ResourceTemplate () {` |
+| `47 01 60 00 60 00 01 01` | I/O 포트 서술자: 16비트 주소, 최소 `0x0060`, 최대 `0x0060`, 정렬 1, 길이 1 | `IO (Decode16, 0x60, 0x60, 1, 1)` |
+| `47 01 64 00 64 00 01 01` | I/O 포트 `0x0064` | `IO (Decode16, 0x64, 0x64, 1, 1)` |
+| `22 02 00` | IRQ 서술자: 비트마스크 `0x0002`, 1번 비트 = IRQ 1 | `IRQNoFlags () {1}` |
+| `79 00` | 자원 목록 끝 | `})` `}` |
+
+이름 앞에 붙은 `_`는 ACPI 명세가 미리 뜻을 정해 둔 이름이라는 표시예요. 키보드 장치에 들어 있는 세 가지는 이래요.
+- **`_HID` (Hardware ID)**: 장치 종류예요. `PNP0303`은 "PS/2 키보드", `PNP0F13`은 "PS/2 마우스"로 정해진 번호예요. 리눅스 드라이버도 이 번호로 자기가 맡을 장치를 찾아요.
+- **`_STA` (Status)**: 장치 상태예요. `0x0F`는 2진수 `1111`이고, 0번 비트부터 차례로 "있음", "켜짐", "사용자에게 보임", "정상 동작"이에요. ACPI가 "이 장치가 있다"를 공식적으로 알려 주는 칸이 이거예요. 1-10 코드는 지금 이 칸을 읽지 않고, `_HID`가 있으면 "있음"으로 봐요.
+- **`_CRS` (Current Resource Settings)**: 장치가 지금 쓰는 자원이에요. I/O 포트, IRQ, 메모리 주소가 "서술자"라는 작은 덩어리로 이어져 있어요. 서술자 첫 바이트의 위 비트가 종류(`0x47` = I/O 포트, `0x22` = IRQ, `0x79` = 끝)이고, 아래 3비트가 뒤따르는 바이트 수예요.
+
+**`EisaId`는 왜 `41 D0 03 03`인가.** `PNP0303`은 7글자인데 4바이트에 들어가요. 앞 세 글자(제조사)는 알파벳이라 글자마다 5비트(A=1 … Z=26)로 줄이고, 뒤 네 글자(제품 번호)는 16진수 숫자 두 바이트로 넣어요.
+
+```
+P = 16 = 10000,  N = 14 = 01110,  P = 16 = 10000
+0 10000 01110 10000  =  0100 0001 1101 0000  =  41 D0
+"0303"  =  03 03
+```
+
+마우스 `MOU_`는 같은 모양에 `_HID`가 `41 D0 0F 13`(`PNP0F13`)이고, `_CRS`에는 IRQ 서술자 `22 00 10`(비트마스크 `0x1000`, 12번 비트 = IRQ 12) 하나만 있어요. 마우스는 키보드와 같은 컨트롤러(포트 `0x60`, `0x64`)를 같이 쓰기 때문이에요.
+
+### 키보드와 마우스 찾기
+
+키보드와 마우스는 MADT에 나오지 않아서, 1-10은 세 군데를 차례로 확인해요. FADT의 8042 비트, DSDT의 장치, 그리고 컨트롤러 자신이에요. 1-10 출력의 마지막 여섯 줄이 이 결과예요.
+
+한 줄로 줄이면, **ACPI 표를 RSDP → RSDT → FADT → DSDT 순서로 따라가 `KBD_` 장치의 `_CRS`에서 "포트 `0x60`/`0x64`, IRQ 1"을 알아내고, 마지막으로 그 포트를 직접 읽어 정말 있는지 확인**해요. 앞의 넷은 펌웨어가 적어 둔 표를 읽는 거고, 마지막 하나만 하드웨어를 직접 만지는 거예요.
+
+1. **FADT의 8042 비트.** FADT에는 "8042 키보드 컨트롤러가 있다"는 비트(`IAPC_BOOT_ARCH`의 1번 비트, 109번째 바이트)가 있어요. 다만 이 칸은 FADT 리비전 2(ACPI 2.0)부터 생겼어요. QEMU의 FADT는 리비전 1이라 이 칸이 없고, 그래서 `8042 flag not defined until rev 2`가 찍혀요. 리눅스도 리비전 2 미만이면 이 비트를 보지 않아요.
+2. **DSDT의 장치**(`scan_dsdt`, `print_crs`, `kernel/acpi.c:228-303`). 앞 절의 바이트 모양을 DSDT 전체에서 찾아요. `08 "_HID" 0C`로 시작하는 곳을 모두 찾아 ID를 풀고, 키보드나 마우스 ID이면 그 장치를 감싸는 `5B 82`(장치 시작)를 거꾸로 찾아 이름을 읽은 뒤, 같은 장치 안의 `_CRS` 버퍼에서 포트와 IRQ를 꺼내요. 출력의 `KBD_: PNP0303 PS/2 keyboard io 0x60 io 0x64 irq 1`이 그 결과예요. 키보드·마우스가 아닌 장치 12개(PCI 버스, 시리얼 포트, 시계 등)는 개수만 찍어요. `_CRS`가 `Method`로 되어 있는 펌웨어라면 `(_CRS is a method: needs an AML interpreter)`가 찍혀요.
+3. **컨트롤러에 직접 확인**(`i8042_check`, `kernel/acpi.c:326-336`). 표는 "있다고 적혀 있다"일 뿐이라, 마지막으로 포트 `0x64`를 직접 읽어 봐요. 1-6의 멈추기에서 쓴 것과 같은 판단(16번 넘게 값이 나오면 없음)이에요. `controller answers`면 실제로 대답하는 컨트롤러가 있는 거예요.
+
+QEMU를 `-machine pc,i8042=off`로 띄워 PS/2 컨트롤러를 빼면 결과가 이렇게 바뀌어요(실제 출력).
+
+```
+[acpi] FADT rev 1 (ACPI 1.0): 8042 flag not defined until rev 2
+[acpi] DSDT at 0x000000001ffe0040, 8596 bytes of AML. Devices with a PNP ID:
+[acpi]   (+12 other PNP devices)
+[acpi] keyboard: not listed, mouse: not listed (according to DSDT)
+[acpi] 8042 at port 0x64: no controller (buffer never empties)
+```
+
+DSDT가 8688바이트에서 8596바이트로 줄었어요. 키보드와 마우스 장치(54 + 38 = 92바이트)가 통째로 빠진 거예요. 포트를 직접 읽어도 대답이 없어요. 펌웨어 표와 실제 하드웨어가 같은 말을 해요.
+
+![1-10 실행 화면](images/screen-1-10.png)
+
+*그림 17. 1-10에서 부팅 정보 두 화면을 넘긴 뒤의 화면. 아래쪽 여섯 줄이 FADT, DSDT, 컨트롤러 확인으로 키보드와 마우스를 찾은 결과다.*
+
+### 리눅스는 어떻게 찾나
+
+리눅스의 PS/2 드라이버(i8042)도 같은 순서로 찾아요. 아래는 리눅스 소스(`drivers/input/serio/i8042-acpipnpio.h`, `i8042.c`, `arch/x86/kernel/acpi/boot.c`, torvalds/linux master)에서 확인한 내용이에요.
+
+| 순서 | 리눅스 | micro-os 1-10 |
+|---|---|---|
+| 1 | ACPI의 장치 목록에서 키보드 ID(`PNP0303` 등 10여 개)와 마우스 ID(`PNP0F13` 등)를 찾고, 그 장치의 첫 번째 I/O 포트를 data, 두 번째를 command, 첫 IRQ를 IRQ로 써요(`i8042_pnp_kbd_probe()`). AML 해석은 ACPICA가 미리 해 두고, 드라이버는 결과만 읽어요 | DSDT 바이트에서 같은 ID와 `_CRS`를 직접 찾아요 |
+| 2 | 장치 목록에 없으면 FADT의 8042 비트를 봐요. 리비전 2 이상이고 비트가 꺼져 있으면 포기하고, 아니면 `Probing ports directly.`를 찍고 기본값 `0x60`/`0x64`, IRQ 1/12로 진행해요 | FADT 리비전과 비트를 찍기만 해요 |
+| 3 | 버퍼를 비워 보고 16번 넘게 값이 나오면 `No controller found`예요(`i8042_controller_check()`). 마우스 포트는 루프백(`0x5a`를 보내 되돌아오는지)과 IRQ 12가 실제로 오는지까지 확인해요 | 같은 버퍼 비우기 판단만 해요 |
+
+- 컨트롤러 자체 검사(명령 `0xAA` → 응답 `0x55`)는 x86에서 기본으로는 하지 않아요. 부트 파라미터 `i8042.reset=1`을 줬을 때만 해요.
+- 포트 번호 자체를 바꾸는 부트 파라미터는 없어요. 찾는 방법만 바꿀 수 있어요. `i8042.nopnp`(ACPI를 안 보고 바로 `0x60`/`0x64`), `i8042.noaux`/`i8042.nokbd`(마우스/키보드 포트를 안 씀) 같은 거예요.
+- 실행 중인 리눅스에서는 `/proc/ioports`의 `keyboard` 줄(`0060`, `0064`), `/proc/interrupts`의 `i8042`, 부팅 로그의 `serio: i8042 KBD port at 0x60,0x64 irq 1`, `/sys/bus/pnp/devices/*/resources`로 확인할 수 있어요.
+- 사용자 프로그램도 `ioperm()`, `iopl()`, `/dev/port`로 포트를 직접 읽고 쓸 수 있어요. root급 권한(`CAP_SYS_RAWIO`)이 필요해요. 커널은 드라이버가 쓰고 있는 포트인지 검사하지 않아서, 드라이버가 받아야 할 바이트를 가로채 입력이 꼬일 수 있어요(소스 구조로 본 추론이에요).
+- 요즘 노트북은 키보드와 터치패드가 PS/2가 아니라 USB나 I2C로 붙어 있는 경우가 많아요. 그런 PC에서는 리눅스 부팅 로그에 `PNP: No PS/2 controller found.`만 남아요.
 
 ## 헷갈리기 쉬운 점
 
@@ -573,29 +791,39 @@ GRUB은 커널로 넘어올 때 `ebx`에 부팅 정보의 주소를 넣어 줘�
 - **"메모리 주소와 포트 번호는 같은 것이다"?** 달라요. `0x60`번 포트와 `0x60`번지 메모리는 아무 관계가 없어요. 포트는 `in`/`out` 명령으로만 접근하는 별도 공간이에요.
 - **"인터럽트 핸들러에서 오래 일해도 된다"?** 인터럽트 게이트로 들어오면 인터럽트가 꺼진 상태라, 핸들러가 길면 그동안 다른 신호를 못 받아요. 그래서 키보드 핸들러는 버퍼에 넣기만 하고 바로 나가요.
 - **"ACPI는 CPU가 알려 주는 정보다"?** 펌웨어가 만들어 메모리에 놓아둔 표예요. CPU 자체에 대한 정보(제조사, 기능)는 `cpuid` 명령으로 얻고, 그건 3단계에서 나와요.
+- **"인터럽트가 없으면 키 입력을 못 받는다"?** 받을 수 있어요. 1-6처럼 상태 포트를 계속 확인하는 폴링으로도 돼요. 다만 기다리는 동안 CPU가 다른 일을 못 해서, 1-9부터는 인터럽트로 받아요.
+- **"DSDT도 RSDT 목록에 있다"?** 없어요. FADT의 40번째 바이트에 적힌 주소로만 찾을 수 있어요. 1-10의 `tables:` 줄에 DSDT가 안 보이는 이유예요.
+- **"펌웨어 표를 읽으면 장치를 다룰 수 있다"?** 표는 장치가 어디 있는지만 알려 줘요. 키보드의 포트와 IRQ는 DSDT에 있지만, 그 포트에 무엇을 읽고 써야 하는지는 장치 문서에서 와요.
 - **EOI를 빼먹으면?** PIC가 다음 인터럽트를 보내지 않아서 타이머나 키보드가 한 번만 동작하고 멈춘 것처럼 보여요.
 
 ## 정리
 
 처음 질문은 "전원을 켜면 커널은 어떻게 키보드 입력까지 받게 될까?"였어요. 1단계를 따라오면 키 하나가 화면에 찍히기까지의 여정을 이렇게 말할 수 있어요.
 
-1. **부팅 (1-1~1-3)**: BIOS가 GRUB을 실행하고, GRUB은 multiboot2 헤더를 보고 커널을 1MB에 올려 32비트로 넘겨줘요. `boot.s`는 1GB 아이덴티티 페이지 테이블을 만들고, CR4 → CR3 → EFER → CR0 순서로 64비트를 켜고, GDT를 올린 뒤 `kernel_main`을 불러요.
+1. **부팅 (1-1~1-3)**: BIOS가 GRUB을 실행하고, GRUB은 multiboot2 헤더를 보고 커널을 1MB에 올려 32비트로 넘겨줘요. 이때 `eax`에 확인 값, `ebx`에 부팅 정보 주소를 넣어 줘요. `boot.s`는 1GB 아이덴티티 페이지 테이블을 만들고, CR4 → CR3 → EFER → CR0 순서로 64비트를 켜고, GDT를 올린 뒤 `kernel_main`을 불러요.
 2. **출력 (1-4~1-5)**: VGA는 `0xB8000`부터의 메모리에, 시리얼은 포트 `0x3F8`에 써요. 그 위에 `printf`를 직접 만들어요.
-3. **인터럽트 (1-6~1-8)**: IDT 256칸에 스텁을 등록하면, 예외나 IRQ가 올 때 스텁이 레지스터를 저장하고 C 함수를 불러요. PIC의 번호를 32번 이후로 옮기고, 처리 뒤에는 EOI를 보내요.
-4. **키 하나의 여정**: 키를 누르면 PIC가 IRQ1을 33번으로 바꿔 CPU에 알리고, CPU는 IDT[33]의 스텁으로 가요. 핸들러가 포트 `0x60`에서 스캔코드를 읽어 링 버퍼에 넣으면, `hlt`로 쉬던 `keyboard_getchar`가 깨어나 글자를 꺼내고, `printf`가 VGA와 시리얼에 찍어요.
-5. **하드웨어 구성 (1-9, 1-10)**: 코어 수와 APIC 주소는 펌웨어가 깔아 둔 ACPI 표에서 RSDP → RSDT → MADT 순서로 읽고, 쓸 수 있는 RAM의 범위는 GRUB이 넘겨준 부팅 정보의 메모리 지도에서 읽어요. 둘 다 장치가 어디 있는지만 알려 주고, 다루는 법은 장치 문서에서 와요.
+3. **부팅 정보 (1-6)**: GRUB이 넘겨준 정보를 태그 단위로 읽어 메모리 지도, 화면, 부팅 장치, 커널 위치를 찍고, 펌웨어의 SMBIOS 표에서 제조사와 RAM 모듈을 읽어요. 화면마다 키를 누를 때까지 폴링으로 기다려요.
+4. **인터럽트 (1-7~1-9)**: IDT 256칸에 스텁을 등록하면, 예외나 IRQ가 올 때 스텁이 레지스터를 저장하고 C 함수를 불러요. PIC의 번호를 32번 이후로 옮기고, 처리 뒤에는 EOI를 보내요.
+5. **키 하나의 여정**: 키를 누르면 PIC가 IRQ1을 33번으로 바꿔 CPU에 알리고, CPU는 IDT[33]의 스텁으로 가요. 핸들러가 포트 `0x60`에서 스캔코드를 읽어 링 버퍼에 넣으면, `hlt`로 쉬던 `keyboard_getchar`가 깨어나 글자를 꺼내고, `printf`가 VGA와 시리얼에 찍어요.
+6. **하드웨어 구성 (1-10)**: 코어 수와 APIC 주소는 ACPI의 MADT에서, 키보드와 마우스가 있는지와 그 포트·IRQ는 DSDT에서 읽고, 컨트롤러가 정말 대답하는지 직접 확인해요. 리눅스의 i8042 드라이버도 같은 순서로 찾아요.
 
 ## 더 알아볼 것
 
-- [ ] **APIC**: 1-9에서 읽은 Local APIC(`0xFEE00000`)와 I/O APIC(`0xFEC00000`)를 실제로 켜서 PIC를 대신하기. 다만 이 주소들은 1GB 위라서 2단계의 페이지 매핑이 먼저 필요해요.
+- [ ] **APIC**: 1-10에서 읽은 Local APIC(`0xFEE00000`)와 I/O APIC(`0xFEC00000`)를 실제로 켜서 PIC를 대신하기. 다만 이 주소들은 1GB 위라서 2단계의 페이지 매핑이 먼저 필요해요.
 - [ ] **멀티코어 깨우기**: MADT의 APIC ID로 다른 코어에 신호(INIT-SIPI)를 보내 깨우기 (`todo.md`의 SMP 로드맵)
 - [ ] **UEFI 부팅**: GRUB을 UEFI로 띄웠을 때 VGA 텍스트 모드 대신 프레임버퍼에 글자 그리기
+- [ ] **`_STA` 읽기**: `_HID`가 있는지 대신 `_STA`의 0번 비트(있음)로 판단하기. 고정값(`Name`)이면 지금 방식으로도 읽을 수 있어요
+- [ ] **AML 인터프리터**: DSDT를 바이트 검색이 아니라 실행해서 읽기. `_CRS`가 함수인 펌웨어에서도 장치 자원을 알아낼 수 있어요
 - [ ] **키보드 개선**: Shift, CapsLock, 대문자와 기호
-- [ ] **2단계**: 1-10에서 읽은 메모리 지도로 RAM을 4KB 단위로 빌려주고(PMM), 1GB 아이덴티티 매핑을 넘어 원하는 주소에 매핑하기(VMM)
+- [ ] **2단계**: 1-6에서 읽은 메모리 지도로 RAM을 4KB 단위로 빌려주고(PMM), 1GB 아이덴티티 매핑을 넘어 원하는 주소에 매핑하기(VMM)
 
 ## 참고 자료
 
-- [OSDev Wiki](https://wiki.osdev.org): Multiboot2, Detecting Memory (x86), Setting Up Long Mode, Interrupt Descriptor Table, 8259 PIC, PS/2 Keyboard, RSDP, MADT 항목이 이 단계와 바로 이어져요.
+- [OSDev Wiki](https://wiki.osdev.org): Multiboot2, Detecting Memory (x86), SMBIOS, "8042" PS/2 Controller, Setting Up Long Mode, Interrupt Descriptor Table, 8259 PIC, PS/2 Keyboard, RSDP, MADT 항목이 이 단계와 바로 이어져요.
 - [Multiboot2 명세](https://www.gnu.org/software/grub/manual/multiboot2/multiboot.html): 헤더 형식과 GRUB이 넘겨주는 값
 - [Intel SDM Vol. 3](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html): "Processor Management and Initialization"(롱 모드 진입 순서), "Interrupt and Exception Handling"(IDT와 예외) 장
-- [ACPI 명세](https://uefi.org/specifications): 5장(RSDP, RSDT/XSDT, MADT 형식)
+- [ACPI 명세](https://uefi.org/specifications): 5장(RSDP, RSDT/XSDT, MADT, FADT 형식, AML 문법). UEFI Forum이 관리해요
+- [ACPICA](https://www.intel.com/content/www/us/en/developer/topic-technology/open/acpica/overview.html): Intel이 만든 ACPI 공용 구현. 리눅스와 FreeBSD 등이 DSDT 실행에 써요
+- [SMBIOS 명세 (DMTF DSP0134)](https://www.dmtf.org/standards/smbios): 구조체 종류와 칸 배치
+- [리눅스 i8042 드라이버](https://github.com/torvalds/linux/blob/master/drivers/input/serio/i8042-acpipnpio.h): ACPI/PNP로 키보드·마우스를 찾는 코드 (`i8042_pnp_kbd_probe`, `i8042_pnp_init`)
+- [리눅스 커널 파라미터](https://docs.kernel.org/admin-guide/kernel-parameters.html): `i8042.*` 항목
