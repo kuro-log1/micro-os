@@ -70,7 +70,7 @@
 
   <rect x="580" y="458" width="300" height="62" rx="6" fill="#ffffff" stroke="#ced4da" stroke-width="2" stroke-dasharray="6 4"/>
   <text x="594" y="482" class="s">그 위: 아직 비어 있는 RAM</text>
-  <text x="594" y="505" class="s">(Step 05 에서 빌려 쓰기 시작)</text>
+  <text x="594" y="505" class="s">(2단계에서 빌려 쓰기 시작)</text>
 
   <!-- ① 헤더 → 프로그램 헤더 -->
   <path d="M420,166 C462,172 462,222 424,228" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#ao)"/>
