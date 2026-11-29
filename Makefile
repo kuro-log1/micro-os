@@ -1,4 +1,4 @@
-# 소스 파일로 부팅 가능한 CD 이미지 micro.iso 만들기 (drivers/keyboard.c, drivers/mouse.c가 더해졌어요)
+# 소스 파일로 부팅 가능한 CD 이미지 micro.iso 만들기 (kernel/acpi.c가 더해졌어요)
 #
 # 규칙 하나는 이런 모양이에요.
 #   만들 파일: 필요한 파일들
@@ -12,16 +12,18 @@ micro.iso: iso/boot/kernel.elf iso/boot/grub/grub.cfg
 iso/boot/kernel.elf: build/boot/boot.o build/kernel/idt_asm.o build/kernel/timer.o \
     build/kernel/smbios.o build/kernel/pic.o build/kernel/panic.o \
     build/kernel/main.o build/kernel/idt.o build/kernel/bootinfo.o \
-    build/drivers/vga.o build/drivers/serial.o build/drivers/mouse.o \
-    build/drivers/keyboard.o build/lib/string.o build/lib/printf.o \
+    build/kernel/acpi.o build/drivers/vga.o build/drivers/serial.o \
+    build/drivers/mouse.o build/drivers/keyboard.o build/lib/string.o \
+    build/lib/printf.o \
     linker.ld
 	mkdir -p iso/boot
 	ld -T linker.ld -m elf_x86_64 --nostdlib \
 	    build/boot/boot.o build/kernel/idt_asm.o build/kernel/timer.o \
 	    build/kernel/smbios.o build/kernel/pic.o build/kernel/panic.o \
 	    build/kernel/main.o build/kernel/idt.o build/kernel/bootinfo.o \
-	    build/drivers/vga.o build/drivers/serial.o build/drivers/mouse.o \
-	    build/drivers/keyboard.o build/lib/string.o build/lib/printf.o \
+	    build/kernel/acpi.o build/drivers/vga.o build/drivers/serial.o \
+	    build/drivers/mouse.o build/drivers/keyboard.o build/lib/string.o \
+	    build/lib/printf.o \
 	    -o iso/boot/kernel.elf
 
 build/boot/boot.o: boot/boot.s
@@ -29,6 +31,14 @@ build/boot/boot.o: boot/boot.s
 	as --64 boot/boot.s -o build/boot/boot.o
 
 # C 컴파일 옵션은 "배경"의 표에 하나씩 풀어 두었어요. 운영체제 없이 도는 코드라 붙는 옵션들이에요.
+build/kernel/acpi.o: kernel/acpi.c
+	mkdir -p build/kernel
+	gcc -std=c11 -ffreestanding -O2 -Wall -Wextra \
+	    -fno-builtin -fno-stack-protector -fno-pic -m64 -I. \
+	    -fno-exceptions -fno-asynchronous-unwind-tables \
+	    -mno-sse -mno-sse2 -mno-mmx -mno-avx -mno-red-zone \
+	    -c kernel/acpi.c -o build/kernel/acpi.o
+
 build/kernel/bootinfo.o: kernel/bootinfo.c
 	mkdir -p build/kernel
 	gcc -std=c11 -ffreestanding -O2 -Wall -Wextra \

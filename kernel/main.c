@@ -5,6 +5,7 @@
 #include "drivers/serial.h"
 #include "drivers/keyboard.h"
 #include "drivers/mouse.h"
+#include "kernel/acpi.h"
 #include "kernel/idt.h"
 #include "kernel/pic.h"
 #include "kernel/timer.h"
@@ -26,6 +27,8 @@ void kernel_main(uint64_t magic, uint64_t info) {
     bootinfo_print_kernel(magic, info);
     smbios_print();
     bootinfo_next_page();
+
+    acpi_init();   /* 펌웨어가 깔아 둔 ACPI 표에서 코어·APIC 정보 읽기 (출력만) */
 
     idt_init();
     pic_init();
