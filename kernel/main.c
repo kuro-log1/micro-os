@@ -3,6 +3,7 @@
 #include "kernel/smbios.h"
 #include "drivers/vga.h"
 #include "drivers/serial.h"
+#include "kernel/idt.h"
 #include "lib/printf.h"
 
 void kernel_main(uint64_t magic, uint64_t info) {
@@ -21,6 +22,11 @@ void kernel_main(uint64_t magic, uint64_t info) {
     bootinfo_print_kernel(magic, info);
     smbios_print();
     bootinfo_next_page();
+
+    idt_init();
+
+    /* [실습] 주석을 풀면 #DE(0번) 예외 → KERNEL PANIC 화면 */
+    /* volatile int one = 1, zero = 0; printf("%d\n", one / zero); */
 
     for (;;) __asm__ volatile("hlt");
 }
