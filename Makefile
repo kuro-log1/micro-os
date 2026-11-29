@@ -1,0 +1,29 @@
+# 소스 파일로 부팅 가능한 CD 이미지 micro.iso 만들기
+#
+# 규칙 하나는 이런 모양이에요.
+#   만들 파일: 필요한 파일들
+#   	만드는 명령        (명령 줄은 반드시 탭으로 시작해요)
+# make는 맨 위 규칙(micro.iso)부터 보고, 필요한 파일이 없거나 더 새로우면 그 규칙을 먼저 돌려요.
+# 파일이 하나 늘 때마다 아래에 그 파일의 규칙을 하나씩 적어요.
+
+micro.iso: iso/boot/kernel.elf iso/boot/grub/grub.cfg
+	grub-mkrescue -d /usr/lib/grub/i386-pc -o micro.iso iso
+
+iso/boot/kernel.elf: build/boot/boot.o linker.ld
+	mkdir -p iso/boot
+	ld -T linker.ld -m elf_x86_64 --nostdlib \
+	    build/boot/boot.o -o iso/boot/kernel.elf
+
+build/boot/boot.o: boot/boot.s
+	mkdir -p build/boot
+	as --64 boot/boot.s -o build/boot/boot.o
+
+iso/boot/grub/grub.cfg: grub.cfg
+	mkdir -p iso/boot/grub
+	cp grub.cfg iso/boot/grub/grub.cfg
+
+qemu: micro.iso
+	qemu-system-x86_64 -cdrom micro.iso -m 512M -serial stdio
+
+clean:
+	rm -rf build iso micro.iso
