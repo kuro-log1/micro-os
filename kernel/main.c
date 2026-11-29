@@ -3,6 +3,8 @@
 #include "drivers/serial.h"
 #include "drivers/keyboard.h"
 #include "drivers/mouse.h"
+#include "drivers/ata.h"
+#include "drivers/pci.h"
 #include "kernel/acpi.h"
 #include "kernel/bootinfo.h"
 #include "kernel/smbios.h"
@@ -12,6 +14,7 @@
 #include "kernel/tss.h"
 #include "kernel/syscall.h"
 #include "kernel/usermode.h"
+#include "kernel/elf.h"
 #include "kernel/cpuid.h"
 #include "kernel/mmap.h"
 #include "mm/pmm.h"
@@ -21,6 +24,7 @@
 #include "proc/scheduler.h"
 #include "shell/shell.h"
 #include "fs/fs.h"
+#include "fs/ext2.h"
 #include "lib/printf.h"
 
 void kernel_main(uint64_t magic, uint64_t info) {
@@ -51,14 +55,23 @@ void kernel_main(uint64_t magic, uint64_t info) {
     pmm_init(info);
     vmm_init();
     heap_init();
-    usermode_setup();
+    pci_scan();
+    ata_identify();
     fs_init();
+    ext2_init();
+    klog("[ext2] root dir:\n");
+    ext2_dir_ls(EXT2_ROOT_INO);
 
     process_t *idle = process_create_idle();
     scheduler_init(idle);
 
-    /* usermode_setup이 매핑한 기계어 코드를 ring 3 프로세스로 실행 (스택은 위에서 아래로 자람) */
-    scheduler_add(process_create_user(USER_CODE_VIRT, USER_STACK_VIRT + 4096));
+    /* /init ELF 로드 후 ring 3 프로세스로 등록 */
+    uint64_t init_entry, init_rsp;
+    if (elf_load("init", &init_entry, &init_rsp) == 0)
+        scheduler_add(process_create_user(init_entry, init_rsp));
+    else
+        klog("[init] WARNING: /init not found, running shell in ring 0\n");
+
     scheduler_add(process_create(shell_run));
 
     schedule();
