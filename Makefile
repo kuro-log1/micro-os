@@ -1,4 +1,4 @@
-# 소스 파일로 부팅 가능한 CD 이미지 micro.iso 만들기
+# 소스 파일로 부팅 가능한 CD 이미지 micro.iso 만들기 (C 파일 kernel/main.c가 더해졌어요)
 #
 # 규칙 하나는 이런 모양이에요.
 #   만들 파일: 필요한 파일들
@@ -9,14 +9,23 @@
 micro.iso: iso/boot/kernel.elf iso/boot/grub/grub.cfg
 	grub-mkrescue -d /usr/lib/grub/i386-pc -o micro.iso iso
 
-iso/boot/kernel.elf: build/boot/boot.o linker.ld
+iso/boot/kernel.elf: build/boot/boot.o build/kernel/main.o linker.ld
 	mkdir -p iso/boot
 	ld -T linker.ld -m elf_x86_64 --nostdlib \
-	    build/boot/boot.o -o iso/boot/kernel.elf
+	    build/boot/boot.o build/kernel/main.o -o iso/boot/kernel.elf
 
 build/boot/boot.o: boot/boot.s
 	mkdir -p build/boot
 	as --64 boot/boot.s -o build/boot/boot.o
+
+# C 컴파일 옵션은 "배경"의 표에 하나씩 풀어 두었어요. 운영체제 없이 도는 코드라 붙는 옵션들이에요.
+build/kernel/main.o: kernel/main.c
+	mkdir -p build/kernel
+	gcc -std=c11 -ffreestanding -O2 -Wall -Wextra \
+	    -fno-builtin -fno-stack-protector -fno-pic -m64 -I. \
+	    -fno-exceptions -fno-asynchronous-unwind-tables \
+	    -mno-sse -mno-sse2 -mno-mmx -mno-avx -mno-red-zone \
+	    -c kernel/main.c -o build/kernel/main.o
 
 iso/boot/grub/grub.cfg: grub.cfg
 	mkdir -p iso/boot/grub
