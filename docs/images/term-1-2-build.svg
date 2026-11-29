@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 752 226" width="640" role="img" aria-label="커밋 1-2 · 빌드한 kernel.elf" style="max-width:100%;height:auto">
+<title>커밋 1-2 · 빌드한 kernel.elf</title>
+<rect width="752" height="226" fill="#0C0C0C"/>
+<text y="23.5" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" fill="#CCCCCC">$ </tspan><tspan x="27.00" fill="#FFFFFF">make &gt; /dev/null 2&gt;&amp;1</tspan></text>
+<text y="42.2" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" fill="#CCCCCC">$ </tspan><tspan x="27.00" fill="#FFFFFF">nm iso/boot/kernel.elf | grep -E &quot;mb_|stack|_start&quot;</tspan></text>
+<text y="61.0" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" >0000000000100018 T _start</tspan></text>
+<text y="79.8" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" >0000000000100000 t mb2_start</tspan></text>
+<text y="98.5" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" >0000000000101004 d mb_info</tspan></text>
+<rect x="0" y="103.8" width="752" height="18.8" fill="#262626"/>
+<text x="740.5" y="117.2" text-anchor="end" font-size="12.5" font-weight="700" fill="#FFD75F" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace">&lt;1&gt;</text>
+<rect x="10.0" y="105.8" width="124.0" height="14.8" rx="2" fill="#FFD75F"/>
+<text y="117.2" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" fill="#000000" font-weight="700">0000000000101000</tspan><tspan x="132.00" > d mb_magic</tspan></text>
+<text y="136.0" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" >0000000000102000 b stack_bottom</tspan></text>
+<rect x="0" y="141.2" width="752" height="18.8" fill="#262626"/>
+<text x="740.5" y="154.8" text-anchor="end" font-size="12.5" font-weight="700" fill="#FFD75F" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace">&lt;2&gt;</text>
+<rect x="10.0" y="143.2" width="124.0" height="14.8" rx="2" fill="#FFD75F"/>
+<text y="154.8" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" fill="#000000" font-weight="700">0000000000106000</tspan><tspan x="132.00" > b stack_top</tspan></text>
+<text y="173.5" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" fill="#CCCCCC">$ </tspan><tspan x="27.00" fill="#FFFFFF">readelf -lW iso/boot/kernel.elf | grep LOAD</tspan></text>
+<text y="192.2" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" >  LOAD           0x001000 0x0000000000100000 0x0000000000100000 0x000068 0x000068 R E 0x1000</tspan></text>
+<rect x="0" y="197.5" width="752" height="18.8" fill="#262626"/>
+<text x="740.5" y="211.0" text-anchor="end" font-size="12.5" font-weight="700" fill="#FFD75F" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace">&lt;3&gt;</text>
+<rect x="490.0" y="199.5" width="64.0" height="14.8" rx="2" fill="#FFD75F"/>
+<rect x="557.5" y="199.5" width="64.0" height="14.8" rx="2" fill="#FFD75F"/>
+<text y="211.0" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" >  LOAD           0x002000 0x0000000000101000 0x0000000000101000 </tspan><tspan x="492.00" fill="#000000" font-weight="700">0x000008</tspan><tspan x="552.00" > </tspan><tspan x="559.50" fill="#000000" font-weight="700">0x005000</tspan><tspan x="619.50" > RW  0x1000</tspan></text>
+</svg>

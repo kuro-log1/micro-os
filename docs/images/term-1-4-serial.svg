@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 505 76" width="505" role="img" aria-label="커밋 1-4 시리얼" style="max-width:100%;height:auto">
+<title>커밋 1-4 시리얼</title>
+<rect width="505" height="76" fill="#0C0C0C"/>
+<text y="23.5" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" fill="#CCCCCC">$ </tspan><tspan x="27.00" fill="#FFFFFF">qemu-system-x86_64 -cdrom micro.iso -m 512M -serial stdio</tspan></text>
+<rect x="0" y="28.8" width="505" height="18.8" fill="#262626"/>
+<text x="493.0" y="42.2" text-anchor="end" font-size="12.5" font-weight="700" fill="#FFD75F" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace">&lt;1&gt;</text>
+<rect x="10.0" y="30.8" width="139.0" height="14.8" rx="2" fill="#FFD75F"/>
+<text y="42.2" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" fill="#000000" font-weight="700">vga + serial ready</tspan></text>
+<rect x="0" y="47.5" width="505" height="18.8" fill="#262626"/>
+<text x="493.0" y="61.0" text-anchor="end" font-size="12.5" font-weight="700" fill="#FFD75F" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace">&lt;2&gt;</text>
+<rect x="10.0" y="49.5" width="161.5" height="14.8" rx="2" fill="#FFD75F"/>
+<text y="61.0" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" fill="#000000" font-weight="700">line 2: newline works</tspan></text>
+</svg>

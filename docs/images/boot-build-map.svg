@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 436" width="612" height="436" role="img" aria-labelledby="boot-build-map-title boot-build-map-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="boot-build-map-title">빌드로 쌓은 micro.iso를 부팅 때 거꾸로 풀어 읽기</title>
+  <desc id="boot-build-map-desc">빌드할 때 내 PC에서 boot.s는 as로 boot.o가 되고, boot.o와 linker.ld는 ld로 kernel.elf가 되며, grub.cfg는 cp로 합류해 grub-mkrescue가 micro.iso를 만든다. 부팅할 때 QEMU 안에서 BIOS가 GRUB의 첫 조각을 0x7C00에 올리고, GRUB이 나머지를 읽은 뒤 grub.cfg를 읽고, kernel.elf의 multiboot2 헤더를 확인해 1MB에 복사하고, eax와 ebx를 넣어 32비트 보호 모드로 _start에 점프한다.</desc>
+  <defs>
+    <marker id="boot-build-map-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="612" height="436" fill="#ffffff"/>
+
+  <!-- 행 이름표 -->
+  <g font-size="13" font-weight="600" fill="#111111">
+    <text x="0" y="96">빌드할 때</text>
+    <text x="0" y="324">부팅할 때</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#6b6b6b">
+    <text x="0" y="114">내 PC, make</text>
+    <text x="0" y="342">QEMU 안</text>
+  </g>
+
+  <!-- 위아래 대응 점선 (상자보다 먼저) -->
+  <g fill="none" stroke="#6b6b6b" stroke-width="1" stroke-dasharray="4,3">
+    <path d="M326,144 V299"/>
+    <path d="M326,270 H213 A8 8 0 0 0 205,278 V299"/>
+    <path d="M420,224 H408 A8 8 0 0 0 400,232 V299"/>
+  </g>
+
+  <!-- 화살표 (상자보다 먼저) -->
+  <g fill="none" stroke="#555555" stroke-width="1.2">
+    <!-- 합류선: linker.ld 는 ld 로, grub.cfg 는 grub-mkrescue 로 -->
+    <line x1="302" y1="36" x2="302" y2="100"/>
+    <line x1="470" y1="188" x2="470" y2="100"/>
+    <g marker-end="url(#boot-build-map-arrow)">
+      <line x1="150" y1="100" x2="190" y2="100"/>
+      <line x1="286" y1="100" x2="318" y2="100"/>
+      <line x1="414" y1="100" x2="526" y2="100"/>
+      <!-- qemu: micro.iso 에서 아래 행 시작(BIOS)으로 -->
+      <line x1="565" y1="144" x2="565" y2="300"/>
+      <!-- 아래 행: 오른쪽에서 왼쪽으로 -->
+      <line x1="526" y1="328" x2="514" y2="328"/>
+      <line x1="436" y1="328" x2="424" y2="328"/>
+      <line x1="346" y1="328" x2="334" y2="328"/>
+      <line x1="256" y1="328" x2="244" y2="328"/>
+      <line x1="166" y1="328" x2="154" y2="328"/>
+    </g>
+  </g>
+  <g fill="#555555">
+    <circle cx="302" cy="100" r="2.5"/>
+    <circle cx="470" cy="100" r="2.5"/>
+  </g>
+
+  <!-- 화살표 위 짧은 말 -->
+  <g font-size="12" font-weight="600" fill="#111111">
+    <text x="170" y="88" text-anchor="middle">① as</text>
+    <text x="296" y="52" text-anchor="end">② ld</text>
+    <text x="462" y="160" text-anchor="end">③ cp</text>
+    <text x="470" y="88" text-anchor="middle">④ grub-mkrescue</text>
+    <text x="557" y="266" text-anchor="end">qemu -cdrom micro.iso</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="318" y="50">iso/boot/</text>
+    <text x="462" y="176" text-anchor="end">iso/boot/grub/로</text>
+    <text x="557" y="282" text-anchor="end">CD로 넣고 켠다</text>
+    <text x="318" y="216" text-anchor="end">만든 파일을 부팅 때 그대로 읽음</text>
+  </g>
+
+  <!-- ===== 위 행 상자 ===== -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="154" y="4" width="296" height="32"/>
+    <rect x="74" y="72" width="76" height="56"/>
+    <rect x="190" y="56" width="96" height="88"/>
+    <rect x="318" y="56" width="96" height="88"/>
+    <rect x="526" y="56" width="78" height="88"/>
+    <rect x="420" y="188" width="100" height="56"/>
+  </g>
+  <text x="166" y="25" font-size="13" font-weight="600" fill="#111111">linker.ld <tspan dx="4" font-size="12" font-weight="500" fill="#6b6b6b">링커만 읽는 배치 규칙 · ISO에는 안 들어감</tspan></text>
+  <g font-size="13" font-weight="600" fill="#111111" text-anchor="middle">
+    <text x="112" y="96">boot.s</text>
+    <text x="238" y="80">boot.o</text>
+    <text x="366" y="80">kernel.elf</text>
+    <text x="565" y="80">micro.iso</text>
+    <text x="470" y="210">grub.cfg</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">
+    <text x="112" y="114">어셈블리 소스</text>
+    <text x="238" y="98">주소가 아직</text>
+    <text x="238" y="114">0부터인 조각</text>
+    <text x="238" y="130">1,016바이트</text>
+    <text x="366" y="98">1MB에 올리라는</text>
+    <text x="366" y="114">설명서가 든 커널</text>
+    <text x="366" y="130">4,896바이트</text>
+    <text x="565" y="98">부팅 가능한</text>
+    <text x="565" y="114">CD 이미지</text>
+    <text x="565" y="130">약 15MB</text>
+    <text x="470" y="228">GRUB 메뉴 설정</text>
+  </g>
+
+  <!-- ===== 아래 행 상자 (오른쪽 BIOS 에서 왼쪽 _start 로) ===== -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="526" y="300" width="78" height="56"/>
+    <rect x="436" y="300" width="78" height="56"/>
+    <rect x="346" y="300" width="78" height="56"/>
+    <rect x="256" y="300" width="78" height="56"/>
+    <rect x="166" y="300" width="78" height="56"/>
+  </g>
+  <!-- _start: 유일한 강조 -->
+  <rect x="76" y="300" width="78" height="56" fill="#ffffff" stroke="#2f6fd0" stroke-width="1.6"/>
+
+  <g font-size="13" font-weight="600" fill="#111111" text-anchor="middle">
+    <text x="565" y="322">⑤ BIOS</text>
+    <text x="475" y="322">⑥ GRUB</text>
+    <text x="385" y="322">⑦ 설정 읽기</text>
+    <text x="295" y="322">⑧ 헤더 확인</text>
+    <text x="205" y="322">⑨ 복사</text>
+    <text x="115" y="322" fill="#2f6fd0">⑩ _start</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">
+    <text x="565" y="340">boot.catalog</text>
+    <text x="475" y="340">나머지 읽기</text>
+    <text x="385" y="340">grub.cfg</text>
+    <text x="295" y="340">multiboot2</text>
+    <text x="205" y="340">0x100000</text>
+    <text x="115" y="340">0x100018</text>
+  </g>
+
+  <!-- 상자 밑 설명 -->
+  <g font-size="12" font-weight="500" fill="#555555" text-anchor="middle">
+    <text x="565" y="376">eltorito.img 앞</text>
+    <text x="565" y="392">2048바이트를</text>
+    <text x="565" y="408">0x7C00에 실행</text>
+    <text x="565" y="424">16비트 리얼 모드</text>
+
+    <text x="475" y="376">첫 조각이</text>
+    <text x="475" y="392">나머지 GRUB을</text>
+    <text x="475" y="408">읽어 들임</text>
+
+    <text x="385" y="376">multiboot2</text>
+    <text x="385" y="392">/boot/kernel.elf</text>
+    <text x="385" y="408">줄대로 커널을 엶</text>
+
+    <text x="295" y="376">앞 32KB에서</text>
+    <text x="295" y="392">0xE85250D6</text>
+    <text x="295" y="408">매직을 찾음</text>
+
+    <text x="205" y="376">ELF 설명서</text>
+    <text x="205" y="392">(LOAD)대로</text>
+    <text x="205" y="408">1MB에 올림</text>
+
+    <text x="115" y="376">eax=0x36D76289</text>
+    <text x="115" y="392">(확인 값)</text>
+    <text x="115" y="408">ebx=부팅 정보 주소</text>
+    <text x="115" y="424">32비트 보호 모드</text>
+  </g>
+</svg>

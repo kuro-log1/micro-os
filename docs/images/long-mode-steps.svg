@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 456" width="612" height="456" role="img" aria-labelledby="long-mode-steps-title long-mode-steps-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="long-mode-steps-title">레지스터 비트를 하나씩 켜서 롱 모드로 들어가는 다섯 걸음</title>
+  <desc id="long-mode-steps-desc">GRUB이 넘겨준 32비트 보호 모드에서 boot.s가 CR4.PAE, CR3, EFER.LME, CR0.PG를 차례로 바꾸고, CR0.PG가 켜질 때 CPU가 EFER.LMA를 스스로 켜 호환 모드가 되며, 새 GDT의 0x08 칸으로 점프해 CS가 0x08이 되면 64비트 모드에서 kernel_main을 부르는 과정을 걸음별 레지스터 값으로 보여 준다.</desc>
+  <defs>
+    <marker id="lms-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="612" height="456" fill="#ffffff"/>
+  <g fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#lms-arrow)">
+    <line x1="144" y1="56" x2="159" y2="56"/>
+    <line x1="224" y1="56" x2="239" y2="56"/>
+  </g>
+  <text x="0" y="20" font-size="13" font-weight="600" fill="#111111">메모리</text>
+  <text x="0" y="36" font-size="12" font-weight="500" fill="#6b6b6b">미리 만든 표</text>
+  <text x="80" y="14" font-size="13" font-weight="600" fill="#111111">⓪ 페이지 테이블 채우기</text>
+  <text x="80" y="30" font-size="12" font-weight="500" fill="#6b6b6b">롱 모드는 페이징이 켜져야 들어가서</text>
+  <rect x="80" y="40" width="64" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="112" y="61" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">PML4</text>
+  <rect x="160" y="40" width="64" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="192" y="61" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">PDPT</text>
+  <rect x="240" y="40" width="64" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="272" y="61" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">PD</text>
+  <text x="316" y="53" font-size="12" font-weight="500" fill="#6b6b6b">0~1GB를 2MB씩</text>
+  <text x="316" y="68" font-size="12" font-weight="500" fill="#6b6b6b">같은 주소로</text>
+  <text x="428" y="14" font-size="13" font-weight="600" fill="#111111">새 GDT (0x102000)</text>
+  <text x="428" y="30" font-size="12" font-weight="500" fill="#6b6b6b">⑤에서 lgdt로 올림</text>
+  <rect x="428" y="40" width="60" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="458" y="53" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">0x00</text>
+  <text x="458" y="68" font-size="12" font-weight="600" fill="#111111" text-anchor="middle">빈칸</text>
+  <rect x="488" y="40" width="60" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="518" y="53" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">0x08</text>
+  <text x="518" y="68" font-size="12" font-weight="600" fill="#111111" text-anchor="middle">코드 <tspan fill="#2F6FD0">L=1</tspan></text>
+  <rect x="548" y="40" width="60" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="578" y="53" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">0x10</text>
+  <text x="578" y="68" font-size="12" font-weight="600" fill="#111111" text-anchor="middle">데이터</text>
+  <text x="0" y="104" font-size="13" font-weight="600" fill="#111111">걸음</text>
+  <text x="0" y="120" font-size="12" font-weight="500" fill="#6b6b6b">왜</text>
+  <text x="124" y="104" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">시작</text>
+  <text x="124" y="120" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">GRUB이 넘겨줌</text>
+  <text x="212" y="104" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">① PAE 켜기</text>
+  <text x="212" y="120" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">표 칸 8바이트로</text>
+  <text x="300" y="104" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">② CR3 넣기</text>
+  <text x="300" y="120" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">표 위치 알림</text>
+  <text x="388" y="104" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">③ LME 켜기</text>
+  <text x="388" y="120" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">롱 모드 예약</text>
+  <text x="476" y="104" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">④ PG 켜기</text>
+  <text x="476" y="120" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">롱 모드 켜짐</text>
+  <text x="564" y="104" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">⑤ lgdt·ljmpl</text>
+  <text x="564" y="120" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">64비트 코드로</text>
+  <line x1="80" y1="126" x2="608" y2="126" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="0" y="153" font-size="13" font-weight="600" fill="#111111">CPU 모드</text>
+  <rect x="80" y="132" width="352" height="34" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="256" y="147" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">32비트 보호 모드</text>
+  <text x="256" y="161" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">GRUB이 켜 둔 모드</text>
+  <rect x="432" y="132" width="88" height="34" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="476" y="147" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">호환 모드</text>
+  <text x="476" y="161" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">코드는 32비트</text>
+  <rect x="520" y="132" width="88" height="34" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="564" y="147" font-size="13" font-weight="600" fill="#111111" text-anchor="middle">64비트 모드</text>
+  <text x="564" y="161" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">코드도 64비트</text>
+  <text x="0" y="194" font-size="13" font-weight="600" fill="#111111">CR4</text>
+  <text x="0" y="209" font-size="12" font-weight="500" fill="#6b6b6b">PAE</text>
+  <text x="0" y="238" font-size="13" font-weight="600" fill="#111111">CR3</text>
+  <text x="0" y="253" font-size="12" font-weight="500" fill="#6b6b6b">표 주소</text>
+  <text x="0" y="282" font-size="13" font-weight="600" fill="#111111">EFER</text>
+  <text x="0" y="297" font-size="12" font-weight="500" fill="#6b6b6b">LME · LMA</text>
+  <text x="0" y="334" font-size="13" font-weight="600" fill="#111111">CR0</text>
+  <text x="0" y="349" font-size="12" font-weight="500" fill="#6b6b6b">PE · PG</text>
+  <text x="0" y="378" font-size="13" font-weight="600" fill="#111111">CS</text>
+  <text x="0" y="393" font-size="12" font-weight="500" fill="#6b6b6b">GDT 칸 번호</text>
+  <line x1="464" y1="318" x2="464" y2="303" stroke="#555555" stroke-width="1.2" marker-end="url(#lms-arrow)"/>
+  <text x="472" y="314" font-size="12" font-weight="500" fill="#555555">CPU가 스스로 켬</text>
+  <line x1="564" y1="398" x2="564" y2="417" stroke="#555555" stroke-width="1.2" marker-end="url(#lms-arrow)"/>
+  <text x="556" y="414" font-size="12" font-weight="500" fill="#555555" text-anchor="end">start64로</text>
+  <rect x="80" y="178" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="124" y="201" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">0</text>
+  <rect x="168" y="178" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="212" y="194" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="middle">0x20</text>
+  <text x="212" y="209" font-size="12" font-weight="600" fill="#2F6FD0" text-anchor="middle">PAE(5번) 켬</text>
+  <rect x="256" y="178" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="300" y="201" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">0x20</text>
+  <rect x="344" y="178" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="388" y="201" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">0x20</text>
+  <rect x="432" y="178" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="476" y="201" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">0x20</text>
+  <rect x="520" y="178" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="564" y="201" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">0x20</text>
+  <rect x="168" y="178" width="88" height="36" fill="none" stroke="#2F6FD0" stroke-width="1.6"/>
+  <rect x="80" y="222" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="124" y="245" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">0</text>
+  <rect x="168" y="222" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="212" y="245" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">0</text>
+  <rect x="256" y="222" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="300" y="238" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="middle">0x103000</text>
+  <text x="300" y="253" font-size="12" font-weight="600" fill="#2F6FD0" text-anchor="middle">PML4 주소</text>
+  <rect x="344" y="222" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="388" y="245" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">0x103000</text>
+  <rect x="432" y="222" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="476" y="245" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">0x103000</text>
+  <rect x="520" y="222" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="564" y="245" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">0x103000</text>
+  <rect x="256" y="222" width="88" height="36" fill="none" stroke="#2F6FD0" stroke-width="1.6"/>
+  <rect x="80" y="266" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="124" y="289" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">0</text>
+  <rect x="168" y="266" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="212" y="289" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">0</text>
+  <rect x="256" y="266" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="300" y="289" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">0</text>
+  <rect x="344" y="266" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="388" y="282" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="middle">0x100</text>
+  <text x="388" y="297" font-size="12" font-weight="600" fill="#2F6FD0" text-anchor="middle">LME(8번) 켬</text>
+  <rect x="432" y="266" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="476" y="282" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="middle">0x500</text>
+  <text x="476" y="297" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">LMA(10번) 켬</text>
+  <rect x="520" y="266" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="564" y="289" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">0x500</text>
+  <rect x="344" y="266" width="88" height="36" fill="none" stroke="#2F6FD0" stroke-width="1.6"/>
+  <rect x="432" y="266" width="88" height="36" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <rect x="432" y="266" width="88" height="36" fill="none" stroke="#2F6FD0" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <rect x="80" y="318" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="124" y="334" font-size="13" font-weight="600" fill="#6b6b6b" text-anchor="middle">0x11</text>
+  <text x="124" y="349" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">PE(0번) 켜짐</text>
+  <rect x="168" y="318" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="212" y="341" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">0x11</text>
+  <rect x="256" y="318" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="300" y="341" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">0x11</text>
+  <rect x="344" y="318" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="388" y="341" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">0x11</text>
+  <rect x="432" y="318" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="476" y="334" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="middle">0x80000011</text>
+  <text x="476" y="349" font-size="12" font-weight="600" fill="#2F6FD0" text-anchor="middle">PG(31번) 켬</text>
+  <rect x="520" y="318" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="564" y="341" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">0x80000011</text>
+  <rect x="432" y="318" width="88" height="36" fill="none" stroke="#2F6FD0" stroke-width="1.6"/>
+  <rect x="80" y="362" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="124" y="378" font-size="13" font-weight="600" fill="#6b6b6b" text-anchor="middle">0x10</text>
+  <text x="124" y="393" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">GRUB 코드 칸</text>
+  <rect x="168" y="362" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="212" y="385" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">0x10</text>
+  <rect x="256" y="362" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="300" y="385" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">0x10</text>
+  <rect x="344" y="362" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="388" y="385" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">0x10</text>
+  <rect x="432" y="362" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="476" y="385" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">0x10</text>
+  <rect x="520" y="362" width="88" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="564" y="378" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="middle">0x08</text>
+  <text x="564" y="393" font-size="12" font-weight="600" fill="#2F6FD0" text-anchor="middle">코드 칸</text>
+  <rect x="520" y="362" width="88" height="36" fill="none" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="0" y="438" font-size="13" font-weight="600" fill="#111111">끝</text>
+  <rect x="80" y="418" width="528" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="92" y="439" font-size="13" font-weight="600" fill="#111111">call kernel_main <tspan font-size="12" font-weight="500" fill="#6b6b6b">(C, 0x1000e0)</tspan></text>
+  <text x="596" y="439" font-size="12" font-weight="500" fill="#555555" text-anchor="end">rdi = 0x36D76289 · rsi = 부팅 정보 주소</text>
+</svg>

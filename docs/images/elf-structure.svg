@@ -1,120 +1,122 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 380" width="612" height="380" role="img" aria-labelledby="elf-structure-title elf-structure-desc" style="max-width:100%;height:auto" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
   <title id="elf-structure-title">kernel.elf의 구조와 GRUB이 메모리에 올리는 과정</title>
-  <desc id="elf-structure-desc">4896바이트 kernel.elf는 위치 0x0000의 ELF 헤더, 0x0040의 프로그램 헤더, 4KB 맞춤 빈 공간, 0x1000의 .text 섹션 80바이트, 파일 끝쪽의 섹션 헤더로 이루어진다. GRUB은 ELF 헤더에서 프로그램 헤더를 찾고, LOAD 줄대로 .text를 메모리 0x100000에 복사한 뒤, 진입점 0x100018의 _start로 뛴다. 섹션 헤더는 보지 않는다.</desc>
+  <desc id="elf-structure-desc">4896바이트 kernel.elf는 위치 0x0000의 ELF 헤더, 0x0040의 프로그램 헤더, 4KB 맞춤 빈 공간, 0x1000의 .text 섹션(multiboot2 헤더와 _start 코드)과 어셈블러 메모, 파일 끝쪽의 섹션 헤더로 이루어진다. GRUB은 ELF 헤더에서 프로그램 헤더를 찾고, LOAD 줄대로 파일 0x1000부터 0x50바이트를 메모리 0x100000에 복사한 뒤, 진입점 0x100018의 _start로 점프한다. 섹션 헤더는 보지 않는다.</desc>
   <defs>
-    <marker id="elf-structure-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <polygon points="0 0, 8 3, 0 6" fill="#555555"/>
+    <marker id="elf-structure-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#555555"/>
     </marker>
   </defs>
-  <rect width="612" height="380" fill="#ffffff"/>
+  <rect x="0" y="0" width="612" height="380" fill="#ffffff"/>
 
-  <!-- 단 제목 -->
-  <text x="64" y="16" font-size="13" font-weight="700" fill="#111111">디스크의 kernel.elf <tspan font-size="12" font-weight="500" fill="#555555">(4896바이트)</tspan></text>
+  <!-- ===== 열 머리 ===== -->
+  <text x="68" y="16" font-size="13" font-weight="700" fill="#111111">디스크 · kernel.elf<tspan font-size="12" font-weight="500" fill="#6b6b6b" dx="8">4896바이트 · 커밋 1-1</tspan></text>
   <text x="332" y="16" font-size="13" font-weight="700" fill="#111111">GRUB이 하는 일</text>
-  <text x="400" y="122" font-size="13" font-weight="700" fill="#111111">메모리 <tspan font-size="12" font-weight="500" fill="#555555">(물리 주소)</tspan></text>
+  <text x="420" y="164" font-size="13" font-weight="700" fill="#111111">메모리<tspan font-size="12" font-weight="500" fill="#6b6b6b" dx="8">물리 주소</tspan></text>
 
-  <!-- GRUB 동작 목록 -->
-  <g font-size="12" font-weight="500" fill="#111111">
-    <text x="354" y="36">ELF 헤더를 읽고 프로그램 헤더를 찾는다</text>
-    <text x="354" y="56">LOAD 줄대로 파일 0x1000~0x104F(80바이트)를</text>
-    <text x="354" y="71">메모리 0x100000에 복사한다</text>
-    <text x="354" y="88">진입점 0x100018(_start)로 뛴다</text>
+  <!-- ===== 화살표 (칸보다 먼저) ===== -->
+  <g fill="none" stroke="#555555" stroke-width="1.2">
+    <!-- LOAD 범위 괄호 -->
+    <path d="M316,224 H322 V328 H316" stroke="#111111" stroke-width="1"/>
+  </g>
+  <g fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#elf-structure-arrow)">
+    <!-- ① ELF 헤더 표 위치 → 프로그램 헤더 -->
+    <path d="M312,112 H316 A8,8 0 0 1 324,120 V136 A8,8 0 0 1 316,144 H313"/>
+    <!-- ② LOAD 범위 → 메모리 0x100000 -->
+    <line x1="322" y1="262" x2="419" y2="262"/>
+    <!-- ③ e_entry → 메모리 _start (오른쪽으로 돌아서) -->
+    <path d="M312,96 H590 A8,8 0 0 1 598,104 V282 A8,8 0 0 1 590,290 H585"/>
   </g>
 
-  <!-- 파일 안 위치 눈금 -->
+  <!-- 걸음 이름 -->
+  <g font-size="12" font-weight="600" fill="#111111">
+    <text x="440" y="88">③ 진입점 0x100018로 점프</text>
+    <text x="332" y="132">① 프로그램 헤더 찾기</text>
+    <text x="332" y="252">② 복사</text>
+  </g>
+  <text x="332" y="282" font-size="12" font-weight="500" fill="#6b6b6b">0x50바이트</text>
+
+  <!-- ===== 파일 안 위치 ===== -->
   <g font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="end">
-    <text x="56" y="50">0x0000</text>
-    <text x="56" y="156">0x0040</text>
-    <text x="56" y="268">0x1000</text>
-    <text x="56" y="356">끝쪽</text>
+    <text x="60" y="32">0x0000</text>
+    <text x="60" y="132">0x0040</text>
+    <text x="60" y="228">0x1000</text>
+    <text x="60" y="340">끝쪽</text>
   </g>
 
-  <!-- 연결선 (상자보다 먼저) -->
-  <g fill="none" stroke="#555555" stroke-width="1" marker-end="url(#elf-structure-arrow)">
-    <!-- ① ELF 헤더의 표 위치 에서 프로그램 헤더 -->
-    <path d="M332 116 H340 A8 8 0 0 1 348 124 V144 A8 8 0 0 1 340 152 H333"/>
-    <!-- ② .text 에서 메모리 0x100000 -->
-    <line x1="332" y1="285" x2="399" y2="285"/>
-    <!-- ③ e_entry 에서 메모리 _start (오른쪽으로 돌아서) -->
-    <path d="M332 100 H592 A8 8 0 0 1 600 108 V306 A8 8 0 0 1 592 314 H585"/>
+  <!-- ===== 파일 막대 ===== -->
+  <!-- 빈 공간, 섹션 헤더: GRUB이 쓰지 않는 자리 -->
+  <g fill="#ffffff" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4 3">
+    <rect x="68" y="204" width="244" height="20"/>
+    <rect x="68" y="336" width="244" height="40"/>
+  </g>
+  <text x="80" y="218" font-size="12" font-weight="500" fill="#6b6b6b">빈 공간 · 4KB 맞춤</text>
+  <text x="80" y="354" font-size="12" font-weight="600" fill="#555555">섹션 헤더<tspan font-weight="500" dx="4">(섹션 표)</tspan></text>
+  <text x="80" y="370" font-size="12" font-weight="500" fill="#6b6b6b">링커·디버거용. GRUB은 보지 않음</text>
+
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="68" y="28" width="244" height="100"/>
+    <rect x="68" y="128" width="244" height="76"/>
+    <rect x="68" y="224" width="244" height="80"/>
+    <rect x="68" y="304" width="244" height="24"/>
+  </g>
+  <g fill="none" stroke="#bdbdbd" stroke-width="1">
+    <rect x="76" y="156" width="228" height="40"/>
+    <rect x="76" y="250" width="228" height="24"/>
+    <rect x="76" y="274" width="228" height="24"/>
   </g>
 
   <!-- ELF 헤더 -->
-  <rect x="64" y="32" width="268" height="96" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="76" y="50" font-size="13" font-weight="700" fill="#111111">ELF 헤더</text>
-  <text x="320" y="50" font-size="12" font-weight="500" fill="#555555" text-anchor="end">64바이트</text>
-  <g font-size="12" font-weight="500">
-    <text x="76" y="70" fill="#555555">매직</text>
-    <text x="128" y="70" fill="#111111">7F 'E' 'L' 'F'</text>
-    <text x="76" y="86" fill="#555555">형식</text>
-    <text x="128" y="86" fill="#111111">64비트 · x86-64</text>
-    <text x="76" y="104" fill="#555555">진입점</text>
-    <text x="128" y="104" fill="#111111">e_entry = 0x100018</text>
-    <text x="76" y="120" fill="#555555">표 위치</text>
-    <text x="128" y="120" fill="#111111">아래 두 표(프로그램·섹션 헤더)</text>
+  <text x="80" y="48" font-size="13" font-weight="700" fill="#111111">ELF 헤더</text>
+  <text x="300" y="48" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="end">64바이트</text>
+  <g font-size="12" font-weight="500" fill="#6b6b6b">
+    <text x="80" y="68">매직</text>
+    <text x="80" y="84">형식</text>
+    <text x="80" y="100">진입점</text>
+    <text x="80" y="116">표 위치</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#111111">
+    <text x="128" y="68">7F 'E' 'L' 'F'</text>
+    <text x="128" y="84">64비트 · x86-64</text>
+    <text x="128" y="100">e_entry = 0x100018</text>
+    <text x="128" y="116">아래 두 표(프로그램·섹션 헤더)</text>
   </g>
 
   <!-- 프로그램 헤더 -->
-  <rect x="64" y="138" width="268" height="86" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="76" y="156" font-size="13" font-weight="700" fill="#111111">프로그램 헤더 <tspan font-size="12" font-weight="500" fill="#555555">(세그먼트 표)</tspan></text>
-  <text x="76" y="172" font-size="12" font-weight="500" fill="#555555">메모리에 올리는 법</text>
-  <rect x="76" y="180" width="244" height="36" rx="4" fill="none" stroke="#bdbdbd" stroke-width="0.8"/>
+  <text x="80" y="148" font-size="13" font-weight="700" fill="#111111">프로그램 헤더</text>
+  <text x="300" y="148" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="end">메모리에 올리는 법</text>
   <g font-size="12" font-weight="500" fill="#111111">
-    <text x="84" y="195"><tspan font-weight="700">LOAD</tspan>  파일 0x1000부터 0x50바이트를</text>
-    <text x="84" y="210">메모리 0x100000에 · 권한 읽기·실행</text>
+    <text x="84" y="172"><tspan font-weight="700">LOAD</tspan><tspan dx="6">파일 0x1000부터 0x50바이트를</tspan></text>
+    <text x="84" y="188">메모리 0x100000에 · 권한 읽기·실행</text>
   </g>
-
-  <!-- 빈 공간 -->
-  <text x="198" y="241" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">빈 공간 (4KB 맞춤)</text>
 
   <!-- .text 섹션 -->
-  <rect x="64" y="250" width="268" height="78" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="76" y="268" font-size="13" font-weight="700" fill="#111111">.text 섹션</text>
-  <text x="320" y="268" font-size="12" font-weight="500" fill="#555555" text-anchor="end">0x50 = 80바이트</text>
-  <g fill="none" stroke="#bdbdbd" stroke-width="0.8">
-    <rect x="76" y="274" width="244" height="22" rx="4"/>
-    <rect x="76" y="300" width="244" height="22" rx="4"/>
-  </g>
+  <text x="80" y="242" font-size="13" font-weight="700" fill="#111111">.text 섹션</text>
+  <text x="300" y="242" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="end">0x1c바이트</text>
   <g font-size="12" font-weight="500">
-    <text x="84" y="289" fill="#111111">multiboot2 헤더 (24바이트)</text>
-    <text x="312" y="289" fill="#555555" text-anchor="end">E85250D6 …</text>
-    <text x="84" y="315" fill="#111111">_start 코드</text>
+    <text x="84" y="266" fill="#111111">multiboot2 헤더<tspan fill="#6b6b6b" dx="6">24바이트</tspan></text>
+    <text x="296" y="266" fill="#6b6b6b" text-anchor="end">E85250D6…</text>
+    <text x="84" y="290" fill="#111111">_start 코드</text>
   </g>
+  <!-- 어셈블러 메모 -->
+  <text x="80" y="320" font-size="12" font-weight="500" fill="#6b6b6b">어셈블러 메모 (LOAD에 포함)</text>
 
-  <!-- 섹션 헤더 (GRUB이 보지 않음) -->
-  <rect x="64" y="336" width="268" height="40" rx="6" fill="#ffffff" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4 3"/>
-  <text x="76" y="353" font-size="12" font-weight="600" fill="#555555">섹션 헤더 <tspan font-weight="500">(섹션 표)</tspan></text>
-  <text x="76" y="369" font-size="12" font-weight="500" fill="#6b6b6b">링커·디버거용. GRUB은 보지 않음</text>
-
-  <!-- 메모리 -->
-  <rect x="400" y="132" width="184" height="142" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <!-- ===== 메모리 막대 ===== -->
+  <rect x="420" y="172" width="164" height="78" fill="#ffffff" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4 3"/>
   <g font-size="12" font-weight="500" fill="#6b6b6b">
-    <text x="412" y="150">0x000000~0x0FFFFF</text>
-    <text x="412" y="200">1MB 아래</text>
-    <text x="412" y="216">BIOS·화면 메모리 등, 쓰지 않음</text>
+    <text x="428" y="190">0x000000~0x0FFFFF</text>
+    <text x="428" y="222">1MB 아래, 쓰지 않음</text>
+    <text x="428" y="238">BIOS·화면 메모리 등</text>
   </g>
-  <rect x="400" y="274" width="184" height="22" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="412" y="289" font-size="12" font-weight="500" fill="#111111">0x100000  multiboot2 헤더</text>
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="420" y="250" width="164" height="24"/>
+    <rect x="420" y="314" width="164" height="24"/>
+  </g>
   <!-- 강조(한 곳): 실행 시작점 -->
-  <rect x="400" y="296" width="184" height="36" fill="#ffffff" stroke="#2F6FD0" stroke-width="1.4"/>
-  <text x="412" y="311" font-size="12" font-weight="500" fill="#111111">0x100018  <tspan font-weight="700" fill="#2F6FD0">_start</tspan></text>
-  <text x="412" y="326" font-size="12" font-weight="500" fill="#2F6FD0">여기서 실행 시작</text>
-
-  <!-- 번호 원 (선 위, 목록 앞) -->
-  <g fill="#111111">
-    <circle cx="341" cy="32" r="9"/>
-    <circle cx="341" cy="52" r="9"/>
-    <circle cx="341" cy="84" r="9"/>
-    <circle cx="348" cy="134" r="9"/>
-    <circle cx="366" cy="285" r="9"/>
-    <circle cx="600" cy="208" r="9"/>
-  </g>
-  <g font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">
-    <text x="341" y="36">1</text>
-    <text x="341" y="56">2</text>
-    <text x="341" y="88">3</text>
-    <text x="348" y="138">1</text>
-    <text x="366" y="289">2</text>
-    <text x="600" y="212">3</text>
+  <rect x="420" y="274" width="164" height="40" fill="#ffffff" stroke="#2F6FD0" stroke-width="1.6"/>
+  <g font-size="12" font-weight="500">
+    <text x="428" y="266" fill="#6b6b6b">0x100000<tspan fill="#111111" dx="6">multiboot2 헤더</tspan></text>
+    <text x="428" y="290" fill="#6b6b6b">0x100018<tspan fill="#2F6FD0" font-weight="700" dx="6">_start</tspan></text>
+    <text x="428" y="306" fill="#2F6FD0">여기서 실행 시작</text>
+    <text x="428" y="330" fill="#6b6b6b">어셈블러 메모</text>
   </g>
 </svg>

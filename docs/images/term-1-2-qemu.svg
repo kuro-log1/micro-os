@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 542 208" width="542" role="img" aria-label="커밋 1-2 · 화면 메모리와 저장해 둔 쪽지 (QEMU 모니터)" style="max-width:100%;height:auto">
+<title>커밋 1-2 · 화면 메모리와 저장해 둔 쪽지 (QEMU 모니터)</title>
+<rect width="542" height="208" fill="#0C0C0C"/>
+<text y="23.5" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" fill="#CCCCCC">$ </tspan><tspan x="27.00" fill="#FFFFFF">qemu-system-x86_64 -cdrom micro.iso -m 512M -monitor stdio</tspan></text>
+<text y="42.2" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" fill="#CCCCCC">(qemu) </tspan><tspan x="64.50" fill="#FFFFFF">info registers</tspan></text>
+<text y="61.0" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" >EAX=36d76289 EBX=00100248 ECX=00000000 EDX=00000000</tspan></text>
+<rect x="0" y="66.2" width="542" height="18.8" fill="#262626"/>
+<text x="530.5" y="79.8" text-anchor="end" font-size="12.5" font-weight="700" fill="#FFD75F" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace">&lt;2&gt;</text>
+<rect x="302.5" y="68.2" width="94.0" height="14.8" rx="2" fill="#FFD75F"/>
+<text y="79.8" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" >ESI=00000000 EDI=00000000 EBP=00000000 </tspan><tspan x="304.50" fill="#000000" font-weight="700">ESP=00106000</tspan></text>
+<text y="98.5" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" >EIP=00100036 EFL=00000046 [---Z-P-] CPL=0 II=0 A20=1 SMM=0 HLT=1</tspan></text>
+<text y="117.2" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" fill="#6E6E6E">⋯</tspan></text>
+<text y="136.0" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" fill="#CCCCCC">(qemu) </tspan><tspan x="64.50" fill="#FFFFFF">xp /4bx 0xb8000</tspan></text>
+<rect x="0" y="141.2" width="542" height="18.8" fill="#262626"/>
+<text x="530.5" y="154.8" text-anchor="end" font-size="12.5" font-weight="700" fill="#FFD75F" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace">&lt;1&gt;</text>
+<rect x="85.0" y="143.2" width="146.5" height="14.8" rx="2" fill="#FFD75F"/>
+<text y="154.8" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" >000b8000: </tspan><tspan x="87.00" fill="#000000" font-weight="700">0x4f 0x2f 0x4b 0x2f</tspan></text>
+<text y="173.5" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" fill="#CCCCCC">(qemu) </tspan><tspan x="64.50" fill="#FFFFFF">xp /2wx 0x101000</tspan></text>
+<rect x="0" y="178.8" width="542" height="18.8" fill="#262626"/>
+<text x="530.5" y="192.2" text-anchor="end" font-size="12.5" font-weight="700" fill="#FFD75F" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace">&lt;3&gt;</text>
+<rect x="85.0" y="180.8" width="161.5" height="14.8" rx="2" fill="#FFD75F"/>
+<text y="192.2" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" >00101000: </tspan><tspan x="87.00" fill="#000000" font-weight="700">0x36d76289 0x00100248</tspan></text>
+</svg>
