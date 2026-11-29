@@ -42,11 +42,17 @@ git checkout stage1-boot-interrupt~7                         # 원하는 스텝�
 
 ## 빌드와 실행
 
-Makefile은 원래 macOS용 도구 이름(`x86_64-elf-gcc`, `i686-elf-grub-mkrescue`)을 써요. 리눅스에서는 도구 이름을 바꿔서 불러요.
+1단계의 Makefile은 변수 없이 리눅스 도구 이름(`gcc`, `as`, `ld`, `grub-mkrescue`)과 파일 이름을 그대로 적어 두어서 `make`만 치면 돼요.
 
 ```sh
-make CC=gcc LD=ld AS=as MKRSC="grub-mkrescue -d /usr/lib/grub/i386-pc"
+make                                                          # 1단계
 qemu-system-x86_64 -cdrom micro.iso -m 512M -serial stdio
+```
+
+2단계부터는 파일이 많아져서 Makefile이 변수와 패턴 규칙을 쓰고, 도구 이름도 macOS용(`x86_64-elf-gcc`, `i686-elf-grub-mkrescue`)으로 적혀 있어요. 리눅스에서는 도구 이름을 바꿔서 불러요.
+
+```sh
+make CC=gcc LD=ld AS=as MKRSC="grub-mkrescue -d /usr/lib/grub/i386-pc"   # 2단계부터
 ```
 
 - **필요한 패키지** (Arch 기준): `gcc`, `binutils`, `grub`, `libisoburn`(xorriso), `qemu-system-x86`. `-d /usr/lib/grub/i386-pc`는 BIOS용 부팅 이미지만 만들라는 뜻이에요. 이걸 빼면 UEFI용 이미지까지 만들려다 `mtools`가 없을 때 실패해요.

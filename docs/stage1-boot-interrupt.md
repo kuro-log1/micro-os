@@ -16,14 +16,14 @@ libc가 기대하는 건 하나 더 있어요. 보통 C 프로그램은 `main`�
 
 그래서 커널은 libc 없이 만들어요. `printf`, `strlen`, `memcpy`를 다 직접 짜야 하고, 그 밑에서 운영체제가 해 주던 일도 우리 몫이 돼요. 화면에 글자를 쓰려면 하드웨어가 정한 규칙대로 메모리나 포트에 값을 써야 해요. 키보드도 마찬가지예요. 키를 누르면 하드웨어가 CPU에 신호를 보내는데, 그 신호를 받을 함수를 커널이 CPU에 미리 등록해 둬야 해요.
 
-libc 없이 만든다는 건 컴파일러와 링커에게도 알려 줘야 해요. 아래는 `Makefile`의 옵션 가운데 이 이유로 붙은 것들이고, 알리지 않으면 어떻게 되는지는 마지막 칸에 적었어요. 링커(여러 조각을 하나의 실행 파일로 잇는 프로그램)는 5.1에서 자세히 나오니, 지금은 "libc 없이 만든다고 알리는 옵션들"로만 훑어보면 돼요.
+libc 없이 만든다는 건 컴파일러와 링커에게도 알려 줘야 해요. 아래는 `Makefile`에 적힌 `gcc`·`ld` 옵션 가운데 이 이유로 붙은 것들이고, 알리지 않으면 어떻게 되는지는 마지막 칸에 적었어요. 링커(여러 조각을 하나의 실행 파일로 잇는 프로그램)는 5.1에서 자세히 나오니, 지금은 "libc 없이 만든다고 알리는 옵션들"로만 훑어보면 돼요.
 
 | 옵션 | 어디에 | 하는 일 | 없으면 생기는 일 |
 |---|---|---|---|
-| `-ffreestanding` | `CFLAGS` (컴파일러) | "OS 위가 아니라 맨바닥에서 도는 코드"라고 알려요. 쓸 수 있는 헤더가 `stdint.h`, `stddef.h`, `stdarg.h`처럼 OS 없이 동작하는 것만 남아요 | 컴파일러가 libc가 있다고 가정하고 코드를 만들어요 |
-| `-fno-builtin` | `CFLAGS` | `memcpy`, `printf` 같은 이름을 libc 함수로 알아보고 다른 코드로 바꾸지 않게 해요 | 우리가 만든 `printf`를 컴파일러가 libc의 다른 함수(`puts` 등) 호출로 바꿀 수 있어요 |
-| `-fno-stack-protector` | `CFLAGS` | 스택 보호 기능을 꺼요 | 스택이 깨졌을 때 부르는 libc 함수 `__stack_chk_fail`이 없어서 링크가 안 돼요 |
-| `--nostdlib` | `LDFLAGS` (링커) | 링커가 기본 라이브러리 폴더(`/usr/lib` 등)를 뒤지지 않게 해요 | 우리 링크에는 원래 libc를 지정하지 않아서 당장 달라지는 건 없어요. 실수로 라이브러리가 끼어드는 걸 막는 안전장치예요 |
+| `-ffreestanding` | `gcc` (컴파일러) | "OS 위가 아니라 맨바닥에서 도는 코드"라고 알려요. 쓸 수 있는 헤더가 `stdint.h`, `stddef.h`, `stdarg.h`처럼 OS 없이 동작하는 것만 남아요 | 컴파일러가 libc가 있다고 가정하고 코드를 만들어요 |
+| `-fno-builtin` | `gcc` | `memcpy`, `printf` 같은 이름을 libc 함수로 알아보고 다른 코드로 바꾸지 않게 해요 | 우리가 만든 `printf`를 컴파일러가 libc의 다른 함수(`puts` 등) 호출로 바꿀 수 있어요 |
+| `-fno-stack-protector` | `gcc` | 스택 보호 기능을 꺼요 | 스택이 깨졌을 때 부르는 libc 함수 `__stack_chk_fail`이 없어서 링크가 안 돼요 |
+| `--nostdlib` | `ld` (링커) | 링커가 기본 라이브러리 폴더(`/usr/lib` 등)를 뒤지지 않게 해요 | 우리 링크에는 원래 libc를 지정하지 않아서 당장 달라지는 건 없어요. 실수로 라이브러리가 끼어드는 걸 막는 안전장치예요 |
 
 `printf`도 `lib/printf.c`에 직접 만들어요. `<stdio.h>`는 쓸 수 없지만, 표 첫 줄에 나온 `<stdarg.h>`는 OS 없이도 쓸 수 있는 헤더라서 가변 인자는 그걸로 받아요(6.2).
 
@@ -87,13 +87,13 @@ git worktree add ../micro-os-stage1-boot-interrupt stage1-boot-interrupt
 git checkout stage1-boot-interrupt~8                      # 1-2로 이동
 git diff stage1-boot-interrupt~9 stage1-boot-interrupt~8  # 1-2에서 늘어난 코드만 보기
 
-make CC=gcc LD=ld AS=as MKRSC="grub-mkrescue -d /usr/lib/grub/i386-pc"
+make
 qemu-system-x86_64 -cdrom micro.iso -m 512M -serial stdio
 
 git checkout stage1-boot-interrupt                        # 끝나면 1단계 마지막으로 돌아오기
 ```
 
-가운데 두 줄이 빌드와 실행이에요. `make` 뒤에 붙은 것부터 볼게요. Makefile은 원래 macOS용 도구 이름(`x86_64-elf-gcc` 등)을 써서, 리눅스에서는 위처럼 이름을 바꿔 불러요. `grub-mkrescue`에 붙인 `-d /usr/lib/grub/i386-pc`는 BIOS용 부팅 이미지만 만들라는 뜻이에요. 이걸 빼면 UEFI용 이미지까지 만들려다가 `mtools`가 없을 때 실패해요. QEMU 쪽의 `-serial stdio`는 커널이 시리얼 포트로 보내는 글자를 터미널에 그대로 찍어 줘요.
+가운데 두 줄이 빌드와 실행이에요. 1단계의 `Makefile`은 리눅스 도구 이름(`gcc`, `as`, `ld`, `grub-mkrescue`)을 그대로 적어 두어서 `make`만 치면 돼요(2단계부터는 다른 방식으로 바뀌어요). `Makefile` 안의 `grub-mkrescue`에 붙은 `-d /usr/lib/grub/i386-pc`는 BIOS용 부팅 이미지만 만들라는 뜻이에요. 이걸 빼면 UEFI용 이미지까지 만들려다가 `mtools`가 없을 때 실패해요. QEMU 쪽의 `-serial stdio`는 커널이 시리얼 포트로 보내는 글자를 터미널에 그대로 찍어 줘요.
 
 ## 미리 알아 둘 것
 
@@ -230,9 +230,9 @@ alias etree='eza --tree -l --no-permissions --no-user --no-time -I ".git|.clangd
 
 ![커밋 1-1의 소스 파일](images/term-1-1-src.svg)
 
-*그림 6. 커밋 1-1의 파일. 모두 새로 생긴 것이라 전부 `new`이고, 소스는 네 개, 다 합쳐 125줄이다.*
+*그림 6. 커밋 1-1의 파일. 모두 새로 생긴 것이라 전부 `new`이고, 소스는 네 개, 다 합쳐 99줄이다.*
 
-파일 네 개, 다 합쳐 125줄이에요(`boot.s` 37줄, `linker.ld` 26줄, `grub.cfg` 7줄, `Makefile` 55줄). 넷의 역할은 둘로 나뉘어요. `boot.s`, `linker.ld`, `grub.cfg` 셋은 재료이고, `Makefile`은 그 재료로 무엇을 어떤 명령으로 만들지 적은 조립 설명서예요.
+파일 네 개, 다 합쳐 99줄이에요(`boot.s` 37줄, `linker.ld` 26줄, `grub.cfg` 7줄, `Makefile` 29줄). 넷의 역할은 둘로 나뉘어요. `boot.s`, `linker.ld`, `grub.cfg` 셋은 재료이고, `Makefile`은 그 재료로 무엇을 어떤 명령으로 만들지 적은 조립 설명서예요.
 
 그래서 재료부터 하나씩 읽어요. 파일 하나를 읽을 때마다 그 파일을 쓰는 명령을 손으로 쳐서 결과물을 만들어 보고, 마지막에 `Makefile`이 그 명령들을 어떻게 한 번에 묶는지 볼게요. 손으로 칠 명령은 `make`가 실제로 돌리는 명령과 똑같아요. 결과물이 들어갈 폴더부터 만들어 둬요.
 
@@ -414,81 +414,49 @@ grub-mkrescue -d /usr/lib/grub/i386-pc -o micro.iso iso
 
 위쪽 `xorriso` 출력은 BIOS가 이 CD에서 무엇을 실행할지 적힌 부팅 정보예요. CD로 부팅할 때 BIOS는 **El Torito**라는 CD 부팅 규칙을 따라요. ISO 안의 부팅 목록 `/boot.catalog`(`<1>`)를 읽고, 거기 적힌 부팅 이미지를 메모리에 올려 실행해요. `<2>` 줄의 `BIOS`는 BIOS용 이미지라는 뜻이고, `Ldsiz 4`는 512바이트 4개, 곧 2048바이트만 올린다는 뜻이에요. 그 이미지가 `<3>` 줄의 `/boot/grub/i386-pc/eltorito.img`예요. 파일 자체는 33KB인데 BIOS는 앞 2048바이트만 올려요. 나머지는 그 2048바이트의 코드가 직접 읽어 와요.
 
-**조립 Makefile.** 지금까지 명령 네 개를 손으로 쳐서 `micro.iso`를 만들었어요. 커밋이 바뀔 때마다 이걸 다시 치기는 번거로우니, 이 일을 대신 해 주는 게 `make`이고 그 설명서가 `Makefile`이에요. `Makefile`은 "무엇을 만들려면 무엇이 필요하고, 어떤 명령으로 만드는지"를 적은 규칙 모음이에요. 규칙은 변수로 쓰여 있어서 변수부터 봐야 읽혀요. 1-1의 `Makefile` 앞부분이에요(`CFLAGS`는 "배경"의 표에서 봤으니 뺐어요).
+**조립 Makefile.** 지금까지 명령 네 개를 손으로 쳐서 `micro.iso`를 만들었어요. 커밋이 바뀔 때마다 이걸 다시 치기는 번거로우니, 이 일을 대신 해 주는 게 `make`이고 그 설명서가 `Makefile`이에요.
+
+`Makefile`의 규칙 하나는 두 부분이에요. 첫 줄에 "만들 파일: 그걸 만드는 데 필요한 재료"를 쓰고, 그 아래 줄에 탭으로 들여 써서 "만드는 명령"을 써요. 앞에서 손으로 친 네 명령을 이 꼴로 옮긴 게 1-1의 `Makefile` 전부예요(맨 위의 설명 주석만 뺐어요).
 
 ```make
-LD      = x86_64-elf-ld                     # 쓸 도구 (리눅스는 make LD=ld)
-AS      = x86_64-elf-as
-MKRSC   = i686-elf-grub-mkrescue
+micro.iso: iso/boot/kernel.elf iso/boot/grub/grub.cfg       # ④ ISO 굽기
+	grub-mkrescue -d /usr/lib/grub/i386-pc -o micro.iso iso
 
-ASFLAGS = --64                              # as에 넘길 옵션
-LDFLAGS = -T linker.ld -m elf_x86_64 --nostdlib   # ld에 넘길 옵션
+iso/boot/kernel.elf: build/boot/boot.o linker.ld           # ② 링크
+	mkdir -p iso/boot
+	ld -T linker.ld -m elf_x86_64 --nostdlib \
+	    build/boot/boot.o -o iso/boot/kernel.elf
 
-BUILD   = build                             # .o를 모아 둘 폴더
-ISO_DIR = iso                               # ISO의 뿌리가 될 폴더
-KERNEL  = $(ISO_DIR)/boot/kernel.elf        # 링커가 만들 커널 파일
-ISO     = micro.iso
+build/boot/boot.o: boot/boot.s                             # ① 어셈블
+	mkdir -p build/boot
+	as --64 boot/boot.s -o build/boot/boot.o
+
+iso/boot/grub/grub.cfg: grub.cfg                           # ③ 복사
+	mkdir -p iso/boot/grub
+	cp grub.cfg iso/boot/grub/grub.cfg
+
+qemu: micro.iso                                            # make qemu
+	qemu-system-x86_64 -cdrom micro.iso -m 512M -serial stdio
+
+clean:                                                     # make clean
+	rm -rf build iso micro.iso
 ```
 
-`ASFLAGS`와 `LDFLAGS`는 앞에서 `as`와 `ld`에 손으로 넘긴 옵션을 그대로 모아 둔 줄이에요. 특히 `LDFLAGS`의 `-T linker.ld`가 `linker.ld`를 빌드에 끌어들이는 유일한 자리예요.
+명령 줄은 앞에서 친 것과 한 글자도 다르지 않아요. 규칙마다 폴더를 만드는 `mkdir -p`가 붙은 것만 달라요. 맨 처음에 손으로 한 번 쳤던 그 명령이에요.
 
-변수 다음은 규칙이에요. 규칙 하나는 두 줄이에요. 첫 줄에 "만들 파일: 그걸 만드는 데 필요한 재료"를 쓰고, 다음 줄에 탭으로 들여 써서 "만드는 명령"을 써요. 변수를 실제 이름으로 바꿔 쓴 예를 하나 볼게요.
+규칙이 ④부터 적힌 게 눈에 띌 거예요. `make`는 인자 없이 치면 맨 위 규칙의 파일, 곧 `micro.iso`를 만들려고 해요. 그 재료 칸을 보고 `kernel.elf`와 `grub.cfg` 복사본이 필요하다는 걸 알고, `kernel.elf` 규칙으로 내려가 다시 `boot.o`가 필요하다는 걸 알아요. 이렇게 재료를 거꾸로 따라간 다음, 재료가 갖춰지는 순서대로 ①→②→③→④를 실행해요. 그래서 맨 위 규칙만 정해 두면 나머지는 어떤 순서로 적어도 돼요.
 
-```make
-build/boot/boot.o: boot/boot.s                   # 만들 파일: 재료
-	as --64 boot/boot.s -o build/boot/boot.o     #     만드는 명령
-```
+`make`가 손으로 치는 것보다 나은 점은 재료와 결과물의 시각을 비교한다는 거예요. 재료가 결과물보다 새것일 때만 그 명령을 다시 돌려요. 아무것도 고치지 않고 다시 치면 `make: 'micro.iso' is up to date.`만 나오고, `linker.ld`만 고치면 ②와 ④만 다시 돌아요(1-1에서 직접 돌려 확인했어요). ② 규칙의 재료 칸에 `linker.ld`를 적어 둔 이유가 이거예요. `linker.ld`는 이 규칙에 두 번 나와요. 명령의 `-T linker.ld`는 링커에게 이 파일을 넘기는 자리이고, 재료 칸의 `linker.ld`는 `make`에게 "이 파일이 바뀌면 다시 링크하라"고 알리는 자리예요.
 
-"`boot.o`는 `boot.s`로 만들고, 만드는 명령은 `as …`다"라고 읽으면 돼요. `make`는 재료가 결과물보다 새것일 때만 명령을 다시 돌려요. 그래서 `boot.s`를 고치지 않았으면 두 번째 `make`에서는 이 줄을 건너뛰어요.
+맨 아래 둘은 파일을 만들지 않는 규칙이에요. `make qemu`는 ISO를 만든 뒤 QEMU로 띄우고, `make clean`은 만든 파일을 모두 지워요.
 
-1-1에서 쓰이는 규칙은 넷이에요. 넷 모두 변수를 실제 이름으로 바꿔 옮기면 이래요.
+1단계 동안 `Makefile`은 이 꼴 그대로 자라요. 소스 파일이 하나 늘면 그 파일을 `.o`로 만드는 규칙이 하나 늘고, 링크 규칙의 재료와 명령에 그 `.o`가 하나 더해져요. 그래서 1-3부터는 커밋마다 `Makefile`이 `mod`로 나와요. 1-10에서 컴파일할 소스가 열여섯 개(`.s` 둘, `.c` 열넷)가 되면 158줄까지 늘어나는데, 이렇게 같은 꼴이 계속 반복되는 걸 줄이는 방법은 파일이 수십 개로 늘어나는 2단계에서 배워요.
 
-| 규칙 | 만들 파일 | 재료 |
-|---|---|---|
-| ① 어셈블 | `build/boot/boot.o` | `boot/boot.s` |
-| ② 링크 | `iso/boot/kernel.elf` | `build/boot/boot.o`, `linker.ld` |
-| ③ 복사 | `iso/boot/grub/grub.cfg` | `grub.cfg` |
-| ④ ISO 굽기 | `micro.iso` | `iso/boot/kernel.elf`, `iso/boot/grub/grub.cfg` |
-
-규칙마다 도는 명령은 앞에서 손으로 친 네 줄 그대로예요.
-
-```sh
-as --64 boot/boot.s -o build/boot/boot.o                        # ①
-ld -T linker.ld -m elf_x86_64 --nostdlib \
-   build/boot/boot.o -o iso/boot/kernel.elf                     # ②
-cp grub.cfg iso/boot/grub/grub.cfg                              # ③
-grub-mkrescue -d /usr/lib/grub/i386-pc -o micro.iso iso         # ④
-```
-
-표를 아래에서 위로 읽으면 `make`가 일하는 방식이 보여요. 우리가 원하는 건 맨 아래 `micro.iso`예요. 그걸 만들려면 재료 칸의 `kernel.elf`와 `grub.cfg` 복사본이 있어야 하고, `kernel.elf`를 만들려면 다시 `boot.o`가 있어야 해요. `make`는 이렇게 재료를 거꾸로 따라 올라간 다음, 재료가 다 갖춰지는 순서대로 ①→②→③→④를 실행해요.
-
-② 규칙에는 `linker.ld`가 두 번 나와요. 표의 재료 칸에 있는 `linker.ld`는 "이 파일이 바뀌면 커널을 다시 링크하라"는 뜻이고, 명령의 `-T linker.ld`는 링커에게 이 파일을 규칙으로 읽으라고 넘기는 자리예요. 이 명령이 그림 11의 `<2>` 줄이에요.
-
-실제 `Makefile`에는 같은 규칙이 변수와 기호로 줄여 적혀 있어요. 위 표를 본 뒤라면 짝을 맞춰 읽을 수 있어요. `$(AS)`, `$(LD)` 같은 `$(이름)`은 앞에서 본 변수 자리이고, `$@`는 "만들 파일", `$<`는 "첫 번째 재료"를 가리키는 `make`의 약속이에요. ①의 `%`는 "아무 이름"이라서, `.s` 파일이 몇 개든 규칙 하나로 처리해요.
-
-```make
-$(BUILD)/%.o: %.s                          # ①
-	$(AS) $(ASFLAGS) $< -o $@
-
-$(KERNEL): $(OBJS) linker.ld               # ②
-	$(LD) $(LDFLAGS) $(OBJS) -o $@
-
-$(ISO_DIR)/boot/grub/grub.cfg: grub.cfg    # ③
-	cp $< $@
-
-$(ISO): $(KERNEL) $(ISO_DIR)/boot/grub/grub.cfg   # ④
-	$(MKRSC) -o $@ $(ISO_DIR)
-```
-
-`.c`를 `.o`로 만드는 규칙도 하나 더 있는데, C 파일이 없는 지금은 쉬다가 1-3부터 쓰여요.
-
-`.o` 목록 `OBJS`는 손으로 적지 않아요. `$(shell find … -name '*.s')`와 `$(shell find … -name '*.c')`가 폴더를 뒤져 소스를 모아요. 그래서 1-3에서 `kernel/main.c`를 새로 만들어도 `Makefile`은 한 줄도 고치지 않아요(그림 20의 `git diff --stat`에 `Makefile`이 없어요).
-
-**make로 한 번에.** 손으로 만든 파일을 지우고(`rm -rf build iso micro.iso`) `make`를 쳐 봐요(옵션은 "직접 돌려 보는 법"의 리눅스용 명령 그대로). 네 규칙이 차례로 돌고, 손으로 만들었던 파일 넷이 똑같이 다시 생겨요.
+**make로 한 번에.** 손으로 만든 파일을 `make clean`으로 지우고 `make`를 쳐 봐요. 네 규칙이 ①→②→③→④ 순서로 돌고, 손으로 만들었던 파일 넷이 똑같이 다시 생겨요.
 
 ![make가 만드는 파일](images/term-1-1-make.svg)
 
-*그림 11. `make`가 실행한 명령 네 줄(위)과 그때마다 생긴 파일(아래). 같은 번호끼리 짝이다. xorriso가 찍는 메시지는 줄였다.*
+*그림 11. `make`가 실행한 명령(위)과 그때마다 생긴 파일(아래). 같은 번호끼리 짝이다. `mkdir` 줄은 폴더를 만드는 준비이고, xorriso가 찍는 메시지는 줄였다.*
 
 위의 명령과 아래 파일이 같은 표시끼리 짝이에요. `<1>` 어셈블러 `as`가 `boot.o`를, `<2>` 링커 `ld`가 `kernel.elf`를, `<3>` `cp`가 `iso/boot/grub/grub.cfg`를, `<4>` `grub-mkrescue`가 `micro.iso`를 만들었어요. 손으로 하나씩 친 빌드 ①~④를 `make`가 한 번에 해 준 거예요(크기도 `boot.o` 1,016바이트, `kernel.elf` 4,896바이트로 같아요). 다음 커밋부터는 `make`만 쳐요.
 
@@ -653,9 +621,9 @@ stack_top:                        # 스택은 아래로 자라니까 끝 주소�
 
 ![커밋 1-3에서 바뀐 파일](images/term-1-3-src.svg)
 
-*그림 20. 커밋 1-3은 `boot.s`를 100줄 넘게 고치고(`mod`) 새 폴더 `kernel/`에 첫 C 파일 `main.c`를 만든다(`<1>`). `Makefile`과 `linker.ld`는 그대로다.*
+*그림 20. 커밋 1-3은 `boot.s`를 100줄 넘게 고치고(`mod`) 새 폴더 `kernel/`에 첫 C 파일 `main.c`를 만든다(`<1>`). `Makefile`에는 `main.c`의 규칙이 더해진다(`mod`).*
 
-새 폴더 `kernel/`과 함께 처음으로 C 파일이 생겼어요(`<1>`). `boot.s`는 64비트로 넘어가는 코드로 3.9KB까지 커졌고, `Makefile`과 `linker.ld`는 한 줄도 바뀌지 않았어요. `Makefile`이 `kernel/` 폴더의 `.c`를 알아서 찾고(5.1), `linker.ld`에는 `.rodata` 규칙이 이미 있어서예요.
+새 폴더 `kernel/`과 함께 처음으로 C 파일이 생겼어요(`<1>`). `boot.s`는 64비트로 넘어가는 코드로 3.9KB까지 커졌어요. `Makefile`도 고친 파일이에요. 5.1에서 말한 대로 `main.c`를 `main.o`로 만드는 규칙이 하나 늘고, 링크 규칙에 `main.o`가 더해졌어요. `linker.ld`는 그대로예요. 이번에 생길 `.rodata`의 규칙이 1-1부터 이미 들어 있으니까요.
 
 **코드: 왜 페이지 테이블부터인가.** x86 CPU의 모드는 크게 세 가지예요. 64비트로 도는 쪽을 **롱 모드**라고 불러요. GRUB은 보호 모드까지만 해 주고, 롱 모드로는 커널이 직접 넘어가야 해요.
 
@@ -798,7 +766,7 @@ void kernel_main(uint64_t magic, uint64_t info) {
 
 *그림 23. 1-3의 빌드. `gcc`가 `main.c`를 `main.o`로 만들고(`<1>`) 링커가 두 `.o`를 함께 엮는다(`<2>`). LOAD가 권한별로 세 줄이 됐다(`<3>`~`<5>`).*
 
-`<1>`이 새로 생긴 줄이에요. 5.1에서 쉬던 `.c` 규칙이 처음 돌아서, `gcc`가 "배경"의 표에서 본 옵션(`-ffreestanding` 등, 가운데는 줄였어요)으로 `main.c`를 `main.o`로 만들어요. `<2>`의 링커는 이제 `boot.o`와 `main.o` 두 조각을 엮어요.
+`<1>`이 새로 생긴 규칙이 돈 결과예요. `gcc`가 "배경"의 표에서 본 옵션(`-ffreestanding` 등)으로 `main.c`를 `main.o`로 만들어요. `<2>`의 링커는 이제 `boot.o`와 `main.o` 두 조각을 엮어요.
 
 아래 `readelf`에서 LOAD가 세 줄이 됐어요. `<3>`은 코드(읽기·실행, `0x100000`), `<4>`는 읽기 전용 데이터(읽기, `0x101000`), `<5>`는 변수(읽기·쓰기, `0x102000`)예요. `<4>`가 새로 생긴 건 `main.c`의 문자열 두 개 때문이에요. GCC는 문자열 상수를 `.rodata.str1.8`이라는 섹션에 넣는데(`str`은 문자열, `1`은 글자 하나의 크기, `8`은 정렬), 이 이름이 `linker.ld`의 (라) `*(.rodata*)`에 걸려 `.rodata`로 모여요. 1-1부터 비어 있던 마지막 규칙까지 이제 다 쓰여요. 마지막 `GNU_STACK` 줄은 GCC가 붙이는 "스택은 실행하지 않는다"는 메모라 GRUB은 무시해요.
 
@@ -853,9 +821,9 @@ void kernel_main(uint64_t magic, uint64_t info) {
 
 ![커밋 1-4에서 늘어난 파일](images/term-1-4-src.svg)
 
-*그림 28. 커밋 1-4의 파일. 새 폴더 `drivers/`와 `lib/`가 생기고, 화면 드라이버 `vga.c`(`<1>`), 시리얼 드라이버 `serial.c`(`<2>`), libc 대신 쓸 문자열 함수 `string.c`(`<3>`)가 들어온다. `boot.s`와 `main.c`는 고친 파일이다.*
+*그림 28. 커밋 1-4의 파일. 새 폴더 `drivers/`와 `lib/`가 생기고, 화면 드라이버 `vga.c`(`<1>`), 시리얼 드라이버 `serial.c`(`<2>`), libc 대신 쓸 문자열 함수 `string.c`(`<3>`)가 들어온다. `boot.s`, `main.c`, `Makefile`은 고친 파일이다.*
 
-새 폴더가 둘 생겼어요. `.c`와 짝을 이루는 `.h`는 다른 파일이 그 함수를 부를 수 있게 이름만 알려 주는 머리 파일이에요. `drivers/`에는 화면과 시리얼에 글자 하나를 찍는 함수가, `lib/`에는 libc 대신 쓸 `memset`·`strlen` 같은 함수가 들어가요. `kernel/io.h`는 시리얼이 쓰는 포트 I/O 함수예요. `boot.s`에서는 1-2의 `OK`를 찍던 `movl` 줄이 빠졌어요. 이제 글자는 드라이버가 찍으니까요. 이번에도 `Makefile`은 그대로예요. 새 `.c` 파일은 5.1에서 본 `find`가 알아서 찾아 빌드에 넣어요.
+새 폴더가 둘 생겼어요. `.c`와 짝을 이루는 `.h`는 다른 파일이 그 함수를 부를 수 있게 이름만 알려 주는 머리 파일이에요. `drivers/`에는 화면과 시리얼에 글자 하나를 찍는 함수가, `lib/`에는 libc 대신 쓸 `memset`·`strlen` 같은 함수가 들어가요. `kernel/io.h`는 시리얼이 쓰는 포트 I/O 함수예요. `boot.s`에서는 1-2의 `OK`를 찍던 `movl` 줄이 빠졌어요. 이제 글자는 드라이버가 찍으니까요. `Makefile`에는 새 `.c` 파일 셋(`vga.c`, `serial.c`, `string.c`)의 규칙이 늘고, 링크 규칙에 그 `.o`들이 더해져요. 5.1에서 말한 대로 파일이 늘 때마다 `Makefile`도 같이 자라요.
 
 **코드.** 화면 쪽부터 볼게요. 5.3과 5.4에서는 글자를 찍을 때마다 몇 번째 칸인지를 코드 쓰는 사람이 세어서 주소를 정했어요. `drivers/vga.c`는 그 셈을 대신 해 줘요. 다음 글자가 들어갈 자리를 `row`(줄)와 `col`(칸)에 기억해 두고, `vga_putchar(c)`가 불리면 그 칸에 `(색 << 8) | 글자`를 쓴 뒤 `col`을 하나 늘려요. 색은 위 바이트, 글자는 아래 바이트예요.
 
@@ -902,7 +870,7 @@ uint8_t s = inb(0x3FD);  // 포트 0x3FD에서 1바이트 읽기 → 시리얼 �
 
 *그림 32. 커밋 1-5의 파일. `lib/`에 `printf.c`(`<1>`)와 `printf.h`가 새로 생기고, `main.c`를 고친다.*
 
-새 파일은 `lib/printf.c`와 그 머리 파일 `printf.h` 둘이에요. 고친 파일 `main.c`에서는 1-4의 임시 함수 `puts_both`가 빠지고, 그 자리에 `printf` 세 줄로 배너를 찍어요. `drivers/`의 두 드라이버는 그대로예요. `printf`는 글자를 하나씩 만들어 그 드라이버에 넘기기만 하니까요.
+새 파일은 `lib/printf.c`와 그 머리 파일 `printf.h` 둘이에요. 고친 파일 `main.c`에서는 1-4의 임시 함수 `puts_both`가 빠지고, 그 자리에 `printf` 세 줄로 배너를 찍어요. `drivers/`의 두 드라이버는 그대로예요. `printf`는 글자를 하나씩 만들어 그 드라이버에 넘기기만 하니까요. `Makefile`에는 `printf.c`의 규칙 하나가 늘어요.
 
 지원하는 형식은 `%c`(글자), `%s`(문자열), `%d`(부호 있는 정수), `%u`(부호 없는 정수), `%x`(16진수), `%p`(포인터, 16자리 16진수), `%%`예요. `%lx`, `%lu`처럼 앞에 `l`을 붙이면 64비트 값을 꺼내요.
 
@@ -942,7 +910,7 @@ uint8_t s = inb(0x3FD);  // 포트 0x3FD에서 1바이트 읽기 → 시리얼 �
 
 *그림 34. 커밋 1-6의 파일. `kernel/`에 `bootinfo.c`(`<1>`)·`smbios.c`(`<2>`)와 머리 파일 둘이 새로 생기고, `main.c`를 고친다.*
 
-새 파일 넷은 두 쌍이에요. `bootinfo.c`는 GRUB이 `ebx`로 넘긴 부팅 정보를 풀어 찍고, `smbios.c`는 펌웨어가 메모리에 남긴 SMBIOS 표를 찾아 찍어요. 둘 다 13KB, 6KB로 지금까지 만든 C 파일 가운데 가장 커요. 고친 `main.c`는 5.4부터 `(void)`로 받아만 두던 `magic`과 `info`를 드디어 `bootinfo_print_firmware(magic, info)`에 넘기고, 화면 하나를 찍을 때마다 `bootinfo_next_page()`로 키를 기다려요.
+새 파일 넷은 두 쌍이에요. `bootinfo.c`는 GRUB이 `ebx`로 넘긴 부팅 정보를 풀어 찍고, `smbios.c`는 펌웨어가 메모리에 남긴 SMBIOS 표를 찾아 찍어요. 둘 다 13KB, 6KB로 지금까지 만든 C 파일 가운데 가장 커요. 고친 `main.c`는 5.4부터 `(void)`로 받아만 두던 `magic`과 `info`를 드디어 `bootinfo_print_firmware(magic, info)`에 넘기고, 화면 하나를 찍을 때마다 `bootinfo_next_page()`로 키를 기다려요. `Makefile`에는 새 `.c` 둘의 규칙이 늘어요.
 
 그 주소에 가 보면 맨 앞 8바이트가 머리이고, 여기에 전체 크기가 적혀 있어요. 머리 뒤로는 정보 조각이 줄지어 있어요. 조각마다 앞 8바이트가 종류(`type`)와 길이(`size`)라서, 길이만큼 건너뛰면 다음 조각이 나와요. 다음 조각은 8바이트 경계에서 시작하고, 종류가 0인 조각이 나오면 끝이에요. 이 조각을 **태그**라고 해요. `kernel/bootinfo.c`는 태그를 하나씩 건너뛰면서 QEMU+GRUB이 주는 태그를 모두 풀어서 출력해요.
 
@@ -1107,7 +1075,7 @@ IDT는 인터럽트 번호(0~255)마다 "이 번호가 오면 여기로 가라"�
 
 *그림 38. 커밋 1-7의 파일. `kernel/`에 `idt.c`(`<1>`), `idt_asm.s`(`<2>`), `panic.c`(`<3>`)와 머리 파일 둘이 새로 생기고, `main.c`를 고친다.*
 
-새 파일은 세 갈래예요. `idt.c`는 256칸짜리 IDT를 만들어 CPU에 올리고, `idt_asm.s`는 예외 번호마다 C보다 먼저 실행될 어셈블리 입구(스텁)를 만들고, `panic.c`는 예외가 났을 때 레지스터를 찍고 멈춰요. 고친 `main.c`에는 `idt_init()` 한 줄과, 주석을 풀면 0으로 나누기 예외를 내는 실습 줄이 들어가요.
+새 파일은 세 갈래예요. `idt.c`는 256칸짜리 IDT를 만들어 CPU에 올리고, `idt_asm.s`는 예외 번호마다 C보다 먼저 실행될 어셈블리 입구(스텁)를 만들고, `panic.c`는 예외가 났을 때 레지스터를 찍고 멈춰요. 고친 `main.c`에는 `idt_init()` 한 줄과, 주석을 풀면 0으로 나누기 예외를 내는 실습 줄이 들어가요. `Makefile`에는 `.c` 둘과 함께 처음으로 `boot.s` 말고 다른 어셈블리 파일(`idt_asm.s`)의 규칙이 들어가요. `.s` 규칙은 `as`, `.c` 규칙은 `gcc`를 쓰는 것만 달라요.
 
 IDT의 칸 하나를 게이트라고 불러요. 16바이트짜리이고(`kernel/idt.c:7-15`), 눈여겨볼 건 두 가지예요. 하나는 그 번호가 오면 뛰어갈 함수(핸들러)의 주소예요. 64비트 주소를 통째로 적지 않고 `offset_low`(16비트), `offset_mid`(16비트), `offset_high`(32비트) 세 조각으로 나눠 적어요. 옛 형식과 호환하려고 이렇게 쪼개져 있어요. `idt_set_gate`(`kernel/idt.c:62-71`)가 `>>`와 `&`로 주소를 잘라 넣어요. 다른 하나는 `type_attr`에 넣는 값 `0x8E`예요. 2진수로 `1000 1110`인데, 7번 비트는 "이 칸은 유효함"이고 아래 4비트 `1110`은 "인터럽트 게이트"라는 뜻이에요. 인터럽트 게이트로 들어오면 CPU가 인터럽트를 자동으로 꺼 줘요.
 
@@ -1179,7 +1147,7 @@ C 함수가 돌아오면 스텁은 왔던 길을 거꾸로 가요. 15개를 반�
 
 *그림 40. 커밋 1-8의 파일. `kernel/`에 `pic.c`(`<1>`)·`timer.c`(`<2>`)와 머리 파일 둘이 새로 생기고, 1-7의 IDT 파일 셋과 `main.c`를 고친다.*
 
-이번에는 새 파일만큼 고친 파일이 중요해요. 새 파일 `pic.c`는 PIC의 번호를 옮기고, `timer.c`는 타이머를 1초에 100번 울리게 해요. 고친 쪽을 보면 `idt_asm.s`에 장치 신호용 스텁 16개(`irq0`~`irq15`)가 생기고, `idt.c`가 그 스텁을 IDT의 32~47번 칸에 적어요. 1-7은 CPU 예외만 받았는데, 1-8부터 장치 신호도 받게 되는 거예요. `main.c`는 `pic_init`, `timer_init(100)`을 부르고 `sti`로 인터럽트를 켜요. 1-7의 실습 주석은 여기서 빠져요.
+이번에는 새 파일만큼 고친 파일이 중요해요. 새 파일 `pic.c`는 PIC의 번호를 옮기고, `timer.c`는 타이머를 1초에 100번 울리게 해요. 고친 쪽을 보면 `idt_asm.s`에 장치 신호용 스텁 16개(`irq0`~`irq15`)가 생기고, `idt.c`가 그 스텁을 IDT의 32~47번 칸에 적어요. 1-7은 CPU 예외만 받았는데, 1-8부터 장치 신호도 받게 되는 거예요. `main.c`는 `pic_init`, `timer_init(100)`을 부르고 `sti`로 인터럽트를 켜요. 1-7의 실습 주석은 여기서 빠져요. `Makefile`은 새 `.c` 둘의 규칙이 늘어서 고친 파일로 나와요.
 
 장치의 신호선(IRQ) 16개는 PIC(8259)에 모여요. 칩 두 개가 이어져 있어서 마스터가 IRQ 0~7을, 슬레이브가 IRQ 8~15를 받아요. 이 장에서 쓰는 선은 셋이에요.
 
@@ -1231,7 +1199,7 @@ C 함수가 돌아오면 스텁은 왔던 길을 거꾸로 가요. 15개를 반�
 
 *그림 44. 커밋 1-9의 파일. `drivers/`에 `keyboard.c`(`<1>`)·`mouse.c`(`<2>`)와 머리 파일 둘이 새로 생기고, `main.c`와 `timer.c`를 고친다.*
 
-새 파일은 다시 `drivers/`로 가요. 화면·시리얼과 같은 장치 드라이버라서예요. 고친 `main.c`는 드디어 1단계의 목표인 두 줄, `for (;;) printf("%c", keyboard_getchar());`로 끝나요. `timer.c`에서는 1초마다 찍던 `[timer]` 줄이 빠졌어요. 키보드로 친 글자와 섞이지 않게 하려는 거라, 1-9부터는 타이머가 울려도 아무것도 찍지 않아요.
+새 파일은 다시 `drivers/`로 가요. 화면·시리얼과 같은 장치 드라이버라서예요. 고친 `main.c`는 드디어 1단계의 목표인 두 줄, `for (;;) printf("%c", keyboard_getchar());`로 끝나요. `timer.c`에서는 1초마다 찍던 `[timer]` 줄이 빠졌어요. 키보드로 친 글자와 섞이지 않게 하려는 거라, 1-9부터는 타이머가 울려도 아무것도 찍지 않아요. `Makefile`에는 드라이버 둘의 규칙이 늘어요.
 
 1-6에서 본 대로 키보드는 글자가 아니라 "몇 번 키"라는 번호(스캔코드)를 보내요. 누를 때(make)와 뗄 때(break) 둘 다 보내고, 뗄 때는 7번 비트(`0x80`)가 켜져 있어요. 1-6은 이 값을 꺼내기만 했지만 이제는 글자로 바꿔야 해요. `keyboard_handler`(`drivers/keyboard.c:31-42`)는 뗄 때 신호는 버리고(`sc & 0x80`), 누를 때 번호는 표 `sc_ascii`로 글자를 찾아요. 예를 들어 `0x1E`는 `a`예요. Shift나 CapsLock은 아직 처리하지 않아서 소문자만 나와요.
 
@@ -1279,7 +1247,7 @@ ACPI(Advanced Configuration and Power Interface)는 펌웨어가 OS에게 "이 �
 
 *그림 48. 1단계의 마지막 커밋 1-10. `kernel/acpi.c`(`<1>`)와 머리 파일이 새로 생기고 `main.c`에 한 줄이 들어간다. 이 목록이 1단계를 다 쌓은 모습이다.*
 
-새 파일은 `acpi.c`와 그 머리 파일뿐이고, `main.c`에는 `acpi_init()` 한 줄이 들어가요. 그림 6의 파일 네 개에서 시작한 폴더가 이제 파일 33개가 됐어요. `boot/`는 1-3 이후로 거의 그대로이고, `drivers/`는 바깥 장치, `kernel/`은 CPU와 펌웨어를 다루는 코드, `lib/`는 libc 대신 쓰는 함수로 나뉘어 자랐어요.
+새 파일은 `acpi.c`와 그 머리 파일뿐이고, `main.c`에는 `acpi_init()` 한 줄이 들어가요. 그림 6의 파일 네 개에서 시작한 폴더가 이제 파일 33개가 됐어요. 29줄이던 `Makefile`은 158줄이 됐고, 규칙의 모양은 1-1과 똑같이 "만들 파일: 재료 / 명령"이에요. `boot/`는 1-3 이후로 거의 그대로이고, `drivers/`는 바깥 장치, `kernel/`은 CPU와 펌웨어를 다루는 코드, `lib/`는 libc 대신 쓰는 함수로 나뉘어 자랐어요.
 
 1-10은 표를 읽어서 출력만 해요. PIC와 타이머는 8장에서 만든 그대로 쓰고, 여기서 읽은 정보는 나중에 멀티코어를 만들 때 써요.
 
