@@ -25,7 +25,7 @@ uint64_t *vmm_get_pml4(void) {
 }
 
 void vmm_init(void) {
-    printf("[vmm] kernel PML4 at %p\n", (void *)vmm_get_pml4());
+    klog("[vmm] kernel PML4 at %p\n", (void *)vmm_get_pml4());
 }
 
 void vmm_map_page(uint64_t *pml4, uint64_t virt, uint64_t phys, uint64_t flags) {
@@ -34,11 +34,19 @@ void vmm_map_page(uint64_t *pml4, uint64_t virt, uint64_t phys, uint64_t flags) 
     uint64_t pdi   = PD_IDX(virt);
     uint64_t pti   = PT_IDX(virt);
 
-    /* PML4 → PDPT */
+    /* 중간 테이블 엔트리에도 U/S 비트를 전파해야 유저 접근이 가능하다.
+     * x86-64는 PML4→PDPT→PD→PT 모든 레벨에 U/S=1이 있어야 유저 모드 접근을 허용한다. */
+    uint64_t parent_flags = VMM_PRESENT | VMM_WRITABLE | (flags & VMM_USER);
+
+    /* PML4 → PDPT
+     * 기존 엔트리가 있어도 U/S 비트가 빠져 있으면 OR로 추가한다.
+     * (boot.s가 U/S 없이 PML4[0]을 만들어 둠 — 16GB 유저 주소도 PML4[0] 공유) */
     if (!(pml4[pml4i] & VMM_PRESENT)) {
         uint64_t *pdpt = pmm_alloc_page();
         clear_page(pdpt);
-        pml4[pml4i] = (uint64_t)pdpt | VMM_PRESENT | VMM_WRITABLE;
+        pml4[pml4i] = (uint64_t)pdpt | parent_flags;
+    } else {
+        pml4[pml4i] |= (flags & VMM_USER);
     }
     uint64_t *pdpt = (uint64_t *)ENTRY_ADDR(pml4[pml4i]);
 
@@ -46,19 +54,23 @@ void vmm_map_page(uint64_t *pml4, uint64_t virt, uint64_t phys, uint64_t flags) 
     if (!(pdpt[pdpti] & VMM_PRESENT)) {
         uint64_t *pd = pmm_alloc_page();
         clear_page(pd);
-        pdpt[pdpti] = (uint64_t)pd | VMM_PRESENT | VMM_WRITABLE;
+        pdpt[pdpti] = (uint64_t)pd | parent_flags;
+    } else {
+        pdpt[pdpti] |= (flags & VMM_USER);
     }
     uint64_t *pd = (uint64_t *)ENTRY_ADDR(pdpt[pdpti]);
 
     /* PD → PT (PS 비트 세트 = 2MB 대형 페이지가 이미 있으면 거절) */
     if (pd[pdi] & (1UL << 7)) {
-        printf("[vmm] ERROR: 2MB large page exists at virt=%p\n", (void *)virt);
+        kprintf("[vmm] ERROR: 2MB large page exists at virt=%p\n", (void *)virt);
         return;
     }
     if (!(pd[pdi] & VMM_PRESENT)) {
         uint64_t *pt = pmm_alloc_page();
         clear_page(pt);
-        pd[pdi] = (uint64_t)pt | VMM_PRESENT | VMM_WRITABLE;
+        pd[pdi] = (uint64_t)pt | parent_flags;
+    } else {
+        pd[pdi] |= (flags & VMM_USER);
     }
     uint64_t *pt = (uint64_t *)ENTRY_ADDR(pd[pdi]);
 
