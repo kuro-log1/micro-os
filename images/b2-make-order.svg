@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 288" width="612" height="288" role="img" aria-labelledby="b2-make-order-title b2-make-order-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="b2-make-order-title">Makefile에 적힌 순서와 실제로 명령이 도는 순서</title>
+  <desc id="b2-make-order-desc">Makefile에는 micro.iso, kernel.elf, boot.o, grub.cfg 복사본 규칙이 위에서부터 적혀 있지만, make는 맨 위 목표 micro.iso에서 출발해 필요한 파일을 따라 내려간 뒤 재료 쪽부터 as, ld, cp, grub-mkrescue 순서로 명령을 돌린다. micro.iso는 kernel.elf와 grub.cfg 복사본을, kernel.elf는 boot.o와 linker.ld를, boot.o는 boot.s를, grub.cfg 복사본은 grub.cfg를 필요로 한다.</desc>
+  <defs>
+    <marker id="b2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <!-- ===== 왼쪽 Makefile에 적힌 순서 ===== -->
+  <text x="4" y="16" font-size="12" font-weight="600" fill="#6b6b6b">Makefile에 적힌 순서</text>
+  <rect x="4" y="28" width="132" height="144" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <g stroke="#e4e4e4" stroke-width="1">
+    <line x1="12" y1="64" x2="128" y2="64"/>
+    <line x1="12" y1="100" x2="128" y2="100"/>
+    <line x1="12" y1="136" x2="128" y2="136"/>
+  </g>
+  <g font-size="12" font-weight="700" fill="#111111">
+    <text x="14" y="51">micro.iso</text>
+    <text x="14" y="87">kernel.elf</text>
+    <text x="14" y="123">boot.o</text>
+    <text x="14" y="159">grub.cfg 복사본</text>
+  </g>
+  <!-- 각 규칙이 실제로 도는 차례 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <circle cx="120" cy="46" r="9"/>
+    <circle cx="120" cy="82" r="9"/>
+    <circle cx="120" cy="118" r="9"/>
+    <circle cx="120" cy="154" r="9"/>
+  </g>
+  <g font-size="12" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="120" y="50">4</text>
+    <text x="120" y="86">2</text>
+    <text x="120" y="122">1</text>
+    <text x="120" y="158">3</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="4" y="196">동그라미 숫자는</text>
+    <text x="4" y="212">실제로 도는 차례</text>
+    <text x="4" y="244">회색 테두리는</text>
+    <text x="4" y="260">손으로 쓴 파일</text>
+  </g>
+
+  <!-- ===== 오른쪽 의존 트리 ===== -->
+  <!-- 연결선 (상자보다 먼저), 부모가 필요로 하는 파일 쪽으로 -->
+  <g fill="none" stroke="#555555" stroke-width="1" marker-end="url(#b2-arrow)">
+    <path d="M418,52 V68 H304 Q296,68 296,76 V83"/>
+    <path d="M418,68 H532 Q540,68 540,76 V83"/>
+    <path d="M296,128 V144 H228 Q220,144 220,152 V159"/>
+    <path d="M296,144 H364 Q372,144 372,152 V159"/>
+    <line x1="540" y1="128" x2="540" y2="159"/>
+    <line x1="220" y1="204" x2="220" y2="235"/>
+  </g>
+
+  <!-- 만들어지는 파일 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="310" y="8" width="216" height="44" rx="6"/>
+    <rect x="228" y="84" width="136" height="44" rx="6"/>
+    <rect x="472" y="84" width="136" height="44" rx="6"/>
+    <rect x="152" y="160" width="136" height="44" rx="6"/>
+  </g>
+  <!-- 손으로 쓴 재료 파일 -->
+  <g fill="#ffffff" stroke="#9a9a9a" stroke-width="1">
+    <rect x="304" y="160" width="136" height="44" rx="6"/>
+    <rect x="472" y="160" width="136" height="44" rx="6"/>
+    <rect x="152" y="236" width="136" height="44" rx="6"/>
+  </g>
+
+  <g font-size="13" font-weight="700" fill="#111111">
+    <text x="322" y="27">micro.iso</text>
+    <text x="240" y="103">kernel.elf</text>
+    <text x="484" y="103">grub.cfg</text>
+    <text x="164" y="179">boot.o</text>
+    <text x="316" y="179">linker.ld</text>
+    <text x="484" y="179">grub.cfg</text>
+    <text x="164" y="255">boot.s</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="322" y="44">맨 위 목표</text>
+    <text x="316" y="196">배치 규칙</text>
+    <text x="484" y="196">원본</text>
+  </g>
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#555555">
+    <text x="240" y="120">iso/boot/</text>
+    <text x="484" y="120">iso/boot/grub/</text>
+    <text x="164" y="196">build/boot/</text>
+    <text x="164" y="272">boot/</text>
+  </g>
+
+  <!-- 실행 차례 배지 + 명령 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <circle cx="406" cy="22" r="9"/>
+    <circle cx="324" cy="98" r="9"/>
+    <circle cx="568" cy="98" r="9"/>
+  </g>
+  <!-- 처음 도는 명령: 파랑은 여기 한 곳 -->
+  <circle cx="248" cy="174" r="9" fill="#2F6FD0"/>
+  <g font-size="12" font-weight="700" text-anchor="middle">
+    <text x="406" y="26" fill="#111111">4</text>
+    <text x="324" y="102" fill="#111111">2</text>
+    <text x="568" y="102" fill="#111111">3</text>
+    <text x="248" y="178" fill="#ffffff">1</text>
+  </g>
+  <g font-size="12" font-weight="700" fill="#111111">
+    <text x="420" y="26">grub-mkrescue</text>
+    <text x="338" y="102">ld</text>
+    <text x="582" y="102">cp</text>
+    <text x="262" y="178">as</text>
+  </g>
+
+  <!-- 읽는 법 -->
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="304" y="244"><tspan font-weight="700" fill="#111111">찾기</tspan><tspan dx="6">micro.iso에서 출발해 화살표를 따라 내려감</tspan></text>
+    <text x="304" y="264"><tspan font-weight="700" fill="#111111">실행</tspan><tspan dx="6">재료 쪽부터 거슬러 올라오며 1에서 4까지</tspan></text>
+  </g>
+</svg>

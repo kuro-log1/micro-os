@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 284" width="612" height="284" role="img" aria-labelledby="a8-elf-three-parts-title a8-elf-three-parts-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="a8-elf-three-parts-title">ELF 파일의 세 부분과 각각을 읽는 쪽</title>
+  <desc id="a8-elf-three-parts-desc">kernel.elf는 맨 앞 ELF 헤더, 그 뒤 프로그램 헤더 표, 섹션 내용, 맨 끝 섹션 헤더 표 순서로 놓인다. 로더는 ELF 헤더와 프로그램 헤더의 LOAD 줄만 읽어 파일 0x1000부터 0x50바이트를 메모리 0x100000에 복사하고 뛰며, 링커와 디버거, nm, objdump는 섹션 헤더 표를 읽는다.</desc>
+
+  <!-- 머리말 -->
+  <text x="124" y="18" font-size="13" font-weight="700" fill="#111111">kernel.elf<tspan dx="8" font-size="12" font-weight="500">4,896바이트</tspan></text>
+  <text x="488" y="18" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="end">위가 파일 맨 앞 · 칸 크기 비율 무시</text>
+
+  <!-- 파일 네 칸 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="124" y="28" width="364" height="44"/>
+    <rect x="124" y="72" width="364" height="76"/>
+    <rect x="124" y="148" width="364" height="84"/>
+    <rect x="124" y="232" width="364" height="44"/>
+  </g>
+
+  <!-- 칸 이름 -->
+  <g font-size="13" font-weight="700" fill="#111111">
+    <text x="136" y="46">ELF 헤더</text>
+    <text x="136" y="106">프로그램 헤더 표</text>
+    <text x="136" y="186">내용</text>
+    <text x="136" y="250">섹션 헤더 표</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#6b6b6b">
+    <text x="136" y="63">모두 먼저 읽음</text>
+    <text x="136" y="123">세그먼트 목록</text>
+    <text x="136" y="203">섹션들</text>
+    <text x="136" y="267">섹션 목록</text>
+  </g>
+
+  <!-- ELF 헤더 내용 -->
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="252" y="46">파일 종류 · CPU 종류 · 진입점</text>
+    <text x="252" y="63">나머지 두 표의 위치</text>
+  </g>
+
+  <!-- LOAD 줄: 유일한 강조 -->
+  <rect x="248" y="84" width="228" height="52" rx="3" fill="rgba(47,111,208,0.08)" stroke="#2f6fd0" stroke-width="1.6"/>
+  <text x="260" y="105" font-size="12" font-weight="700" fill="#111111"><tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace">LOAD</tspan><tspan dx="8" font-weight="500">파일 <tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace">0x1000</tspan>부터 <tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace">0x50</tspan>바이트를</tspan></text>
+  <text x="260" y="124" font-size="12" font-weight="500" fill="#111111">메모리 <tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace">0x100000</tspan>에 · 읽기·실행</text>
+
+  <!-- LOAD 한 줄이 덮는 섹션 -->
+  <path d="M356,136 V152 M260,160 V152 H452 V160" fill="none" stroke="#555555" stroke-width="1"/>
+  <g fill="#ffffff" stroke="#111111" stroke-width="0.8">
+    <rect x="252" y="160" width="60" height="24" rx="2"/>
+    <rect x="320" y="160" width="148" height="24" rx="2"/>
+  </g>
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="282" y="176">.text</text>
+    <text x="394" y="176">.note.gnu.property</text>
+  </g>
+  <text x="252" y="203" font-size="12" font-weight="500" fill="#555555">권한이 같은 섹션은 세그먼트 하나로</text>
+  <text x="252" y="222" font-size="12" fill="#555555"><tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace">.symtab  .strtab</tspan><tspan dx="6" font-weight="500">은 메모리에 안 올림</tspan></text>
+
+  <!-- 섹션 헤더 내용 -->
+  <text x="252" y="259" font-size="12" font-weight="500" fill="#555555">섹션 이름 · 크기 · 주소</text>
+
+  <!-- 읽는 쪽: 로더 -->
+  <path d="M120,30 H114 V146 H120" fill="none" stroke="#555555" stroke-width="1.2"/>
+  <text x="106" y="76" font-size="13" font-weight="700" fill="#111111" text-anchor="end">로더</text>
+  <g font-size="12" font-weight="500" fill="#555555" text-anchor="end">
+    <text x="106" y="94">GRUB·운영체제</text>
+    <text x="106" y="112">복사하고 뛰기</text>
+  </g>
+
+  <!-- 읽는 쪽: 링커·디버거 -->
+  <path d="M492,234 H498 V274 H492" fill="none" stroke="#555555" stroke-width="1.2"/>
+  <text x="506" y="250" font-size="13" font-weight="700" fill="#111111">링커·디버거</text>
+  <text x="506" y="268" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#555555">nm · objdump</text>
+</svg>

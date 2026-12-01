@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 332" width="612" height="332" role="img" aria-labelledby="a4-why-7c00-title a4-why-7c00-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="a4-why-7c00-title">0x7C00은 32KB 끝에서 1KB를 뺀 자리</title>
+  <desc id="a4-why-7c00-desc">1981년 IBM PC의 최소 RAM 32KB(0x8000) 안에서, 맨 아래 인터럽트 표와 BIOS 데이터 위로 운영체제를 놓을 넓은 빈 자리를 남기고, 맨 끝 1KB에 부트 섹터 512바이트와 데이터·스택 512바이트를 두어 부트 섹터가 0x8000 − 0x400 = 0x7C00에서 시작함을 보인다.</desc>
+
+  <!-- 머리말 -->
+  <text x="16" y="16" font-size="12" font-weight="500" fill="#555555">1981년 IBM PC · DOS에 필요한 최소 RAM 32KB · 비율 무시, 위로 갈수록 주소가 커짐</text>
+
+  <!-- ===== 메모리 막대 ===== -->
+  <rect x="136" y="36" width="176" height="284" fill="#ffffff"/>
+  <g stroke="#bdbdbd" stroke-width="1">
+    <line x1="136" y1="84" x2="312" y2="84"/>
+    <line x1="136" y1="256" x2="312" y2="256"/>
+    <line x1="136" y1="288" x2="312" y2="288"/>
+  </g>
+  <rect x="136" y="36" width="176" height="284" fill="none" stroke="#111111" stroke-width="1"/>
+  <!-- 0x7C00 경계 (파랑은 여기 한 곳) -->
+  <line x1="120" y1="132" x2="312" y2="132" stroke="#2F6FD0" stroke-width="2"/>
+
+  <!-- 칸 이름 -->
+  <g font-size="12">
+    <text x="148" y="56" font-weight="700" fill="#111111">데이터·스택</text>
+    <text x="148" y="73" font-weight="500" fill="#555555">512바이트</text>
+    <text x="148" y="104" font-weight="700" fill="#111111">부트 섹터</text>
+    <text x="148" y="121" font-weight="500" fill="#555555">512바이트</text>
+    <text x="148" y="188" font-weight="700" fill="#111111">빈 자리</text>
+    <text x="148" y="205" font-weight="500" fill="#555555">0x500 ~ 0x7BFF</text>
+    <text x="148" y="276" font-weight="700" fill="#111111">BIOS 데이터</text>
+    <text x="148" y="308" font-weight="700" fill="#111111">인터럽트 표</text>
+  </g>
+
+  <!-- 주소 (막대 왼쪽, 칸의 시작 주소를 칸 아래 경계에) -->
+  <g font-size="12" font-weight="500" fill="#555555" text-anchor="end" style="font-variant-numeric: tabular-nums">
+    <text x="128" y="40"><tspan font-weight="700" fill="#111111">32KB</tspan> 0x8000</text>
+    <text x="128" y="88">0x7E00</text>
+    <text x="128" y="260">0x500</text>
+    <text x="128" y="292">0x400</text>
+    <text x="128" y="324">0x0</text>
+  </g>
+  <text x="112" y="137" font-size="14" font-weight="700" fill="#2F6FD0" text-anchor="end" style="font-variant-numeric: tabular-nums">0x7C00</text>
+
+  <!-- 맨 끝 1KB 괄호 -->
+  <path d="M320,38 H328 V130 H320" fill="none" stroke="#555555" stroke-width="1"/>
+  <g font-size="12">
+    <text x="340" y="62" font-weight="700" fill="#111111">1KB = 0x400</text>
+    <text x="340" y="79" font-weight="500" fill="#555555">부트 섹터와 그 코드가 쓸 데이터·스택</text>
+    <text x="340" y="96" font-weight="500" fill="#555555">32KB 맨 끝에 둠</text>
+    <text x="340" y="122" font-size="13" font-weight="700" fill="#111111" style="font-variant-numeric: tabular-nums">0x8000 − 0x400 = 0x7C00</text>
+  </g>
+
+  <!-- 빈 자리 괄호 -->
+  <path d="M320,136 H328 V252 H320" fill="none" stroke="#555555" stroke-width="1"/>
+  <g font-size="12">
+    <text x="340" y="188" font-weight="700" fill="#111111">운영체제 자리</text>
+    <text x="340" y="205" font-weight="500" fill="#555555">부트 섹터가 불러올 운영체제를</text>
+    <text x="340" y="222" font-weight="500" fill="#555555">아래쪽에 넓게 놓음</text>
+  </g>
+</svg>

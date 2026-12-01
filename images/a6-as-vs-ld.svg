@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 284" width="612" height="284" role="img" aria-labelledby="a6-as-vs-ld-title a6-as-vs-ld-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="a6-as-vs-ld-title">as는 주소를 모르고 ld가 주소를 정한다</title>
+  <desc id="a6-as-vs-ld-desc">as가 만든 boot.o는 섹션마다 0부터 세어 .multiboot2는 0~0x17, .text는 0~3에 fa f4 eb fd를 담고, 같은 섹션 안 상대 거리인 jmp .hang32는 바로 채운다. ld는 조각을 모아 .multiboot2를 0x100000에, .text를 0x100018에 놓고 진입점 0x100018을 ELF 헤더에 적는다. 1-2의 mov $stack_top, %esp처럼 실제 주소가 필요한 자리는 as가 비우고 메모를 남기며 ld가 채운다.</desc>
+  <defs>
+    <marker id="a6-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <!-- 경계: 유일한 강조 -->
+  <line x1="336" y1="6" x2="336" y2="280" stroke="#2f6fd0" stroke-width="1.6"/>
+  <g font-size="13" font-weight="700" fill="#2f6fd0">
+    <text x="326" y="20" text-anchor="end">as는 주소를 모름</text>
+    <text x="346" y="20">ld가 주소를 정함</text>
+  </g>
+
+  <!-- 열 머리말 -->
+  <text x="4" y="44" font-size="13" font-weight="700" fill="#111111">boot.o<tspan dx="8" font-size="12" font-weight="500" fill="#6b6b6b">as의 결과 · 섹션마다 0부터 셈</tspan></text>
+  <text x="352" y="44" font-size="13" font-weight="700" fill="#111111">kernel.elf<tspan dx="8" font-size="12" font-weight="500" fill="#6b6b6b">ld의 결과 · 최종 주소</tspan></text>
+
+  <!-- 화살표 (상자보다 먼저) -->
+  <g fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#a6-arrow)">
+    <line x1="320" y1="72" x2="351" y2="72"/>
+    <line x1="320" y1="126" x2="351" y2="126"/>
+    <line x1="420" y1="148" x2="420" y2="167"/>
+    <line x1="320" y1="256" x2="351" y2="256" stroke="#6b6b6b" stroke-dasharray="4,3"/>
+  </g>
+
+  <!-- 상자 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="4" y="52" width="316" height="40" rx="4"/>
+    <rect x="4" y="104" width="316" height="100" rx="4"/>
+    <rect x="352" y="52" width="256" height="40" rx="4"/>
+    <rect x="352" y="104" width="256" height="44" rx="4"/>
+    <rect x="352" y="168" width="256" height="36" rx="4"/>
+  </g>
+
+  <!-- 줄 1  .multiboot2 -->
+  <text x="16" y="76" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" font-weight="700" fill="#111111">.multiboot2</text>
+  <text x="108" y="76" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#555555">0 ~ 0x17</text>
+  <text x="184" y="76" font-size="12" font-weight="500" fill="#555555">헤더 24바이트</text>
+  <text x="364" y="76" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" font-weight="700" fill="#111111">.multiboot2<tspan dx="12" font-weight="400">0x100000 ~</tspan></text>
+
+  <!-- 줄 2  .text (boot.o) -->
+  <text x="16" y="124" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" font-weight="700" fill="#111111">.text<tspan dx="10" font-weight="400" fill="#555555">0 ~ 3</tspan></text>
+  <g fill="#ffffff" stroke="#111111" stroke-width="0.8">
+    <rect x="16" y="132" width="44" height="28"/>
+    <rect x="60" y="132" width="44" height="28"/>
+    <rect x="104" y="132" width="44" height="28"/>
+    <rect x="148" y="132" width="44" height="28"/>
+  </g>
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="38" y="151">fa</text>
+    <text x="82" y="151">f4</text>
+    <text x="126" y="151">eb</text>
+    <text x="170" y="151">fd</text>
+  </g>
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#555555" text-anchor="middle">
+    <text x="38" y="178">cli</text>
+    <text x="82" y="178">hlt</text>
+    <text x="148" y="178">jmp .hang32</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="208" y="142"><tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" fill="#111111">_start</tspan> = 0번</text>
+    <text x="208" y="160"><tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" fill="#111111">eb fd</tspan> = 거리 −3</text>
+    <text x="208" y="178">같은 섹션 안이라</text>
+    <text x="208" y="196">as가 바로 채움</text>
+  </g>
+
+  <!-- 줄 2  .text (kernel.elf) -->
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#111111">
+    <text x="364" y="122" font-weight="700">.text<tspan dx="12" font-weight="400">0x100018 ~</tspan></text>
+    <text x="364" y="140">_start = 0x100018</text>
+  </g>
+  <text x="364" y="191" font-size="12" font-weight="700" fill="#111111">ELF 헤더 진입점 칸<tspan dx="10" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace">0x100018</tspan></text>
+
+  <!-- 줄 3  1-2 예 (회색 보조) -->
+  <text x="4" y="228" font-size="12" font-weight="700" fill="#555555">1-2 예<tspan dx="6" font-weight="500" fill="#6b6b6b">1-1에는 이런 자리 없음</tspan></text>
+  <g fill="none" stroke="#6b6b6b" stroke-width="1" stroke-dasharray="4,3">
+    <rect x="4" y="236" width="316" height="40" rx="4"/>
+    <rect x="352" y="236" width="256" height="40" rx="4"/>
+  </g>
+  <text x="16" y="252" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#555555">mov $stack_top, %esp</text>
+  <text x="16" y="269" font-size="12" font-weight="500" fill="#6b6b6b">주소 자리를 0으로 비우고 메모를 남김</text>
+  <text x="364" y="252" font-size="12" font-weight="500" fill="#6b6b6b">메모대로 빈자리에</text>
+  <text x="364" y="269" font-size="12" font-weight="500" fill="#6b6b6b"><tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" fill="#555555">stack_top</tspan>의 실제 주소를 채움</text>
+</svg>

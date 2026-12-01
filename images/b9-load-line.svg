@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 304" width="612" height="304" role="img" aria-labelledby="b9-load-line-title b9-load-line-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="b9-load-line-title">LOAD 줄 읽기, 파일 0x1000부터 0x50바이트를 메모리 0x100000으로</title>
+  <desc id="b9-load-line-desc">readelf의 LOAD 줄 칸 이름, kernel.elf 파일 0x1000~0x1050 구간이 메모리 0x100000~0x100050으로 복사되는 모습, 0x50바이트가 .text 0x1c와 빈칸 0x4와 .note.gnu.property 0x30으로 나뉘는 모습.</desc>
+  <defs>
+    <marker id="b9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12">
+    <text x="16.0" y="18" font-weight="400" fill="#555555" xml:space="preserve">LOAD</text>
+    <text x="51.8" y="18" font-weight="700" fill="#111111" xml:space="preserve">0x001000</text>
+    <text x="116.4" y="18" font-weight="400" fill="#555555" xml:space="preserve">0x0000000000100000</text>
+    <text x="253.0" y="18" font-weight="700" fill="#111111" xml:space="preserve">0x0000000000100000</text>
+    <text x="389.6" y="18" font-weight="700" fill="#111111" xml:space="preserve">0x000050</text>
+    <text x="456.2" y="18" font-weight="400" fill="#555555" xml:space="preserve">0x000050</text>
+    <text x="526.8" y="18" font-weight="400" fill="#555555" xml:space="preserve">R E</text>
+    <text x="555.4" y="18" font-weight="400" fill="#555555" xml:space="preserve">0x1000</text>
+  </g>
+  <g font-size="12" text-anchor="middle">
+    <text x="30.4" y="38" font-weight="500" fill="#6b6b6b">종류</text>
+    <line x1="51.8" y1="23" x2="109.4" y2="23" stroke="#111111" stroke-width="1"/>
+    <text x="80.6" y="38" font-weight="700" fill="#111111">파일 위치</text>
+    <text x="181.2" y="38" font-weight="500" fill="#6b6b6b">가상 주소</text>
+    <line x1="253.0" y1="23" x2="382.6" y2="23" stroke="#111111" stroke-width="1"/>
+    <text x="317.8" y="38" font-weight="700" fill="#111111">물리 주소</text>
+    <line x1="389.6" y1="23" x2="447.2" y2="23" stroke="#111111" stroke-width="1"/>
+    <text x="418.4" y="38" font-weight="700" fill="#111111">파일 크기</text>
+    <text x="485.0" y="38" font-weight="500" fill="#6b6b6b">메모리 크기</text>
+    <text x="537.6" y="38" font-weight="500" fill="#6b6b6b">권한</text>
+    <text x="537.6" y="54" font-weight="500" fill="#6b6b6b">읽기·실행</text>
+    <text x="577.0" y="38" font-weight="500" fill="#6b6b6b">정렬</text>
+  </g>
+  <text x="16" y="76" font-size="12" font-weight="700" fill="#111111">kernel.elf 파일</text>
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" fill="#555555"><text x="276" y="76" text-anchor="middle">0x1000</text><text x="596" y="76" text-anchor="end">0x1050</text></g>
+  <line x1="436" y1="116" x2="436" y2="163" stroke="#111111" stroke-width="1.2" marker-end="url(#b9-arrow)"/>
+  <text x="424" y="137" font-size="12" font-weight="700" fill="#111111" text-anchor="end">파일 0x1000부터 0x50바이트를</text>
+  <text x="424" y="155" font-size="12" font-weight="700" fill="#111111" text-anchor="end">메모리 0x100000에 복사</text>
+  <text x="448" y="137" font-size="12" font-weight="500" fill="#555555">파일 크기 = 메모리 크기</text>
+  <text x="448" y="155" font-size="12" font-weight="500" fill="#555555">그래서 .bss 없음</text>
+  <rect x="16" y="84" width="260" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="28" y="104" font-size="12" font-weight="600" fill="#111111">ELF 헤더·빈자리 <tspan font-weight="500" fill="#555555">줄여 그림</tspan></text>
+  <rect x="227" y="84" width="6" height="32" fill="#ffffff"/>
+  <path d="M224,80 L232,120 M230,80 L238,120" stroke="#111111" stroke-width="1" fill="none"/>
+  <rect x="276" y="84" width="320" height="32" fill="rgba(47,111,208,0.10)" stroke="#2f6fd0" stroke-width="1.6"/>
+  <text x="436" y="104" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">0x50바이트</text>
+  <rect x="16" y="164" width="260" height="32" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="276" y="164" width="320" height="32" fill="rgba(47,111,208,0.10)" stroke="#2f6fd0" stroke-width="1.6"/>
+  <text x="436" y="184" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">같은 0x50바이트</text>
+  <text x="16" y="212" font-size="12" font-weight="700" fill="#111111">메모리</text>
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" fill="#555555"><text x="284" y="212">0x100000</text><text x="596" y="212" text-anchor="end">0x100050</text></g>
+  <path d="M276,196 V224 H36 V236" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="596" y1="196" x2="596" y2="236" stroke="#bdbdbd" stroke-width="1"/>
+  <rect x="36" y="236" width="196" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="232" y="236" width="28" height="40" fill="#ffffff" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="3,3"/>
+  <rect x="260" y="236" width="336" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="48" y="253" font-size="12" font-weight="700" fill="#111111"><tspan font-family="'JetBrains Mono', 'SUIT', monospace">.text</tspan>  <tspan font-family="'JetBrains Mono', 'SUIT', monospace" font-weight="400">0x1c</tspan></text>
+  <text x="48" y="269" font-size="12" font-weight="500" fill="#555555">헤더 0x18 + 코드 0x4</text>
+  <text x="272" y="253" font-size="12" font-weight="700" fill="#111111"><tspan font-family="'JetBrains Mono', 'SUIT', monospace">.note.gnu.property</tspan>  <tspan font-family="'JetBrains Mono', 'SUIT', monospace" font-weight="400">0x30</tspan></text>
+  <text x="272" y="269" font-size="12" font-weight="500" fill="#555555">어셈블러가 자동으로 붙이는 메모 섹션</text>
+  <line x1="246" y1="276" x2="246" y2="282" stroke="#555555" stroke-width="1"/>
+  <text x="246" y="296" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">빈칸 0x4 · 8바이트 경계 맞춤</text>
+  <text x="596" y="296" font-size="12" font-weight="700" fill="#111111" text-anchor="end">합 0x1c + 0x4 + 0x30 = 0x50</text>
+</svg>

@@ -1,0 +1,1757 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>multiboot 헤더와 빌드</title>
+<link rel="stylesheet" href="file:///home/kuro/.claude/skills/problem-book-design/problem.css">
+<script type="application/json" id="running-data">{"book": "micro-os 1-1 문제집"}</script>
+<script src="file:///home/kuro/.claude/skills/book-design/designs/clear/vendor/paged.polyfill.js"></script>
+<script src="file:///home/kuro/.claude/skills/problem-book-design/problem-running.js"></script>
+</head><body>
+<section class="cover"><h1>multiboot 헤더와 빌드<em>micro-os 1-1 문제집 · 개념 10문제와 코드 분석 11문제</em></h1><div class="abs"><b>요약</b><p>1-1 커밋의 커널은 아무것도 찍지 않고 멈춘다. 대신 GRUB이 내 파일을 커널로 알아보고 1MB에 올려 <code>_start</code>로 뛰게 만드는 것이 전부 들어 있다. 개념 10문제와 코드 분석 11문제를 쉬운 것부터 풀며 이 과정을 스스로 설명할 수 있는지 확인한다.</p></div><div class="meta"><div><span>지은이</span><b>kuro</b></div><div><span>출판일</span><b>2026년 11월 29일</b></div></div></section>
+<section class="plist"><h1>문제 목록</h1><div class="pl-grp one"><span class="gl"></span><div class="gt">시작하기</div><span class="p"><a href="#guide"></a></span></div><div class="pl-grp"><span class="gl">A</span><div class="gt">개념</div><p class="gd">코드를 보지 않고 답해요. 1번은 주소 하나, 10번은 부트로더와 커널 사이의 약속 전체를 설명하는 문제예요.</p><div class="pl-row"><span class="n">A1</span><span class="t">1MB</span><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A1"></a></span></div><div class="pl-row"><span class="n">A2</span><span class="t">변환과 담기</span><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A2"></a></span></div><div class="pl-row"><span class="n">A3</span><span class="t">전원에서 <code>_start</code>까지</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A3"></a></span></div><div class="pl-row"><span class="n">A4</span><span class="t">펌웨어와 부트로더</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A4"></a></span></div><div class="pl-row"><span class="n">A5</span><span class="t">섹션과 프로세스 메모리</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-A5"></a></span></div><div class="pl-row"><span class="n">A6</span><span class="t">변환이 두 번인 이유</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-A6"></a></span></div><div class="pl-row"><span class="n">A7</span><span class="t">심볼과 진입점</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-A7"></a></span></div><div class="pl-row"><span class="n">A8</span><span class="t">ELF의 세 부분</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-A8"></a></span></div><div class="pl-row"><span class="n">A9</span><span class="t">멈추기</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-A9"></a></span></div><div class="pl-row"><span class="n">A10</span><span class="t">multiboot2라는 약속</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-A10"></a></span></div></div><div class="pl-grp"><span class="gl">B</span><div class="gt">코드 분석</div><p class="gd">코드를 펴 놓고 답해요. 1번은 설정 파일 한 줄 읽기, 11번은 줄 하나를 지웠을 때 바이트 단위로 무슨 일이 생기는지 추적하는 문제예요.</p><div class="pl-row"><span class="n">B1</span><span class="t">grub.cfg 읽기</span><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="p"><a href="#p-B1"></a></span></div><div class="pl-row"><span class="n">B2</span><span class="t">Makefile 규칙 읽기</span><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="p"><a href="#p-B2"></a></span></div><div class="pl-row"><span class="n">B3</span><span class="t">다시 빌드<span class="tag">예측</span></span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-B3"></a></span></div><div class="pl-row"><span class="n">B4</span><span class="t">바이트가 되는 줄</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-B4"></a></span></div><div class="pl-row"><span class="n">B5</span><span class="t">헤더 7줄</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-B5"></a></span></div><div class="pl-row"><span class="n">B6</span><span class="t">헤더 깨기<span class="tag">예측</span></span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-B6"></a></span></div><div class="pl-row"><span class="n">B7</span><span class="t"><code>_start</code> 세 줄과 멈춘 CPU<span class="tag">예측</span></span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-B7"></a></span></div><div class="pl-row"><span class="n">B8</span><span class="t">파일 이름이 없는 배치도</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-B8"></a></span></div><div class="pl-row"><span class="n">B9</span><span class="t">linker.ld 커서 따라가기<span class="tag">예측</span></span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-B9"></a></span></div><div class="pl-row"><span class="n">B10</span><span class="t">readelf 출력 읽기</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-B10"></a></span></div><div class="pl-row"><span class="n">B11</span><span class="t"><code>ENTRY</code>와 <code>.global</code><span class="tag">예측</span></span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-B11"></a></span></div></div><div class="pl-grp one"><span class="gl"></span><div class="gt">졸업 과제</div><span class="p"><a href="#f0"></a></span></div></section>
+<section class="guide" id="guide" data-rm='{"g": "시작하기"}'><h1>시작하기</h1><p>이 커밋의 커널은 아무것도 찍지 않고 멈춰요. 대신 "GRUB이 내 파일을 커널로 알아보고 1MB에 올려 <code>_start</code>로 뛰게 만드는 것"이 전부 들어 있어요.</p>
+<h2 id="g0">읽는 순서</h2><table><thead><tr><th>순서</th><th>파일</th><th>보는 것</th></tr></thead><tbody><tr><td>1</td><td><code>Makefile</code></td><td>어떤 파일이 어떤 순서로 만들어지는지</td></tr><tr><td>2</td><td><code>boot/boot.s</code></td><td>multiboot2 헤더와 <code>_start</code></td></tr><tr><td>3</td><td><code>linker.ld</code></td><td>커널이 놓일 주소와 진입점</td></tr><tr><td>4</td><td><code>grub.cfg</code></td><td>GRUB이 무엇을 어떻게 올리는지</td></tr></tbody></table>
+<h2 id="g1">퀴즈 구성</h2><ul><li><b>A. 개념 10문제</b>: 코드를 보지 않고 답해요. 부팅, 빌드, 메모리, ELF를 "왜 그런지"까지 설명할 수 있는지 봐요.</li><li><b>B. 코드 분석 11문제</b>: 코드를 펴 놓고 한 줄씩 읽으며 답해요. 줄마다 무슨 일을 하는지, 도구 출력의 숫자가 어디서 나왔는지 봐요.</li><li>두 부분 모두 1번에서 마지막 번호(A10, B11)로 갈수록 조금씩 어려워져요. 앞 문제의 답이 뒤 문제의 재료가 되니 순서대로 풀어요.</li><li><b>예측</b> 표시가 붙은 문제는 실행하기 전에 결과를 먼저 적고, 그다음 "확인" 명령으로 맞춰 봐요.</li><li>문제 바로 밑에 <b>답</b>이 있고, 그 아래 <b>해설</b>이 있어요. 답으로 맞았는지 먼저 보고, 해설로 왜 그런지 확인해요.</li></ul>
+<h2 id="g2">마스터 기준</h2><ol><li>A 10문제를 아무것도 보지 않고 소리 내어 설명할 수 있다.</li><li>B 11문제를 코드만 보고 풀 수 있다.</li><li>예측 문제는 실행 전에 적은 예측이 실행 결과와 맞았다.</li><li>졸업 과제를 통과했다.</li></ol>
+</section>
+<section class="part" id="part-A"><header class="part-head" data-rm='{"g": "A 개념"}'><span class="pl">A</span><h1>개념</h1><p>코드를 보지 않고 답해요. 1번은 주소 하나, 10번은 부트로더와 커널 사이의 약속 전체를 설명하는 문제예요.</p></header>
+<article class="prob" id="p-A1" data-rm='{"g": "A 개념", "n": "A1", "t": "1MB", "i": 1, "of": 10}'><header class="ph"><span class="pn">A1</span><h2>1MB</h2><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span></header><div class="pq"><p>"커널을 1MB에 둔다"에서 1MB는 크기인가요, 위치인가요? 1MB 아래에는 무엇이 있고, 그 위에는 무엇이 있나요? 1-1 커널은 실제로 몇 바이트를 차지하나요?</p></div><div class="pa"><span class="al">답</span><p>1MB는 <b>위치</b>예요. "메모리 주소 <code>0x100000</code>(= 1,048,576)번지부터 커널을 놓는다"는 뜻이에요.</p>
+<p>1MB 아래에는 인터럽트 표, BIOS 데이터, 부트로더 첫 자리 같은 작은 구역과 화면 메모리, ROM이 섞여 있어요. 빈 RAM도 있지만 640KB에서 화면 메모리에 막혀 좁고, 중간중간 피해야 할 자리가 있어요.</p>
+<p>1MB 위에는 약 511MB의 RAM이 끊기지 않고 길게 이어져 있고, 대부분 비어 있어요. 그래서 커널은 1MB부터 놓아요.</p>
+<p>1-1 커널이 메모리에서 차지하는 건 <code>0x50</code>, 곧 <b>80바이트</b>예요.</p><div class="pe"><span class="el">해설</span><p>먼저 "주소"는 메모리 칸마다 붙은 <b>번지수</b>라고 생각하면 쉬워요. 1MB는 "1MB만큼"이 아니라 "1,048,576번지"라는 자리 이름이에요.</p>
+<p><b>왜 하필 1MB인가.</b> 1978년 인텔 8086 CPU의 주소선이 20개였어요. 2²⁰ = 1MB라서 그때 PC가 가리킬 수 있는 메모리가 통째로 1MB였어요. 16비트 CPU라 레지스터 하나로는 64KB(2¹⁶)밖에 못 가리켜서, 인텔은 "세그먼트 × 16 + 오프셋"으로 두 값을 겹쳐 20비트 주소를 만들었어요. 핀이 40개뿐인 칩이라 더 넓히기도 어려웠어요.</p>
+<p>1981년 IBM PC는 이 1MB를 미리 나눠 아래 640KB는 프로그램용 RAM, 위 384KB는 화면과 ROM용으로 떼어 두었어요. BIOS ROM이 맨 꼭대기에 있는 건 8086이 전원을 켜면 <code>0xFFFF0</code>(1MB 끝에서 16바이트 아래)부터 실행하기 때문이에요. 뒤에 나온 CPU는 주소 공간이 4GB, 64비트로 커졌지만, 옛 소프트웨어가 돌아가야 해서 1MB 아래 배치를 그대로 두었어요. 그래서 1MB는 <b>옛 PC 메모리 전체의 끝</b>이고, 거기서부터 깨끗하게 이어진 RAM이 시작돼요.</p>
+<p><b>1MB 아래를 다 BIOS가 쓰는 건 아니에요.</b> 여러 주인이 나눠 쓰고, BIOS 몫은 일부예요.</p>
+<table><thead><tr><th>주소</th><th>크기</th><th>쓰는 쪽</th></tr></thead><tbody><tr><td><code>0x00000</code> ~ <code>0x9FFFF</code></td><td>640KB</td><td>보통 RAM. 맨 앞 인터럽트 표(<code>0x0</code>)와 BIOS 데이터(<code>0x400</code>), 끝의 확장 BIOS 데이터(<code>~0x9FC00</code>)만 BIOS가 쓰고, 부트로더 첫 자리 <code>0x7C00</code>도 여기 있어요</td></tr><tr><td><code>0xA0000</code> ~ <code>0xBFFFF</code></td><td>128KB</td><td>화면 메모리 (글자 화면은 <code>0xB8000</code>)</td></tr><tr><td><code>0xC0000</code> ~ <code>0xEFFFF</code></td><td>192KB</td><td>장치 ROM (그래픽 카드 BIOS 등)</td></tr><tr><td><code>0xF0000</code> ~ <code>0xFFFFF</code></td><td>64KB</td><td>시스템 BIOS ROM</td></tr></tbody></table>
+<p><code>0x500</code> ~ <code>0x9FBFF</code>처럼 쓸 수 있는 RAM도 있지만, 640KB에서 화면 메모리에 막혀 커널이 더 자랄 수 없고 중간에 피해야 할 자리도 있어요. 그래서 1MB 아래는 통째로 건너뛰어요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 380" width="612" height="380" role="img" aria-labelledby="dot-1m-title dot-1m-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="dot-1m-title">linker.ld의 . = 1M 이 정하는 자리</title>
+  <desc id="dot-1m-desc">1MB 아래 메모리는 BIOS 표와 화면 메모리, BIOS ROM이 이미 쓰고 있어서 linker.ld의 . = 1M 으로 커널을 1MB 자리부터 놓게 정하고, GRUB이 kernel.elf를 그 자리에 복사함을 보인다.</desc>
+  <defs>
+    <marker id="dot-1m-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+
+
+  <!-- 머리말 -->
+  <text x="112" y="16" font-size="12" font-weight="500" fill="#555555">비율 무시 · 위로 갈수록 주소가 커짐</text>
+
+  <!-- ===== 화살표 (상자보다 먼저) ===== -->
+  <!-- ② GRUB → 커널 칸 -->
+  <path d="M424,108 V176 Q424,184 416,184 H276" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#dot-1m-arrow)"/>
+  <text x="432" y="140" font-size="12" font-weight="500" fill="#555555">이 자리에 복사</text>
+  <!-- ① . = 1M; → 1MB 경계 -->
+  <path d="M460,216 H276" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#dot-1m-arrow)"/>
+  <text x="356" y="207" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">1MB = 0x100000</text>
+  <text x="356" y="234" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">= 1024 × 1024 = 1,048,576</text>
+
+  <!-- ===== 메모리 막대 ===== -->
+  <!-- 1MB 아래: 주인 있음 (회색) -->
+  <rect x="112" y="216" width="160" height="152" fill="#ececec"/>
+  <line x1="112" y1="256" x2="272" y2="256" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="112" y1="288" x2="272" y2="288" stroke="#bdbdbd" stroke-width="1"/>
+  <!-- 바깥 테두리 -->
+  <rect x="112" y="28" width="160" height="340" fill="none" stroke="#111111" stroke-width="1"/>
+  <!-- 커널 칸 (파랑은 여기 한 곳) -->
+  <rect x="112" y="152" width="160" height="64" fill="rgba(47,111,208,0.10)" stroke="#2f6fd0" stroke-width="1.6"/>
+  <!-- 1MB 경계선 -->
+  <line x1="112" y1="216" x2="272" y2="216" stroke="#111111" stroke-width="2.4"/>
+
+  <text x="124" y="84" font-size="12" font-weight="600" fill="#111111">대부분 빈 RAM</text>
+  <text x="124" y="100" font-size="12" font-weight="500" fill="#555555">약 511MB (0부터 512MB 중)</text>
+  <text x="124" y="116" font-size="12" font-weight="500" fill="#555555">맨 위 128KB는 펌웨어 예약</text>
+
+  <text x="124" y="180" font-size="12" font-weight="700" fill="#111111">커널</text>
+  <text x="124" y="197" font-size="12" font-weight="500" fill="#555555">1-1에선 80바이트</text>
+
+  <text x="124" y="240" font-size="12" font-weight="600" fill="#111111">BIOS ROM</text>
+  <text x="124" y="276" font-size="12" font-weight="600" fill="#111111">화면 메모리 <tspan font-weight="500" fill="#555555">· 0xB8000</tspan></text>
+  <text x="124" y="307" font-size="12" font-weight="600" fill="#111111">BIOS가 쓰는 표·데이터</text>
+  <text x="124" y="324" font-size="12" font-weight="500" fill="#555555">0x00000 인터럽트 표</text>
+  <text x="124" y="341" font-size="12" font-weight="500" fill="#555555">0x7C00 부트로더 첫 자리</text>
+  <text x="124" y="358" font-size="12" font-weight="500" fill="#555555">그 사이 좁은 빈 틈</text>
+
+  <!-- 주소 (막대 오른쪽) -->
+  <g font-size="12" font-weight="500" fill="#555555" style="font-variant-numeric: tabular-nums">
+    <text x="280" y="32">512MB = RAM 끝</text>
+    <text x="280" y="260">0xC0000</text>
+    <text x="280" y="292">0xA0000</text>
+    <text x="280" y="372">0x00000</text>
+  </g>
+
+  <!-- 묶음 괄호 (막대 왼쪽) -->
+  <path d="M104,30 H98 V150 H104" fill="none" stroke="#555555" stroke-width="1"/>
+  <text x="90" y="86" font-size="12" font-weight="700" fill="#111111" text-anchor="end">1MB 위</text>
+  <text x="90" y="102" font-size="12" font-weight="500" fill="#555555" text-anchor="end">대부분 비어 있음</text>
+  <path d="M104,219 H98 V366 H104" fill="none" stroke="#555555" stroke-width="1"/>
+  <text x="90" y="288" font-size="12" font-weight="700" fill="#111111" text-anchor="end">1MB 아래</text>
+  <text x="90" y="304" font-size="12" font-weight="500" fill="#555555" text-anchor="end">이미 주인 있음</text>
+
+  <!-- ② GRUB 상자 -->
+  <rect x="404" y="60" width="200" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="416" y="80" font-size="12" font-weight="700" fill="#111111">② GRUB</text>
+  <text x="416" y="98" font-size="12" font-weight="500" fill="#555555">부팅 때 kernel.elf를 읽음</text>
+
+  <!-- ① linker.ld 코드 상자 -->
+  <text x="440" y="172" font-size="12" font-weight="700" fill="#111111">① linker.ld</text>
+  <rect x="440" y="180" width="164" height="96" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="460" y="205" width="64" height="22" rx="3" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12">
+    <text x="452" y="198" fill="#555555">SECTIONS {</text>
+    <text x="466" y="220" fill="#111111" font-weight="700">. = 1M;</text>
+    <text x="466" y="242" fill="#555555">.text : { ... }</text>
+    <text x="452" y="264" fill="#555555">}</text>
+  </g>
+
+  <!-- 말풍선 -->
+  <line x1="440" y1="288" x2="440" y2="340" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="450" y="300" font-size="12" font-weight="500" fill="#555555"><tspan font-family="'JetBrains Mono', monospace" font-weight="700" fill="#111111">.</tspan> = 지금 놓을 자리(커서)</text>
+  <text x="450" y="317" font-size="12" font-weight="500" fill="#555555">커서를 1MB로 옮겨서</text>
+  <text x="450" y="334" font-size="12" font-weight="600" fill="#111111">여기부터 놓아라</text>
+</svg><figcaption>1MB 아래는 이미 주인이 있어서 커서(.)를 1MB로 옮겨 커널을 그 위에 놓고, GRUB은 그 자리에 kernel.elf를 복사한다.</figcaption></figure>
+<p>1MB 위도 "전부 빈 곳"은 아니에요. GRUB이 넘겨준 부팅 정보(<code>ebx</code>, 1-1에서는 <code>0x1001a0</code> 근처로 커널 바로 위)가 여기 있고, RAM 꼭대기 128KB(512MB 기계에서는 <code>0x1FFE0000</code>~)는 펌웨어가 예약한 구역이에요. 여기에는 ACPI 표처럼 운영체제가 부팅 뒤에 읽어야 하는 기기 설명서(CPU 개수, 인터럽트 컨트롤러 위치 등)가 들어 있어서 덮어쓰면 안 돼요. RAM이 4GB 이상이면 이 구역은 맨 꼭대기가 아니라 4GB 아래 RAM의 끝(QEMU 기본 기계에서는 3GB 바로 아래)에 놓여요. 3GB~4GB 번지는 장치들이 쓰고, 남은 RAM은 4GB 위 번지로 밀려나기 때문이에요. 정확히 어디가 비었는지는 GRUB이 주는 메모리 지도로 확인해요(1-6).</p>
+<p><code>-m 512M</code>의 512MB는 QEMU가 이 가상 컴퓨터에 꽂아 준 <b>RAM 전체</b>예요. 주소 0부터 센 크기라 아래 1MB도 그 안에 들어 있어요. 나머지는 2단계부터 커널이 페이지 테이블 · 힙 · 프로세스 메모리로 나눠 써요.</p>
+<p>kernel.elf 파일은 4,896바이트지만 메모리에 올라가는 건 80바이트이고, 나머지는 ELF 표와 빈자리예요. 커널에는 정해진 최소 크기가 없어요. GRUB이 요구하는 건 두 가지뿐이에요.</p>
+<ul><li><b>multiboot2 헤더가 있을 것</b>: 24바이트. 파일 앞 32KB 안, 8바이트 경계에 놓이고 체크섬이 맞아야 해요.</li><li><b>ELF에 진입점이 적혀 있을 것</b>: GRUB은 <code>LOAD</code> 줄대로 복사한 뒤 진입점으로 뛰므로, 그 자리에 실행할 명령이 있으면 돼요.</li></ul>
+<p>80바이트 중 우리가 쓴 건 28바이트(헤더 24 + <code>cli</code>·<code>hlt</code>·<code>jmp</code> 4)예요. 나머지 48바이트는 어셈블러가 자동으로 붙인 메모 섹션(<code>.note.gnu.property</code>)이에요. 기능이 붙으면 커져요. 1단계 끝(1-10)에서는 약 57KB, 리눅스 커널은 압축된 파일만 약 17MB예요.</p></div></div></article>
+<article class="prob" id="p-A2" data-rm='{"g": "A 개념", "n": "A2", "t": "변환과 담기", "i": 2, "of": 10}'><header class="ph"><span class="pn">A2</span><h2>변환과 담기</h2><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span></header><div class="pq"><p><code>boot.s</code>, <code>boot.o</code>, <code>kernel.elf</code>, <code>micro.iso</code>는 각각 어떤 종류의 파일인가요? 이 중 <b>내용이 바뀌는 변환</b>은 어디이고, <b>바뀌지 않고 담기기만 하는</b> 곳은 어디인가요? "boot.s가 결국 ISO 파일로 변한다"는 말은 맞나요?</p></div><div class="pa"><span class="al">답</span><p><code>boot.s</code>는 사람이 쓴 <b>어셈블리 소스</b>로, 글자로 된 텍스트 파일이에요. 커널의 원본이고, 이 파일을 읽는 건 <code>as</code>뿐이에요.</p>
+<p><code>boot.o</code>는 <code>as</code>가 소스를 기계어로 바꾼 <b>ELF 오브젝트 파일</b>이에요. 기계어는 들어 있지만 메모리 어디에 놓일지는 아직 정해지지 않은 조각이라, <code>ld</code>가 합쳐서 배치할 재료예요.</p>
+<p><code>kernel.elf</code>는 <code>ld</code>가 만든 <b>ELF 실행 파일</b>이에요. 1MB 자리에 놓일 배치와 시작 주소가 정해진 완성된 커널이라, GRUB이 그대로 메모리에 올리고 뛸 수 있어요.</p>
+<p><code>micro.iso</code>는 <b>ISO 9660 디스크 이미지</b>, 곧 부팅용 CD 한 장이에요. kernel.elf와 grub.cfg, GRUB을 담고 있고, BIOS가 이걸 부팅 장치로 읽어요.</p>
+<p>내용이 바뀌는 <b>변환</b>은 두 번이에요. <code>as</code>가 소스를 기계어로 바꾸고, <code>ld</code>가 그 조각에 최종 주소를 매겨 실행 파일로 만들어요. 내용이 바뀌지 않는 <b>담기</b>도 두 번이에요. <code>cp</code>가 grub.cfg를 <code>iso/</code> 폴더에 복사하고, <code>grub-mkrescue</code>가 그 폴더를 통째로 CD 이미지에 담아요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 308" width="612" height="308" role="img" aria-labelledby="a2-convert-vs-pack-title a2-convert-vs-pack-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="a2-convert-vs-pack-title">boot.s에서 micro.iso까지, 변환 두 번과 담기 두 번</title>
+  <desc id="a2-convert-vs-pack-desc">as가 어셈블리 소스 boot.s를 ELF 오브젝트 boot.o로, ld가 boot.o를 1MB 배치와 진입점 0x100018이 정해진 ELF 실행 파일 kernel.elf로 바꾸는 두 번은 내용이 바뀌는 변환이고, cp가 grub.cfg를 iso 폴더로 복사하고 grub-mkrescue가 iso 폴더를 GRUB과 함께 CD 이미지 micro.iso에 담는 두 번은 바이트가 그대로인 담기다. boot.s가 변해서 되는 건 kernel.elf까지이고, kernel.elf 4,896바이트는 CD 안 /boot/kernel.elf로 그대로 들어간다.</desc>
+  <defs>
+    <marker id="a2-arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#111111"/>
+    </marker>
+    <marker id="a2-arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <!-- 경계 (파랑은 여기 한 곳) -->
+  <line x1="428" y1="6" x2="428" y2="276" stroke="#2F6FD0" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="420" y="18" font-size="12" font-weight="700" fill="#2F6FD0" text-anchor="end">boot.s가 변해서 되는 건 kernel.elf까지</text>
+
+  <!-- iso/ 폴더 (묶음 테두리) -->
+  <rect x="276" y="32" width="136" height="188" rx="6" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="284" y="50" font-size="12" font-weight="600" fill="#6b6b6b" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace">iso/</text>
+  <text x="318" y="50" font-size="12" font-weight="600" fill="#6b6b6b">폴더</text>
+
+  <!-- 화살표 (상자보다 먼저) -->
+  <g fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a2-arrow-ink)">
+    <line x1="100" y1="102" x2="135" y2="102"/>
+    <line x1="240" y1="102" x2="283" y2="102"/>
+  </g>
+  <g fill="none" stroke="#555555" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#a2-arrow-muted)">
+    <line x1="100" y1="186" x2="283" y2="186"/>
+    <path d="M344,220 V244 Q344,252 352,252 H560 Q568,252 568,244 V217"/>
+  </g>
+
+  <!-- 화살표 이름 -->
+  <g font-size="12" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="118" y="94">as</text>
+    <text x="258" y="94">ld</text>
+    <text x="188" y="178">cp</text>
+    <text x="496" y="242">grub-mkrescue</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555" text-anchor="middle">
+    <text x="118" y="120">변환</text>
+    <text x="258" y="120">변환</text>
+    <text x="188" y="204">담기</text>
+    <text x="496" y="270">담기</text>
+  </g>
+
+  <!-- 파일 상자 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="4" y="60" width="96" height="84" rx="6"/>
+    <rect x="136" y="60" width="104" height="84" rx="6"/>
+    <rect x="284" y="60" width="120" height="84" rx="6"/>
+    <rect x="4" y="164" width="96" height="44" rx="6"/>
+    <rect x="284" y="164" width="120" height="44" rx="6"/>
+    <rect x="444" y="32" width="164" height="184" rx="6"/>
+  </g>
+
+  <!-- 파일 이름 -->
+  <g font-size="13" font-weight="700" fill="#111111">
+    <text x="14" y="80">boot.s</text>
+    <text x="146" y="80">boot.o</text>
+    <text x="294" y="80">kernel.elf</text>
+    <text x="14" y="182">grub.cfg</text>
+    <text x="294" y="182">grub.cfg</text>
+    <text x="456" y="52">micro.iso</text>
+  </g>
+
+  <!-- 파일 종류 -->
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="14" y="98">어셈블리 소스</text>
+    <text x="14" y="114">텍스트</text>
+
+    <text x="146" y="98">ELF 오브젝트</text>
+    <text x="146" y="114">주소 안 정해진</text>
+    <text x="146" y="130">기계어 조각</text>
+
+    <text x="294" y="98">ELF 실행 파일</text>
+    <text x="294" y="114">1MB 배치</text>
+    <text x="294" y="130">진입점 0x100018</text>
+
+    <text x="14" y="199">메뉴 설정</text>
+    <text x="294" y="199">복사본</text>
+
+    <text x="456" y="70">ISO 9660 CD 이미지</text>
+    <text x="456" y="86">약 15MB</text>
+  </g>
+
+  <!-- micro.iso 안에 담긴 것 -->
+  <g stroke="#e4e4e4" stroke-width="1">
+    <line x1="456" y1="98" x2="596" y2="98"/>
+    <line x1="456" y1="130" x2="596" y2="130"/>
+    <line x1="456" y1="182" x2="596" y2="182"/>
+  </g>
+  <text x="456" y="119" font-size="12" font-weight="700" fill="#111111">GRUB</text>
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#111111">
+    <text x="456" y="150" font-weight="700">/boot/kernel.elf</text>
+    <text x="456" y="204">/boot/grub/grub.cfg</text>
+  </g>
+  <text x="456" y="168" font-size="12" font-weight="500" fill="#555555">4,896바이트 그대로</text>
+
+  <!-- 범례 -->
+  <line x1="4" y1="296" x2="36" y2="296" stroke="#111111" stroke-width="1.4"/>
+  <text x="44" y="300" font-size="12" font-weight="700" fill="#111111">변환<tspan dx="6" font-weight="500" fill="#555555">내용이 바뀜</tspan></text>
+  <line x1="172" y1="296" x2="204" y2="296" stroke="#555555" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="212" y="300" font-size="12" font-weight="700" fill="#111111">담기<tspan dx="6" font-weight="500" fill="#555555">바이트 그대로</tspan></text>
+</svg><figcaption>내용이 바뀌는 변환(as, ld)은 kernel.elf에서 끝나고, 그 뒤 cp와 grub-mkrescue는 바이트를 그대로 담기만 한다.</figcaption></figure>
+<p>그래서 "boot.s가 ISO로 변한다"는 <b>틀린 말</b>이에요. boot.s가 변해서 되는 건 kernel.elf까지이고, ISO는 그 kernel.elf를 바꾸지 않고 담은 상자예요.</p><div class="pe"><span class="el">해설</span><p>요리에 비유하면 쉬워요. <b>변환</b>은 재료를 요리하는 일이라 결과물이 재료와 전혀 다른 모양이 돼요. <b>담기</b>는 다 된 요리를 도시락통에 넣는 일이라 요리 자체는 그대로예요. boot.s는 재료, kernel.elf는 요리, micro.iso는 도시락통이에요.</p>
+<p>그래서 CPU와 GRUB은 <code>boot.s</code>를 볼 일이 없어요. 부팅 때 실행되는 건 <code>as</code>가 만든 기계어예요.</p>
+<p>kernel.elf는 ISO에 담길 때 바이트 하나 안 바뀌고 CD 안 <code>/boot/kernel.elf</code>로 들어가요. kernel.elf는 4,896바이트, ISO는 약 15MB인데 대부분이 GRUB이에요.</p></div></div></article>
+<article class="prob" id="p-A3" data-rm='{"g": "A 개념", "n": "A3", "t": "전원에서 _start까지", "i": 3, "of": 10}'><header class="ph"><span class="pn">A3</span><h2>전원에서 <code>_start</code>까지</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>전원을 켠 순간부터 <code>_start</code>의 첫 명령까지를 단계별로 말해 봐요. 단계마다 <b>누가</b> 실행 중이고, CPU가 <b>몇 비트 모드</b>인지도 함께 말해요.</p></div><div class="pa"><span class="al">답</span><p>다섯 단계는 남이 만든 코드(BIOS와 GRUB)가 돌고, 여섯째 단계에서야 우리 <code>_start</code>가 실행돼요.</p>
+<ol><li>전원이 켜지면 <b>BIOS</b>가 장치를 점검하고, CD의 부트 이미지 앞 2048바이트를 <code>0x7C00</code>에 올려 실행해요. CPU는 <b>16비트 리얼 모드</b>예요.</li><li>그 작은 조각이 <b>GRUB 본체</b>를 읽어 와요. 아직 16비트 리얼 모드예요.</li><li><b>GRUB</b>이 CD 파일시스템에서 <code>/boot/grub/grub.cfg</code>를 읽고 메뉴를 보여 줘요. 여기서부터 5단계까지 GRUB은 리얼 모드와 보호 모드를 스스로 오가며 일해요.</li><li><b>GRUB</b>이 kernel.elf 앞 32KB에서 매직 <code>0xE85250D6</code>을 찾고 체크섬을 확인해요.</li><li><b>GRUB</b>이 ELF의 <code>LOAD</code> 줄대로 커널을 <code>0x100000</code>(1MB)에 복사해요.</li><li>GRUB이 CPU를 <b>32비트 보호 모드</b>(페이징 꺼짐)로 맞추고, <code>eax</code>에 <code>0x36D76289</code>, <code>ebx</code>에 부팅 정보 주소를 넣은 뒤 <code>0x100018</code>로 뛰어요. 여기서 <b>우리 <code>_start</code></b>가 첫 명령을 실행해요.</li></ol><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 324" width="612" height="324" role="img" aria-labelledby="a3-boot-steps-title a3-boot-steps-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="a3-boot-steps-title">전원을 켠 순간부터 _start 첫 명령까지 여섯 단계</title>
+  <desc id="a3-boot-steps-desc">BIOS가 CD 부트 이미지 앞 2048바이트를 0x7C00에 올리고, GRUB 첫 조각이 본체를 읽고, GRUB 본체가 grub.cfg를 읽고, multiboot2 헤더를 확인하고, 커널을 0x100000에 복사한 뒤 _start가 0x100018에서 시작하는 흐름을, 단계마다 실행 주체와 CPU 모드와 함께 보인다.</desc>
+  <defs>
+    <marker id="a3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <!-- 열 머리 -->
+  <g font-size="12" font-weight="600" fill="#6b6b6b">
+    <text x="16" y="12">누가</text>
+    <text x="128" y="12">단계와 하는 일</text>
+    <text x="512" y="12">CPU 모드</text>
+  </g>
+
+  <!-- 단계 사이 화살표 (상자보다 먼저) -->
+  <g stroke="#555555" stroke-width="1" fill="none" marker-end="url(#a3-arrow)">
+    <line x1="112" y1="60" x2="112" y2="72"/>
+    <line x1="112" y1="112" x2="112" y2="124"/>
+    <line x1="112" y1="164" x2="112" y2="176"/>
+    <line x1="112" y1="216" x2="112" y2="228"/>
+    <line x1="112" y1="268" x2="112" y2="280"/>
+  </g>
+
+  <!-- 누가 띠 (왼쪽 괄호) -->
+  <g fill="none" stroke="#bdbdbd" stroke-width="1">
+    <path d="M12,20 H4 V268 H12"/>
+    <path d="M12,280 H4 V320 H12"/>
+  </g>
+  <g font-size="12" font-weight="700" fill="#111111">
+    <text x="16" y="132">남이 만든</text>
+    <text x="16" y="148">코드</text>
+    <text x="16" y="164" font-weight="500" fill="#555555">BIOS·GRUB</text>
+    <text x="16" y="304">우리 코드</text>
+  </g>
+
+  <!-- CPU 모드 띠 (오른쪽 괄호) -->
+  <g fill="none" stroke="#bdbdbd" stroke-width="1">
+    <path d="M500,20 H508 V112 H500"/>
+    <path d="M500,124 H508 V268 H500"/>
+    <path d="M500,280 H508 V320 H500"/>
+  </g>
+  <g font-size="12" font-weight="700" fill="#111111">
+    <text x="512" y="62">16비트</text>
+    <text x="512" y="78">리얼 모드</text>
+    <text x="512" y="180">보호 모드</text>
+    <text x="512" y="196" font-weight="500" fill="#555555">GRUB이 스스로</text>
+    <text x="512" y="212" font-weight="500" fill="#555555">바꿔 가며 일함</text>
+    <text x="512" y="296">32비트 보호 모드</text>
+    <text x="512" y="312" font-weight="500" fill="#555555">페이징 꺼짐</text>
+  </g>
+
+  <!-- 단계 상자 1~5 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="96" y="20" width="396" height="40" rx="6"/>
+    <rect x="96" y="72" width="396" height="40" rx="6"/>
+    <rect x="96" y="124" width="396" height="40" rx="6"/>
+    <rect x="96" y="176" width="396" height="40" rx="6"/>
+    <rect x="96" y="228" width="396" height="40" rx="6"/>
+  </g>
+  <!-- 단계 6: 파랑은 여기 한 곳 -->
+  <rect x="96" y="280" width="396" height="40" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.4"/>
+
+  <!-- 단계 번호 -->
+  <g font-size="13" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="112" y="45">1</text>
+    <text x="112" y="97">2</text>
+    <text x="112" y="149">3</text>
+    <text x="112" y="201">4</text>
+    <text x="112" y="253">5</text>
+    <text x="112" y="305">6</text>
+  </g>
+
+  <!-- 단계 글 -->
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="128" y="37" font-weight="700" fill="#111111">BIOS <tspan font-weight="500" fill="#555555">메인보드 ROM</tspan></text>
+    <text x="128" y="53">장치 점검, CD 부트 이미지 앞 2048바이트를 0x7C00에 올려 실행</text>
+
+    <text x="128" y="89" font-weight="700" fill="#111111">GRUB 첫 조각 <tspan font-weight="500" fill="#555555">2048바이트</tspan></text>
+    <text x="128" y="105">GRUB 나머지(본체)를 읽어 옴</text>
+
+    <text x="128" y="141" font-weight="700" fill="#111111">GRUB 본체</text>
+    <text x="128" y="157">CD 파일시스템에서 /boot/grub/grub.cfg를 읽고 메뉴 표시</text>
+
+    <text x="128" y="193" font-weight="700" fill="#111111">GRUB <tspan font-weight="500" fill="#555555">multiboot2 헤더 확인</tspan></text>
+    <text x="128" y="209">kernel.elf 앞 32KB에서 매직 0xE85250D6을 찾고 체크섬 확인</text>
+
+    <text x="128" y="245" font-weight="700" fill="#111111">GRUB <tspan font-weight="500" fill="#555555">커널 복사</tspan></text>
+    <text x="128" y="261">ELF의 LOAD대로 커널을 0x100000(1MB)에 복사</text>
+
+    <text x="128" y="297" font-weight="700" fill="#111111">_start <tspan font-weight="500" fill="#555555">우리 커널</tspan></text>
+    <text x="128" y="313">0x100018에서 시작 · eax = 0x36D76289, ebx = 부팅 정보 주소</text>
+  </g>
+</svg><figcaption>전원에서 _start까지 여섯 단계. 왼쪽은 누가, 가운데는 하는 일, 오른쪽은 CPU 모드.</figcaption></figure>
+<p>CPU 모드 이름이 낯설면 이렇게 기억해요.</p>
+<ul><li><b>16비트 리얼 모드</b>는 1978년 8086을 흉내 내는 모드예요. 전원을 켜면 x86 CPU는 옛 프로그램과 맞추려고 늘 이 모드로 시작해요. 주소는 1MB까지만 쓸 수 있어요.</li><li><b>32비트 보호 모드</b>는 4GB까지 주소를 쓰고, 메모리 권한을 지킬 수 있는 모드예요. 다만 1-1에서는 페이징이 꺼져 있어서 권한 검사는 아직 하지 않아요.</li></ul>
+<p>GRUB이 중간에 두 모드를 오가는 건, BIOS 기능(디스크 읽기 등)은 리얼 모드에서만 부를 수 있는데 1MB 위로 커널을 복사하려면 보호 모드가 필요하기 때문이에요.</p></div></div></article>
+<article class="prob" id="p-A4" data-rm='{"g": "A 개념", "n": "A4", "t": "펌웨어와 부트로더", "i": 4, "of": 10}'><header class="ph"><span class="pn">A4</span><h2>펌웨어와 부트로더</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>BIOS(펌웨어)는 왜 커널 파일을 직접 올리지 못하고 GRUB(부트로더)을 거쳐야 하나요? BIOS가 부팅 장치에서 읽어 오는 건 정확히 무엇이고, 메모리 어디에 놓나요?</p></div><div class="pa"><span class="al">답</span><p>BIOS는 <b>파일시스템을 몰라요.</b> 디스크 안에서 "kernel.elf라는 이름의 파일"을 찾는 능력이 없어서 커널을 직접 올릴 수 없어요. 파일을 찾고 ELF를 읽을 줄 아는 GRUB이 그 일을 대신해요.</p>
+<p>BIOS가 읽는 건 부팅 장치의 <b>정해진 위치에 있는 작은 덩어리 하나</b>예요. CD에서는 부트 카탈로그가 가리키는 부트 이미지의 앞 2048바이트, 하드디스크에서는 첫 섹터 512바이트예요. BIOS는 이걸 메모리 <code>0x7C00</code>번지에 놓고 그리로 뛰어요.</p><div class="pe"><span class="el">해설</span><p>BIOS는 책 제목을 읽을 줄 모르고 "첫 장만 펴서 읽는" 사람이라고 생각하면 돼요. 그래서 첫 장에 "다음엔 이 책을 펴라"는 쪽지(GRUB의 첫 조각)를 넣어 두는 거예요.</p>
+<p>2048바이트로는 파일시스템을 읽고 ELF를 해석하는 일을 다 할 수 없어요. 그래서 이 작은 조각이 더 큰 프로그램(GRUB 본체)을 불러오고, GRUB이 파일을 찾아 커널을 올려요. 이렇게 "작은 것이 큰 것을 부르는" 구조가 부트로더예요.</p>
+<p><b>왜 <code>0x7C00</code>인가.</b> 1981년 IBM PC에서 운영체제(DOS)가 돌려면 RAM이 최소 32KB(<code>0x8000</code>) 필요했어요. 부트 섹터 512바이트와 그 코드가 쓸 데이터·스택 512바이트, 합쳐 1KB를 32KB의 맨 끝에 두면 <code>0x8000 − 0x400 = 0x7C00</code>이에요. 끝에 둔 건 부트 섹터가 불러올 운영체제를 아래쪽에 넓게 놓기 위해서예요. 그 관례가 호환성 때문에 지금까지 남았어요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 332" width="612" height="332" role="img" aria-labelledby="a4-why-7c00-title a4-why-7c00-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="a4-why-7c00-title">0x7C00은 32KB 끝에서 1KB를 뺀 자리</title>
+  <desc id="a4-why-7c00-desc">1981년 IBM PC의 최소 RAM 32KB(0x8000) 안에서, 맨 아래 인터럽트 표와 BIOS 데이터 위로 운영체제를 놓을 넓은 빈 자리를 남기고, 맨 끝 1KB에 부트 섹터 512바이트와 데이터·스택 512바이트를 두어 부트 섹터가 0x8000 − 0x400 = 0x7C00에서 시작함을 보인다.</desc>
+
+  <!-- 머리말 -->
+  <text x="16" y="16" font-size="12" font-weight="500" fill="#555555">1981년 IBM PC · DOS에 필요한 최소 RAM 32KB · 비율 무시, 위로 갈수록 주소가 커짐</text>
+
+  <!-- ===== 메모리 막대 ===== -->
+  <rect x="136" y="36" width="176" height="284" fill="#ffffff"/>
+  <g stroke="#bdbdbd" stroke-width="1">
+    <line x1="136" y1="84" x2="312" y2="84"/>
+    <line x1="136" y1="256" x2="312" y2="256"/>
+    <line x1="136" y1="288" x2="312" y2="288"/>
+  </g>
+  <rect x="136" y="36" width="176" height="284" fill="none" stroke="#111111" stroke-width="1"/>
+  <!-- 0x7C00 경계 (파랑은 여기 한 곳) -->
+  <line x1="120" y1="132" x2="312" y2="132" stroke="#2F6FD0" stroke-width="2"/>
+
+  <!-- 칸 이름 -->
+  <g font-size="12">
+    <text x="148" y="56" font-weight="700" fill="#111111">데이터·스택</text>
+    <text x="148" y="73" font-weight="500" fill="#555555">512바이트</text>
+    <text x="148" y="104" font-weight="700" fill="#111111">부트 섹터</text>
+    <text x="148" y="121" font-weight="500" fill="#555555">512바이트</text>
+    <text x="148" y="188" font-weight="700" fill="#111111">빈 자리</text>
+    <text x="148" y="205" font-weight="500" fill="#555555">0x500 ~ 0x7BFF</text>
+    <text x="148" y="276" font-weight="700" fill="#111111">BIOS 데이터</text>
+    <text x="148" y="308" font-weight="700" fill="#111111">인터럽트 표</text>
+  </g>
+
+  <!-- 주소 (막대 왼쪽, 칸의 시작 주소를 칸 아래 경계에) -->
+  <g font-size="12" font-weight="500" fill="#555555" text-anchor="end" style="font-variant-numeric: tabular-nums">
+    <text x="128" y="40"><tspan font-weight="700" fill="#111111">32KB</tspan> 0x8000</text>
+    <text x="128" y="88">0x7E00</text>
+    <text x="128" y="260">0x500</text>
+    <text x="128" y="292">0x400</text>
+    <text x="128" y="324">0x0</text>
+  </g>
+  <text x="112" y="137" font-size="14" font-weight="700" fill="#2F6FD0" text-anchor="end" style="font-variant-numeric: tabular-nums">0x7C00</text>
+
+  <!-- 맨 끝 1KB 괄호 -->
+  <path d="M320,38 H328 V130 H320" fill="none" stroke="#555555" stroke-width="1"/>
+  <g font-size="12">
+    <text x="340" y="62" font-weight="700" fill="#111111">1KB = 0x400</text>
+    <text x="340" y="79" font-weight="500" fill="#555555">부트 섹터와 그 코드가 쓸 데이터·스택</text>
+    <text x="340" y="96" font-weight="500" fill="#555555">32KB 맨 끝에 둠</text>
+    <text x="340" y="122" font-size="13" font-weight="700" fill="#111111" style="font-variant-numeric: tabular-nums">0x8000 − 0x400 = 0x7C00</text>
+  </g>
+
+  <!-- 빈 자리 괄호 -->
+  <path d="M320,136 H328 V252 H320" fill="none" stroke="#555555" stroke-width="1"/>
+  <g font-size="12">
+    <text x="340" y="188" font-weight="700" fill="#111111">운영체제 자리</text>
+    <text x="340" y="205" font-weight="500" fill="#555555">부트 섹터가 불러올 운영체제를</text>
+    <text x="340" y="222" font-weight="500" fill="#555555">아래쪽에 넓게 놓음</text>
+  </g>
+</svg><figcaption>32KB의 맨 끝 1KB에 부트 섹터와 데이터·스택을 두면 부트 섹터는 0x8000 − 0x400 = 0x7C00에서 시작하고, 그 아래는 운영체제를 놓을 넓은 빈 자리로 남는다.</figcaption></figure>
+<p><b>왜 CD는 2048바이트인가.</b> CD 부팅 규약(El Torito)도 같은 <code>0x7C00</code>에 올리고, 몇 바이트를 올릴지는 CD 안 부트 카탈로그에 적어요. GRUB이 만든 ISO는 512바이트 4개, 곧 2048바이트(CD 한 섹터 크기)로 적어 둬요.</p></div></div></article>
+<article class="prob" id="p-A5" data-rm='{"g": "A 개념", "n": "A5", "t": "섹션과 프로세스 메모리", "i": 5, "of": 10}'><header class="ph"><span class="pn">A5</span><h2>섹션과 프로세스 메모리</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p><code>.text</code>, <code>.rodata</code>, <code>.data</code>, <code>.bss</code>에는 각각 무엇이 들어가고, 메모리 권한은 어떻게 다른가요? 왜 넷으로 나눠 두나요? <code>.bss</code>는 왜 파일에 내용이 없나요? 프로세스 메모리 그림의 heap과 stack은 왜 섹션 목록에 없나요?</p></div><div class="pa"><span class="al">답</span><p><code>.text</code>에는 CPU가 실행할 <b>기계어 코드</b>가 들어가요. 실행해도 되는 곳은 여기뿐이고, 코드를 실수로 덮어쓰지 않게 <b>읽기와 실행</b>만 허락해요.</p>
+<p><code>.rodata</code>에는 문자열 상수나 <code>const</code> 값처럼 <b>바뀌면 안 되는 값</b>이 들어가요. 그래서 <b>읽기</b>만 허락해요.</p>
+<p><code>.data</code>에는 <b>시작 값이 정해진 전역 변수</b>가 들어가요. 실행 중에 바뀌니 <b>읽기와 쓰기</b>를 허락하고, 시작 값을 파일에 담아 둬요.</p>
+<p><code>.bss</code>에는 <b>0으로 시작하는 전역 변수</b>가 들어가요. <code>.data</code>처럼 읽기와 쓰기를 허락하지만, 시작 값이 전부 0이라 파일에는 0을 적지 않고 크기만 적어요. 그래서 파일에 내용이 없어요.</p>
+<p>넷으로 나누는 기준은 두 가지예요. <b>무엇을 허락하나</b>(실행, 쓰기)와 <b>파일에 내용을 담아야 하나</b>예요. 이 둘이 다른 묶음마다 섹션이 하나씩이에요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 328" width="612" height="328" role="img" aria-labelledby="a5-sections-title a5-sections-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="a5-sections-title">섹션 넷을 나누는 두 기준과 섹션 목록 밖의 heap·stack</title>
+  <desc id="a5-sections-desc">실행 파일의 .text, .rodata, .data, .bss가 로더를 거쳐 메모리에 올라가는 모습. 파일 쪽에는 내용을 담는지(.bss는 크기만), 메모리 쪽에는 무엇을 허락하는지(읽기·실행, 읽기, 읽기·쓰기)를 적고, heap과 stack은 실행 중에 생겨 메모리 쪽에만 있음을 보인다.</desc>
+  <defs>
+    <marker id="a5-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <!-- 열 머리 -->
+  <g font-size="12">
+    <text x="16" y="24" font-size="13" font-weight="700" fill="#111111">실행 파일</text>
+    <text x="236" y="24" font-weight="600" fill="#6b6b6b" text-anchor="end">파일에 내용을 담나</text>
+    <text x="306" y="24" font-weight="500" fill="#555555" text-anchor="middle">로더가 올림</text>
+    <text x="376" y="24" font-size="13" font-weight="700" fill="#111111">메모리</text>
+    <text x="596" y="24" font-weight="600" fill="#6b6b6b" text-anchor="end">무엇을 허락하나</text>
+  </g>
+
+  <!-- 올리는 화살표 (상자보다 먼저) -->
+  <g stroke="#555555" stroke-width="1" fill="none" marker-end="url(#a5-arrow)">
+    <line x1="244" y1="62" x2="368" y2="62"/>
+    <line x1="244" y1="114" x2="368" y2="114"/>
+    <line x1="244" y1="166" x2="368" y2="166"/>
+    <line x1="244" y1="218" x2="368" y2="218"/>
+  </g>
+  <text x="306" y="210" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0으로 채움</text>
+
+  <!-- 실행 파일 쪽 섹션 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="16" y="40" width="220" height="44" rx="6"/>
+    <rect x="16" y="92" width="220" height="44" rx="6"/>
+    <rect x="16" y="144" width="220" height="44" rx="6"/>
+  </g>
+  <rect x="16" y="196" width="220" height="44" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="13" font-weight="700" fill="#111111">
+    <text x="28" y="58">.text</text>
+    <text x="28" y="110">.rodata</text>
+    <text x="28" y="162">.data</text>
+    <text x="28" y="214">.bss</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="28" y="76">기계어 코드</text>
+    <text x="28" y="128">문자열 상수·const</text>
+    <text x="28" y="180">초깃값 있는 전역 변수</text>
+    <text x="28" y="232">0으로 시작하는 전역 변수</text>
+  </g>
+  <g font-size="12" text-anchor="end">
+    <text x="224" y="58" font-weight="500" fill="#555555">내용 있음</text>
+    <text x="224" y="110" font-weight="500" fill="#555555">내용 있음</text>
+    <text x="224" y="162" font-weight="500" fill="#555555">시작 값 담음</text>
+    <text x="224" y="214" font-weight="700" fill="#111111">크기만</text>
+  </g>
+
+  <!-- 메모리 쪽 섹션 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="376" y="40" width="220" height="44" rx="6"/>
+    <rect x="376" y="92" width="220" height="44" rx="6"/>
+    <rect x="376" y="144" width="220" height="44" rx="6"/>
+    <rect x="376" y="196" width="220" height="44" rx="6"/>
+  </g>
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="13" font-weight="700" fill="#111111">
+    <text x="388" y="67">.text</text>
+    <text x="388" y="119">.rodata</text>
+    <text x="388" y="171">.data</text>
+    <text x="388" y="223">.bss</text>
+  </g>
+  <g font-size="12" font-weight="600" fill="#111111" text-anchor="end">
+    <text x="584" y="67">읽기·실행</text>
+    <text x="584" y="119">읽기</text>
+    <text x="584" y="171">읽기·쓰기</text>
+    <text x="584" y="223">읽기·쓰기</text>
+  </g>
+
+  <!-- 섹션 목록 밖 -->
+  <rect x="16" y="268" width="220" height="44" rx="6" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="126" y="287" font-size="12" font-weight="600" fill="#555555" text-anchor="middle">실행 파일엔 없음</text>
+  <text x="126" y="304" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">실행 중에 생기는 영역</text>
+
+  <text x="306" y="294" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">섹션 목록 밖</text>
+
+  <!-- heap · stack (파랑은 여기 한 곳) -->
+  <rect x="376" y="268" width="220" height="44" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.4"/>
+  <line x1="486" y1="276" x2="486" y2="304" stroke="#2F6FD0" stroke-width="1"/>
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="431" y="295">heap</text>
+    <text x="541" y="295">stack</text>
+  </g>
+</svg><figcaption>섹션 넷은 파일에 내용을 담는지와 무엇을 허락하는지로 갈리고, heap과 stack은 실행 중 메모리에만 있어 섹션 목록 밖이다.</figcaption></figure>
+<p>heap과 stack은 프로그램이 <b>실행되는 동안 생기는 영역</b>이에요. 섹션은 실행 파일에 들어 있는 것의 목록이라, 파일에 없는 이 둘은 빠져요.</p><div class="pe"><span class="el">해설</span><p>1-1에서는 이 권한이 <b>꼬리표일 뿐</b>이에요. 페이징이 꺼져 있고 GRUB은 복사만 해서, <code>.text</code>에 써도 막는 장치가 없어요. 권한은 페이징을 켜고 페이지마다 권한 비트를 매겨야 지켜져요.</p>
+<p><code>.bss</code>의 0은 로더(GRUB, 운영체제)가 메모리에 올릴 때 채워요.</p>
+<p>프로세스 메모리 그림의 text·rodata·data·bss는 <b>실행 파일의 섹션을 로더가 메모리에 올린 것</b>이라 이름이 같아요. heap과 stack은 파일에 없으니 누군가 만들어야 하는데, 운영체제가 없는 커널은 직접 만들어요. 스택은 1-2에서 <code>.bss</code>에 16KB 배열을 잡아 만들고, 힙은 2단계에서 구현해요.</p></div></div></article>
+<article class="prob" id="p-A6" data-rm='{"g": "A 개념", "n": "A6", "t": "변환이 두 번인 이유", "i": 6, "of": 10}'><header class="ph"><span class="pn">A6</span><h2>변환이 두 번인 이유</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p>A2에서 본 것처럼 <code>boot.s</code>는 두 번 바뀌어 <code>kernel.elf</code>가 돼요. 먼저 어셈블러 <code>as</code>가 <code>boot.o</code>를 만들고, 그다음 링커 <code>ld</code>가 <code>kernel.elf</code>를 만들어요. 왜 한 번에 끝내지 않고 두 단계로 나눌까요? <code>as</code>는 어디까지 하고, <code>ld</code>는 무엇을 맡나요? 1-1의 <code>jmp .hang32</code>는 최종 주소가 정해지기 전인데도 <code>as</code>가 점프할 곳을 바로 채워요. 어떻게 가능할까요?</p></div><div class="pa"><span class="al">답</span><p>두 단계로 나누는 건 <b><code>as</code>가 파일 하나만 보고, 그 파일이 메모리 어디에 놓일지 모르기 때문</b>이에요. 최종 주소는 모든 조각과 linker.ld를 함께 봐야 정할 수 있어서, 그 일을 <code>ld</code>에게 따로 맡겨요.</p>
+<p><code>as</code>는 소스를 기계어 바이트로 바꿔 섹션에 차례로 쌓아요. 주소를 모르니 위치는 섹션마다 0부터 세고, 지금 알 수 없는 주소는 0으로 비워 둔 채 "여기에 ○○의 주소를 채워 달라"는 메모(<b>재배치 정보</b>)를 남겨요.</p>
+<p><code>ld</code>는 여러 조각을 모아 linker.ld대로 최종 주소를 정해요. 그다음 <code>as</code>가 남긴 메모대로 빈자리를 채우고, 진입점을 ELF 헤더에 적어요.</p>
+<p><code>jmp .hang32</code>를 <code>as</code>가 바로 채울 수 있는 건, 이 점프가 "어느 번지로"가 아니라 "몇 바이트 뒤로"를 적는 <b>상대 거리</b> 점프이기 때문이에요. <code>jmp</code>와 <code>.hang32</code>는 같은 섹션 안에 있어서, 섹션이 어디에 놓이든 둘 사이 거리 −3바이트는 변하지 않아요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 284" width="612" height="284" role="img" aria-labelledby="a6-as-vs-ld-title a6-as-vs-ld-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="a6-as-vs-ld-title">as는 주소를 모르고 ld가 주소를 정한다</title>
+  <desc id="a6-as-vs-ld-desc">as가 만든 boot.o는 섹션마다 0부터 세어 .multiboot2는 0~0x17, .text는 0~3에 fa f4 eb fd를 담고, 같은 섹션 안 상대 거리인 jmp .hang32는 바로 채운다. ld는 조각을 모아 .multiboot2를 0x100000에, .text를 0x100018에 놓고 진입점 0x100018을 ELF 헤더에 적는다. 1-2의 mov $stack_top, %esp처럼 실제 주소가 필요한 자리는 as가 비우고 메모를 남기며 ld가 채운다.</desc>
+  <defs>
+    <marker id="a6-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <!-- 경계: 유일한 강조 -->
+  <line x1="336" y1="6" x2="336" y2="280" stroke="#2f6fd0" stroke-width="1.6"/>
+  <g font-size="13" font-weight="700" fill="#2f6fd0">
+    <text x="326" y="20" text-anchor="end">as는 주소를 모름</text>
+    <text x="346" y="20">ld가 주소를 정함</text>
+  </g>
+
+  <!-- 열 머리말 -->
+  <text x="4" y="44" font-size="13" font-weight="700" fill="#111111">boot.o<tspan dx="8" font-size="12" font-weight="500" fill="#6b6b6b">as의 결과 · 섹션마다 0부터 셈</tspan></text>
+  <text x="352" y="44" font-size="13" font-weight="700" fill="#111111">kernel.elf<tspan dx="8" font-size="12" font-weight="500" fill="#6b6b6b">ld의 결과 · 최종 주소</tspan></text>
+
+  <!-- 화살표 (상자보다 먼저) -->
+  <g fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#a6-arrow)">
+    <line x1="320" y1="72" x2="351" y2="72"/>
+    <line x1="320" y1="126" x2="351" y2="126"/>
+    <line x1="420" y1="148" x2="420" y2="167"/>
+    <line x1="320" y1="256" x2="351" y2="256" stroke="#6b6b6b" stroke-dasharray="4,3"/>
+  </g>
+
+  <!-- 상자 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="4" y="52" width="316" height="40" rx="4"/>
+    <rect x="4" y="104" width="316" height="100" rx="4"/>
+    <rect x="352" y="52" width="256" height="40" rx="4"/>
+    <rect x="352" y="104" width="256" height="44" rx="4"/>
+    <rect x="352" y="168" width="256" height="36" rx="4"/>
+  </g>
+
+  <!-- 줄 1  .multiboot2 -->
+  <text x="16" y="76" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" font-weight="700" fill="#111111">.multiboot2</text>
+  <text x="108" y="76" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#555555">0 ~ 0x17</text>
+  <text x="184" y="76" font-size="12" font-weight="500" fill="#555555">헤더 24바이트</text>
+  <text x="364" y="76" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" font-weight="700" fill="#111111">.multiboot2<tspan dx="12" font-weight="400">0x100000 ~</tspan></text>
+
+  <!-- 줄 2  .text (boot.o) -->
+  <text x="16" y="124" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" font-weight="700" fill="#111111">.text<tspan dx="10" font-weight="400" fill="#555555">0 ~ 3</tspan></text>
+  <g fill="#ffffff" stroke="#111111" stroke-width="0.8">
+    <rect x="16" y="132" width="44" height="28"/>
+    <rect x="60" y="132" width="44" height="28"/>
+    <rect x="104" y="132" width="44" height="28"/>
+    <rect x="148" y="132" width="44" height="28"/>
+  </g>
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="38" y="151">fa</text>
+    <text x="82" y="151">f4</text>
+    <text x="126" y="151">eb</text>
+    <text x="170" y="151">fd</text>
+  </g>
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#555555" text-anchor="middle">
+    <text x="38" y="178">cli</text>
+    <text x="82" y="178">hlt</text>
+    <text x="148" y="178">jmp .hang32</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="208" y="142"><tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" fill="#111111">_start</tspan> = 0번</text>
+    <text x="208" y="160"><tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" fill="#111111">eb fd</tspan> = 거리 −3</text>
+    <text x="208" y="178">같은 섹션 안이라</text>
+    <text x="208" y="196">as가 바로 채움</text>
+  </g>
+
+  <!-- 줄 2  .text (kernel.elf) -->
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#111111">
+    <text x="364" y="122" font-weight="700">.text<tspan dx="12" font-weight="400">0x100018 ~</tspan></text>
+    <text x="364" y="140">_start = 0x100018</text>
+  </g>
+  <text x="364" y="191" font-size="12" font-weight="700" fill="#111111">ELF 헤더 진입점 칸<tspan dx="10" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace">0x100018</tspan></text>
+
+  <!-- 줄 3  1-2 예 (회색 보조) -->
+  <text x="4" y="228" font-size="12" font-weight="700" fill="#555555">1-2 예<tspan dx="6" font-weight="500" fill="#6b6b6b">1-1에는 이런 자리 없음</tspan></text>
+  <g fill="none" stroke="#6b6b6b" stroke-width="1" stroke-dasharray="4,3">
+    <rect x="4" y="236" width="316" height="40" rx="4"/>
+    <rect x="352" y="236" width="256" height="40" rx="4"/>
+  </g>
+  <text x="16" y="252" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#555555">mov $stack_top, %esp</text>
+  <text x="16" y="269" font-size="12" font-weight="500" fill="#6b6b6b">주소 자리를 0으로 비우고 메모를 남김</text>
+  <text x="364" y="252" font-size="12" font-weight="500" fill="#6b6b6b">메모대로 빈자리에</text>
+  <text x="364" y="269" font-size="12" font-weight="500" fill="#6b6b6b"><tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" fill="#555555">stack_top</tspan>의 실제 주소를 채움</text>
+</svg><figcaption>as는 섹션마다 0부터 세고 모르는 주소는 비워 두며, ld가 조각을 모아 최종 주소와 진입점을 정한다.</figcaption></figure><div class="pe"><span class="el">해설</span><p>비유하면 <code>as</code>는 한 사람이 쓴 원고를 책 한 쪽으로 조판하는 사람이에요. 자기 쪽이 책의 몇 페이지가 될지는 몰라서 "앞의 ○장 참조(쪽수 미정)"라고 비워 둬요. <code>ld</code>는 모든 쪽을 모아 제본하면서 쪽수를 매기고, 비워 둔 쪽수를 채우는 사람이에요.</p>
+<p><code>as</code>가 하는 일을 자세히 보면 이래요.</p>
+<ul><li>한 줄씩 읽어 CPU가 실행하는 바이트로 바꿔요. <code>cli</code>는 <code>fa</code>, <code>.long 8</code>은 <code>08 00 00 00</code>이 돼요.</li><li>바꾼 바이트는 바로 위 <code>.section</code> 줄이 정한 섹션에 차례로 쌓여요. 위치는 섹션마다 0부터 세요.</li><li>라벨은 "어느 섹션의 몇 번 바이트"로 심볼 표에 적어요. 예: <code>_start</code> = <code>.text</code>의 0번.</li><li>다른 섹션이나 다른 파일에 있는 이름의 주소처럼 지금 알 수 없는 값은 0으로 비워 두고, "여기에 ○○의 최종 주소를 채워 달라"는 메모를 남겨요.</li></ul>
+<p><code>ld</code>는 여러 <code>.o</code>에서 같은 이름의 섹션끼리 모아 이어 붙이고, linker.ld대로 각 바이트의 <b>최종 주소</b>를 정해요. 그다음 <code>as</code>가 남긴 메모대로 비워 둔 자리를 채우고, 진입점을 ELF 헤더에 적어요.</p>
+<p><code>jmp</code>와 <code>.hang32</code>는 같은 섹션 안에 있어서, 섹션이 메모리 어디에 놓이든 둘 사이 거리는 변하지 않아요. 그래서 <code>as</code>가 <code>eb fd</code>로 바로 채워요(B7에서 직접 계산해 봐요).</p>
+<p>반대로 실제 주소 자체가 필요한 명령은 <code>as</code>가 채울 수 없어요. 1-2에 나오는 <code>mov $stack_top, %esp</code>(스택 끝 주소를 <code>esp</code>에 넣기)가 그래요. <code>stack_top</code>의 주소는 배치가 끝나야 알 수 있어서, <code>as</code>는 그 자리를 0으로 비워 두고 메모를 남기고 <code>ld</code>가 채워요. 1-1에는 이런 자리가 없어요.</p></div></div></article>
+<article class="prob" id="p-A7" data-rm='{"g": "A 개념", "n": "A7", "t": "심볼과 진입점", "i": 7, "of": 10}'><header class="ph"><span class="pn">A7</span><h2>심볼과 진입점</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p><code>_start</code>라는 <b>이름</b>이 어떤 단계를 거쳐 GRUB이 뛰어드는 <b>숫자</b>가 되나요? GRUB은 <code>_start</code>라는 이름을 알고 있나요?</p></div><div class="pa"><span class="al">답</span><p><code>_start</code>라는 이름은 세 단계를 거쳐 숫자가 돼요.</p>
+<p>먼저 <code>as</code>가 boot.s의 <code>_start:</code> 라벨을 보고, 심볼 표에 "<code>.text</code> 섹션의 0번 바이트"라고 적어요. <code>.global _start</code> 줄이 있어서 이 이름은 파일 밖의 링커에게도 보여요.</p>
+<p>다음으로 <code>ld</code>가 linker.ld대로 배치해요. <code>. = 1M;</code>으로 1MB부터 놓고 맨 앞에 헤더 24바이트를 놓으니, <code>_start</code>는 <code>0x100000 + 0x18 = 0x100018</code>이 돼요. 그리고 <code>ENTRY(_start)</code> 줄을 보고 이 숫자를 ELF 헤더의 진입점 칸에 적어요.</p>
+<p>마지막으로 GRUB은 ELF 헤더의 진입점 칸에서 <code>0x100018</code>이라는 숫자만 읽고, 그 주소로 뛰어요.</p>
+<p>그래서 GRUB은 <code>_start</code>라는 이름을 <b>몰라요.</b> 이름을 숫자로 바꾸는 건 <code>ld</code>의 일이고, GRUB은 숫자만 봐요.</p><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 256" width="612" height="256" role="img" aria-labelledby="a7-title a7-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="a7-title">이름 _start가 진입점 숫자 0x100018이 되기까지</title>
+  <desc id="a7-desc">boot.s의 라벨 _start는 as를 거쳐 boot.o 심볼 표에 .text 섹션 0번 바이트의 전역 이름으로 남고, ld가 linker.ld의 규칙대로 이름을 숫자로 바꿔 kernel.elf ELF 헤더의 진입점 칸에 0x100018을 적는다. GRUB은 이름을 모른 채 그 숫자만 읽고 CPU를 0x100018로 점프시킨다.</desc>
+  <defs>
+    <marker id="a7-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <!-- 구간 머리말 -->
+  <text x="4" y="20" font-size="13" font-weight="700" fill="#111111">이름이 있는 구간<tspan dx="6" font-size="12" font-weight="500" fill="#6b6b6b">이름 <tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace">_start</tspan>로 가리킴</tspan></text>
+  <text x="324" y="20" font-size="13" font-weight="700" fill="#111111">숫자만 있는 구간<tspan dx="6" font-size="12" font-weight="500" fill="#6b6b6b">ld가 이름을 숫자로 바꾼 뒤</tspan></text>
+
+  <!-- 경계선 (상자보다 먼저) -->
+  <line x1="312" y1="4" x2="312" y2="252" stroke="#111111" stroke-width="1.4" stroke-dasharray="6,4"/>
+
+  <!-- 화살표 (상자보다 먼저) -->
+  <g fill="none" stroke="#555555" stroke-width="1.2">
+    <line x1="292" y1="196" x2="292" y2="106"/>
+    <g marker-end="url(#a7-arrow)">
+      <line x1="128" y1="106" x2="151" y2="106"/>
+      <line x1="276" y1="106" x2="331" y2="106"/>
+    </g>
+  </g>
+  <circle cx="292" cy="106" r="2.5" fill="#555555"/>
+
+  <!-- 화살표 이름 -->
+  <g font-size="13" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="140" y="96">as</text>
+    <text x="302" y="96">ld</text>
+  </g>
+
+  <!-- 네 단계 상자 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="4" y="40" width="124" height="128" rx="4"/>
+    <rect x="152" y="40" width="124" height="128" rx="4"/>
+    <rect x="332" y="40" width="132" height="128" rx="4"/>
+    <rect x="488" y="40" width="120" height="128" rx="4"/>
+  </g>
+
+  <!-- 진입점 칸: 유일한 강조 -->
+  <rect x="344" y="86" width="108" height="40" rx="3" fill="rgba(47,111,208,0.08)" stroke="#2f6fd0" stroke-width="1.6"/>
+
+  <!-- kernel.elf 진입점 칸 → GRUB (상자 위로) -->
+  <line x1="452" y1="106" x2="487" y2="106" stroke="#555555" stroke-width="1.2" marker-end="url(#a7-arrow)"/>
+
+  <!-- 상자 제목 -->
+  <g font-size="13" font-weight="700" fill="#111111">
+    <text x="14" y="60">boot.s</text>
+    <text x="162" y="60">boot.o</text>
+    <text x="342" y="60">kernel.elf</text>
+    <text x="498" y="60">GRUB</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#6b6b6b">
+    <text x="14" y="76">소스</text>
+    <text x="162" y="76">심볼 표</text>
+    <text x="342" y="76">ELF 헤더</text>
+    <text x="498" y="76">진입점 칸만 읽음</text>
+  </g>
+
+  <!-- 1 boot.s -->
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#111111">
+    <text x="14" y="104">.global _start</text>
+    <text x="14" y="124" font-weight="700">_start:</text>
+  </g>
+  <text x="14" y="150" font-size="12" font-weight="500" fill="#6b6b6b">라벨로 붙인 이름</text>
+
+  <!-- 2 boot.o -->
+  <text x="162" y="104" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" font-weight="700" fill="#111111">_start</text>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="162" y="122"><tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" fill="#111111">.text</tspan> 섹션의</text>
+    <text x="162" y="138">0번 바이트</text>
+    <text x="162" y="156">전역(밖에서도 보임)</text>
+  </g>
+
+  <!-- 3 kernel.elf -->
+  <text x="354" y="102" font-size="12" font-weight="600" fill="#111111">진입점 칸</text>
+  <text x="354" y="119" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="13" font-weight="700" fill="#111111">0x100018</text>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="342" y="144" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace">0x100000 + 0x18</text>
+    <text x="342" y="160">1MB + 헤더 24바이트</text>
+  </g>
+
+  <!-- 4 GRUB → CPU -->
+  <text x="498" y="104" font-size="12" font-weight="600" fill="#111111">CPU가 점프</text>
+  <text x="498" y="122" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" font-weight="700" fill="#111111"><tspan font-family="\'Noto Sans\', sans-serif">→</tspan> 0x100018</text>
+  <text x="498" y="150" font-size="12" font-weight="500" fill="#555555"><tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" fill="#111111">_start</tspan> 코드 실행</text>
+
+  <!-- linker.ld (ld의 입력, 이름 구간) -->
+  <text x="4" y="188" font-size="13" font-weight="700" fill="#111111">linker.ld<tspan dx="6" font-size="12" font-weight="500" fill="#6b6b6b">ld가 함께 읽는 배치 규칙</tspan></text>
+  <rect x="4" y="196" width="296" height="56" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#111111">
+    <text x="14" y="214">ENTRY(_start)</text>
+    <text x="14" y="230">. = 1M;</text>
+    <text x="14" y="246">*(.multiboot2)</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="132" y="214">진입점으로 쓸 이름</text>
+    <text x="132" y="230">1MB 자리부터 놓기</text>
+    <text x="132" y="246">헤더 24바이트를 맨 앞에</text>
+  </g>
+
+  <!-- GRUB 쪽 말 -->
+  <line x1="548" y1="168" x2="548" y2="184" stroke="#6b6b6b" stroke-width="1"/>
+  <text x="604" y="204" font-size="13" font-weight="700" fill="#111111" text-anchor="end">GRUB은 이름을 모름</text>
+  <text x="604" y="222" font-size="12" font-weight="500" fill="#555555" text-anchor="end">숫자 <tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" fill="#111111">0x100018</tspan>만 봄</text>
+</svg><figcaption>_start라는 이름은 ld를 지나며 ELF 헤더의 진입점 칸 숫자 0x100018이 되고, GRUB은 그 숫자만 읽어 점프한다.</figcaption></figure>
+<p>kernel.elf의 심볼 표(<code>nm</code>으로 보이는 표)에는 <code>_start</code>라는 이름이 아직 남아 있어요. 디버거와 <code>nm</code> 같은 도구를 위한 것이고, 부팅에는 쓰이지 않아요.</p></div></div></article>
+<article class="prob" id="p-A8" data-rm='{"g": "A 개념", "n": "A8", "t": "ELF의 세 부분", "i": 8, "of": 10}'><header class="ph"><span class="pn">A8</span><h2>ELF의 세 부분</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p>ELF 파일의 ELF 헤더, 프로그램 헤더, 섹션 헤더는 각각 무엇을 적어 두나요? GRUB 같은 <b>로더</b>는 어느 것을 읽고, <b>링커와 디버거</b>는 어느 것을 읽나요? 왜 그렇게 나뉘나요?</p></div><div class="pa"><span class="al">답</span><p><b>ELF 헤더</b>는 파일 맨 앞에서 이 파일이 무엇인지 알려 줘요. 어떤 CPU용 실행 파일인지, 실행을 시작할 주소(진입점)가 어디인지, 나머지 두 표가 파일 어디에 있는지를 적어요. 로더도 링커도 이걸 먼저 읽어요.</p>
+<p><b>프로그램 헤더</b>는 메모리에 올리는 방법을 적은 표예요. 줄마다 "파일의 몇 번째 바이트부터 몇 바이트를 메모리 몇 번지에 복사하고, 읽기·쓰기·실행 중 무엇을 허락하라"고 적혀 있어요. 이렇게 한 번에 복사하는 덩어리를 <b>세그먼트</b>라고 하고, 그 줄을 <code>LOAD</code> 줄이라고 불러요. GRUB 같은 <b>로더</b>가 읽어요.</p>
+<p><b>섹션 헤더</b>는 파일을 더 잘게 나눈 조각(<b>섹션</b>)의 목록이에요. <code>.text</code>, <code>.symtab</code> 같은 이름과 크기, 주소를 적어요. <b>링커와 디버거</b>, <code>nm</code>·<code>objdump</code>가 읽어요.</p>
+<p>둘로 나뉘는 건 하는 일이 달라서예요. 로더는 복사하고 뛰기만 하니 큰 덩어리와 진입점만 알면 되고, 링커와 디버거는 이름 붙은 작은 조각을 하나하나 다뤄야 해요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 284" width="612" height="284" role="img" aria-labelledby="a8-elf-three-parts-title a8-elf-three-parts-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="a8-elf-three-parts-title">ELF 파일의 세 부분과 각각을 읽는 쪽</title>
+  <desc id="a8-elf-three-parts-desc">kernel.elf는 맨 앞 ELF 헤더, 그 뒤 프로그램 헤더 표, 섹션 내용, 맨 끝 섹션 헤더 표 순서로 놓인다. 로더는 ELF 헤더와 프로그램 헤더의 LOAD 줄만 읽어 파일 0x1000부터 0x50바이트를 메모리 0x100000에 복사하고 뛰며, 링커와 디버거, nm, objdump는 섹션 헤더 표를 읽는다.</desc>
+
+  <!-- 머리말 -->
+  <text x="124" y="18" font-size="13" font-weight="700" fill="#111111">kernel.elf<tspan dx="8" font-size="12" font-weight="500">4,896바이트</tspan></text>
+  <text x="488" y="18" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="end">위가 파일 맨 앞 · 칸 크기 비율 무시</text>
+
+  <!-- 파일 네 칸 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="124" y="28" width="364" height="44"/>
+    <rect x="124" y="72" width="364" height="76"/>
+    <rect x="124" y="148" width="364" height="84"/>
+    <rect x="124" y="232" width="364" height="44"/>
+  </g>
+
+  <!-- 칸 이름 -->
+  <g font-size="13" font-weight="700" fill="#111111">
+    <text x="136" y="46">ELF 헤더</text>
+    <text x="136" y="106">프로그램 헤더 표</text>
+    <text x="136" y="186">내용</text>
+    <text x="136" y="250">섹션 헤더 표</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#6b6b6b">
+    <text x="136" y="63">모두 먼저 읽음</text>
+    <text x="136" y="123">세그먼트 목록</text>
+    <text x="136" y="203">섹션들</text>
+    <text x="136" y="267">섹션 목록</text>
+  </g>
+
+  <!-- ELF 헤더 내용 -->
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="252" y="46">파일 종류 · CPU 종류 · 진입점</text>
+    <text x="252" y="63">나머지 두 표의 위치</text>
+  </g>
+
+  <!-- LOAD 줄: 유일한 강조 -->
+  <rect x="248" y="84" width="228" height="52" rx="3" fill="rgba(47,111,208,0.08)" stroke="#2f6fd0" stroke-width="1.6"/>
+  <text x="260" y="105" font-size="12" font-weight="700" fill="#111111"><tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace">LOAD</tspan><tspan dx="8" font-weight="500">파일 <tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace">0x1000</tspan>부터 <tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace">0x50</tspan>바이트를</tspan></text>
+  <text x="260" y="124" font-size="12" font-weight="500" fill="#111111">메모리 <tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace">0x100000</tspan>에 · 읽기·실행</text>
+
+  <!-- LOAD 한 줄이 덮는 섹션 -->
+  <path d="M356,136 V152 M260,160 V152 H452 V160" fill="none" stroke="#555555" stroke-width="1"/>
+  <g fill="#ffffff" stroke="#111111" stroke-width="0.8">
+    <rect x="252" y="160" width="60" height="24" rx="2"/>
+    <rect x="320" y="160" width="148" height="24" rx="2"/>
+  </g>
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="282" y="176">.text</text>
+    <text x="394" y="176">.note.gnu.property</text>
+  </g>
+  <text x="252" y="203" font-size="12" font-weight="500" fill="#555555">권한이 같은 섹션은 세그먼트 하나로</text>
+  <text x="252" y="222" font-size="12" fill="#555555"><tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace">.symtab  .strtab</tspan><tspan dx="6" font-weight="500">은 메모리에 안 올림</tspan></text>
+
+  <!-- 섹션 헤더 내용 -->
+  <text x="252" y="259" font-size="12" font-weight="500" fill="#555555">섹션 이름 · 크기 · 주소</text>
+
+  <!-- 읽는 쪽: 로더 -->
+  <path d="M120,30 H114 V146 H120" fill="none" stroke="#555555" stroke-width="1.2"/>
+  <text x="106" y="76" font-size="13" font-weight="700" fill="#111111" text-anchor="end">로더</text>
+  <g font-size="12" font-weight="500" fill="#555555" text-anchor="end">
+    <text x="106" y="94">GRUB·운영체제</text>
+    <text x="106" y="112">복사하고 뛰기</text>
+  </g>
+
+  <!-- 읽는 쪽: 링커·디버거 -->
+  <path d="M492,234 H498 V274 H492" fill="none" stroke="#555555" stroke-width="1.2"/>
+  <text x="506" y="250" font-size="13" font-weight="700" fill="#111111">링커·디버거</text>
+  <text x="506" y="268" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#555555">nm · objdump</text>
+</svg><figcaption>ELF 파일 안 세 부분의 자리와, 로더와 링커가 각각 읽는 부분.</figcaption></figure><div class="pe"><span class="el">해설</span><p>이삿짐에 비유하면 쉬워요. 섹션은 물건 하나하나에 붙인 이름표("책", "접시")이고, 세그먼트는 그 물건들을 담은 상자예요. 이삿짐 기사(로더)는 상자만 보고 "이 상자는 2층 방으로"만 알면 되지만, 짐을 싸고 푸는 사람(링커, 디버거)은 물건 하나하나의 이름표가 필요해요.</p>
+<p>1-1 kernel.elf에서는 <code>.text</code>와 <code>.note.gnu.property</code> 두 섹션이 권한(읽기·실행)이 같아서 <code>LOAD</code> 세그먼트 하나로 묶여요(B10). 심볼 표(<code>.symtab</code>) 같은 섹션은 메모리에 올릴 필요가 없어서 어느 세그먼트에도 들어가지 않아요.</p></div></div></article>
+<article class="prob" id="p-A9" data-rm='{"g": "A 개념", "n": "A9", "t": "멈추기", "i": 9, "of": 10}'><header class="ph"><span class="pn">A9</span><h2>멈추기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>CPU를 "멈춘다"는 건 무슨 뜻인가요? <code>cli</code>와 <code>hlt</code>는 각각 무엇을 하나요? 막을 수 있는 인터럽트와 막을 수 없는 인터럽트(NMI)는 어떻게 다르고, 그게 왜 <code>jmp</code>를 필요하게 만드나요?</p></div><div class="pa"><span class="al">답</span><p>CPU에는 "꺼짐" 명령이 없어요. 그래서 멈춘다는 건 <b>명령 실행을 쉬게 하는 것</b>이에요.</p>
+<p><code>cli</code>는 플래그 레지스터의 IF 비트를 꺼요. 그러면 키보드·타이머 같은 장치가 보내는 인터럽트, 곧 <b>막을 수 있는 인터럽트</b>를 CPU가 무시해요.</p>
+<p><code>hlt</code>는 다음 인터럽트가 올 때까지 실행을 멈추고 쉬게 해요.</p>
+<p><b>막을 수 없는 인터럽트(NMI)</b>는 IF 비트와 상관없이 와서 CPU를 깨워요. 처리가 끝나면 CPU는 <code>hlt</code>의 <b>다음 명령</b>부터 다시 실행해요. 그 자리에 아무것도 없으면 쓰레기 메모리를 명령으로 실행하게 되니, <code>jmp</code>로 다시 <code>hlt</code>에 돌려보내야 해요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 304" width="612" height="304" role="img" aria-labelledby="a9-halt-loop-title a9-halt-loop-desc" style="max-width:100%;height:auto" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="a9-halt-loop-title">cli와 hlt 뒤에 jmp가 필요한 이유</title>
+  <desc id="a9-halt-loop-desc">cli로 막을 수 있는 인터럽트를 꺼도 NMI와 SMI는 IF와 상관없이 와서 hlt를 깨우고 처리 뒤 hlt 다음 명령으로 돌아오므로, 그 자리의 jmp .hang32가 다시 hlt로 보내야 하며 jmp가 없으면 hlt 뒤 쓰레기 메모리를 명령으로 실행한다.</desc>
+  <defs>
+    <marker id="a9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+    <marker id="a9-arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b6b6b"/></marker>
+    <marker id="a9-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F6FD0"/></marker>
+  </defs>
+
+  <!-- 화살표 (상자보다 먼저) -->
+  <g stroke="#111111" stroke-width="1.2" fill="none" marker-end="url(#a9-arrow)">
+    <line x1="128" y1="124" x2="163" y2="124"/>
+    <line x1="288" y1="124" x2="323" y2="124"/>
+    <line x1="448" y1="124" x2="483" y2="124"/>
+  </g>
+  <!-- jmp가 hlt로 되돌리는 고리: 유일한 파랑 -->
+  <path d="M546,88 V48 Q546,40 538,40 H234 Q226,40 226,48 V87" fill="none" stroke="#2F6FD0" stroke-width="1.6" marker-end="url(#a9-arrow-accent)"/>
+  <text x="386" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#2F6FD0">jmp가 다시 hlt로 보냄</text>
+  <!-- jmp가 없을 때 -->
+  <line x1="386" y1="160" x2="386" y2="199" stroke="#6b6b6b" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#a9-arrow-muted)"/>
+
+  <!-- 네 단계 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="4" y="88" width="124" height="72" rx="6"/>
+    <rect x="164" y="88" width="124" height="72" rx="6"/>
+    <rect x="324" y="88" width="124" height="72" rx="6"/>
+    <rect x="484" y="88" width="124" height="72" rx="6"/>
+  </g>
+  <g text-anchor="middle">
+    <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111">
+      <text x="66" y="114">cli</text>
+      <text x="226" y="114">hlt</text>
+      <text x="546" y="114">jmp .hang32</text>
+    </g>
+    <text x="386" y="114" font-size="14" font-weight="700" fill="#111111">NMI · SMI</text>
+    <g font-size="12" font-weight="500" fill="#555555">
+      <text x="66" y="134">IF 비트를 끔</text>
+      <text x="66" y="150">키보드·타이머 무시</text>
+      <text x="226" y="134">다음 인터럽트까지</text>
+      <text x="226" y="150">실행을 쉼</text>
+      <text x="386" y="134">IF와 상관없이 깨움</text>
+      <text x="386" y="150">처리 뒤 돌아옴</text>
+      <text x="546" y="134">hlt 다음 명령</text>
+    </g>
+  </g>
+
+  <!-- jmp가 없다면 -->
+  <rect x="324" y="200" width="284" height="52" rx="6" fill="none" stroke="#6b6b6b" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="340" y="221" font-size="12" font-weight="600" fill="#555555">jmp가 없다면</text>
+  <text x="340" y="240" font-size="12" font-weight="500" fill="#111111">hlt 뒤 쓰레기 메모리를 명령으로 실행</text>
+
+  <!-- 신호 뜻 -->
+  <g font-size="12">
+    <text x="4" y="216"><tspan font-weight="700" fill="#111111">NMI</tspan><tspan font-weight="500" fill="#555555" dx="8">막을 수 없는 긴급 신호</tspan></text>
+    <text x="4" y="236"><tspan font-weight="700" fill="#111111">SMI</tspan><tspan font-weight="500" fill="#555555" dx="8">펌웨어의 시스템 관리 인터럽트</tspan></text>
+  </g>
+
+  <!-- 1-1 한정 메모 -->
+  <line x1="4" y1="264" x2="608" y2="264" stroke="#bdbdbd" stroke-width="1"/>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="4" y="281">1-1에는 IDT가 없어서 NMI가 오면 실제로는 처리기를 못 찾고 재부팅됨</text>
+    <text x="4" y="297">이 고리가 실제로 쓰이는 건 처리기가 생기는 1-7부터</text>
+  </g>
+</svg><figcaption>cli로 막아도 NMI와 SMI가 hlt를 깨우고, 처리 뒤 돌아온 자리의 jmp가 다시 hlt로 보낸다.</figcaption></figure><div class="pe"><span class="el">해설</span><p>비유하면 <code>cli</code>는 초인종 전원을 끄는 것이고, <code>hlt</code>는 잠드는 것이에요. 초인종(보통 인터럽트)은 꺼져도 화재경보(NMI)는 울려서 잠을 깨워요. 깬 뒤 다시 잠들라고 "잠들기 <span class="arr">→</span> 깨면 다시 잠들기" 고리를 만든 게 <code>jmp .hang32</code>예요.</p>
+<p>multiboot2 규약상 GRUB이 이미 IF를 꺼서 넘겨주지만, 규약에 기대지 않고 확실하게 하려고 <code>cli</code>로 한 번 더 꺼요. (실험: <code>cli</code> 줄을 지우고 부팅해도 <code>EFL=00000046</code>으로 IF 비트 <code>0x200</code>이 꺼져 있어요. <code>cli</code>가 있을 때의 <code>EFL</code> 값만으로는 누가 껐는지 알 수 없어요.)</p>
+<p>IF와 상관없이 오는 신호는 둘이에요.</p>
+<ul><li><b>NMI</b>(하드웨어 고장 같은 긴급 신호): CPU를 깨운 뒤 IDT의 2번 처리기로 보내요. 처리기가 일을 마치고 돌아오면(<code>iret</code>) <code>hlt</code> 다음 명령부터 이어서 실행해요. 단, 1-1에는 IDT가 없어서(QEMU에서 <code>IDT= 00000000 00000000</code>, 크기 0) 처리기를 못 찾고 예외가 겹쳐 재부팅돼요.</li><li><b>SMI</b>(펌웨어가 쓰는 시스템 관리 인터럽트): 우리 IDT를 거치지 않고 펌웨어가 처리한 뒤 돌아와요. 이때도 <code>hlt</code> 다음 명령으로 돌아올 수 있어요.</li></ul>
+<p><code>jmp .hang32</code>가 없으면 깨어난 CPU가 <code>hlt</code> 뒤의 쓰레기 메모리를 명령으로 실행해요. 처리기가 생기는 1-7부터는 NMI에도 이 고리가 실제로 쓰여요.</p></div></div></article>
+<article class="prob" id="p-A10" data-rm='{"g": "A 개념", "n": "A10", "t": "multiboot2라는 약속", "i": 10, "of": 10}'><header class="ph"><span class="pn">A10</span><h2>multiboot2라는 약속</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>multiboot2 규약에서 <b>커널이 부트로더에게</b> 주는 것과 <b>부트로더가 커널에게</b> 주는 것을 나눠 말해 봐요. GRUB은 <code>_start</code>를 호출(<code>call</code>)하나요, 점프(<code>jmp</code>)하나요? 그 차이 때문에 <code>_start</code>가 지켜야 할 것 두 가지는?</p></div><div class="pa"><span class="al">답</span><p>커널은 <b>헤더로 요청</b>하고, GRUB은 <b>정해진 CPU 상태와 <code>eax</code>·<code>ebx</code>를 갖춘 뒤 <code>jmp</code></b>해요. 호출이 아니라 점프라서 <code>_start</code>는 <code>ret</code>을 쓸 수 없고, 스택을 직접 만들기 전엔 <code>push</code>·<code>call</code>을 쓸 수 없어요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 308" width="612" height="308" role="img" aria-labelledby="a10-multiboot2-contract-title a10-multiboot2-contract-desc" style="max-width:100%;height:auto" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="a10-multiboot2-contract-title">multiboot2 규약에서 커널과 GRUB이 주고받는 것</title>
+  <desc id="a10-multiboot2-contract-desc">커널은 파일 앞 32KB 안에 multiboot2 헤더를 두어 GRUB에게 요청하고, GRUB은 커널을 1MB에 올린 뒤 32비트 보호 모드, 페이징과 인터럽트를 끈 상태로 eax와 ebx에 값을 담아 _start로 jmp하므로, _start는 ret을 쓰지 않고 스택을 만들기 전에는 push와 call을 쓰지 않아야 한다.</desc>
+  <defs>
+    <marker id="a10-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+
+  <!-- 화살표 (상자보다 먼저) -->
+  <g stroke="#111111" stroke-width="1.2" fill="none" marker-end="url(#a10-arrow)">
+    <line x1="96" y1="32" x2="515" y2="32"/>
+    <line x1="516" y1="132" x2="97" y2="132"/>
+  </g>
+
+  <!-- 두 주체 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="4" y="4" width="92" height="208" rx="6"/>
+    <rect x="516" y="4" width="92" height="208" rx="6"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="50" y="104" font-size="14" font-weight="700" fill="#111111">커널</text>
+    <text x="50" y="122" font-size="12" font-weight="500" fill="#555555">kernel.elf</text>
+    <text x="562" y="104" font-size="14" font-weight="700" fill="#111111">부트로더</text>
+    <text x="562" y="122" font-size="12" font-weight="500" fill="#555555">GRUB</text>
+  </g>
+
+  <!-- 위 화살표: 커널 → GRUB -->
+  <text x="112" y="22" font-size="13" font-weight="700" fill="#111111">multiboot2 헤더</text>
+  <g font-size="12">
+    <g font-weight="600" fill="#555555">
+      <text x="112" y="54">조건</text>
+      <text x="112" y="71">내용</text>
+    </g>
+    <g font-weight="500" fill="#111111">
+      <text x="192" y="54">파일 앞 32KB 안 · 8바이트 경계</text>
+      <text x="192" y="71">매직 0xE85250D6 · 아키텍처 · 길이 · 체크섬</text>
+      <text x="192" y="88">태그 목록 <tspan fill="#555555">(요청 사항)</tspan></text>
+    </g>
+  </g>
+
+  <!-- 아래 화살표: GRUB → 커널 -->
+  <text x="112" y="122" font-size="13" font-weight="700" fill="#111111">jmp로 넘겨줌 <tspan font-weight="500" fill="#555555">(call 아님)</tspan></text>
+  <g font-size="12">
+    <g font-weight="600" fill="#555555">
+      <text x="112" y="154">① 메모리</text>
+      <text x="112" y="171">② CPU 상태</text>
+      <text x="112" y="188">③ eax</text>
+      <text x="112" y="205">④ ebx</text>
+    </g>
+    <g font-weight="500" fill="#111111">
+      <text x="192" y="154">ELF대로 올려 줌 (1MB)</text>
+      <text x="192" y="171">32비트 보호 모드 · 페이징 꺼짐 · 인터럽트(IF) 꺼짐</text>
+      <text x="192" y="188">0x36D76289 <tspan fill="#555555">(확인 값)</tspan></text>
+      <text x="192" y="205">부팅 정보 주소</text>
+    </g>
+  </g>
+
+  <!-- _start 제약: 유일한 파랑 -->
+  <rect x="4" y="228" width="604" height="76" rx="6" fill="#EEF3FB" stroke="#2F6FD0" stroke-width="1.2"/>
+  <text x="20" y="249" font-size="13" font-weight="700" fill="#2F6FD0">jmp라서 _start가 지킬 두 가지</text>
+  <g font-size="13" font-weight="700" fill="#111111">
+    <text x="20" y="273">① ret 금지</text>
+    <text x="216" y="273">② 스택을 직접 만들기 전엔 push·call 금지</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="20" y="292">돌아갈 주소가 없음</text>
+    <text x="216" y="292">esp(스택)를 정해 주지 않음 · 스택은 1-2에서 만듦</text>
+  </g>
+</svg><figcaption>커널과 GRUB이 주고받는 것, 그리고 jmp라서 _start가 지킬 두 가지.</figcaption></figure><div class="pe"><span class="el">해설</span><p><code>call</code>은 돌아갈 주소를 스택에 넣고 뛰지만 <code>jmp</code>는 아무것도 넣지 않아요. 그래서 <code>_start</code>가 <code>ret</code>을 하면 꺼낼 돌아갈 주소가 없어요. 또 multiboot2 규약은 <code>esp</code> 값을 정해 주지 않아서, 스택이 어디인지 모르는 채로 <code>push</code>·<code>call</code>을 하면 엉뚱한 메모리에 써요. 스택은 1-2에서 직접 만들어요.</p></div></div></article>
+</section>
+<section class="part" id="part-B"><header class="part-head" data-rm='{"g": "B 코드 분석"}'><span class="pl">B</span><h1>코드 분석</h1><p>코드를 펴 놓고 답해요. 1번은 설정 파일 한 줄 읽기, 11번은 줄 하나를 지웠을 때 바이트 단위로 무슨 일이 생기는지 추적하는 문제예요.</p></header>
+<article class="prob" id="p-B1" data-rm='{"g": "B 코드 분석", "n": "B1", "t": "grub.cfg 읽기", "i": 1, "of": 11}'><header class="ph"><span class="pn">B1</span><h2>grub.cfg 읽기</h2><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span></header><div class="pq"><p><code>grub.cfg</code>의 줄을 하나씩 읽고 뜻을 말해 봐요. <code>/boot/kernel.elf</code>는 무엇을 기준으로 한 경로이고, 프로젝트의 어느 파일을 가리키나요?</p></div><div class="pc"><b>확인</b><div><p><code>Makefile</code>의 <code>grub-mkrescue … iso</code> 줄</p></div></div><div class="pa"><span class="al">답</span><p><code>set default=0</code>은 메뉴의 0번째 항목을 기본으로 고르라는 뜻이에요.</p>
+<p><code>set timeout=3</code>은 3초 동안 아무것도 고르지 않으면 기본 항목을 실행하라는 뜻이에요.</p>
+<p><code>menuentry "micro-os" { … }</code>는 "micro-os"라는 메뉴 항목을 하나 만들고, 그 항목을 고르면 중괄호 안의 명령을 실행하라는 뜻이에요.</p>
+<p><code>multiboot2 /boot/kernel.elf</code>는 이 파일이 multiboot2 규약을 따르는 커널인지 확인하고 메모리에 올리라는 뜻이에요.</p>
+<p><code>boot</code>는 올려 둔 커널로 뛰라는 뜻이에요.</p>
+<p><code>/boot/kernel.elf</code>는 <b>CD 안에서의 경로</b>예요. 프로젝트의 <code>iso/boot/kernel.elf</code>를 가리켜요.</p><div class="pe"><span class="el">해설</span><p><code>grub-mkrescue … iso</code>가 <code>iso/</code> 폴더를 CD의 뿌리(<code>/</code>)로 만들기 때문이에요. 그래서 <code>iso/boot/kernel.elf</code>가 CD 안에서는 <code>/boot/kernel.elf</code>가 돼요.</p></div></div></article>
+<article class="prob" id="p-B2" data-rm='{"g": "B 코드 분석", "n": "B2", "t": "Makefile 규칙 읽기", "i": 2, "of": 11}'><header class="ph"><span class="pn">B2</span><h2>Makefile 규칙 읽기</h2><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span></header><div class="pq"><p>규칙 4개를 "만들 파일 / 필요한 파일 / 명령"으로 나눠 읽어 봐요. 실제로 실행되는 순서를 쓰고, 파일에 적힌 순서와 왜 다른지 설명해요. 명령에 붙은 옵션 <code>as --64</code>, <code>ld -T</code>, <code>-m elf_x86_64</code>, <code>--nostdlib</code>, <code>grub-mkrescue -d</code>의 뜻도 말해 봐요. <code>qemu</code>와 <code>clean</code> 규칙은 다른 규칙들과 무엇이 다른가요?</p></div><div class="pc"><b>확인</b><div><p><code>make clean &amp;&amp; make</code></p></div></div><div class="pa"><span class="al">답</span><p>규칙 네 개는 이렇게 읽어요.</p>
+<table><thead><tr><th>만들 파일</th><th>필요한 파일</th><th>명령</th></tr></thead><tbody><tr><td><code>micro.iso</code></td><td><code>iso/boot/kernel.elf</code>, <code>iso/boot/grub/grub.cfg</code></td><td><code>grub-mkrescue …</code></td></tr><tr><td><code>iso/boot/kernel.elf</code></td><td><code>build/boot/boot.o</code>, <code>linker.ld</code></td><td><code>ld …</code></td></tr><tr><td><code>build/boot/boot.o</code></td><td><code>boot/boot.s</code></td><td><code>as …</code></td></tr><tr><td><code>iso/boot/grub/grub.cfg</code></td><td><code>grub.cfg</code></td><td><code>cp …</code></td></tr></tbody></table>
+<p>실제로는 <code>as</code> <span class="arr">→</span> <code>ld</code> <span class="arr">→</span> <code>cp</code> <span class="arr">→</span> <code>grub-mkrescue</code> 순서로 돌아요. 파일에는 결과물인 <code>micro.iso</code> 규칙이 맨 위에 있는데, make는 맨 위 규칙에서 시작해 "이걸 만들려면 무엇이 필요한가"를 거꾸로 따라 내려가서 재료부터 만들기 때문이에요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 288" width="612" height="288" role="img" aria-labelledby="b2-make-order-title b2-make-order-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="b2-make-order-title">Makefile에 적힌 순서와 실제로 명령이 도는 순서</title>
+  <desc id="b2-make-order-desc">Makefile에는 micro.iso, kernel.elf, boot.o, grub.cfg 복사본 규칙이 위에서부터 적혀 있지만, make는 맨 위 목표 micro.iso에서 출발해 필요한 파일을 따라 내려간 뒤 재료 쪽부터 as, ld, cp, grub-mkrescue 순서로 명령을 돌린다. micro.iso는 kernel.elf와 grub.cfg 복사본을, kernel.elf는 boot.o와 linker.ld를, boot.o는 boot.s를, grub.cfg 복사본은 grub.cfg를 필요로 한다.</desc>
+  <defs>
+    <marker id="b2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <!-- ===== 왼쪽 Makefile에 적힌 순서 ===== -->
+  <text x="4" y="16" font-size="12" font-weight="600" fill="#6b6b6b">Makefile에 적힌 순서</text>
+  <rect x="4" y="28" width="132" height="144" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <g stroke="#e4e4e4" stroke-width="1">
+    <line x1="12" y1="64" x2="128" y2="64"/>
+    <line x1="12" y1="100" x2="128" y2="100"/>
+    <line x1="12" y1="136" x2="128" y2="136"/>
+  </g>
+  <g font-size="12" font-weight="700" fill="#111111">
+    <text x="14" y="51">micro.iso</text>
+    <text x="14" y="87">kernel.elf</text>
+    <text x="14" y="123">boot.o</text>
+    <text x="14" y="159">grub.cfg 복사본</text>
+  </g>
+  <!-- 각 규칙이 실제로 도는 차례 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <circle cx="120" cy="46" r="9"/>
+    <circle cx="120" cy="82" r="9"/>
+    <circle cx="120" cy="118" r="9"/>
+    <circle cx="120" cy="154" r="9"/>
+  </g>
+  <g font-size="12" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="120" y="50">4</text>
+    <text x="120" y="86">2</text>
+    <text x="120" y="122">1</text>
+    <text x="120" y="158">3</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="4" y="196">동그라미 숫자는</text>
+    <text x="4" y="212">실제로 도는 차례</text>
+    <text x="4" y="244">회색 테두리는</text>
+    <text x="4" y="260">손으로 쓴 파일</text>
+  </g>
+
+  <!-- ===== 오른쪽 의존 트리 ===== -->
+  <!-- 연결선 (상자보다 먼저), 부모가 필요로 하는 파일 쪽으로 -->
+  <g fill="none" stroke="#555555" stroke-width="1" marker-end="url(#b2-arrow)">
+    <path d="M418,52 V68 H304 Q296,68 296,76 V83"/>
+    <path d="M418,68 H532 Q540,68 540,76 V83"/>
+    <path d="M296,128 V144 H228 Q220,144 220,152 V159"/>
+    <path d="M296,144 H364 Q372,144 372,152 V159"/>
+    <line x1="540" y1="128" x2="540" y2="159"/>
+    <line x1="220" y1="204" x2="220" y2="235"/>
+  </g>
+
+  <!-- 만들어지는 파일 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="310" y="8" width="216" height="44" rx="6"/>
+    <rect x="228" y="84" width="136" height="44" rx="6"/>
+    <rect x="472" y="84" width="136" height="44" rx="6"/>
+    <rect x="152" y="160" width="136" height="44" rx="6"/>
+  </g>
+  <!-- 손으로 쓴 재료 파일 -->
+  <g fill="#ffffff" stroke="#9a9a9a" stroke-width="1">
+    <rect x="304" y="160" width="136" height="44" rx="6"/>
+    <rect x="472" y="160" width="136" height="44" rx="6"/>
+    <rect x="152" y="236" width="136" height="44" rx="6"/>
+  </g>
+
+  <g font-size="13" font-weight="700" fill="#111111">
+    <text x="322" y="27">micro.iso</text>
+    <text x="240" y="103">kernel.elf</text>
+    <text x="484" y="103">grub.cfg</text>
+    <text x="164" y="179">boot.o</text>
+    <text x="316" y="179">linker.ld</text>
+    <text x="484" y="179">grub.cfg</text>
+    <text x="164" y="255">boot.s</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="322" y="44">맨 위 목표</text>
+    <text x="316" y="196">배치 규칙</text>
+    <text x="484" y="196">원본</text>
+  </g>
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#555555">
+    <text x="240" y="120">iso/boot/</text>
+    <text x="484" y="120">iso/boot/grub/</text>
+    <text x="164" y="196">build/boot/</text>
+    <text x="164" y="272">boot/</text>
+  </g>
+
+  <!-- 실행 차례 배지 + 명령 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <circle cx="406" cy="22" r="9"/>
+    <circle cx="324" cy="98" r="9"/>
+    <circle cx="568" cy="98" r="9"/>
+  </g>
+  <!-- 처음 도는 명령: 파랑은 여기 한 곳 -->
+  <circle cx="248" cy="174" r="9" fill="#2F6FD0"/>
+  <g font-size="12" font-weight="700" text-anchor="middle">
+    <text x="406" y="26" fill="#111111">4</text>
+    <text x="324" y="102" fill="#111111">2</text>
+    <text x="568" y="102" fill="#111111">3</text>
+    <text x="248" y="178" fill="#ffffff">1</text>
+  </g>
+  <g font-size="12" font-weight="700" fill="#111111">
+    <text x="420" y="26">grub-mkrescue</text>
+    <text x="338" y="102">ld</text>
+    <text x="582" y="102">cp</text>
+    <text x="262" y="178">as</text>
+  </g>
+
+  <!-- 읽는 법 -->
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="304" y="244"><tspan font-weight="700" fill="#111111">찾기</tspan><tspan dx="6">micro.iso에서 출발해 화살표를 따라 내려감</tspan></text>
+    <text x="304" y="264"><tspan font-weight="700" fill="#111111">실행</tspan><tspan dx="6">재료 쪽부터 거슬러 올라오며 1에서 4까지</tspan></text>
+  </g>
+</svg><figcaption>make는 맨 위 micro.iso에서 출발해 필요한 파일을 따라 내려간 뒤, 재료 쪽부터 1에서 4까지 명령을 돌린다.</figcaption></figure>
+<p>옵션의 뜻은 이래요.</p>
+<ul><li><code>as --64</code>는 64비트용 오브젝트 파일 형식으로 만들라는 뜻이에요.</li><li><code>ld -T linker.ld</code>는 ld의 기본 배치 규칙 대신 linker.ld에 적은 규칙을 쓰라는 뜻이에요.</li><li><code>-m elf_x86_64</code>는 x86-64용 ELF 파일을 만들라는 뜻이에요.</li><li><code>--nostdlib</code>는 표준 라이브러리를 찾지 말라는 뜻이에요. 커널은 운영체제 위에서 도는 프로그램이 아니라 쓸 라이브러리가 없어요.</li><li><code>grub-mkrescue -d /usr/lib/grub/i386-pc</code>는 BIOS용 GRUB만 넣고 UEFI용은 빼라는 뜻이에요.</li></ul>
+<p><code>qemu</code>와 <code>clean</code>은 <b>파일을 만들지 않는 규칙</b>이에요. 규칙 이름이 파일 이름이 아니라 할 일의 이름이에요.</p><div class="pe"><span class="el">해설</span><p><code>as --64</code>로 만들어도 <code>.code32</code> 아래 명령은 32비트 기계어예요. 64비트인 건 파일 형식뿐이에요.</p>
+<p><code>qemu</code>와 <code>clean</code>은 이름이 파일 이름이 아니라서, 폴더에 우연히 <code>clean</code>이라는 파일이 있으면 make가 "이미 있다"며 건너뛰어요. 2단계 Makefile은 <code>.PHONY</code>로 이걸 막아요.</p></div></div></article>
+<article class="prob" id="p-B3" data-rm='{"g": "B 코드 분석", "n": "B3", "t": "다시 빌드", "i": 3, "of": 11}'><header class="ph"><span class="pn">B3</span><h2>다시 빌드<span class="tag">예측</span></h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>다 빌드된 상태에서 아래처럼 하고 <code>make</code>를 치면 어떤 명령이 다시 돌까요? (가) <code>boot.s</code>만 고침 (나) <code>grub.cfg</code>만 고침 (다) <code>linker.ld</code>만 고침 (라) 아무것도 안 고침</p></div><div class="pc"><b>확인</b><div><p><code>touch boot/boot.s &amp;&amp; make</code> 처럼 <code>touch</code>로 "고친 척"하고 출력을 봐요.</p></div></div><div class="pa"><span class="al">답</span><p>make는 고친 파일을 재료로 쓰는 규칙만 다시 돌려요.</p>
+<p>(가) boot.s만 고치면 <code>as</code>, <code>ld</code>, <code>grub-mkrescue</code>가 차례로 다시 돌아요. boot.s로 만든 boot.o, 그걸로 만든 kernel.elf, 그걸 담은 ISO가 모두 낡았기 때문이에요. grub.cfg는 그대로라 <code>cp</code>는 돌지 않아요.</p>
+<p>(나) grub.cfg만 고치면 <code>cp</code>와 <code>grub-mkrescue</code>만 돌아요. 복사본과 ISO만 낡았어요.</p>
+<p>(다) linker.ld만 고치면 <code>ld</code>와 <code>grub-mkrescue</code>가 돌아요. boot.o는 linker.ld를 쓰지 않으니 <code>as</code>는 돌지 않아요.</p>
+<p>(라) 아무것도 안 고치면 아무 명령도 돌지 않고 <code>make: 'micro.iso' is up to date.</code>가 나와요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 376" width="612" height="376" role="img" aria-labelledby="b3-rebuild-title b3-rebuild-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="b3-rebuild-title">파일 하나를 고쳤을 때 다시 도는 규칙</title>
+  <desc id="b3-rebuild-desc">같은 의존 트리를 네 번 그려, boot.s를 고치면 as, ld, grub-mkrescue가, grub.cfg를 고치면 cp와 grub-mkrescue가, linker.ld를 고치면 ld와 grub-mkrescue가 다시 돌고, 아무것도 안 고치면 아무 명령도 돌지 않고 micro.iso is up to date가 나온다는 것을 보인다. make는 만들 파일이 필요한 파일보다 오래됐을 때만, 곧 파일 수정 시각을 비교해 다시 만든다.</desc>
+
+  <!-- 칸 나눔 -->
+  <g stroke="#bdbdbd" stroke-width="1">
+    <line x1="308" y1="4" x2="308" y2="320"/>
+    <line x1="4" y1="160" x2="608" y2="160"/>
+  </g>
+
+  <!-- (가) -->
+  <g transform="translate(4,0)">
+    <text x="0" y="12" font-size="13" font-weight="700" fill="#111111">(가)<tspan dx="4">boot.s 고침</tspan></text>
+    <text x="288" y="12" font-size="12" font-weight="600" fill="#111111" text-anchor="end">as · ld · grub-mkrescue</text>
+    <g transform="translate(0,4)">
+    <path d="M160,42 V49 H230 Q236,49 236,55 V56" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <path d="M86,78 V85 H124 Q130,85 130,91 V92" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <path d="M236,78 V92" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <path d="M160,42 V49 H92 Q86,49 86,55 V56" fill="none" stroke="#111111" stroke-width="1.4"/>
+    <path d="M86,78 V85 H48 Q42,85 42,91 V92" fill="none" stroke="#111111" stroke-width="1.4"/>
+    <path d="M42,114 V128" fill="none" stroke="#111111" stroke-width="1.4"/>
+    <rect x="120" y="20" width="80" height="22" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+    <text x="160" y="35" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">micro.iso</text>
+    <rect x="46" y="56" width="80" height="22" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+    <text x="86" y="71" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">kernel.elf</text>
+    <rect x="184" y="56" width="104" height="22" rx="4" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <text x="236" y="71" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">grub.cfg 복사본</text>
+    <rect x="4" y="92" width="76" height="22" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+    <text x="42" y="107" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">boot.o</text>
+    <rect x="92" y="92" width="76" height="22" rx="4" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <text x="130" y="107" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">linker.ld</text>
+    <rect x="198" y="92" width="76" height="22" rx="4" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <text x="236" y="107" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">grub.cfg</text>
+    <rect x="4" y="128" width="76" height="22" rx="4" fill="#111111" stroke="#111111" stroke-width="1"/>
+    <text x="42" y="143" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">boot.s</text>
+    </g>
+  </g>
+
+  <!-- (나) -->
+  <g transform="translate(316,0)">
+    <text x="0" y="12" font-size="13" font-weight="700" fill="#111111">(나)<tspan dx="4">grub.cfg 고침</tspan></text>
+    <text x="288" y="12" font-size="12" font-weight="600" fill="#111111" text-anchor="end">cp · grub-mkrescue</text>
+    <g transform="translate(0,4)">
+    <path d="M160,42 V49 H92 Q86,49 86,55 V56" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <path d="M86,78 V85 H48 Q42,85 42,91 V92" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <path d="M86,78 V85 H124 Q130,85 130,91 V92" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <path d="M42,114 V128" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <path d="M160,42 V49 H230 Q236,49 236,55 V56" fill="none" stroke="#111111" stroke-width="1.4"/>
+    <path d="M236,78 V92" fill="none" stroke="#111111" stroke-width="1.4"/>
+    <rect x="120" y="20" width="80" height="22" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+    <text x="160" y="35" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">micro.iso</text>
+    <rect x="46" y="56" width="80" height="22" rx="4" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <text x="86" y="71" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">kernel.elf</text>
+    <rect x="184" y="56" width="104" height="22" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+    <text x="236" y="71" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">grub.cfg 복사본</text>
+    <rect x="4" y="92" width="76" height="22" rx="4" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <text x="42" y="107" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">boot.o</text>
+    <rect x="92" y="92" width="76" height="22" rx="4" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <text x="130" y="107" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">linker.ld</text>
+    <rect x="198" y="92" width="76" height="22" rx="4" fill="#111111" stroke="#111111" stroke-width="1"/>
+    <text x="236" y="107" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">grub.cfg</text>
+    <rect x="4" y="128" width="76" height="22" rx="4" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <text x="42" y="143" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">boot.s</text>
+    </g>
+  </g>
+
+  <!-- (다) -->
+  <g transform="translate(4,168)">
+    <text x="0" y="12" font-size="13" font-weight="700" fill="#111111">(다)<tspan dx="4">linker.ld 고침</tspan></text>
+    <text x="288" y="12" font-size="12" font-weight="600" fill="#111111" text-anchor="end">ld · grub-mkrescue</text>
+    <g transform="translate(0,4)">
+    <path d="M160,42 V49 H230 Q236,49 236,55 V56" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <path d="M86,78 V85 H48 Q42,85 42,91 V92" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <path d="M236,78 V92" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <path d="M42,114 V128" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <path d="M160,42 V49 H92 Q86,49 86,55 V56" fill="none" stroke="#111111" stroke-width="1.4"/>
+    <path d="M86,78 V85 H124 Q130,85 130,91 V92" fill="none" stroke="#111111" stroke-width="1.4"/>
+    <rect x="120" y="20" width="80" height="22" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+    <text x="160" y="35" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">micro.iso</text>
+    <rect x="46" y="56" width="80" height="22" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+    <text x="86" y="71" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">kernel.elf</text>
+    <rect x="184" y="56" width="104" height="22" rx="4" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <text x="236" y="71" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">grub.cfg 복사본</text>
+    <rect x="4" y="92" width="76" height="22" rx="4" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <text x="42" y="107" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">boot.o</text>
+    <rect x="92" y="92" width="76" height="22" rx="4" fill="#111111" stroke="#111111" stroke-width="1"/>
+    <text x="130" y="107" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">linker.ld</text>
+    <rect x="198" y="92" width="76" height="22" rx="4" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <text x="236" y="107" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">grub.cfg</text>
+    <rect x="4" y="128" width="76" height="22" rx="4" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <text x="42" y="143" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">boot.s</text>
+    </g>
+  </g>
+
+  <!-- (라) -->
+  <g transform="translate(316,168)">
+    <text x="0" y="12" font-size="13" font-weight="700" fill="#111111">(라)<tspan dx="4">아무것도 안 고침</tspan></text>
+    <text x="288" y="12" font-size="12" font-weight="600" fill="#555555" text-anchor="end">아무 명령도 안 돎</text>
+    <g transform="translate(0,4)">
+    <path d="M160,42 V49 H92 Q86,49 86,55 V56" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <path d="M160,42 V49 H230 Q236,49 236,55 V56" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <path d="M86,78 V85 H48 Q42,85 42,91 V92" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <path d="M86,78 V85 H124 Q130,85 130,91 V92" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <path d="M236,78 V92" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <path d="M42,114 V128" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <rect x="120" y="20" width="80" height="22" rx="4" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <text x="160" y="35" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">micro.iso</text>
+    <rect x="46" y="56" width="80" height="22" rx="4" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <text x="86" y="71" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">kernel.elf</text>
+    <rect x="184" y="56" width="104" height="22" rx="4" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <text x="236" y="71" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">grub.cfg 복사본</text>
+    <rect x="4" y="92" width="76" height="22" rx="4" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <text x="42" y="107" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">boot.o</text>
+    <rect x="92" y="92" width="76" height="22" rx="4" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <text x="130" y="107" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">linker.ld</text>
+    <rect x="198" y="92" width="76" height="22" rx="4" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <text x="236" y="107" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">grub.cfg</text>
+    <rect x="4" y="128" width="76" height="22" rx="4" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+    <text x="42" y="143" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">boot.s</text>
+    <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#111111">
+      <text x="96" y="136">make: 'micro.iso'</text>
+      <text x="96" y="152">is up to date.</text>
+    </g>
+    </g>
+  </g>
+
+  <!-- 범례 -->
+  <rect x="4" y="332" width="28" height="16" rx="4" fill="#111111"/>
+  <text x="40" y="345" font-size="12" font-weight="500" fill="#111111">고친 파일</text>
+  <rect x="112" y="332" width="28" height="16" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+  <text x="148" y="345" font-size="12" font-weight="500" fill="#111111">다시 만드는 파일</text>
+  <rect x="256" y="332" width="28" height="16" rx="4" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="292" y="345" font-size="12" font-weight="500" fill="#111111">그대로인 파일</text>
+
+  <!-- 판단 기준: 파랑은 여기 한 곳 -->
+  <text x="4" y="370" font-size="12" font-weight="700" fill="#111111">다시 만드는 기준<tspan dx="8" fill="#2F6FD0">만들 파일이 필요한 파일보다 오래됐을 때만</tspan><tspan dx="6" font-weight="500" fill="#555555">파일 수정 시각으로 비교</tspan></text>
+</svg><figcaption>고친 파일에서 위쪽으로 이어진 파일만 다시 만들어지고, 나머지 규칙은 돌지 않는다.</figcaption></figure><div class="pe"><span class="el">해설</span><p>make가 "낡았다"를 판단하는 기준은 파일의 수정 시각이에요. "만들 파일"이 "필요한 파일"보다 오래됐을 때만 그 규칙을 다시 돌려요. 그래서 <code>touch</code>로 수정 시각만 바꿔도 고친 것처럼 다시 빌드돼요.</p></div></div></article>
+<article class="prob" id="p-B4" data-rm='{"g": "B 코드 분석", "n": "B4", "t": "바이트가 되는 줄", "i": 4, "of": 11}'><header class="ph"><span class="pn">B4</span><h2>바이트가 되는 줄</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p><code>boot.s</code>의 줄을 "kernel.elf에 바이트로 남는 줄"과 "남지 않는 줄(지시어·라벨·주석)"로 나눠 봐요. <code>.set</code>, <code>.section</code>, <code>.align 8</code>, <code>.code32</code>, <code>.global</code>, <code>라벨:</code>은 각각 어셈블러에게 무엇을 시키나요?</p></div><div class="pc"><b>확인</b><div><p><code>objdump -s -j .multiboot2 build/boot/boot.o</code>, <code>objdump -d build/boot/boot.o</code></p></div></div><div class="pa"><span class="al">답</span><p>kernel.elf에 바이트로 남는 줄은 <b>헤더 7줄과 명령 3줄</b>이에요. 헤더의 <code>.long</code> 5줄과 <code>.short</code> 2줄이 24바이트, <code>cli</code>·<code>hlt</code>·<code>jmp .hang32</code>가 1 + 1 + 2 = 4바이트로, 모두 <b>28바이트</b>예요.</p>
+<p>나머지 줄은 바이트를 만들지 않고, 어셈블러에게 일하는 방법을 알려 줘요.</p>
+<ul><li><code>.set</code>은 숫자에 이름을 붙여 둬요. 그 뒤 줄에서 숫자 대신 이름을 쓸 수 있어요.</li><li><code>.section</code>은 이제부터 나오는 바이트를 어느 섹션에 쌓을지 정해요.</li><li><code>.align 8</code>은 다음 바이트가 8의 배수 주소에서 시작하도록 앞을 0으로 채우라고 해요.</li><li><code>.code32</code>는 아래 명령을 32비트 기계어로 바꾸라고 해요.</li><li><code>.global</code>은 이 이름을 파일 밖의 링커에게도 보이게 해요.</li><li><code>라벨:</code>은 지금 자리에 이름을 붙여요. 바이트는 만들지 않고 그 자리의 위치만 기록해요.</li></ul><div class="pe"><span class="el">해설</span><p>28바이트는 kernel.elf의 <code>.text</code> 크기와 같아요.</p>
+<p><code>.set</code>으로 붙인 이름은 심볼 표에만 남아요. <code>nm</code>에 <code>a</code>(절대값) 심볼로 보여요.</p>
+<p><code>.align 8</code>은 섹션 맨 앞이라 실제로 채우는 0은 0바이트예요. 대신 "이 섹션은 8바이트 경계에 놓여야 한다"는 조건이 기록되어 ld가 지켜요.</p></div></div></article>
+<article class="prob" id="p-B5" data-rm='{"g": "B 코드 분석", "n": "B5", "t": "헤더 7줄", "i": 5, "of": 11}'><header class="ph"><span class="pn">B5</span><h2>헤더 7줄</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p>헤더의 <code>.long</code>·<code>.short</code> 7줄을 한 줄씩 읽고, 줄마다 바이트 수와 실제 값을 써 봐요. 헤더 전체 길이와 체크섬을 <b>손으로</b> 계산해 봐요. <code>mb2_end - mb2_start</code>는 링커가 아니라 어셈블러가 바로 계산할 수 있어요. 왜일까요?</p></div><div class="pc"><b>확인</b><div><p><code>objdump -s -j .multiboot2 build/boot/boot.o</code> (바이트가 거꾸로 보이는 이유도 말해 봐요)</p></div></div><div class="pa"><span class="al">답</span><table><thead><tr><th>줄</th><th>바이트</th><th>값</th></tr></thead><tbody><tr><td><code>.long MB2_MAGIC</code></td><td>4</td><td><code>0xE85250D6</code></td></tr><tr><td><code>.long MB2_ARCH</code></td><td>4</td><td><code>0</code> (i386)</td></tr><tr><td><code>.long mb2_end - mb2_start</code></td><td>4</td><td><code>0x18</code> = 24</td></tr><tr><td><code>.long -(…)</code></td><td>4</td><td><code>0x17ADAF12</code></td></tr><tr><td><code>.short 0</code></td><td>2</td><td>종료 태그 종류 0</td></tr><tr><td><code>.short 0</code></td><td>2</td><td>종료 태그 플래그 0</td></tr><tr><td><code>.long 8</code></td><td>4</td><td>종료 태그 크기 8</td></tr></tbody></table>
+<p>헤더는 4바이트 값 5개와 2바이트 값 2개라서 <b>24바이트</b>예요.</p>
+<p>체크섬은 앞의 세 값(매직, 아키텍처, 길이)과 더했을 때 32비트에서 0이 되는 값이라 <b><code>0x17ADAF12</code></b>예요.</p>
+<p><code>mb2_end - mb2_start</code>는 <b>같은 섹션 안 두 라벨 사이의 거리</b>예요. 섹션이 메모리 어디에 놓이든 거리는 변하지 않으니, 최종 주소를 정하는 <code>ld</code>를 기다리지 않고 <code>as</code>가 바로 계산해요.</p>
+<p><code>objdump</code>에서 바이트가 거꾸로 보이는 건 x86이 <b>리틀 엔디언</b>이라서예요. 4바이트 값의 가장 낮은 바이트를 가장 앞 주소에 놓기 때문에, <code>0xE85250D6</code>이 <code>d6 50 52 e8</code> 순서로 저장돼요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 296" width="612" height="296" role="img" aria-labelledby="b5-header-bytes-title b5-header-bytes-desc" style="max-width:100%;height:auto" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="b5-header-bytes-title">multiboot2 헤더 24바이트 지도와 체크섬</title>
+  <desc id="b5-header-bytes-desc">헤더는 오프셋 0부터 매직 0xE85250D6, 아키텍처 0, 헤더 길이 0x18, 체크섬 0x17ADAF12의 4바이트 값 넷과 종료 태그(종류 0, 플래그 0, 크기 8)로 모두 24바이트이고, 앞의 네 값을 더하면 0x1_0000_0000이 되어 32비트에서 0이 된다.</desc>
+
+  <!-- 종료 태그 묶음 -->
+  <text x="496" y="14" text-anchor="middle" font-size="12" font-weight="600" fill="#555555">종료 태그</text>
+  <path d="M400,26 V20 H592 V26" fill="none" stroke="#6b6b6b" stroke-width="1"/>
+
+  <!-- 오프셋 -->
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" fill="#555555" text-anchor="middle">
+    <text x="16" y="40">0</text>
+    <text x="112" y="40">4</text>
+    <text x="208" y="40">8</text>
+    <text x="304" y="40">12</text>
+    <text x="400" y="40">16</text>
+    <text x="448" y="40">18</text>
+    <text x="496" y="40">20</text>
+    <text x="592" y="40">24</text>
+  </g>
+
+  <!-- 칸 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="16" y="44" width="96" height="56"/>
+    <rect x="112" y="44" width="96" height="56"/>
+    <rect x="208" y="44" width="96" height="56"/>
+    <rect x="400" y="44" width="48" height="56"/>
+    <rect x="448" y="44" width="48" height="56"/>
+    <rect x="496" y="44" width="96" height="56"/>
+  </g>
+  <!-- 체크섬 칸: 유일한 파랑 -->
+  <rect x="304" y="44" width="96" height="56" fill="#EEF3FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <!-- 바이트 눈금 -->
+  <g stroke="#bdbdbd" stroke-width="1">
+    <line x1="40" y1="92" x2="40" y2="100"/><line x1="64" y1="92" x2="64" y2="100"/><line x1="88" y1="92" x2="88" y2="100"/>
+    <line x1="136" y1="92" x2="136" y2="100"/><line x1="160" y1="92" x2="160" y2="100"/><line x1="184" y1="92" x2="184" y2="100"/>
+    <line x1="232" y1="92" x2="232" y2="100"/><line x1="256" y1="92" x2="256" y2="100"/><line x1="280" y1="92" x2="280" y2="100"/>
+    <line x1="424" y1="92" x2="424" y2="100"/><line x1="472" y1="92" x2="472" y2="100"/>
+    <line x1="520" y1="92" x2="520" y2="100"/><line x1="544" y1="92" x2="544" y2="100"/><line x1="568" y1="92" x2="568" y2="100"/>
+  </g>
+  <g text-anchor="middle">
+    <g font-size="12" font-weight="500" fill="#555555">
+      <text x="64" y="64">매직</text>
+      <text x="160" y="64">아키텍처</text>
+      <text x="256" y="64">헤더 길이</text>
+      <text x="424" y="64">종류</text>
+      <text x="472" y="64">플래그</text>
+      <text x="544" y="64">크기</text>
+    </g>
+    <text x="352" y="64" font-size="12" font-weight="700" fill="#2F6FD0">체크섬</text>
+    <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111">
+      <text x="64" y="85">0xE85250D6</text>
+      <text x="160" y="85">0</text>
+      <text x="256" y="85">0x18</text>
+      <text x="352" y="85">0x17ADAF12</text>
+      <text x="424" y="85">0</text>
+      <text x="472" y="85">0</text>
+      <text x="544" y="85">8</text>
+    </g>
+    <g font-size="12" font-weight="500" fill="#555555">
+      <text x="160" y="116">i386</text>
+      <text x="256" y="116">= 24</text>
+    </g>
+  </g>
+
+  <!-- 전체 길이 -->
+  <path d="M16,124 V130 H592 V124" fill="none" stroke="#6b6b6b" stroke-width="1"/>
+  <text x="304" y="149" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">헤더 24바이트 <tspan font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555">= mb2_end − mb2_start</tspan></text>
+
+  <!-- 체크섬 원리: 세로 덧셈 -->
+  <text x="16" y="184" font-size="13" font-weight="700" fill="#111111">네 값을 더하면 32비트에서 0</text>
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" text-anchor="end">
+    <g font-weight="500" fill="#111111">
+      <text x="176" y="208">E85250D6</text>
+      <text x="176" y="226">00000000</text>
+      <text x="176" y="244">00000018</text>
+    </g>
+    <text x="176" y="262" font-weight="700" fill="#111111">17ADAF12</text>
+    <text x="104" y="262" font-weight="700" fill="#111111">+</text>
+    <text x="176" y="288" font-weight="700" fill="#111111">00000000</text>
+    <text x="108" y="288" font-weight="500" fill="#555555">1</text>
+  </g>
+  <line x1="96" y1="270" x2="180" y2="270" stroke="#111111" stroke-width="1"/>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="196" y="208">매직</text>
+    <text x="196" y="226">아키텍처</text>
+    <text x="196" y="244">헤더 길이</text>
+    <text x="196" y="262" font-weight="700" fill="#111111">체크섬</text>
+    <text x="196" y="288"><tspan font-family="'JetBrains Mono', 'SUIT', monospace">0x1_0000_0000</tspan>, 32비트 안은 0</text>
+  </g>
+
+  <!-- 리틀 엔디언 보조 -->
+  <text x="400" y="184" font-size="12" font-weight="600" fill="#555555">매직이 메모리에 놓이는 순서</text>
+  <text x="400" y="202" font-size="12" font-weight="500" fill="#555555">리틀 엔디언</text>
+  <g fill="#ffffff" stroke="#bdbdbd" stroke-width="1">
+    <rect x="400" y="216" width="40" height="32"/>
+    <rect x="440" y="216" width="40" height="32"/>
+    <rect x="480" y="216" width="40" height="32"/>
+    <rect x="520" y="216" width="40" height="32"/>
+  </g>
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="500" fill="#111111" text-anchor="middle">
+    <text x="420" y="237">d6</text>
+    <text x="460" y="237">50</text>
+    <text x="500" y="237">52</text>
+    <text x="540" y="237">e8</text>
+  </g>
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" fill="#555555" text-anchor="middle">
+    <text x="420" y="266">+0</text>
+    <text x="460" y="266">+1</text>
+    <text x="500" y="266">+2</text>
+    <text x="540" y="266">+3</text>
+  </g>
+</svg><figcaption>헤더 24바이트의 칸 지도와, 네 값을 더하면 32비트에서 0이 되는 체크섬.</figcaption></figure><div class="pe"><span class="el">해설</span><p>리틀 엔디언은 "작은 쪽 끝(little end)을 먼저" 적는 방식이에요. 숫자 <code>0xE85250D6</code>을 바이트 넷 <code>E8 52 50 D6</code>으로 나눈 뒤, 가장 작은 자리인 <code>D6</code>부터 앞 번지에 놓아요. 사람이 읽는 순서와 반대라서 objdump 출력이 거꾸로 보여요.</p>
+<p>체크섬을 손으로 구하면 <code>0xE85250D6 + 0 + 0x18 = 0xE85250EE</code>이고, 여기에 더해 32비트를 넘쳐 0이 되는 값은 <code>0x1_0000_0000 − 0xE85250EE</code> = <code>0x17ADAF12</code>예요. GRUB은 네 값을 더해 0이 나오는지로 헤더가 진짜인지 확인해요(B6).</p></div></div></article>
+<article class="prob" id="p-B6" data-rm='{"g": "B 코드 분석", "n": "B6", "t": "헤더 깨기", "i": 6, "of": 11}'><header class="ph"><span class="pn">B6</span><h2>헤더 깨기<span class="tag">예측</span></h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p>(가) 체크섬 줄을 <code>.long 0</code>으로 바꾸고 부팅하면 화면에 무엇이 나올까요? (나) 원래대로 돌린 뒤 <code>grub.cfg</code>의 <code>multiboot2</code>를 <code>multiboot</code>로 바꾸면 부팅될까요?</p></div><div class="pc"><b>확인</b><div><p>실제로 바꾸고 <code>make &amp;&amp; make qemu</code>. 끝나면 <code>git checkout boot/boot.s grub.cfg</code>로 되돌려요.</p></div></div><div class="pa"><span class="al">답</span><p>(가) <code>Booting 'micro-os'</code> 아래에 두 줄이 나오고 멈춰요.</p>
+<pre class="code">error: loader/multiboot_mbi2.c:grub_multiboot2_load:145:no multiboot header found.
+error: commands/boot.c:grub_loader_boot:196:you need to load the kernel first.
+Press any key to continue...</pre>
+<p>(나) <b>안 돼요.</b> 같은 두 줄이 나오는데, 첫 줄을 낸 곳이 <code>loader/i386/multiboot_mbi.c:grub_multiboot_load</code>(옛 규약 로더)로 바뀌어요.</p><div class="pe"><span class="el">해설</span><p>(가)의 두 줄은 grub.cfg의 두 명령이 차례로 실패한 흔적이에요. 첫 줄은 <code>multiboot2</code> 명령이 낸 거예요. 매직은 찾았지만 네 값을 더해도 0이 나오지 않아서 헤더로 인정하지 않았고, 그래서 커널을 올리지 않았어요. 둘째 줄은 그다음 <code>boot</code> 명령이 낸 거예요. 올려 둔 커널이 없으니 뛸 곳이 없다고 해요.</p>
+<p>체크섬은 택배 상자의 봉인 같은 거예요. 매직 숫자 <code>0xE85250D6</code>은 우연히 파일 안에 나타날 수도 있지만, 바로 뒤 세 값까지 더해 정확히 0이 될 확률은 아주 낮아요. 그래서 GRUB은 합이 0일 때만 "진짜 헤더"로 믿어요.</p>
+<p>(나)는 <code>multiboot</code> 명령이 옛 규약의 매직 <code>0x1BADB002</code>를 찾는데, 우리 파일에는 <code>0xE85250D6</code>만 있어서 실패해요.</p></div></div></article>
+<article class="prob" id="p-B7" data-rm='{"g": "B 코드 분석", "n": "B7", "t": "_start 세 줄과 멈춘 CPU", "i": 7, "of": 11}'><header class="ph"><span class="pn">B7</span><h2><code>_start</code> 세 줄과 멈춘 CPU<span class="tag">예측</span></h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p><code>objdump -d</code>에 나온 <code>fa</code>, <code>f4</code>, <code>eb fd</code>를 명령과 짝짓고, 세 명령이 kernel.elf에서 놓이는 주소를 써 봐요. <code>eb fd</code>에서 <code>fd</code>는 무슨 값이고, 어떻게 계산해야 <code>hlt</code>로 되돌아가나요? 부팅한 뒤 QEMU 모니터에서 볼 <code>EAX</code>, <code>EIP</code>, <code>HLT</code>, <code>CR0</code>, 메모리 <code>0x100000</code>의 네 워드를 예측해 봐요.</p></div><div class="pc"><b>확인</b><div><pre class="code">objdump -d build/boot/boot.o
+qemu-system-x86_64 -cdrom micro.iso -m 512M -monitor stdio
+(qemu) info registers
+(qemu) xp /4wx 0x100000</pre></div></div><div class="pa"><span class="al">답</span><table><thead><tr><th>주소</th><th>바이트</th><th>명령</th></tr></thead><tbody><tr><td><code>0x100018</code></td><td><code>fa</code></td><td><code>cli</code></td></tr><tr><td><code>0x100019</code></td><td><code>f4</code></td><td><code>hlt</code></td></tr><tr><td><code>0x10001a</code></td><td><code>eb fd</code></td><td><code>jmp .hang32</code></td></tr></tbody></table>
+<p><code>fd</code>는 점프 거리 <b>−3</b>이에요. 다음 명령 주소 <code>0x10001c</code>에서 3을 빼면 <code>0x100019</code>, 곧 <code>hlt</code>예요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 272" width="612" height="272" role="img" aria-labelledby="b7-jmp-back-title b7-jmp-back-desc" style="max-width:100%;height:auto" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="b7-jmp-back-title">eb fd가 hlt로 되돌아가는 계산</title>
+  <desc id="b7-jmp-back-desc">0x100018의 fa(cli), 0x100019의 f4(hlt), 0x10001a의 eb fd(jmp .hang32) 다음 명령 주소는 0x10001c이고, fd를 부호 있는 1바이트로 읽은 −3을 여기서 빼면 0x100019, 곧 hlt로 돌아간다.</desc>
+  <defs>
+    <marker id="b7-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F6FD0"/></marker>
+  </defs>
+
+  <!-- 줄 이름 -->
+  <g font-size="12" font-weight="600" fill="#555555">
+    <text x="4" y="22">명령</text>
+    <text x="4" y="69">바이트</text>
+    <text x="4" y="110">주소</text>
+  </g>
+
+  <!-- 명령 묶음 -->
+  <g fill="none" stroke="#6b6b6b" stroke-width="1">
+    <path d="M68,34 V28 H164 V34"/>
+    <path d="M172,34 V28 H268 V34"/>
+    <path d="M276,34 V28 H476 V34"/>
+  </g>
+  <g text-anchor="middle">
+    <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111">
+      <text x="116" y="20">cli</text>
+      <text x="220" y="20">hlt</text>
+      <text x="376" y="20">jmp .hang32</text>
+    </g>
+    <text x="532" y="20" font-size="12" font-weight="500" fill="#555555">다음 명령</text>
+  </g>
+
+  <!-- 바이트 칸 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="64" y="40" width="104" height="48"/>
+    <rect x="168" y="40" width="104" height="48"/>
+    <rect x="272" y="40" width="104" height="48"/>
+    <rect x="376" y="40" width="104" height="48"/>
+  </g>
+  <rect x="480" y="40" width="104" height="48" fill="none" stroke="#6b6b6b" stroke-width="1" stroke-dasharray="4,3"/>
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="116" y="70">fa</text>
+    <text x="220" y="70">f4</text>
+    <text x="324" y="70">eb</text>
+    <text x="428" y="70">fd</text>
+  </g>
+
+  <!-- 주소 -->
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" text-anchor="middle">
+    <text x="116" y="110" fill="#555555">0x100018</text>
+    <text x="220" y="110" font-weight="700" fill="#111111">0x100019</text>
+    <text x="324" y="110" fill="#555555">0x10001a</text>
+    <text x="428" y="110" fill="#555555">0x10001b</text>
+    <text x="532" y="110" font-weight="700" fill="#111111">0x10001c</text>
+  </g>
+
+  <!-- −3 되돌아가기: 유일한 파랑 -->
+  <path d="M532,120 C532,176 220,176 220,121" fill="none" stroke="#2F6FD0" stroke-width="1.6" marker-end="url(#b7-arrow-accent)"/>
+  <text x="376" y="184" text-anchor="middle" font-size="15" font-weight="700" fill="#2F6FD0">−3</text>
+
+  <!-- 계산 -->
+  <line x1="4" y1="204" x2="608" y2="204" stroke="#bdbdbd" stroke-width="1"/>
+  <g font-size="12">
+    <g font-weight="600" fill="#555555">
+      <text x="4" y="226">거리</text>
+      <text x="4" y="246">기준</text>
+      <text x="4" y="266">도착</text>
+    </g>
+    <g font-weight="500" fill="#111111">
+      <text x="64" y="226"><tspan font-family="'JetBrains Mono', 'SUIT', monospace" font-weight="700">fd</tspan>를 부호 있는 1바이트로 읽으면 −3</text>
+      <text x="64" y="246">jmp가 2바이트라 다음 명령 주소에서 셈 <tspan fill="#555555" font-family="'JetBrains Mono', 'SUIT', monospace">0x10001a + 2 = 0x10001c</tspan></text>
+      <text x="64" y="266"><tspan font-family="'JetBrains Mono', 'SUIT', monospace" font-weight="700">0x10001c − 3 = 0x100019</tspan>, 곧 hlt</text>
+    </g>
+  </g>
+</svg><figcaption>eb fd의 fd는 −3이고, 다음 명령 주소 0x10001c에서 세면 hlt에 닿는다.</figcaption></figure>
+<table><thead><tr><th>값</th><th>결과</th></tr></thead><tbody><tr><td><code>EAX</code></td><td><code>36d76289</code></td></tr><tr><td><code>EIP</code></td><td><code>0010001a</code></td></tr><tr><td><code>HLT</code></td><td><code>1</code></td></tr><tr><td><code>CR0</code></td><td><code>00000011</code></td></tr><tr><td><code>xp /4wx 0x100000</code></td><td><code>0xe85250d6 0x00000000 0x00000018 0x17adaf12</code></td></tr></tbody></table><div class="pe"><span class="el">해설</span><p><code>eb</code>는 "짧은 점프"이고, 뒤의 1바이트를 부호 있는 수로 읽어 거리로 써요. 1바이트는 0~255를 담는데, 부호 있게 읽을 때는 128 이상을 "256을 뺀 음수"로 읽어요. <code>0xfd</code> = 253이니 253 − 256 = <b>−3</b>이에요. 거리는 <code>jmp</code> 자신이 아니라 <b>다음 명령의 주소</b>에서 세요. <code>jmp</code>가 2바이트라 다음 주소는 <code>0x10001a + 2 = 0x10001c</code>예요.</p>
+<p><code>EAX=36d76289</code>는 GRUB이 multiboot2 규약으로 커널을 올렸다는 확인 값이에요. <code>EIP=0010001a</code>는 CPU가 <code>cli</code>와 <code>hlt</code>를 지나 다음에 실행할 <code>jmp</code>를 가리키고 있다는 뜻이에요. <code>HLT=1</code>은 CPU가 <code>hlt</code>로 쉬고 있다는 뜻이에요.</p>
+<p><code>CR0=00000011</code>은 0번 비트(PE)가 켜져 있어서 보호 모드라는 뜻이에요. <code>EFER=0</code>이라 아직 64비트 롱 모드는 아니에요. 메모리 <code>0x100000</code>의 네 워드는 헤더의 앞 네 값과 같아서, 헤더가 1MB 자리에 그대로 복사됐다는 증거예요.</p></div></div></article>
+<article class="prob" id="p-B8" data-rm='{"g": "B 코드 분석", "n": "B8", "t": "파일 이름이 없는 배치도", "i": 8, "of": 11}'><header class="ph"><span class="pn">B8</span><h2>파일 이름이 없는 배치도</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p><code>linker.ld</code> 어디에도 <code>boot.o</code>라는 파일 이름이 없어요. 그런데 <code>ld</code>는 boot.o의 헤더와 코드를 어떻게 찾아서 배치할까요? <code>*(.multiboot2)</code>에서 <code>*</code>와 괄호 안의 <code>.multiboot2</code>는 각각 무엇을 가리키나요? 2단계에서 <code>.o</code> 파일이 수십 개로 늘면 linker.ld를 고쳐야 할까요?</p></div><div class="pc"><b>확인</b><div><p><code>Makefile</code>의 <code>ld</code> 줄, <code>readelf -SW build/boot/boot.o</code>, 그리고 링커가 무엇을 어디에 놓았는지 적은 지도(<code>-M</code>)를 찍어 봐요.</p>
+<pre class="code">ld -T linker.ld -m elf_x86_64 --nostdlib build/boot/boot.o -o /dev/null -M | sed -n '/^\.text/,/^\.iplt/p'</pre></div></div><div class="pa"><span class="al">답</span><ul><li>linker.ld는 <b>파일이 아니라 섹션 이름</b>으로 배치를 정해요. 어떤 파일이 입력인지는 <b>Makefile의 <code>ld</code> 줄</b>이 정해요.</li><li><code>*</code> = <b>모든 입력 파일</b>, <code>(.multiboot2)</code> = 그 파일들 안에서 이 <b>이름의 섹션</b>이에요.</li><li>linker.ld는 <b>고치지 않아도 돼요.</b> 파일이 늘 때 고치는 건 Makefile이에요.</li></ul>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 240" width="612" height="240" role="img" aria-labelledby="b8-sections-by-name-title b8-sections-by-name-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="b8-sections-by-name-title">linker.ld는 파일 이름이 아니라 섹션 이름으로 고른다</title>
+  <desc id="b8-sections-by-name-desc">Makefile의 ld 줄이 build/boot/boot.o 하나를 입력으로 넘기고, linker.ld의 *(.multiboot2)와 *(.text*)가 모든 입력 파일에서 그 이름의 섹션을 골라 출력 .text에 .multiboot2 0x18바이트를 0x100000에, .text 0x4바이트를 0x100018에 놓는다.</desc>
+  <defs>
+    <marker id="b8-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <!-- 열 머리말 -->
+  <g font-size="13" font-weight="700" fill="#111111">
+    <text x="4" y="20">Makefile의 ld 줄</text>
+    <text x="176" y="20">boot.o</text>
+    <text x="376" y="20" text-anchor="middle">linker.ld</text>
+    <text x="436" y="20">kernel.elf의 <tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace">.text</tspan></text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#6b6b6b">
+    <text x="4" y="38">입력 파일을 정함</text>
+    <text x="176" y="38">섹션들</text>
+    <text x="376" y="38" text-anchor="middle">섹션 이름으로 고름</text>
+    <text x="436" y="38"><tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace">0x100000</tspan>에서 시작</text>
+  </g>
+
+  <!-- Makefile -->
+  <rect x="4" y="52" width="148" height="60" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="16" y="77" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#111111">build/boot/boot.o</text>
+  <text x="16" y="98" font-size="12" font-weight="500" fill="#555555">하나만 넘김</text>
+  <g font-size="12" font-weight="500" fill="#6b6b6b">
+    <text x="4" y="136">1-10에는 <tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace">.o</tspan> 16개</text>
+    <text x="4" y="154">linker.ld는 그대로</text>
+  </g>
+
+  <!-- boot.o -->
+  <rect x="176" y="52" width="140" height="112" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <g fill="#ffffff" stroke="#111111" stroke-width="0.8">
+    <rect x="188" y="64" width="116" height="40" rx="2"/>
+    <rect x="188" y="112" width="116" height="40" rx="2"/>
+  </g>
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#111111" text-anchor="middle">
+    <text x="246" y="88">.multiboot2</text>
+    <text x="246" y="136">.text</text>
+  </g>
+
+  <!-- kernel.elf .text -->
+  <rect x="436" y="52" width="172" height="112" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <g fill="#ffffff" stroke="#111111" stroke-width="0.8">
+    <rect x="448" y="64" width="148" height="40" rx="2"/>
+    <rect x="448" y="112" width="148" height="40" rx="2"/>
+  </g>
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12">
+    <text x="460" y="81" fill="#111111">.multiboot2<tspan dx="8" fill="#555555">0x18</tspan></text>
+    <text x="460" y="97" fill="#555555">0x100000</text>
+    <text x="460" y="129" fill="#111111">.text<tspan dx="8" fill="#555555">0x4</tspan></text>
+    <text x="460" y="145" fill="#555555">0x100018<tspan dx="8" fill="#111111">_start</tspan></text>
+  </g>
+
+  <!-- 화살표 (조각 상자 위로) -->
+  <g fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#b8-arrow)">
+    <line x1="152" y1="82" x2="175" y2="82"/>
+    <line x1="304" y1="84" x2="447" y2="84"/>
+    <line x1="304" y1="132" x2="447" y2="132"/>
+  </g>
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="376" y="74">*(.multiboot2)</text>
+    <text x="376" y="122">*(.text*)</text>
+  </g>
+
+  <!-- 고르는 법: 유일한 강조 -->
+  <rect x="176" y="180" width="432" height="56" rx="4" fill="#ffffff"/>
+  <rect x="176" y="180" width="432" height="56" rx="4" fill="rgba(47,111,208,0.08)" stroke="#2f6fd0" stroke-width="1.6"/>
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" font-weight="700" fill="#111111">
+    <text x="188" y="203">*(.multiboot2)</text>
+    <text x="188" y="224">*(.text*)</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#111111">
+    <text x="300" y="203">모든 입력 파일의 <tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace">.multiboot2</tspan> 섹션</text>
+    <text x="300" y="224">모든 입력 파일의 <tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace">.text</tspan>로 시작하는 섹션</text>
+  </g>
+</svg><figcaption>입력 파일은 Makefile의 ld 줄이 정하고, linker.ld는 그 파일들에서 섹션 이름으로 골라 배치한다.</figcaption></figure><div class="pe"><span class="el">해설</span><p>장보기 목록에 비유하면, linker.ld는 "어느 가게에서"가 아니라 "우유 칸, 빵 칸"처럼 <b>품목</b>으로 적은 목록이에요. 어느 가게(파일)에 들를지는 Makefile이 정하고, ld는 들른 가게마다 목록의 품목(섹션)을 찾아 담아요. 그래서 가게가 늘어도 목록은 그대로예요.</p>
+<p>지금은 Makefile이 <code>build/boot/boot.o</code> 하나만 넘기니까 <code>*</code>는 boot.o 하나예요. <code>.multiboot2</code> 섹션은 boot.s의 <code>.section .multiboot2</code> 줄이 만든 섹션이에요. 그래서 <code>*(.multiboot2)</code>는 "모든 입력 파일의 <code>.multiboot2</code> 섹션을 여기에", <code>*(.text*)</code>는 "모든 입력 파일의 <code>.text</code>로 시작하는 섹션을 그다음에"라는 뜻이에요.</p>
+<p>링커 지도에서 실제로 확인할 수 있어요. 규칙 줄(<code>*(...)</code>) 아래에 "어느 파일의 어느 섹션을 어느 주소에 몇 바이트 놓았는지"가 찍혀요.</p>
+<pre class="code">.text           0x0000000000100000       0x1c
+ *(.multiboot2)
+ .multiboot2    0x0000000000100000       0x18 build/boot/boot.o
+ *(.text*)
+ .text          0x0000000000100018        0x4 build/boot/boot.o
+                0x0000000000100018                _start</pre>
+<p>1단계 끝(1-10)에는 Makefile의 <code>ld</code> 줄에 <code>.o</code>가 16개로 늘어나는데, linker.ld는 1-1과 한 글자도 다르지 않아요. <code>*(.text*)</code>가 늘어난 파일들의 <code>.text</code>를 Makefile에 적힌 순서대로 이어 붙여요.</p></div></div></article>
+<article class="prob" id="p-B9" data-rm='{"g": "B 코드 분석", "n": "B9", "t": "linker.ld 커서 따라가기", "i": 9, "of": 11}'><header class="ph"><span class="pn">B9</span><h2>linker.ld 커서 따라가기<span class="tag">예측</span></h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p><code>. = 1M;</code>부터 시작해서, 줄을 하나 지날 때마다 커서(<code>.</code>)의 값이 어떻게 바뀌는지 따라가 봐요. 그 결과로 <code>_start</code>와 <code>_kernel_end</code>의 값을 계산해 봐요. (가) <code>*(.multiboot2)</code>와 <code>*(.text*)</code>의 순서를 바꾸면 <code>_start</code>는? (나) <code>. = 1M;</code>을 지우면 <code>_start</code>는?</p></div><div class="pc"><b>확인</b><div><p><code>nm build/boot/boot.o</code>, <code>nm iso/boot/kernel.elf</code></p></div></div><div class="pa"><span class="al">답</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 320" width="612" height="320" role="img" aria-labelledby="b9-cursor-title b9-cursor-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="b9-cursor-title">linker.ld 커서가 줄마다 옮겨 가는 자리</title>
+  <desc id="b9-cursor-desc">커서가 0x100000에서 출발해 헤더 24바이트를 놓고 0x100018(_start), 코드 4바이트를 놓고 0x10001c, 빈칸 4바이트 뒤 .note.gnu.property 0x30바이트를 놓고 0x100050, 빈 섹션은 그대로, 마지막에 4KB 경계 0x101000(_kernel_end)로 옮겨 감을 보인다.</desc>
+  <defs>
+    <marker id="b9-cursor-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+
+  <!-- 열 머리 -->
+  <g font-size="12" font-weight="600" fill="#6b6b6b">
+    <text x="16" y="14">linker.ld 줄</text>
+    <text x="188" y="14">커서(.)가 옮겨 가는 자리 · 비율 무시</text>
+    <text x="596" y="14" text-anchor="end">커서 값</text>
+  </g>
+
+  <!-- 세로 안내선 (막대의 주소까지) -->
+  <g stroke="#bdbdbd" stroke-width="1" stroke-dasharray="2,3">
+    <line x1="192" y1="48" x2="192" y2="252"/>
+    <line x1="280" y1="104" x2="280" y2="252"/>
+    <line x1="440" y1="160" x2="440" y2="252"/>
+    <line x1="508" y1="228" x2="508" y2="252"/>
+  </g>
+
+  <!-- 줄 (코드) -->
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#111111">
+    <text x="16" y="48">. = 1M;</text>
+    <text x="16" y="76">.text ALIGN(4K) : {</text>
+    <text x="16" y="104">*(.multiboot2)</text>
+    <text x="16" y="132">*(.text*)</text>
+    <text x="16" y="160" fill="#555555">.note.gnu.property</text>
+    <text x="16" y="200">.rodata .data .bss</text>
+    <text x="16" y="228">. = ALIGN(4K);</text>
+  </g>
+  <text x="16" y="176" font-size="12" font-weight="500" fill="#555555">링커가 덧붙임</text>
+
+  <!-- 커서 이동 화살표 -->
+  <g stroke="#111111" stroke-width="1.2" fill="none" marker-end="url(#b9-cursor-arrow)">
+    <line x1="196" y1="100" x2="275" y2="100"/>
+    <line x1="284" y1="128" x2="323" y2="128"/>
+    <line x1="368" y1="156" x2="435" y2="156"/>
+    <line x1="444" y1="224" x2="503" y2="224"/>
+  </g>
+  <line x1="332" y1="156" x2="368" y2="156" stroke="#111111" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="368" y1="150" x2="368" y2="162" stroke="#111111" stroke-width="1"/>
+
+  <!-- 커서 점 -->
+  <g fill="#111111">
+    <circle cx="192" cy="44" r="3.5"/>
+    <circle cx="192" cy="72" r="3.5"/>
+    <circle cx="280" cy="100" r="3.5"/>
+    <circle cx="328" cy="128" r="3.5"/>
+    <circle cx="440" cy="156" r="3.5"/>
+    <circle cx="440" cy="196" r="3.5"/>
+    <circle cx="508" cy="224" r="3.5"/>
+  </g>
+
+  <!-- 이동 설명 -->
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="204" y="48">1MB로 옮김</text>
+    <text x="204" y="76">이미 4KB 경계라 그대로</text>
+    <text x="236" y="92" text-anchor="middle">24바이트</text>
+    <text x="304" y="120" text-anchor="middle">4바이트</text>
+    <text x="350" y="148" text-anchor="middle">빈칸 4</text>
+    <text x="404" y="148" text-anchor="middle">0x30바이트</text>
+    <text x="368" y="176" text-anchor="middle">8바이트 경계 0x100020</text>
+    <text x="452" y="200">비어서 그대로</text>
+    <text x="474" y="216" text-anchor="middle">4KB 경계로</text>
+  </g>
+
+  <!-- 커서 값 -->
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" font-weight="600" fill="#111111" text-anchor="end">
+    <text x="596" y="48">0x100000</text>
+    <text x="596" y="76">0x100000</text>
+    <text x="596" y="104">0x100018</text>
+    <text x="596" y="132">0x10001c</text>
+    <text x="596" y="160">0x100050</text>
+    <text x="596" y="200">0x100050</text>
+    <text x="596" y="228">0x101000</text>
+  </g>
+
+  <!-- ===== 놓인 결과 막대 ===== -->
+  <text x="16" y="270" font-size="12" font-weight="700" fill="#111111">놓인 결과</text>
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="192" y="252" width="88" height="28"/>
+    <rect x="280" y="252" width="48" height="28"/>
+    <rect x="368" y="252" width="72" height="28"/>
+  </g>
+  <rect x="328" y="252" width="40" height="28" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M440,252 H508 V280 H440" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4,3"/>
+  <g stroke="#555555" stroke-width="1">
+    <line x1="468" y1="284" x2="474" y2="248"/>
+    <line x1="474" y1="284" x2="480" y2="248"/>
+  </g>
+  <g font-size="12" font-weight="500" fill="#111111" text-anchor="middle">
+    <text x="236" y="271">헤더</text>
+    <text x="304" y="271">코드</text>
+    <text x="348" y="271" fill="#555555">빈칸</text>
+    <text x="404" y="271" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" fill="#555555">.note</text>
+  </g>
+
+  <!-- 막대 아래 주소 -->
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">
+    <text x="192" y="298">0x100000</text>
+    <text x="440" y="298">0x100050</text>
+    <text x="508" y="298">0x101000</text>
+    <text x="508" y="314" font-weight="700" fill="#111111">_kernel_end</text>
+  </g>
+  <!-- _start (파랑은 여기 한 곳) -->
+  <line x1="280" y1="248" x2="280" y2="284" stroke="#2F6FD0" stroke-width="2"/>
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" font-weight="700" fill="#2F6FD0" text-anchor="middle">
+    <text x="280" y="298">0x100018</text>
+    <text x="280" y="314">_start</text>
+  </g>
+</svg><figcaption>linker.ld의 커서는 헤더 24바이트를 놓은 0x100018에 _start를 남기고, 마지막 4KB 정렬로 0x101000(_kernel_end)에 멈춘다.</figcaption></figure>
+<p>그래서 <code>_start</code>는 <b><code>0x100018</code></b>이에요. 커서가 1MB에서 출발해 헤더 24바이트를 놓은 바로 다음 자리에 <code>_start</code>의 코드가 놓이기 때문이에요.</p>
+<p><code>_kernel_end</code>는 <b><code>0x101000</code></b>이에요. 커널이 끝난 자리(<code>0x100050</code>)를 다음 4KB 경계로 올린 값이에요.</p>
+<p>(가) 두 줄의 순서를 바꾸면 코드가 맨 앞에 놓여서 <code>_start</code>는 <b><code>0x100000</code></b>이 돼요. 헤더는 그 뒤 8바이트 경계인 <code>0x100008</code>로 밀려요.</p>
+<p>(나) <code>. = 1M;</code>을 지우면 커서가 0에서 출발해서 <code>_start</code>는 <b><code>0x18</code></b>이 돼요.</p><div class="pe"><span class="el">해설</span><p>boot.o 안에서 <code>_start</code>는 <code>.text</code> 섹션의 0번 바이트, 곧 <code>0</code>이었어요. kernel.elf에서 <code>0x100018</code>이 된 건 ld가 boot.o의 <code>.text</code> 조각을 헤더 뒤에 놓았기 때문이에요. 주소를 정하는 건 ld예요.</p>
+<p>(가)는 헤더가 여전히 앞 32KB 안, 8바이트 경계에 있어서 부팅도 돼요(실험: <code>EIP=0x100002</code>, <code>HLT=1</code>).</p>
+<p>커서(<code>.</code>)는 글을 쓸 때 깜박이는 커서와 같아요. 무언가를 놓으면 그만큼 뒤로 가고, <code>. = 값</code>이나 <code>ALIGN</code>으로 직접 옮길 수도 있어요. 표는 그 커서가 지나간 자리를 차례로 적은 거예요.</p>
+<p>(나)는 실험해 보니 GRUB이 커널을 주소 0에 복사했고 그래도 <code>hlt</code>까지 갔어요. 하지만 리얼 모드 인터럽트 표를 덮어쓴 채로 돈 거예요. 커널이 커지면 화면 메모리·ROM 구역과 부딪혀요.</p></div></div></article>
+<article class="prob" id="p-B10" data-rm='{"g": "B 코드 분석", "n": "B10", "t": "readelf 출력 읽기", "i": 10, "of": 11}'><header class="ph"><span class="pn">B10</span><h2>readelf 출력 읽기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p><code>readelf -lW iso/boot/kernel.elf</code>의 <code>LOAD</code> 줄을 "파일 어디서 몇 바이트를 메모리 어디로"라는 문장으로 읽어 봐요. <code>0x50</code>바이트는 무엇무엇을 더한 크기인가요? linker.ld에는 <code>.rodata</code>, <code>.data</code>, <code>.bss</code>가 적혀 있는데 출력에 없는 이유는?</p></div><div class="pc"><b>확인</b><div><p><code>readelf -lW iso/boot/kernel.elf</code>, <code>readelf -SW iso/boot/kernel.elf</code></p></div></div><div class="pa"><span class="al">답</span><p><code>LOAD</code> 줄은 "kernel.elf 파일의 <code>0x1000</code>번째 바이트부터 <code>0x50</code>바이트를 읽어 메모리 <code>0x100000</code>번지에 복사하고, 읽기와 실행만 허락하라"는 뜻이에요.</p>
+<p><code>0x50</code>바이트는 세 덩어리를 더한 크기예요. 우리가 쓴 헤더와 코드(<code>.text</code>) <code>0x1c</code>바이트, 다음 덩어리를 8바이트 경계에 맞추려고 띄운 빈칸 <code>0x4</code>바이트, 어셈블러가 자동으로 붙인 메모(<code>.note.gnu.property</code>) <code>0x30</code>바이트예요.</p>
+<p><code>.rodata</code>, <code>.data</code>, <code>.bss</code>가 출력에 없는 건 <b>비어 있어서</b>예요. boot.s에 이 섹션들에 넣을 내용이 없고, ld는 빈 섹션을 버려요.</p><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 304" width="612" height="304" role="img" aria-labelledby="b9-load-line-title b9-load-line-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="b9-load-line-title">LOAD 줄 읽기, 파일 0x1000부터 0x50바이트를 메모리 0x100000으로</title>
+  <desc id="b9-load-line-desc">readelf의 LOAD 줄 칸 이름, kernel.elf 파일 0x1000~0x1050 구간이 메모리 0x100000~0x100050으로 복사되는 모습, 0x50바이트가 .text 0x1c와 빈칸 0x4와 .note.gnu.property 0x30으로 나뉘는 모습.</desc>
+  <defs>
+    <marker id="b9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12">
+    <text x="16.0" y="18" font-weight="400" fill="#555555" xml:space="preserve">LOAD</text>
+    <text x="51.8" y="18" font-weight="700" fill="#111111" xml:space="preserve">0x001000</text>
+    <text x="116.4" y="18" font-weight="400" fill="#555555" xml:space="preserve">0x0000000000100000</text>
+    <text x="253.0" y="18" font-weight="700" fill="#111111" xml:space="preserve">0x0000000000100000</text>
+    <text x="389.6" y="18" font-weight="700" fill="#111111" xml:space="preserve">0x000050</text>
+    <text x="456.2" y="18" font-weight="400" fill="#555555" xml:space="preserve">0x000050</text>
+    <text x="526.8" y="18" font-weight="400" fill="#555555" xml:space="preserve">R E</text>
+    <text x="555.4" y="18" font-weight="400" fill="#555555" xml:space="preserve">0x1000</text>
+  </g>
+  <g font-size="12" text-anchor="middle">
+    <text x="30.4" y="38" font-weight="500" fill="#6b6b6b">종류</text>
+    <line x1="51.8" y1="23" x2="109.4" y2="23" stroke="#111111" stroke-width="1"/>
+    <text x="80.6" y="38" font-weight="700" fill="#111111">파일 위치</text>
+    <text x="181.2" y="38" font-weight="500" fill="#6b6b6b">가상 주소</text>
+    <line x1="253.0" y1="23" x2="382.6" y2="23" stroke="#111111" stroke-width="1"/>
+    <text x="317.8" y="38" font-weight="700" fill="#111111">물리 주소</text>
+    <line x1="389.6" y1="23" x2="447.2" y2="23" stroke="#111111" stroke-width="1"/>
+    <text x="418.4" y="38" font-weight="700" fill="#111111">파일 크기</text>
+    <text x="485.0" y="38" font-weight="500" fill="#6b6b6b">메모리 크기</text>
+    <text x="537.6" y="38" font-weight="500" fill="#6b6b6b">권한</text>
+    <text x="537.6" y="54" font-weight="500" fill="#6b6b6b">읽기·실행</text>
+    <text x="577.0" y="38" font-weight="500" fill="#6b6b6b">정렬</text>
+  </g>
+  <text x="16" y="76" font-size="12" font-weight="700" fill="#111111">kernel.elf 파일</text>
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" fill="#555555"><text x="276" y="76" text-anchor="middle">0x1000</text><text x="596" y="76" text-anchor="end">0x1050</text></g>
+  <line x1="436" y1="116" x2="436" y2="163" stroke="#111111" stroke-width="1.2" marker-end="url(#b9-arrow)"/>
+  <text x="424" y="137" font-size="12" font-weight="700" fill="#111111" text-anchor="end">파일 0x1000부터 0x50바이트를</text>
+  <text x="424" y="155" font-size="12" font-weight="700" fill="#111111" text-anchor="end">메모리 0x100000에 복사</text>
+  <text x="448" y="137" font-size="12" font-weight="500" fill="#555555">파일 크기 = 메모리 크기</text>
+  <text x="448" y="155" font-size="12" font-weight="500" fill="#555555">그래서 .bss 없음</text>
+  <rect x="16" y="84" width="260" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="28" y="104" font-size="12" font-weight="600" fill="#111111">ELF 헤더·빈자리 <tspan font-weight="500" fill="#555555">줄여 그림</tspan></text>
+  <rect x="227" y="84" width="6" height="32" fill="#ffffff"/>
+  <path d="M224,80 L232,120 M230,80 L238,120" stroke="#111111" stroke-width="1" fill="none"/>
+  <rect x="276" y="84" width="320" height="32" fill="rgba(47,111,208,0.10)" stroke="#2f6fd0" stroke-width="1.6"/>
+  <text x="436" y="104" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">0x50바이트</text>
+  <rect x="16" y="164" width="260" height="32" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="276" y="164" width="320" height="32" fill="rgba(47,111,208,0.10)" stroke="#2f6fd0" stroke-width="1.6"/>
+  <text x="436" y="184" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">같은 0x50바이트</text>
+  <text x="16" y="212" font-size="12" font-weight="700" fill="#111111">메모리</text>
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" fill="#555555"><text x="284" y="212">0x100000</text><text x="596" y="212" text-anchor="end">0x100050</text></g>
+  <path d="M276,196 V224 H36 V236" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="596" y1="196" x2="596" y2="236" stroke="#bdbdbd" stroke-width="1"/>
+  <rect x="36" y="236" width="196" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="232" y="236" width="28" height="40" fill="#ffffff" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="3,3"/>
+  <rect x="260" y="236" width="336" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="48" y="253" font-size="12" font-weight="700" fill="#111111"><tspan font-family="'JetBrains Mono', 'SUIT', monospace">.text</tspan>  <tspan font-family="'JetBrains Mono', 'SUIT', monospace" font-weight="400">0x1c</tspan></text>
+  <text x="48" y="269" font-size="12" font-weight="500" fill="#555555">헤더 0x18 + 코드 0x4</text>
+  <text x="272" y="253" font-size="12" font-weight="700" fill="#111111"><tspan font-family="'JetBrains Mono', 'SUIT', monospace">.note.gnu.property</tspan>  <tspan font-family="'JetBrains Mono', 'SUIT', monospace" font-weight="400">0x30</tspan></text>
+  <text x="272" y="269" font-size="12" font-weight="500" fill="#555555">어셈블러가 자동으로 붙이는 메모 섹션</text>
+  <line x1="246" y1="276" x2="246" y2="282" stroke="#555555" stroke-width="1"/>
+  <text x="246" y="296" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">빈칸 0x4 · 8바이트 경계 맞춤</text>
+  <text x="596" y="296" font-size="12" font-weight="700" fill="#111111" text-anchor="end">합 0x1c + 0x4 + 0x30 = 0x50</text>
+</svg><figcaption>LOAD 줄의 칸 이름, 파일에서 메모리로의 복사, 0x50바이트의 구성.</figcaption></figure>
+<p>빈칸 <code>0x4</code>는 B9의 커서 표에서 <code>0x10001c</code>가 <code>0x100020</code>으로 올라간 자리예요. 1-2부터 <code>.data</code>와 <code>.bss</code>가 생겨요.</p></div></div></article>
+<article class="prob" id="p-B11" data-rm='{"g": "B 코드 분석", "n": "B11", "t": "ENTRY와 .global", "i": 11, "of": 11}'><header class="ph"><span class="pn">B11</span><h2><code>ENTRY</code>와 <code>.global</code><span class="tag">예측</span></h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p><code>ENTRY(_start)</code>가 kernel.elf의 어느 칸에 어떤 값을 쓰게 하나요? <code>boot.s</code>에서 <code>.global _start</code> 줄을 지우고 빌드하면 무슨 일이 생기고, 부팅하면 CPU는 어디로 뛰어 무엇을 실행할까요?</p></div><div class="pc"><b>확인</b><div><p><code>readelf -h iso/boot/kernel.elf | grep Entry</code>, QEMU <code>info registers</code>. 실험 뒤 <code>git checkout boot/boot.s</code></p></div></div><div class="pa"><span class="al">답</span><ul><li><code>ENTRY(_start)</code>는 ELF 헤더의 <b>진입점 칸</b>(<code>Entry point address</code>)에 <code>_start</code>의 최종 주소 <code>0x100018</code>을 쓰게 해요.</li><li><code>.global _start</code>를 지우면 ld가 <code>_start</code>를 찾지 못해 <b>경고만 하고</b> 진입점을 <code>0x100000</code>으로 정한 채 빌드를 끝내요.</li><li>부팅하면 CPU는 <code>0x100000</code>, 곧 <b>헤더의 첫 바이트</b>로 뛰어 헤더 바이트를 명령으로 실행해요.</li></ul>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 304" width="612" height="304" role="img" aria-labelledby="b11-wrong-entry-title b11-wrong-entry-desc" style="max-width:100%;height:auto" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="b11-wrong-entry-title">.global _start를 지우면 진입점이 헤더 첫 바이트가 된다</title>
+  <desc id="b11-wrong-entry-desc">정상이면 ENTRY(_start)로 진입점이 0x100018의 cli가 되지만, .global _start를 지우면 ld가 경고만 내고 진입점을 0x100000으로 정해 CPU가 d6 salc, push, call, sbb 같은 헤더 바이트를 명령으로 실행하다 우연히 0x100018의 cli에 닿아 hlt에서 멈추고 EAX 끝자리가 바뀐다.</desc>
+  <defs>
+    <marker id="b11-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+
+  <!-- 화살표 (상자보다 먼저) -->
+  <g stroke="#111111" stroke-width="1.2" fill="none" marker-end="url(#b11-arrow)">
+    <line x1="148" y1="48" x2="175" y2="48"/>
+    <line x1="296" y1="48" x2="315" y2="48"/>
+    <line x1="148" y1="152" x2="175" y2="152"/>
+    <line x1="296" y1="152" x2="315" y2="152"/>
+  </g>
+
+  <!-- 정상 -->
+  <text x="4" y="14" font-size="12" font-weight="700" fill="#555555">정상</text>
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="4" y="24" width="144" height="48" rx="6"/>
+    <rect x="176" y="24" width="120" height="48" rx="6"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="76" y="45" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111">ENTRY(_start)</text>
+    <text x="76" y="62" font-size="12" font-weight="500" fill="#555555">_start를 찾음</text>
+    <text x="236" y="45" font-size="12" font-weight="500" fill="#555555">진입점</text>
+    <text x="236" y="62" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111">0x100018</text>
+  </g>
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" fill="#111111">
+    <text x="324" y="52" font-weight="700">0x100018</text>
+    <text x="396" y="52">fa</text>
+    <text x="484" y="52">cli <tspan font-family="'SUIT', 'Noto Sans KR', sans-serif">뒤 hlt에서 멈춤</tspan></text>
+    <text x="396" y="70" fill="#555555">EAX=36d76289</text>
+  </g>
+
+  <line x1="4" y1="88" x2="608" y2="88" stroke="#bdbdbd" stroke-width="1"/>
+
+  <!-- .global _start를 지우면 -->
+  <text x="4" y="110" font-size="12" font-weight="700" fill="#555555"><tspan font-family="'JetBrains Mono', 'SUIT', monospace">.global _start</tspan> 줄을 지우면</text>
+  <rect x="4" y="124" width="144" height="56" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="76" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">_start를 못 찾음</text>
+  <text x="76" y="166" text-anchor="middle" font-size="12" font-weight="500" fill="#555555">경고만, 빌드 성공</text>
+  <!-- 잘못된 진입점: 유일한 파랑 -->
+  <rect x="176" y="120" width="120" height="64" rx="6" fill="#EEF3FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <g text-anchor="middle">
+    <text x="236" y="142" font-size="12" font-weight="500" fill="#555555">진입점</text>
+    <text x="236" y="160" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#2F6FD0">0x100000</text>
+    <text x="236" y="176" font-size="12" font-weight="500" fill="#555555">헤더 첫 바이트</text>
+  </g>
+
+  <!-- ld 경고 -->
+  <text x="4" y="212" font-size="12" font-weight="600" fill="#555555">ld 경고</text>
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" fill="#555555">
+    <text x="4" y="230">cannot find entry symbol _start;</text>
+    <text x="4" y="246">defaulting to 0000000000100000</text>
+  </g>
+
+  <!-- 헤더 바이트를 명령으로 읽으면 -->
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" fill="#111111">
+    <text x="324" y="156" font-weight="700">0x100000</text>
+    <text x="396" y="156">d6</text><text x="484" y="156">salc</text>
+    <text x="396" y="173">50</text><text x="484" y="173">push %eax</text>
+    <text x="396" y="190">52</text><text x="484" y="190">push %edx</text>
+    <text x="396" y="207">e8 00000000</text><text x="484" y="207">call <tspan font-family="'SUIT', 'Noto Sans KR', sans-serif" fill="#555555">바로 다음 줄</tspan></text>
+    <text x="396" y="224">18 00</text><text x="484" y="224">sbb %al,(%eax)</text>
+    <text x="396" y="241" font-family="'SUIT', 'Noto Sans KR', sans-serif" fill="#555555">eax가 가리키는 메모리에 씀</text>
+    <text x="396" y="258" fill="#555555">… <tspan font-family="'SUIT', 'Noto Sans KR', sans-serif">우연히 0x100018에 닿음</tspan></text>
+    <text x="324" y="275" font-weight="700">0x100018</text>
+    <text x="396" y="275">fa</text>
+    <text x="484" y="275">cli <tspan font-family="'SUIT', 'Noto Sans KR', sans-serif">뒤 hlt에서 멈춤</tspan></text>
+    <text x="396" y="292" font-weight="700">EAX=36d76200</text>
+    <text x="496" y="292" font-family="'SUIT', 'Noto Sans KR', sans-serif" fill="#555555">끝자리가 바뀜</text>
+  </g>
+</svg><figcaption>.global _start를 지우면 진입점이 헤더 첫 바이트 0x100000이 되어 CPU가 헤더를 명령으로 실행한다.</figcaption></figure><div class="pe"><span class="el">해설</span><p><code>.global</code>이 없으면 <code>_start</code>는 boot.o 안에서만 보이는 이름이 돼요. ld가 보는 이름 목록에 없으니 <code>ENTRY(_start)</code>가 가리킬 곳을 못 찾아요.</p>
+<pre class="code">ld: warning: cannot find entry symbol _start; defaulting to 0000000000100000</pre>
+<p>헤더 바이트는 명령으로 읽으면 이렇게 풀려요.</p>
+<pre class="code">d6           salc             (al을 바꿈)
+50           push %eax
+52           push %edx
+e8 00000000  call (바로 다음 줄)
+18 00        sbb  %al,(%eax)  ← eax가 가리키는 메모리에 씀
+…
+fa           cli              ← 0x100018, 여기서 우연히 원래 코드에 닿음</pre>
+<p>실험해 보니 이번엔 운 좋게 <code>cli</code>까지 흘러가 <code>hlt</code>에서 멈췄어요. 하지만 <code>EAX=36d76200</code>으로 끝자리가 바뀌어 있었어요. 헤더 바이트가 명령으로 실행됐다는 증거예요. 엉뚱한 메모리에 쓰는 명령도 지나갔으니, 헤더 값이 조금만 달랐어도 멈추거나 재부팅됐을 수 있어요. 경고만 뜨고 빌드는 성공해서 더 알아차리기 어려운 버그예요.</p></div></div></article>
+</section>
+<section class="final" id="f0" data-rm='{"g": "졸업 과제"}'><h1>졸업 과제</h1><div class="task"><p>빈 폴더를 만들고, 이 커밋의 파일을 <b>보지 않고</b> <code>boot/boot.s</code>, <code>linker.ld</code>, <code>grub.cfg</code>, <code>Makefile</code>을 다시 써요. <code>make &amp;&amp; make qemu</code>로 부팅해서 B7에서 본 값(<code>EAX=36d76289</code>, <code>EIP=0010001a</code>, <code>HLT=1</code>)이 그대로 나오면 통과예요. 막혀서 원본을 봤다면 그 부분을 질문으로 적어 두고, 하루 뒤에 처음부터 다시 해요.</p></div></section>
+</body></html>

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 320" width="612" height="320" role="img" aria-labelledby="b9-cursor-title b9-cursor-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="b9-cursor-title">linker.ld 커서가 줄마다 옮겨 가는 자리</title>
+  <desc id="b9-cursor-desc">커서가 0x100000에서 출발해 헤더 24바이트를 놓고 0x100018(_start), 코드 4바이트를 놓고 0x10001c, 빈칸 4바이트 뒤 .note.gnu.property 0x30바이트를 놓고 0x100050, 빈 섹션은 그대로, 마지막에 4KB 경계 0x101000(_kernel_end)로 옮겨 감을 보인다.</desc>
+  <defs>
+    <marker id="b9-cursor-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111111"/>
+    </marker>
+  </defs>
+
+  <!-- 열 머리 -->
+  <g font-size="12" font-weight="600" fill="#6b6b6b">
+    <text x="16" y="14">linker.ld 줄</text>
+    <text x="188" y="14">커서(.)가 옮겨 가는 자리 · 비율 무시</text>
+    <text x="596" y="14" text-anchor="end">커서 값</text>
+  </g>
+
+  <!-- 세로 안내선 (막대의 주소까지) -->
+  <g stroke="#bdbdbd" stroke-width="1" stroke-dasharray="2,3">
+    <line x1="192" y1="48" x2="192" y2="252"/>
+    <line x1="280" y1="104" x2="280" y2="252"/>
+    <line x1="440" y1="160" x2="440" y2="252"/>
+    <line x1="508" y1="228" x2="508" y2="252"/>
+  </g>
+
+  <!-- 줄 (코드) -->
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#111111">
+    <text x="16" y="48">. = 1M;</text>
+    <text x="16" y="76">.text ALIGN(4K) : {</text>
+    <text x="16" y="104">*(.multiboot2)</text>
+    <text x="16" y="132">*(.text*)</text>
+    <text x="16" y="160" fill="#555555">.note.gnu.property</text>
+    <text x="16" y="200">.rodata .data .bss</text>
+    <text x="16" y="228">. = ALIGN(4K);</text>
+  </g>
+  <text x="16" y="176" font-size="12" font-weight="500" fill="#555555">링커가 덧붙임</text>
+
+  <!-- 커서 이동 화살표 -->
+  <g stroke="#111111" stroke-width="1.2" fill="none" marker-end="url(#b9-cursor-arrow)">
+    <line x1="196" y1="100" x2="275" y2="100"/>
+    <line x1="284" y1="128" x2="323" y2="128"/>
+    <line x1="368" y1="156" x2="435" y2="156"/>
+    <line x1="444" y1="224" x2="503" y2="224"/>
+  </g>
+  <line x1="332" y1="156" x2="368" y2="156" stroke="#111111" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="368" y1="150" x2="368" y2="162" stroke="#111111" stroke-width="1"/>
+
+  <!-- 커서 점 -->
+  <g fill="#111111">
+    <circle cx="192" cy="44" r="3.5"/>
+    <circle cx="192" cy="72" r="3.5"/>
+    <circle cx="280" cy="100" r="3.5"/>
+    <circle cx="328" cy="128" r="3.5"/>
+    <circle cx="440" cy="156" r="3.5"/>
+    <circle cx="440" cy="196" r="3.5"/>
+    <circle cx="508" cy="224" r="3.5"/>
+  </g>
+
+  <!-- 이동 설명 -->
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="204" y="48">1MB로 옮김</text>
+    <text x="204" y="76">이미 4KB 경계라 그대로</text>
+    <text x="236" y="92" text-anchor="middle">24바이트</text>
+    <text x="304" y="120" text-anchor="middle">4바이트</text>
+    <text x="350" y="148" text-anchor="middle">빈칸 4</text>
+    <text x="404" y="148" text-anchor="middle">0x30바이트</text>
+    <text x="368" y="176" text-anchor="middle">8바이트 경계 0x100020</text>
+    <text x="452" y="200">비어서 그대로</text>
+    <text x="474" y="216" text-anchor="middle">4KB 경계로</text>
+  </g>
+
+  <!-- 커서 값 -->
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" font-weight="600" fill="#111111" text-anchor="end">
+    <text x="596" y="48">0x100000</text>
+    <text x="596" y="76">0x100000</text>
+    <text x="596" y="104">0x100018</text>
+    <text x="596" y="132">0x10001c</text>
+    <text x="596" y="160">0x100050</text>
+    <text x="596" y="200">0x100050</text>
+    <text x="596" y="228">0x101000</text>
+  </g>
+
+  <!-- ===== 놓인 결과 막대 ===== -->
+  <text x="16" y="270" font-size="12" font-weight="700" fill="#111111">놓인 결과</text>
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="192" y="252" width="88" height="28"/>
+    <rect x="280" y="252" width="48" height="28"/>
+    <rect x="368" y="252" width="72" height="28"/>
+  </g>
+  <rect x="328" y="252" width="40" height="28" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M440,252 H508 V280 H440" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4,3"/>
+  <g stroke="#555555" stroke-width="1">
+    <line x1="468" y1="284" x2="474" y2="248"/>
+    <line x1="474" y1="284" x2="480" y2="248"/>
+  </g>
+  <g font-size="12" font-weight="500" fill="#111111" text-anchor="middle">
+    <text x="236" y="271">헤더</text>
+    <text x="304" y="271">코드</text>
+    <text x="348" y="271" fill="#555555">빈칸</text>
+    <text x="404" y="271" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" fill="#555555">.note</text>
+  </g>
+
+  <!-- 막대 아래 주소 -->
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">
+    <text x="192" y="298">0x100000</text>
+    <text x="440" y="298">0x100050</text>
+    <text x="508" y="298">0x101000</text>
+    <text x="508" y="314" font-weight="700" fill="#111111">_kernel_end</text>
+  </g>
+  <!-- _start (파랑은 여기 한 곳) -->
+  <line x1="280" y1="248" x2="280" y2="284" stroke="#2F6FD0" stroke-width="2"/>
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" font-weight="700" fill="#2F6FD0" text-anchor="middle">
+    <text x="280" y="298">0x100018</text>
+    <text x="280" y="314">_start</text>
+  </g>
+</svg>

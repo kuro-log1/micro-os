@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 256" width="612" height="256" role="img" aria-labelledby="a7-title a7-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="a7-title">이름 _start가 진입점 숫자 0x100018이 되기까지</title>
+  <desc id="a7-desc">boot.s의 라벨 _start는 as를 거쳐 boot.o 심볼 표에 .text 섹션 0번 바이트의 전역 이름으로 남고, ld가 linker.ld의 규칙대로 이름을 숫자로 바꿔 kernel.elf ELF 헤더의 진입점 칸에 0x100018을 적는다. GRUB은 이름을 모른 채 그 숫자만 읽고 CPU를 0x100018로 점프시킨다.</desc>
+  <defs>
+    <marker id="a7-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <!-- 구간 머리말 -->
+  <text x="4" y="20" font-size="13" font-weight="700" fill="#111111">이름이 있는 구간<tspan dx="6" font-size="12" font-weight="500" fill="#6b6b6b">이름 <tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace">_start</tspan>로 가리킴</tspan></text>
+  <text x="324" y="20" font-size="13" font-weight="700" fill="#111111">숫자만 있는 구간<tspan dx="6" font-size="12" font-weight="500" fill="#6b6b6b">ld가 이름을 숫자로 바꾼 뒤</tspan></text>
+
+  <!-- 경계선 (상자보다 먼저) -->
+  <line x1="312" y1="4" x2="312" y2="252" stroke="#111111" stroke-width="1.4" stroke-dasharray="6,4"/>
+
+  <!-- 화살표 (상자보다 먼저) -->
+  <g fill="none" stroke="#555555" stroke-width="1.2">
+    <line x1="292" y1="196" x2="292" y2="106"/>
+    <g marker-end="url(#a7-arrow)">
+      <line x1="128" y1="106" x2="151" y2="106"/>
+      <line x1="276" y1="106" x2="331" y2="106"/>
+    </g>
+  </g>
+  <circle cx="292" cy="106" r="2.5" fill="#555555"/>
+
+  <!-- 화살표 이름 -->
+  <g font-size="13" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="140" y="96">as</text>
+    <text x="302" y="96">ld</text>
+  </g>
+
+  <!-- 네 단계 상자 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="4" y="40" width="124" height="128" rx="4"/>
+    <rect x="152" y="40" width="124" height="128" rx="4"/>
+    <rect x="332" y="40" width="132" height="128" rx="4"/>
+    <rect x="488" y="40" width="120" height="128" rx="4"/>
+  </g>
+
+  <!-- 진입점 칸: 유일한 강조 -->
+  <rect x="344" y="86" width="108" height="40" rx="3" fill="rgba(47,111,208,0.08)" stroke="#2f6fd0" stroke-width="1.6"/>
+
+  <!-- kernel.elf 진입점 칸 → GRUB (상자 위로) -->
+  <line x1="452" y1="106" x2="487" y2="106" stroke="#555555" stroke-width="1.2" marker-end="url(#a7-arrow)"/>
+
+  <!-- 상자 제목 -->
+  <g font-size="13" font-weight="700" fill="#111111">
+    <text x="14" y="60">boot.s</text>
+    <text x="162" y="60">boot.o</text>
+    <text x="342" y="60">kernel.elf</text>
+    <text x="498" y="60">GRUB</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#6b6b6b">
+    <text x="14" y="76">소스</text>
+    <text x="162" y="76">심볼 표</text>
+    <text x="342" y="76">ELF 헤더</text>
+    <text x="498" y="76">진입점 칸만 읽음</text>
+  </g>
+
+  <!-- 1 boot.s -->
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#111111">
+    <text x="14" y="104">.global _start</text>
+    <text x="14" y="124" font-weight="700">_start:</text>
+  </g>
+  <text x="14" y="150" font-size="12" font-weight="500" fill="#6b6b6b">라벨로 붙인 이름</text>
+
+  <!-- 2 boot.o -->
+  <text x="162" y="104" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" font-weight="700" fill="#111111">_start</text>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="162" y="122"><tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" fill="#111111">.text</tspan> 섹션의</text>
+    <text x="162" y="138">0번 바이트</text>
+    <text x="162" y="156">전역(밖에서도 보임)</text>
+  </g>
+
+  <!-- 3 kernel.elf -->
+  <text x="354" y="102" font-size="12" font-weight="600" fill="#111111">진입점 칸</text>
+  <text x="354" y="119" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="13" font-weight="700" fill="#111111">0x100018</text>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="342" y="144" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace">0x100000 + 0x18</text>
+    <text x="342" y="160">1MB + 헤더 24바이트</text>
+  </g>
+
+  <!-- 4 GRUB → CPU -->
+  <text x="498" y="104" font-size="12" font-weight="600" fill="#111111">CPU가 점프</text>
+  <text x="498" y="122" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" font-weight="700" fill="#111111"><tspan font-family="\'Noto Sans\', sans-serif">→</tspan> 0x100018</text>
+  <text x="498" y="150" font-size="12" font-weight="500" fill="#555555"><tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" fill="#111111">_start</tspan> 코드 실행</text>
+
+  <!-- linker.ld (ld의 입력, 이름 구간) -->
+  <text x="4" y="188" font-size="13" font-weight="700" fill="#111111">linker.ld<tspan dx="6" font-size="12" font-weight="500" fill="#6b6b6b">ld가 함께 읽는 배치 규칙</tspan></text>
+  <rect x="4" y="196" width="296" height="56" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#111111">
+    <text x="14" y="214">ENTRY(_start)</text>
+    <text x="14" y="230">. = 1M;</text>
+    <text x="14" y="246">*(.multiboot2)</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="132" y="214">진입점으로 쓸 이름</text>
+    <text x="132" y="230">1MB 자리부터 놓기</text>
+    <text x="132" y="246">헤더 24바이트를 맨 앞에</text>
+  </g>
+
+  <!-- GRUB 쪽 말 -->
+  <line x1="548" y1="168" x2="548" y2="184" stroke="#6b6b6b" stroke-width="1"/>
+  <text x="604" y="204" font-size="13" font-weight="700" fill="#111111" text-anchor="end">GRUB은 이름을 모름</text>
+  <text x="604" y="222" font-size="12" font-weight="500" fill="#555555" text-anchor="end">숫자 <tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" fill="#111111">0x100018</tspan>만 봄</text>
+</svg>
