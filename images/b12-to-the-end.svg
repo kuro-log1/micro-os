@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 376" width="612" height="376" role="img" aria-labelledby="b12-to-the-end-title b12-to-the-end-desc" style="max-width:100%;height:auto" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="b12-to-the-end-title">make qemu부터 CPU가 멈출 때까지, 네 파일이 쓰이는 때</title>
+  <desc id="b12-to-the-end-desc">빌드 때는 make, ld, cp, as가 Makefile, linker.ld, grub.cfg, boot.s를 모두 읽고, 부팅 때는 GRUB이 grub.cfg와 boot.s의 헤더 7줄만 읽으며 Makefile과 linker.ld는 아무도 읽지 않는다. CPU가 실행하는 것은 0x100018부터의 fa cli, f4 hlt, eb fd jmp 4바이트뿐이고, hlt에서 멈춘다.</desc>
+  <defs>
+    <marker id="b12-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <!-- 열 머리: 손으로 쓴 네 파일 -->
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111">
+    <text x="10" y="14">Makefile</text>
+    <text x="128" y="14">linker.ld</text>
+    <text x="284" y="14">grub.cfg</text>
+    <text x="452" y="14">boot.s</text>
+  </g>
+  <line x1="2" y1="22" x2="610" y2="22" stroke="#bdbdbd" stroke-width="1"/>
+
+  <!-- ===== 띠 1 빌드 때 ===== -->
+  <text x="2" y="40" font-size="13" font-weight="700" fill="#111111">빌드 때<tspan dx="10" font-size="12" font-weight="500" fill="#555555">내 컴퓨터에서</tspan><tspan dx="4" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555">make qemu</tspan></text>
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="2" y="48" width="110" height="88" rx="6"/>
+    <rect x="120" y="48" width="148" height="88" rx="6"/>
+    <rect x="276" y="48" width="160" height="88" rx="6"/>
+    <rect x="444" y="48" width="166" height="88" rx="6"/>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <!-- Makefile -->
+    <text x="10" y="66" font-weight="700" fill="#111111"><tspan font-family="'JetBrains Mono', 'SUIT', monospace">make</tspan>가 읽음</text>
+    <text x="10" y="81" font-family="'JetBrains Mono', 'SUIT', monospace" fill="#111111">as·ld·cp·</text>
+    <text x="10" y="96" font-family="'JetBrains Mono', 'SUIT', monospace" fill="#111111">grub-mkrescue</text>
+    <text x="10" y="111"><tspan font-family="'JetBrains Mono', 'SUIT', monospace" fill="#111111">qemu</tspan> 차례로 실행</text>
+    <!-- linker.ld -->
+    <text x="128" y="66" font-weight="700" fill="#111111"><tspan font-family="'JetBrains Mono', 'SUIT', monospace">ld</tspan>가 읽음</text>
+    <text x="128" y="81" font-family="'JetBrains Mono', 'SUIT', monospace" fill="#111111">. = 1M</text>
+    <text x="128" y="96"><tspan font-family="'JetBrains Mono', 'SUIT', monospace">0x100000</tspan>부터 배치</text>
+    <text x="128" y="111" font-family="'JetBrains Mono', 'SUIT', monospace" fill="#111111">ENTRY(_start)</text>
+    <text x="128" y="126">진입점 칸에 <tspan font-family="'JetBrains Mono', 'SUIT', monospace">0x100018</tspan></text>
+    <!-- grub.cfg -->
+    <text x="284" y="66" font-weight="700" fill="#111111"><tspan font-family="'JetBrains Mono', 'SUIT', monospace">cp</tspan>가 복사만 함</text>
+    <text x="284" y="81"><tspan font-family="'JetBrains Mono', 'SUIT', monospace">iso/boot/grub/</tspan>로</text>
+    <!-- boot.s -->
+    <text x="452" y="66" font-weight="700" fill="#111111"><tspan font-family="'JetBrains Mono', 'SUIT', monospace">as</tspan>가 읽어 <tspan font-family="'JetBrains Mono', 'SUIT', monospace">boot.o</tspan></text>
+    <text x="452" y="81" font-family="'JetBrains Mono', 'SUIT', monospace" fill="#111111">.set .section .align</text>
+    <text x="452" y="96"><tspan font-family="'JetBrains Mono', 'SUIT', monospace" fill="#111111">.code32 .global</tspan> 라벨</text>
+    <text x="452" y="111">여기서만 쓰이고 사라짐</text>
+  </g>
+
+  <!-- ===== 띠 2 부팅 때 ===== -->
+  <text x="2" y="160" font-size="13" font-weight="700" fill="#111111">부팅 때<tspan dx="10" font-size="12" font-weight="500" fill="#555555">QEMU 가상 컴퓨터 안, BIOS가 CD 앞 2048바이트를 <tspan font-family="'JetBrains Mono', 'SUIT', monospace">0x7C00</tspan>에 올려 GRUB 실행</tspan></text>
+  <rect x="2" y="168" width="266" height="88" rx="6" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4,3"/>
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="276" y="168" width="160" height="88" rx="6"/>
+    <rect x="444" y="168" width="166" height="88" rx="6"/>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="135" y="207" text-anchor="middle">빌드 때 다 쓰이고 끝남</text>
+    <text x="135" y="223" text-anchor="middle">부팅 때는 아무도 안 읽음</text>
+    <!-- grub.cfg -->
+    <text x="284" y="186" font-weight="700" fill="#111111">GRUB이 읽음</text>
+    <text x="284" y="201"><tspan font-family="'JetBrains Mono', 'SUIT', monospace" fill="#111111">timeout=3</tspan><tspan font-family="'Noto Sans', sans-serif" dx="4">→</tspan> 메뉴 3초</text>
+    <text x="284" y="216"><tspan font-family="'JetBrains Mono', 'SUIT', monospace" fill="#111111">multiboot2</tspan><tspan font-family="'Noto Sans', sans-serif" dx="4">→</tspan> 헤더 확인,</text>
+    <text x="284" y="231">커널을 <tspan font-family="'JetBrains Mono', 'SUIT', monospace">0x100000</tspan>에 복사</text>
+    <text x="284" y="246"><tspan font-family="'JetBrains Mono', 'SUIT', monospace" fill="#111111">boot</tspan><tspan font-family="'Noto Sans', sans-serif" dx="4">→</tspan> <tspan font-family="'JetBrains Mono', 'SUIT', monospace">0x100018</tspan>로 <tspan font-family="'JetBrains Mono', 'SUIT', monospace">jmp</tspan></text>
+    <!-- boot.s -->
+    <text x="452" y="186" font-weight="700" fill="#111111">GRUB이 읽음</text>
+    <text x="452" y="201" fill="#111111">헤더 7줄 <tspan font-family="'JetBrains Mono', 'SUIT', monospace">.long·.short</tspan></text>
+    <text x="452" y="216">앞 32KB에서 찾아</text>
+    <text x="452" y="231">매직·체크섬 확인</text>
+  </g>
+
+  <!-- ===== 띠 3 CPU 실행 ===== -->
+  <text x="2" y="280" font-size="13" font-weight="700" fill="#111111">CPU 실행<tspan dx="10" font-size="12" font-weight="500" fill="#555555">32비트 보호 모드, <tspan font-family="'JetBrains Mono', 'SUIT', monospace">eax=0x36D76289</tspan>, <tspan font-family="'JetBrains Mono', 'SUIT', monospace">ebx</tspan>=부팅 정보 주소</tspan></text>
+
+  <!-- jmp가 hlt로 되돌아가는 선 (상자보다 먼저) -->
+  <path d="M444,362 H436 V342 H443" fill="none" stroke="#555555" stroke-width="1" marker-end="url(#b12-arrow)"/>
+
+  <!-- 헤더 24바이트: 메모리에 있지만 실행 안 함 -->
+  <rect x="444" y="288" width="166" height="20" rx="4" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4,3"/>
+  <!-- 실행되는 4바이트: 파랑은 여기 한 곳 -->
+  <rect x="444" y="312" width="166" height="60" rx="6" fill="#ffffff" stroke="#2F6FD0" stroke-width="1.4"/>
+
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12">
+    <text x="452" y="302" fill="#6b6b6b">0x100000</text>
+    <text x="452" y="326" fill="#555555">0x100018</text>
+    <text x="452" y="346" fill="#555555">0x100019</text>
+    <text x="452" y="366" fill="#555555">0x10001a</text>
+    <g font-weight="700" fill="#111111">
+      <text x="520" y="326">fa</text>
+      <text x="520" y="346">f4</text>
+      <text x="520" y="366">eb fd</text>
+      <text x="566" y="326">cli</text>
+      <text x="566" y="346">hlt</text>
+      <text x="566" y="366">jmp</text>
+    </g>
+  </g>
+  <text x="520" y="302" font-size="12" font-weight="500" fill="#6b6b6b">헤더 24바이트</text>
+
+  <!-- 줄마다 설명 (오른쪽 끝 맞춤) -->
+  <g font-size="12" font-weight="500" fill="#555555" text-anchor="end">
+    <text x="428" y="302">GRUB이 읽기만 함, CPU는 실행 안 함</text>
+    <text x="428" y="326" font-size="13" font-weight="700" fill="#2F6FD0">CPU가 실행하는 건 이 4바이트뿐</text>
+    <text x="428" y="346"><tspan font-weight="700" fill="#111111">여기서 멈춤</tspan><tspan dx="6" font-family="'JetBrains Mono', 'SUIT', monospace">EIP=0x10001a, HLT=1</tspan></text>
+    <text x="428" y="366">깨어나면 hlt로 되돌아감</text>
+  </g>
+</svg>
