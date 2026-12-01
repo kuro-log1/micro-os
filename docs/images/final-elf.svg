@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 752 226" width="640" role="img" aria-label="1-10 kernel.elf" style="max-width:100%;height:auto">
+<title>1-10 kernel.elf</title>
+<rect width="752" height="226" fill="#0C0C0C"/>
+<text y="23.5" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" fill="#CCCCCC">$ </tspan><tspan x="27.00" fill="#FFFFFF">readelf -h iso/boot/kernel.elf | grep Entry</tspan></text>
+<rect x="0" y="28.8" width="752" height="18.8" fill="#262626"/>
+<text x="740.5" y="42.2" text-anchor="end" font-size="12.5" font-weight="700" fill="#FFD75F" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace">&lt;1&gt;</text>
+<text y="42.2" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" >  Entry point address:               0x100018</tspan></text>
+<text y="61.0" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" fill="#CCCCCC">$ </tspan><tspan x="27.00" fill="#FFFFFF">readelf -lW iso/boot/kernel.elf | grep -E &quot;Type|LOAD&quot;</tspan></text>
+<text y="79.8" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" >  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align</tspan></text>
+<rect x="0" y="85.0" width="752" height="18.8" fill="#262626"/>
+<text x="740.5" y="98.5" text-anchor="end" font-size="12.5" font-weight="700" fill="#FFD75F" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace">&lt;2&gt;</text>
+<rect x="347.5" y="87.0" width="139.0" height="14.8" rx="2" fill="#FFD75F"/>
+<rect x="625.0" y="87.0" width="26.5" height="14.8" rx="2" fill="#FFD75F"/>
+<text y="98.5" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" >  LOAD           0x001000 0x0000000000100000 </tspan><tspan x="349.50" fill="#000000" font-weight="700">0x0000000000100000</tspan><tspan x="484.50" > 0x002b7d 0x002b7d </tspan><tspan x="627.00" fill="#000000" font-weight="700">R E</tspan><tspan x="649.50" > 0x1000</tspan></text>
+<rect x="0" y="103.8" width="752" height="18.8" fill="#262626"/>
+<text x="740.5" y="117.2" text-anchor="end" font-size="12.5" font-weight="700" fill="#FFD75F" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace">&lt;3&gt;</text>
+<rect x="347.5" y="105.8" width="139.0" height="14.8" rx="2" fill="#FFD75F"/>
+<text y="117.2" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" >  LOAD           0x004000 0x0000000000103000 </tspan><tspan x="349.50" fill="#000000" font-weight="700">0x0000000000103000</tspan><tspan x="484.50" > 0x001230 0x001230 R   0x1000</tspan></text>
+<rect x="0" y="122.5" width="752" height="18.8" fill="#262626"/>
+<text x="740.5" y="136.0" text-anchor="end" font-size="12.5" font-weight="700" fill="#FFD75F" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace">&lt;4&gt;</text>
+<rect x="490.0" y="124.5" width="64.0" height="14.8" rx="2" fill="#FFD75F"/>
+<rect x="557.5" y="124.5" width="64.0" height="14.8" rx="2" fill="#FFD75F"/>
+<rect x="625.0" y="124.5" width="19.0" height="14.8" rx="2" fill="#FFD75F"/>
+<text y="136.0" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" >  LOAD           0x006000 0x0000000000105000 0x0000000000105000 </tspan><tspan x="492.00" fill="#000000" font-weight="700">0x000034</tspan><tspan x="552.00" > </tspan><tspan x="559.50" fill="#000000" font-weight="700">0x009260</tspan><tspan x="619.50" > </tspan><tspan x="627.00" fill="#000000" font-weight="700">RW</tspan><tspan x="642.00" >  0x1000</tspan></text>
+<text y="154.8" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" fill="#CCCCCC">$ </tspan><tspan x="27.00" fill="#FFFFFF">nm -n iso/boot/kernel.elf | grep -E &quot; (_start|kernel_main|_kernel_end)$&quot;</tspan></text>
+<text y="173.5" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" >0000000000100018 T _start</tspan></text>
+<rect x="10.0" y="180.8" width="124.0" height="14.8" rx="2" fill="#FFD75F"/>
+<text y="192.2" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" fill="#000000" font-weight="700">0000000000100b10</tspan><tspan x="132.00" > T kernel_main</tspan></text>
+<text y="211.0" font-size="12.5" font-family="'JetBrains Mono','D2Coding','Noto Sans Mono',monospace" xml:space="preserve" fill="#CCCCCC"><tspan x="12.00" >000000000010f000 B _kernel_end</tspan></text>
+</svg>
