@@ -124,13 +124,13 @@ CPU 안에는 아주 빠른 저장 칸이 몇 개 있고, 모든 계산은 결�
 
 ### 코드 받기와 실행
 
-이 책은 1단계 마지막 커밋(브랜치 `10`)의 코드 한 벌을 펴 두고 읽어요. 중간 단계는 필요할 때만 그 브랜치로 옮겨 가요.
+이 책은 1단계 마지막 커밋(브랜치 `10-acpi`)의 코드 한 벌을 펴 두고 읽어요. 중간 단계는 필요할 때만 그 브랜치로 옮겨 가요.
 
 코드는 다른 폴더에 꺼내 두면 편해요. 이 문서는 `main` 브랜치에 있고 코드는 `stage1-boot-interrupt` 브랜치에 있어서, 같은 폴더에서 브랜치를 바꾸면 문서가 사라지거든요.
 
 ```sh
 git fetch origin
-git worktree add ../micro-os-stage1 10     # 1단계 최종 코드를 ../micro-os-stage1에 꺼냄
+git worktree add ../micro-os-stage1 10-acpi     # 1단계 최종 코드를 ../micro-os-stage1에 꺼냄
 cd ../micro-os-stage1
 make                                          # micro.iso 만들기
 qemu-system-x86_64 -cdrom micro.iso -m 512M -serial stdio
@@ -138,25 +138,25 @@ qemu-system-x86_64 -cdrom micro.iso -m 512M -serial stdio
 
 `-serial stdio`는 커널이 시리얼로 보내는 글자를 터미널에 찍어 줘요. 부팅 정보 화면에서는 `-- press any key to continue --`에서 멈추니 아무 키나 눌러 넘기면 돼요. `-smp 2`를 붙이면 코어 두 개로 떠서 10장의 코어 목록이 달라져요.
 
-1단계는 커밋 열 개로 쌓았고, 커밋마다 `01`부터 `10`까지 브랜치가 하나씩 있어요(2~5단계는 `11`~`18`). 본문의 "돌아가 보면" 상자가 중간 커밋에서만 볼 수 있는 화면을 보여 줄 때, 그 화면을 직접 보려면 그 브랜치로 옮기면 돼요.
+1단계는 커밋 열 개로 쌓았고, 커밋마다 `01-multiboot`부터 `10-acpi`까지 "번호-제목" 이름의 브랜치가 하나씩 있어요(2~5단계는 `11-memory-process`~`18-shell-spawn`). 본문의 "돌아가 보면" 상자가 중간 커밋에서만 볼 수 있는 화면을 보여 줄 때, 그 화면을 직접 보려면 그 브랜치로 옮기면 돼요.
 
 ```sh
-git checkout 02          # 02로 이동 (화면 왼쪽 위에 초록 OK)
-git diff 01 02          # 02에서 바뀐 코드만
+git checkout 02-vga32          # 02로 이동 (화면 왼쪽 위에 초록 OK)
+git diff 01-multiboot 02-vga32          # 02에서 바뀐 코드만
 make clean && make
-git checkout 10         # 최종으로 돌아오기
+git checkout 10-acpi         # 최종으로 돌아오기
 ```
 
 | 브랜치 | 한 일 | 이 책에서 |
 |---|---|---|
-| 01 | GRUB이 커널을 올리게 하기 | 3장, 4장 |
-| 02 | 32비트에서 화면에 직접 쓰기 | 5.1 |
-| 03 | 64비트 롱 모드와 첫 C 함수 | 5.2~5.4 |
-| 04, 05 | VGA·시리얼 드라이버, printf | 6장 |
-| 06 | 부팅 정보와 SMBIOS | 7장 |
-| 07, 08 | IDT와 CPU 예외, PIC와 타이머 | 8장 |
-| 09 | 키보드와 마우스 | 9장 |
-| 10 | ACPI 표 | 10장 |
+| `01-multiboot` | GRUB이 커널을 올리게 하기 | 3장, 4장 |
+| `02-vga32` | 32비트에서 화면에 직접 쓰기 | 5.1 |
+| `03-long-mode` | 64비트 롱 모드와 첫 C 함수 | 5.2~5.4 |
+| `04-vga-serial`, `05-printf` | VGA·시리얼 드라이버, printf | 6장 |
+| `06-bootinfo` | 부팅 정보와 SMBIOS | 7장 |
+| `07-idt`, `08-pic-timer` | IDT와 CPU 예외, PIC와 타이머 | 8장 |
+| `09-keyboard-mouse` | 키보드와 마우스 | 9장 |
+| `10-acpi` | ACPI 표 | 10장 |
 
 ## 전체 지도
 
@@ -172,7 +172,7 @@ alias etree='eza --tree -l --no-permissions --no-user --no-time -I ".git|.clangd
 
 ![1단계 최종 코드의 파일과 읽는 장](images/tree-c02-map.svg)
 
-*그림 3. 1단계 최종 코드(브랜치 10)의 파일 33개. 줄 끝의 번호가 그 파일을 읽는 장이다.*
+*그림 3. 1단계 최종 코드(브랜치 `10-acpi`)의 파일 33개. 줄 끝의 번호가 그 파일을 읽는 장이다.*
 
 폴더는 역할별로 나뉘어 있어요.
 
@@ -271,8 +271,8 @@ build/kernel/main.o: kernel/main.c                               # 컴파일 (.c
 
 1단계 `Makefile`은 변수 없이 파일 이름을 하나하나 적었어요. 소스가 하나 늘면 규칙이 하나 늘고 링크 줄에 `.o`가 하나 더해지는 꼴이라 읽기 쉽지만 길어요. 반복을 줄이는 방법은 파일이 수십 개가 되는 2단계에서 배워요.
 
-> [!BACK] 01로 돌아가 보면
-> `git checkout 01`의 `Makefile`은 29줄이에요. 소스가 `boot.s` 하나라 명령도 `as`, `ld`, `cp`, `grub-mkrescue` 넷뿐이에요. 규칙의 꼴을 처음 볼 때는 이쪽이 한눈에 들어와요.
+> [!BACK] 01-multiboot 브랜치로 돌아가 보면
+> `git checkout 01-multiboot`의 `Makefile`은 29줄이에요. 소스가 `boot.s` 하나라 명령도 `as`, `ld`, `cp`, `grub-mkrescue` 넷뿐이에요. 규칙의 꼴을 처음 볼 때는 이쪽이 한눈에 들어와요.
 
 ![01의 make](images/term-1-1-make.svg)
 
@@ -432,8 +432,8 @@ GRUB은 CPU를 **32비트 보호 모드**로 둔 채, 레지스터 두 개에 �
 - `eax` = `0x36D76289`: "multiboot2로 올렸다"는 확인 값이에요. 헤더의 `0xE85250D6`(커널 → GRUB)에 대한 답장(GRUB → 커널)이에요.
 - `ebx` = **부팅 정보**의 주소: GRUB이 BIOS에게 받아 정리해 둔 정보 묶음이에요. 가장 중요한 건 어디가 쓸 수 있는 RAM인지 적힌 메모리 지도예요. 7장에서 읽어요.
 
-> [!BACK] 01로 돌아가 보면
-> `git checkout 01`의 `_start`는 `cli`, `hlt`만 하고 멈춰요. 그래서 QEMU 모니터(`-monitor stdio`)로 CPU를 들여다보면 GRUB이 넘겨준 그대로의 상태가 보여요.
+> [!BACK] 01-multiboot 브랜치로 돌아가 보면
+> `git checkout 01-multiboot`의 `_start`는 `cli`, `hlt`만 하고 멈춰요. 그래서 QEMU 모니터(`-monitor stdio`)로 CPU를 들여다보면 GRUB이 넘겨준 그대로의 상태가 보여요.
 
 ![_start에서 멈춘 CPU](images/term-1-1-qemu.svg)
 
@@ -492,8 +492,8 @@ stack_bottom: .skip 16384           # 16KB 스택
 stack_top:                          # 스택은 아래로 자라니 끝이 꼭대기
 ```
 
-> [!BACK] 02로 돌아가 보면
-> `git checkout 02`의 `_start`에는 이 다섯 줄 뒤에 `movl $0x2F4B2F4F, 0xB8000` 한 줄이 더 있어요. 화면 메모리에 직접 4바이트를 써서 왼쪽 위에 초록 `OK`를 찍는 줄이에요. 커널이 `_start`까지 왔다는 첫 흔적이었는데, 6장의 화면 드라이버가 생기면서 04에서 지웠어요. 화면 메모리의 생김새는 6.1에서 봐요.
+> [!BACK] 02-vga32 브랜치로 돌아가 보면
+> `git checkout 02-vga32`의 `_start`에는 이 다섯 줄 뒤에 `movl $0x2F4B2F4F, 0xB8000` 한 줄이 더 있어요. 화면 메모리에 직접 4바이트를 써서 왼쪽 위에 초록 `OK`를 찍는 줄이에요. 커널이 `_start`까지 왔다는 첫 흔적이었는데, 6장의 화면 드라이버가 생기면서 04에서 지웠어요. 화면 메모리의 생김새는 6.1에서 봐요.
 
 ![02 실행 화면](images/screen-1-2.png)
 
@@ -607,8 +607,8 @@ start64:
 
 이렇게 2장의 `kernel_main(magic, info)`가 불려요. `kernel_main`은 돌아오지 않지만, 혹시 돌아오면 `cli`·`hlt`로 멈추게 해 뒀어요(150~154줄).
 
-> [!BACK] 03으로 돌아가 보면
-> `git checkout 03`의 `kernel_main`은 아직 드라이버가 없어서, 화면 메모리 둘째 줄에 직접 `Hello from 64-bit C!`를 써요. `magic`이 `0x36D76289`면 `(magic OK)`를 붙여, GRUB의 값이 C 함수 인자까지 왔다는 걸 보여 줘요.
+> [!BACK] 03-long-mode 브랜치로 돌아가 보면
+> `git checkout 03-long-mode`의 `kernel_main`은 아직 드라이버가 없어서, 화면 메모리 둘째 줄에 직접 `Hello from 64-bit C!`를 써요. `magic`이 `0x36D76289`면 `(magic OK)`를 붙여, GRUB의 값이 C 함수 인자까지 왔다는 걸 보여 줘요.
 
 ![03 실행 화면](images/screen-1-3.png)
 
@@ -664,8 +664,8 @@ uint8_t s = inb(0x3FD);  // 포트 0x3FD에서 1바이트 읽기 → 시리얼 �
 
 글자 하나는 `emit`(`lib/printf.c:7-10`)을 지나 `vga_putchar`와 `serial_putchar`로 함께 가요. 그래서 배너(`main.c:18-20`)부터 모든 출력이 화면과 시리얼에 똑같이 나가요. 화면은 눈으로 보고, 시리얼은 남겨 두는 용도예요. 같은 `lib/`의 `string.c`는 libc 대신 `memset`, `memcpy`, `strlen`, `strcmp`를 직접 만든 파일이에요.
 
-> [!BACK] 05로 돌아가 보면
-> `git checkout 05`로 옮기면 커널이 배너 세 줄만 찍고 멈춰요. 이때 `kernel_main`은 `magic`과 `info`를 받기만 하고 쓰지 않아요.
+> [!BACK] 05-printf 브랜치로 돌아가 보면
+> `git checkout 05-printf`로 옮기면 커널이 배너 세 줄만 찍고 멈춰요. 이때 `kernel_main`은 `magic`과 `info`를 받기만 하고 쓰지 않아요.
 
 ![05의 화면](images/screen-1-5.png)
 
@@ -836,8 +836,8 @@ isr_common:
 
 C 함수가 돌아오면 스텁은 거꾸로 15개를 꺼내고 두 칸을 버려요. 그러면 CPU가 쌓은 다섯 개만 남고, `iretq`가 그것을 꺼내 끼어들기 전 자리로 돌아가요. 다만 예외는 돌아가지 않아요. `exception_handler`(`kernel/idt.c:85-88`)가 예외 이름을 찾아 `panic`을 부르고, `panic`(`kernel/panic.c`)은 레지스터를 찍고 인터럽트를 끈 뒤 영원히 멈춰요.
 
-> [!BACK] 07로 돌아가 보면
-> `git checkout 07`로 옮기면 `kernel/main.c`에 실습 주석 `/* volatile int one = 1, zero = 0; printf("%d\n", one / zero); */`이 있어요. 주석을 풀고 빌드해 부팅 정보 두 화면을 넘기면 0번 예외가 나요(`rip` 값은 빌드마다 조금씩 달라요). `one`까지 `volatile`인 건, `1 / zero`로 쓰면 gcc가 `-O2`에서 나눗셈을 다른 계산으로 바꿔 예외가 안 나서예요. 이 실습 줄은 08에서 빠졌어요.
+> [!BACK] 07-idt 브랜치로 돌아가 보면
+> `git checkout 07-idt`로 옮기면 `kernel/main.c`에 실습 주석 `/* volatile int one = 1, zero = 0; printf("%d\n", one / zero); */`이 있어요. 주석을 풀고 빌드해 부팅 정보 두 화면을 넘기면 0번 예외가 나요(`rip` 값은 빌드마다 조금씩 달라요). `one`까지 `volatile`인 건, `1 / zero`로 쓰면 gcc가 `-O2`에서 나눗셈을 다른 계산으로 바꿔 예외가 안 나서예요. 이 실습 줄은 08에서 빠졌어요.
 
 ![07에서 실습 주석을 풀고 실행한 화면](images/screen-1-7.png)
 
@@ -863,8 +863,8 @@ PIC는 전원이 켜진 직후 IRQ 0~7을 8~15번으로 보내요. 8번은 이�
 
 남은 건 문 두 개를 여는 일이에요. 하나는 PIC의 **마스크**(IRQ마다 막을지를 정하는 비트, 0이면 통과)이고, `pic_init`이 마지막에 모두 0으로 써 둬요. 다른 하나는 CPU예요. 준비가 끝나면 `main.c:39`의 `sti`로 인터럽트를 켜요. `_start`의 `cli` 이후 처음이에요. `cli`가 막는 건 장치의 IRQ뿐이라 CPU 예외는 `sti` 없이도 와요.
 
-> [!BACK] 08로 돌아가 보면
-> `git checkout 08`로 옮기면 타이머 핸들러가 100틱마다 `[timer] 1 s`, `[timer] 2 s`, …를 찍어요. 09에서 키보드로 친 글자와 섞이지 않게 이 출력을 뺐어요.
+> [!BACK] 08-pic-timer 브랜치로 돌아가 보면
+> `git checkout 08-pic-timer`로 옮기면 타이머 핸들러가 100틱마다 `[timer] 1 s`, `[timer] 2 s`, …를 찍어요. 09에서 키보드로 친 글자와 섞이지 않게 이 출력을 뺐어요.
 
 ![08의 시리얼 출력](images/term-1-8-serial.svg)
 

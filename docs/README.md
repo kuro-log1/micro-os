@@ -1,7 +1,7 @@
 # micro-os 학습 가이드
 
 x86-64 커널 하나를 아무것도 없는 상태에서 시작해, 셸에서 디스크의 프로그램을 `fork`·`exec`·`wait`로 띄우는 데까지 다섯 단계로 쌓아 올려요.
-단계마다 브랜치가 하나씩 있고, 스텝마다 커밋이 하나씩, 그 커밋마다 `01`~`18` 번호 브랜치가 하나씩 있어요. 문서는 이 `main` 브랜치의 `docs/`에 모여 있어요.
+단계마다 브랜치가 하나씩 있고, 스텝마다 커밋이 하나씩, 그 커밋마다 `01-multiboot`~`18-shell-spawn`처럼 "번호-제목" 이름의 브랜치가 하나씩 있어요. 문서는 이 `main` 브랜치의 `docs/`에 모여 있어요.
 
 ## 다섯 단계
 
@@ -20,15 +20,15 @@ git diff stage1-boot-interrupt stage2-memory-process   # 2단계에서 늘어난
 git log --oneline stage5-unix-process                  # 전체 스텝 목록
 ```
 
-스텝마다 번호 브랜치가 있어서 `git checkout 03`처럼 바로 옮겨 갈 수 있어요.
+스텝마다 브랜치가 있어서 `git checkout 03-long-mode`처럼 바로 옮겨 갈 수 있어요.
 
 | 브랜치 | 스텝 |
 |---|---|
-| `01`~`10` | 1단계 (01 multiboot 헤더와 빌드 … 10 ACPI 표 읽기) |
-| `11` | 2단계 메모리와 프로세스 (한 커밋) |
-| `12` | 3단계 유저 모드 (한 커밋) |
-| `13` | 4단계 디스크와 프로그램 (한 커밋) |
-| `14`~`18` | 5단계 (14 파일 디스크립터 … 18 셸에서 실행) |
+| `01-multiboot`~`10-acpi` | 1단계 (01 multiboot 헤더와 빌드 … 10 ACPI 표 읽기) |
+| `11-memory-process` | 2단계 메모리와 프로세스 (한 커밋) |
+| `12-usermode` | 3단계 유저 모드 (한 커밋) |
+| `13-disk-program` | 4단계 디스크와 프로그램 (한 커밋) |
+| `14-fd`~`18-shell-spawn` | 5단계 (14 파일 디스크립터 … 18 셸에서 실행) |
 
 커밋 메시지는 `stage: 1-3 64비트 롱 모드 진입 (Step 01-3)`처럼 되어 있어요. 괄호 안은 예전 23단계 구성(`step01-1-multiboot` ~ `step23-shell-spawn` 태그)의 번호예요.
 
@@ -37,7 +37,7 @@ git log --oneline stage5-unix-process                  # 전체 스텝 목록
 단계마다 같은 순서를 권해요.
 
 1. **문서 읽기**: 단계 문서를 처음부터 끝까지 읽어요. 장마다 첫 줄이 그 장의 결론이라, 첫 줄만 이어 읽어도 흐름이 보여요.
-2. **스텝별로 코드 보기**: 번호 브랜치를 하나씩 옮겨 가며(`git checkout 04`), 바로 앞 번호와 `git diff 03 04`로 비교해요.
+2. **스텝별로 코드 보기**: 스텝 브랜치를 하나씩 옮겨 가며(`git checkout 04-vga-serial`), 바로 앞 스텝과 `git diff 03-long-mode 04-vga-serial`로 비교해요.
 3. **빌드해서 확인하기**: QEMU로 띄워서 문서의 "확인하기"에 적힌 출력이 정말 나오는지 봐요.
 4. **직접 만들어 보기**: 여유가 있으면 앞 커밋으로 돌아가 혼자 구현한 뒤 다음 커밋과 비교해요.
 
@@ -47,7 +47,7 @@ git log --oneline stage5-unix-process                  # 전체 스텝 목록
 git fetch origin
 git worktree add ../micro-os-stage1 stage1-boot-interrupt   # 코드를 ../micro-os-stage1에 꺼냄
 cd ../micro-os-stage1
-git checkout 03                                              # 원하는 스텝으로 이동
+git checkout 03-long-mode                                              # 원하는 스텝으로 이동
 ```
 
 ## 빌드와 실행
