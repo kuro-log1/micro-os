@@ -1,6 +1,6 @@
 # 셸은 어떻게 디스크의 프로그램을 띄울까?
 
-> 유형: 학습 정리 · 5단계 (유닉스 프로세스) · 브랜치 `18-shell-spawn` · 작성일 2026-11-28
+> 유형: 학습 정리 · 5단계 (유닉스 프로세스) · 브랜치 `29-shell-spawn` · 작성일 2026-11-28
 
 이 글을 다 읽으면 셸에 `hello`를 쳤을 때 커널 안에서 무슨 일이 일어나는지 처음부터 끝까지 말할 수 있어요.
 핵심은 한 문장이에요. **프로그램을 띄우는 일은 "복제(fork) → 변신(exec) → 회수(wait)" 세 동작이고, 커널은 이걸 페이지 테이블 복사, 유저 메모리 교체, 좀비 정리로 구현해요.**
@@ -9,20 +9,20 @@
 
 | 스텝 | 커밋 | 내용 | 이 글 |
 |---|---|---|---|
-| 5-1 | `14-fd` | 파일 디스크립터 | 4장 |
-| 5-2 | `15-fork` | fork | 5장 |
-| 5-3 | `16-exec` | exec | 6장 |
-| 5-4 | `17-wait-exit` | wait와 exit | 7장 |
-| 5-5 | `18-shell-spawn` | 셸에서 실행 | 8장 |
+| 5-1 | `25-fd` | 파일 디스크립터 | 4장 |
+| 5-2 | `26-fork` | fork | 5장 |
+| 5-3 | `27-exec` | exec | 6장 |
+| 5-4 | `28-wait-exit` | wait와 exit | 7장 |
+| 5-5 | `29-shell-spawn` | 셸에서 실행 | 8장 |
 
-> 이 문서는 `main` 브랜치에 있고, 코드는 단계별 브랜치에 있어요. 코드 브랜치로 checkout하면 `docs/`가 사라지니, 문서는 GitHub에서 열어 두거나 `git worktree add ../micro-os-18-shell-spawn 18-shell-spawn`로 코드를 다른 폴더에 꺼내 놓고 따라가면 편해요. 처음이면 `git fetch origin` 뒤 `git switch 18-shell-spawn`로 로컬 브랜치를 먼저 만들어야 `14-fd` 같은 표기가 먹혀요.
+> 이 문서는 `main` 브랜치에 있고, 코드는 단계별 브랜치에 있어요. 코드 브랜치로 checkout하면 `docs/`가 사라지니, 문서는 GitHub에서 열어 두거나 `git worktree add ../micro-os-29-shell-spawn 29-shell-spawn`로 코드를 다른 폴더에 꺼내 놓고 따라가면 편해요. 처음이면 `git fetch origin` 뒤 `git switch 29-shell-spawn`로 로컬 브랜치를 먼저 만들어야 `25-fd` 같은 표기가 먹혀요.
 
 스텝마다 바로 앞 커밋과 비교하면 그 스텝에서 늘어난 코드만 볼 수 있어요.
 
 ```sh
-git checkout 18-shell-spawn
-git diff 13-disk-program 14-fd      # 5-1에서 바뀐 것
-git diff 14-fd 15-fork    # 5-2에서 바뀐 것
+git checkout 29-shell-spawn
+git diff 24-elf-init 25-fd      # 5-1에서 바뀐 것
+git diff 25-fd 26-fork    # 5-2에서 바뀐 것
 # … 이런 식으로 한 칸씩
 ```
 

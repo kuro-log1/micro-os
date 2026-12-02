@@ -1,23 +1,23 @@
 # micro-os 학습 가이드
 
 x86-64 커널 하나를 아무것도 없는 상태에서 시작해, 셸에서 디스크의 프로그램을 `fork`·`exec`·`wait`로 띄우는 데까지 다섯 단계로 쌓아 올려요.
-스텝마다 커밋이 하나씩 있고, 그 커밋마다 `01-multiboot`~`18-shell-spawn`처럼 "번호-제목" 이름의 브랜치가 하나씩 있어요. 문서는 이 `main` 브랜치의 `docs/`에 모여 있어요.
+스텝마다 커밋이 하나씩 있고, 그 커밋마다 `01-multiboot`~`29-shell-spawn`처럼 "번호-제목" 이름의 브랜치가 하나씩 있어요. 문서는 이 `main` 브랜치의 `docs/`에 모여 있어요.
 
 ## 다섯 단계
 
 | 단계 | 마지막 스텝 브랜치 | 끝나면 되는 것 | 핵심 개념 | 문서 |
 |---|---|---|---|---|
 | 1 | `10-acpi` | 부팅해서 키보드로 친 글자를 화면에 찍음 | multiboot2, 롱 모드, VGA·시리얼, IDT, PIC, 타이머, 키보드, ACPI | [stage1-boot-interrupt.md](stage1-boot-interrupt.md) |
-| 2 | `11-memory-process` | 커널 스레드를 번갈아 돌리고 셸에서 명령을 받음 | 물리 메모리 할당, 4단계 페이징, 힙, 컨텍스트 스위칭 | 작성 예정 |
-| 3 | `12-usermode` | ring 3 코드가 시스템 콜로 커널에 write·exit를 부탁함 | 권한 링, GDT·TSS, `int 0x80`, U/S 비트, `iretq` | 작성 예정 |
-| 4 | `13-disk-program` | 디스크에 있는 C 프로그램(ELF)을 읽어 실행함 | PCI, ATA PIO, ext2, ELF 로딩 | 작성 예정 |
-| 5 | `18-shell-spawn` | 셸에서 `fork`·`exec`·`wait`로 프로그램을 띄움 | 파일 디스크립터, 주소 공간 복제·교체, 좀비 회수 | [stage5-unix-process.md](stage5-unix-process.md) |
+| 2 | `15-shell` | 커널 스레드를 번갈아 돌리고 셸에서 명령을 받음 | 물리 메모리 할당, 4단계 페이징, 힙, 컨텍스트 스위칭 | 작성 예정 |
+| 3 | `20-ring3` | ring 3 코드가 시스템 콜로 커널에 write·exit를 부탁함 | 권한 링, GDT·TSS, `int 0x80`, U/S 비트, `iretq` | 작성 예정 |
+| 4 | `24-elf-init` | 디스크에 있는 C 프로그램(ELF)을 읽어 실행함 | PCI, ATA PIO, ext2, ELF 로딩 | 작성 예정 |
+| 5 | `29-shell-spawn` | 셸에서 `fork`·`exec`·`wait`로 프로그램을 띄움 | 파일 디스크립터, 주소 공간 복제·교체, 좀비 회수 | [stage5-unix-process.md](stage5-unix-process.md) |
 
-스텝 브랜치는 한 줄로 이어져 있어요. `11-memory-process`는 `10-acpi` 위에 쌓여 있고, `18-shell-spawn`은 1~18 스텝의 커밋을 모두 담고 있어요. 그래서 바로 앞 스텝(또는 앞 단계의 마지막 스텝)과 비교하면 그 사이에 늘어난 코드만 보여요.
+스텝 브랜치는 한 줄로 이어져 있어요. `11-pmm`은 `10-acpi` 위에 쌓여 있고, `29-shell-spawn`은 1~29 스텝의 커밋을 모두 담고 있어요. 그래서 바로 앞 스텝(또는 앞 단계의 마지막 스텝)과 비교하면 그 사이에 늘어난 코드만 보여요.
 
 ```sh
-git diff 10-acpi 11-memory-process   # 2단계에서 늘어난 코드
-git log --oneline 18-shell-spawn                  # 전체 스텝 목록
+git diff 10-acpi 15-shell            # 2단계에서 늘어난 코드
+git log --oneline 29-shell-spawn     # 전체 스텝 목록
 ```
 
 스텝마다 브랜치가 있어서 `git checkout 03-long-mode`처럼 바로 옮겨 갈 수 있어요.
@@ -25,10 +25,10 @@ git log --oneline 18-shell-spawn                  # 전체 스텝 목록
 | 브랜치 | 스텝 |
 |---|---|
 | `01-multiboot`~`10-acpi` | 1단계 (01 multiboot 헤더와 빌드 … 10 ACPI 표 읽기) |
-| `11-memory-process` | 2단계 메모리와 프로세스 (한 커밋) |
-| `12-usermode` | 3단계 유저 모드 (한 커밋) |
-| `13-disk-program` | 4단계 디스크와 프로그램 (한 커밋) |
-| `14-fd`~`18-shell-spawn` | 5단계 (14 파일 디스크립터 … 18 셸에서 실행) |
+| `11-pmm`~`15-shell` | 2단계 (11 물리 메모리 … 15 셸) |
+| `16-gdt-tss`~`20-ring3` | 3단계 (16 GDT와 TSS … 20 ring 3 진입) |
+| `21-pci`~`24-elf-init` | 4단계 (21 PCI … 24 ELF 로딩과 init) |
+| `25-fd`~`29-shell-spawn` | 5단계 (25 파일 디스크립터 … 29 셸에서 실행) |
 
 커밋 메시지는 `stage: 1-3 64비트 롱 모드 진입 (Step 01-3)`처럼 되어 있어요. 괄호 안은 예전 23단계 구성(`step01-1-multiboot` ~ `step23-shell-spawn` 태그)의 번호예요.
 
