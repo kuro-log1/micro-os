@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 308" width="612" height="308" role="img" aria-labelledby="a2-convert-vs-pack-title a2-convert-vs-pack-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
   <title id="a2-convert-vs-pack-title">boot.s에서 micro.iso까지, 변환 두 번과 담기 두 번</title>
-  <desc id="a2-convert-vs-pack-desc">as가 어셈블리 소스 boot.s를 ELF 오브젝트 boot.o로, ld가 boot.o를 1MB 배치와 진입점 0x100018이 정해진 ELF 실행 파일 kernel.elf로 바꾸는 두 번은 내용이 바뀌는 변환이고, cp가 grub.cfg를 iso 폴더로 복사하고 grub-mkrescue가 iso 폴더를 GRUB과 함께 CD 이미지 micro.iso에 담는 두 번은 바이트가 그대로인 담기다. boot.s가 변해서 되는 건 kernel.elf까지이고, kernel.elf 4,896바이트는 CD 안 /boot/kernel.elf로 그대로 들어간다.</desc>
+  <desc id="a2-convert-vs-pack-desc">as가 어셈블리 소스 boot.s를 ELF 오브젝트 boot.o로, ld가 boot.o를 1MB 배치와 진입점 0x100018이 정해진 ELF 실행 파일 kernel.elf로 바꾸는 두 번은 내용이 바뀌는 변환이고, cp가 grub.cfg를 iso 폴더로 복사하고 grub-mkrescue가 iso 폴더를 GRUB과 함께 CD 이미지 micro.iso에 담는 두 번은 바이트가 그대로인 담기다. boot.s가 변해서 되는 건 kernel.elf까지이고, kernel.elf 5,136바이트는 CD 안 /boot/kernel.elf로 그대로 들어간다.</desc>
   <defs>
     <marker id="a2-arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0,1 L9,5 L0,9 z" fill="#111111"/>
@@ -94,7 +94,7 @@
     <text x="456" y="150" font-weight="700">/boot/kernel.elf</text>
     <text x="456" y="204">/boot/grub/grub.cfg</text>
   </g>
-  <text x="456" y="168" font-size="12" font-weight="500" fill="#555555">4,896바이트 그대로</text>
+  <text x="456" y="168" font-size="12" font-weight="500" fill="#555555">5,136바이트 그대로</text>
 
   <!-- 범례 -->
   <line x1="4" y1="296" x2="36" y2="296" stroke="#111111" stroke-width="1.4"/>

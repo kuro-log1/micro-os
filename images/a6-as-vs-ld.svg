@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 284" width="612" height="284" role="img" aria-labelledby="a6-as-vs-ld-title a6-as-vs-ld-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
   <title id="a6-as-vs-ld-title">as는 주소를 모르고 ld가 주소를 정한다</title>
-  <desc id="a6-as-vs-ld-desc">as가 만든 boot.o는 섹션마다 0부터 세어 .multiboot2는 0~0x17, .text는 0~3에 fa f4 eb fd를 담고, 같은 섹션 안 상대 거리인 jmp .hang32는 바로 채운다. ld는 조각을 모아 .multiboot2를 0x100000에, .text를 0x100018에 놓고 진입점 0x100018을 ELF 헤더에 적는다. 1-2의 mov $stack_top, %esp처럼 실제 주소가 필요한 자리는 as가 비우고 메모를 남기며 ld가 채운다.</desc>
+  <desc id="a6-as-vs-ld-desc">as가 만든 boot.o는 섹션마다 0부터 세어 .multiboot2는 0~0x17, .text는 0~3에 fa f4 eb fd를 담고, 같은 섹션 안 상대 거리인 jmp halt_forever는 바로 채운다. ld는 조각을 모아 .multiboot2를 0x100000에, .text를 0x100018에 놓고 진입점 0x100018을 ELF 헤더에 적는다. 1-2의 mov $stack_top, %esp처럼 실제 주소가 필요한 자리는 as가 비우고 메모를 남기며 ld가 채운다.</desc>
   <defs>
     <marker id="a6-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,1 L9,5 L0,9 z" fill="#555555"/>
@@ -58,7 +58,7 @@
   <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#555555" text-anchor="middle">
     <text x="38" y="178">cli</text>
     <text x="82" y="178">hlt</text>
-    <text x="148" y="178">jmp .hang32</text>
+    <text x="148" y="178">jmp</text>
   </g>
   <g font-size="12" font-weight="500" fill="#555555">
     <text x="208" y="142"><tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" fill="#111111">_start</tspan> = 0번</text>

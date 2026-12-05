@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 272" width="612" height="272" role="img" aria-labelledby="b7-jmp-back-title b7-jmp-back-desc" style="max-width:100%;height:auto" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
   <title id="b7-jmp-back-title">eb fd가 hlt로 되돌아가는 계산</title>
-  <desc id="b7-jmp-back-desc">0x100018의 fa(cli), 0x100019의 f4(hlt), 0x10001a의 eb fd(jmp .hang32) 다음 명령 주소는 0x10001c이고, fd를 부호 있는 1바이트로 읽은 −3을 여기서 빼면 0x100019, 곧 hlt로 돌아간다.</desc>
+  <desc id="b7-jmp-back-desc">0x100018의 fa(cli), 0x100019의 f4(hlt), 0x10001a의 eb fd(jmp halt_forever) 다음 명령 주소는 0x10001c이고, fd를 부호 있는 1바이트로 읽은 −3을 여기서 빼면 0x100019, 곧 hlt로 돌아간다.</desc>
   <defs>
     <marker id="b7-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F6FD0"/></marker>
   </defs>
@@ -22,7 +22,7 @@
     <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111">
       <text x="116" y="20">cli</text>
       <text x="220" y="20">hlt</text>
-      <text x="376" y="20">jmp .hang32</text>
+      <text x="376" y="20">jmp halt_forever</text>
     </g>
     <text x="532" y="20" font-size="12" font-weight="500" fill="#555555">다음 명령</text>
   </g>

@@ -15,7 +15,7 @@
   <!-- ② GRUB → 커널 칸 -->
   <path d="M424,108 V176 Q424,184 416,184 H276" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#dot-1m-arrow)"/>
   <text x="432" y="140" font-size="12" font-weight="500" fill="#555555">이 자리에 복사</text>
-  <!-- ① . = 1M; → 1MB 경계 -->
+  <!-- ① . = KERNEL_START; → 1MB 경계 -->
   <path d="M460,216 H276" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#dot-1m-arrow)"/>
   <text x="356" y="207" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">1MB = 0x100000</text>
   <text x="356" y="234" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">= 1024 × 1024 = 1,048,576</text>
@@ -70,10 +70,10 @@
   <!-- ① linker.ld 코드 상자 -->
   <text x="440" y="172" font-size="12" font-weight="700" fill="#111111">① linker.ld</text>
   <rect x="440" y="180" width="164" height="96" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <rect x="460" y="205" width="64" height="22" rx="3" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+  <rect x="460" y="205" width="132" height="22" rx="3" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
   <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12">
     <text x="452" y="198" fill="#555555">SECTIONS {</text>
-    <text x="466" y="220" fill="#111111" font-weight="700">. = 1M;</text>
+    <text x="466" y="220" fill="#111111" font-weight="700">. = KERNEL_START;</text>
     <text x="466" y="242" fill="#555555">.text : { ... }</text>
     <text x="452" y="264" fill="#555555">}</text>
   </g>

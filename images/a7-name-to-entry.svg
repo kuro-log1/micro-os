@@ -91,13 +91,13 @@
   <rect x="4" y="196" width="296" height="56" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1"/>
   <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#111111">
     <text x="14" y="214">ENTRY(_start)</text>
-    <text x="14" y="230">. = 1M;</text>
+    <text x="14" y="230">. = KERNEL_START;</text>
     <text x="14" y="246">*(.multiboot2)</text>
   </g>
   <g font-size="12" font-weight="500" fill="#555555">
-    <text x="132" y="214">진입점으로 쓸 이름</text>
-    <text x="132" y="230">1MB 자리부터 놓기</text>
-    <text x="132" y="246">헤더 24바이트를 맨 앞에</text>
+    <text x="146" y="214">진입점으로 쓸 이름</text>
+    <text x="146" y="230">1MB 자리부터 놓기</text>
+    <text x="146" y="246">헤더 24바이트를 맨 앞에</text>
   </g>
 
   <!-- GRUB 쪽 말 -->

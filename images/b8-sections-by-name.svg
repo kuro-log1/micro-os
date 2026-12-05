@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 240" width="612" height="240" role="img" aria-labelledby="b8-sections-by-name-title b8-sections-by-name-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
   <title id="b8-sections-by-name-title">linker.ld는 파일 이름이 아니라 섹션 이름으로 고른다</title>
-  <desc id="b8-sections-by-name-desc">Makefile의 ld 줄이 build/boot/boot.o 하나를 입력으로 넘기고, linker.ld의 *(.multiboot2)와 *(.text*)가 모든 입력 파일에서 그 이름의 섹션을 골라 출력 .text에 .multiboot2 0x18바이트를 0x100000에, .text 0x4바이트를 0x100018에 놓는다.</desc>
+  <desc id="b8-sections-by-name-desc">Makefile의 ld 줄이 build/boot/boot.o 하나를 입력으로 넘기고, linker.ld의 *(.multiboot2)와 *(.text)가 모든 입력 파일에서 그 이름의 섹션을 골라 출력 .text에 .multiboot2 0x18바이트를 0x100000에, .text 0x4바이트를 0x100018에 놓는다.</desc>
   <defs>
     <marker id="b8-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,1 L9,5 L0,9 z" fill="#555555"/>
@@ -26,7 +26,7 @@
   <text x="16" y="77" font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#111111">build/boot/boot.o</text>
   <text x="16" y="98" font-size="12" font-weight="500" fill="#555555">하나만 넘김</text>
   <g font-size="12" font-weight="500" fill="#6b6b6b">
-    <text x="4" y="136">1-10에는 <tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace">.o</tspan> 16개</text>
+    <text x="4" y="136">파일이 늘어도</text>
     <text x="4" y="154">linker.ld는 그대로</text>
   </g>
 
@@ -62,7 +62,7 @@
   </g>
   <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">
     <text x="376" y="74">*(.multiboot2)</text>
-    <text x="376" y="122">*(.text*)</text>
+    <text x="376" y="122">*(.text)</text>
   </g>
 
   <!-- 고르는 법: 유일한 강조 -->
@@ -70,7 +70,7 @@
   <rect x="176" y="180" width="432" height="56" rx="4" fill="rgba(47,111,208,0.08)" stroke="#2f6fd0" stroke-width="1.6"/>
   <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" font-weight="700" fill="#111111">
     <text x="188" y="203">*(.multiboot2)</text>
-    <text x="188" y="224">*(.text*)</text>
+    <text x="188" y="224">*(.text)</text>
   </g>
   <g font-size="12" font-weight="500" fill="#111111">
     <text x="300" y="203">모든 입력 파일의 <tspan font-family="'JetBrains Mono', 'Noto Sans Mono', monospace">.multiboot2</tspan> 섹션</text>

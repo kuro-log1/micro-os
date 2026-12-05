@@ -64,7 +64,7 @@
 
   <!-- 전체 길이 -->
   <path d="M16,124 V130 H592 V124" fill="none" stroke="#6b6b6b" stroke-width="1"/>
-  <text x="304" y="149" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">헤더 24바이트 <tspan font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555">= mb2_end − mb2_start</tspan></text>
+  <text x="304" y="149" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">헤더 24바이트 <tspan font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555">= HEADER_LENGTH</tspan></text>
 
   <!-- 체크섬 원리: 세로 덧셈 -->
   <text x="16" y="184" font-size="13" font-weight="700" fill="#111111">네 값을 더하면 32비트에서 0</text>

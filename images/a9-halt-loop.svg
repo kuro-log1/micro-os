@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 304" width="612" height="304" role="img" aria-labelledby="a9-halt-loop-title a9-halt-loop-desc" style="max-width:100%;height:auto" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
   <title id="a9-halt-loop-title">cli와 hlt 뒤에 jmp가 필요한 이유</title>
-  <desc id="a9-halt-loop-desc">cli로 막을 수 있는 인터럽트를 꺼도 NMI와 SMI는 IF와 상관없이 와서 hlt를 깨우고 처리 뒤 hlt 다음 명령으로 돌아오므로, 그 자리의 jmp .hang32가 다시 hlt로 보내야 하며 jmp가 없으면 hlt 뒤 쓰레기 메모리를 명령으로 실행한다.</desc>
+  <desc id="a9-halt-loop-desc">cli로 막을 수 있는 인터럽트를 꺼도 NMI와 SMI는 IF와 상관없이 와서 hlt를 깨우고 처리 뒤 hlt 다음 명령으로 돌아오므로, 그 자리의 jmp halt_forever가 다시 hlt로 보내야 하며 jmp가 없으면 hlt 뒤 쓰레기 메모리를 명령으로 실행한다.</desc>
   <defs>
     <marker id="a9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
     <marker id="a9-arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b6b6b"/></marker>
@@ -30,7 +30,7 @@
     <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111">
       <text x="66" y="114">cli</text>
       <text x="226" y="114">hlt</text>
-      <text x="546" y="114">jmp .hang32</text>
+      <text x="546" y="114" font-size="12">jmp halt_forever</text>
     </g>
     <text x="386" y="114" font-size="14" font-weight="700" fill="#111111">NMI · SMI</text>
     <g font-size="12" font-weight="500" fill="#555555">
