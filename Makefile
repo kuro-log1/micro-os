@@ -53,5 +53,6 @@ iso/boot/grub/grub.cfg: grub.cfg
 qemu: micro.iso
 	qemu-system-x86_64 -cdrom micro.iso -m 512M -serial stdio
 
+# make clean: make가 만든 파일(build/, iso/, micro.iso)을 모두 지워 처음 상태로 돌려요
 clean:
 	rm -rf build iso micro.iso
