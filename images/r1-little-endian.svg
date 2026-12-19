@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 240" width="612" height="240" role="img" aria-labelledby="r1-little-endian-title r1-little-endian-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="r1-little-endian-title">가장 작은 자리 바이트가 가장 앞 주소에</title>
+  <desc id="r1-little-endian-desc">숫자 0xE85250D6의 가장 작은 자리 바이트 D6이 메모리의 가장 앞 주소 +0에 놓이고, 이어서 50, 52, e8이 +1부터 +3까지 놓인다.</desc>
+  <defs>
+    <marker id="r1-little-endian-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2F6FD0"/>
+    </marker>
+  </defs>
+  <text x="8" y="48" font-size="13" font-weight="700" fill="#111111" text-anchor="start">숫자</text>
+  <text x="8" y="66" font-size="12" font-weight="500" fill="#555555" text-anchor="start">0xE85250D6</text>
+  <text x="8" y="172" font-size="13" font-weight="700" fill="#111111" text-anchor="start">메모리</text>
+  <rect x="136" y="28" width="112" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="192" y="212" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">+0</text>
+  <rect x="248" y="28" width="112" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="248" y="144" width="112" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="304" y="212" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">+1</text>
+  <rect x="360" y="28" width="112" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="360" y="144" width="112" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="416" y="212" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">+2</text>
+  <rect x="472" y="144" width="112" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="528" y="212" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">+3</text>
+  <rect x="472" y="28" width="112" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <rect x="136" y="144" width="112" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="192" y="58" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">E8</text>
+  <text x="192" y="174" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">d6</text>
+  <text x="304" y="58" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">52</text>
+  <text x="304" y="174" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">50</text>
+  <text x="416" y="58" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">50</text>
+  <text x="416" y="174" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">52</text>
+  <text x="528" y="58" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">D6</text>
+  <text x="528" y="174" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">e8</text>
+  <text x="528" y="18" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">가장 작은 자리</text>
+  <text x="192" y="232" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">가장 앞 주소</text>
+  <path d="M528,78 V102 Q528,110 520,110 H200 Q192,110 192,118 V141" fill="none" stroke="#2F6FD0" stroke-width="1.6" marker-end="url(#r1-little-endian-blue)"/>
+</svg>
