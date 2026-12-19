@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 252" width="612" height="252" role="img" aria-labelledby="r3hug-title r3hug-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="r3hug-title">칸 하나가 2MB를 통째로 가리킨다</title>
+  <desc id="r3hug-desc">셋째 표 pd의 칸 512개가 메모리 1GB를 2MB씩 나눠 가리킨다. 0번 칸은 커널과 화면 메모리가 있는 0~2MB를 가리킨다.</desc>
+  <defs>
+    <marker id="r3hug-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+    <marker id="r3hug-focal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2F6FD0"/></marker>
+  </defs>
+  <text x="8" y="24" font-size="14" font-weight="700" fill="#111111">셋째 표 pd</text>
+  <text x="160" y="24" font-size="12" font-weight="500" fill="#555555" text-anchor="end">칸 512개</text>
+  <text x="328" y="24" font-size="14" font-weight="700" fill="#111111">메모리 1GB</text>
+  <text x="600" y="24" font-size="12" font-weight="500" fill="#555555" text-anchor="end">2MB씩</text>
+  <rect x="8" y="92" width="152" height="56" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="328" y="92" width="272" height="56" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="84" y="125" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">1번 칸</text>
+  <path d="M160,120 L327,120" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r3hug-arrow)"/>
+  <text x="464" y="125" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">2~4MB</text>
+  <rect x="8" y="148" width="152" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="328" y="148" width="272" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <circle cx="84" cy="159" r="1.8" fill="#555555"/>
+  <circle cx="84" cy="168" r="1.8" fill="#555555"/>
+  <circle cx="84" cy="177" r="1.8" fill="#555555"/>
+  <circle cx="464" cy="159" r="1.8" fill="#555555"/>
+  <circle cx="464" cy="168" r="1.8" fill="#555555"/>
+  <circle cx="464" cy="177" r="1.8" fill="#555555"/>
+  <rect x="8" y="188" width="152" height="56" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="328" y="188" width="272" height="56" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="84" y="221" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">511번 칸</text>
+  <path d="M160,216 L327,216" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r3hug-arrow)"/>
+  <text x="464" y="221" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">1022~1024MB</text>
+  <rect x="8" y="36" width="152" height="56" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <rect x="328" y="36" width="272" height="56" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="84" y="69" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">0번 칸</text>
+  <path d="M160,64 L327,64" fill="none" stroke="#2F6FD0" stroke-width="1.6" marker-end="url(#r3hug-focal)"/>
+  <text x="464" y="61" font-size="15" font-weight="700" fill="#2F6FD0" text-anchor="middle">0~2MB</text>
+  <text x="464" y="80" font-size="12" font-weight="500" fill="#111111" text-anchor="middle">커널과 화면 메모리</text>
+</svg>

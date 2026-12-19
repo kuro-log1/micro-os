@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 240" width="612" height="240" role="img" aria-labelledby="r3vol-title r3vol-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="r3vol-title">volatile이 있으면 쓰는 명령이 남는다</title>
+  <desc id="r3vol-desc">화면에 쓰기만 하는 코드는 volatile이 없으면 컴파일러가 쓰는 명령을 지울 수 있고, volatile이 있으면 명령이 남아 글자가 나온다.</desc>
+  <defs>
+    <marker id="r3vol-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+    <marker id="r3vol-focal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2F6FD0"/></marker>
+  </defs>
+  <text x="8" y="78" font-size="14" font-weight="700" fill="#111111">C 코드</text>
+  <rect x="8" y="88" width="140" height="60" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="78" y="114" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">화면에 쓰기만 함</text>
+  <text x="78" y="134" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">다시 읽지 않음</text>
+  <path d="M96,88 L96,60 Q96,52 104,52 L275,52" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r3vol-arrow)"/>
+  <path d="M96,148 L96,176 Q96,184 104,184 L275,184" fill="none" stroke="#2F6FD0" stroke-width="1.6" marker-end="url(#r3vol-focal)"/>
+  <text x="188" y="42" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">volatile 없음</text>
+  <text x="188" y="174" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="middle">volatile 있음</text>
+  <rect x="276" y="24" width="168" height="56" fill="#ffffff" stroke="#555555" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="360" y="48" font-size="14" font-weight="700" fill="#555555" text-anchor="middle">쓰는 명령</text>
+  <text x="360" y="67" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">컴파일러가 지울 수 있음</text>
+  <rect x="276" y="156" width="168" height="56" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="360" y="180" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">쓰는 명령</text>
+  <text x="360" y="199" font-size="12" font-weight="500" fill="#111111" text-anchor="middle">그대로 남음</text>
+  <path d="M444,52 L495,52" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r3vol-arrow)"/>
+  <path d="M444,184 L495,184" fill="none" stroke="#2F6FD0" stroke-width="1.6" marker-end="url(#r3vol-focal)"/>
+  <text x="496" y="16" font-size="14" font-weight="700" fill="#111111">화면</text>
+  <rect x="496" y="24" width="104" height="56" fill="#111111" stroke="#111111" stroke-width="1"/>
+  <rect x="496" y="156" width="104" height="56" fill="#111111" stroke="#111111" stroke-width="1"/>
+  <text x="548" y="190" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">Hello</text>
+  <text x="548" y="99" font-size="12" font-weight="500" fill="#111111" text-anchor="middle">안 나올 수 있음</text>
+  <text x="548" y="231" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">글자가 나옴</text>
+</svg>

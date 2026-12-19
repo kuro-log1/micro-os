@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 256" width="612" height="256" role="img" aria-labelledby="r3next-title r3next-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="r3next-title">페이징을 켠 직후의 다음 명령</title>
+  <desc id="r3next-desc">페이징을 켜기 직전에는 다음 명령 주소 0x1000B0를 그대로 읽는다. 켠 직후에는 표에서 찾으며, 같은 주소로 적혀 있으면 계속 실행하고 표에 없으면 읽지 못해 재부팅된다.</desc>
+  <defs>
+    <marker id="r3next-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <text x="8" y="20" font-size="14" font-weight="700" fill="#111111">페이징 켜기 직전</text>
+  <line x1="128" y1="58" x2="444" y2="58" stroke="#555555" stroke-width="1.2" marker-end="url(#r3next-arrow)"/>
+  <rect x="8" y="32" width="120" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="68" y="56" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">0x1000B0</text>
+  <text x="68" y="74" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">다음 명령 주소</text>
+  <rect x="444" y="32" width="160" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="524" y="63" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">그대로 읽음</text>
+  <line x1="8" y1="104" x2="604" y2="104" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="8" y="132" font-size="14" font-weight="700" fill="#111111">켠 직후</text>
+  <line x1="128" y1="188" x2="188" y2="188" stroke="#555555" stroke-width="1.2" marker-end="url(#r3next-arrow)"/>
+  <line x1="340" y1="154" x2="444" y2="154" stroke="#555555" stroke-width="1.2" marker-end="url(#r3next-arrow)"/>
+  <line x1="340" y1="222" x2="444" y2="222" stroke="#555555" stroke-width="1.2" marker-end="url(#r3next-arrow)"/>
+  <rect x="8" y="162" width="120" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="68" y="186" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">0x1000B0</text>
+  <text x="68" y="204" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">다음 명령 주소</text>
+  <rect x="188" y="128" width="152" height="120" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="264" y="186" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">표에서 찾음</text>
+  <text x="264" y="206" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">페이지 테이블</text>
+  <text x="392" y="144" font-size="12" font-weight="600" fill="#555555" text-anchor="middle">같은 주소로 적힘</text>
+  <text x="392" y="212" font-size="12" font-weight="600" fill="#555555" text-anchor="middle">표에 없음</text>
+  <rect x="444" y="128" width="160" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="524" y="151" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">다음 명령을 읽음</text>
+  <text x="524" y="170" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">계속 실행</text>
+  <rect x="444" y="196" width="160" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="524" y="219" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">읽지 못함</text>
+  <text x="524" y="238" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">재부팅</text>
+</svg>

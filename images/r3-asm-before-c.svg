@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 156" width="612" height="156" role="img" aria-labelledby="r3asm-title r3asm-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="r3asm-title">C보다 어셈블리가 먼저</title>
+  <desc id="r3asm-desc">boot.s가 스택, 64비트 모드, 인자 rdi와 rsi를 먼저 준비하고, 그 위에서 C의 kernel_main이 실행된다.</desc>
+  <rect x="108" y="76" width="160" height="68" rx="0" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="188" y="115" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">스택</text>
+  <rect x="276" y="76" width="160" height="68" rx="0" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="356" y="115" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">64비트 모드</text>
+  <rect x="444" y="76" width="160" height="68" rx="0" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="524" y="107" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">인자</text>
+  <text x="524" y="127" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">rdi · rsi</text>
+  <rect x="108" y="12" width="496" height="64" rx="0" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="356" y="50" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">kernel_main</text>
+  <text x="8" y="40" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="15" font-weight="700" fill="#111111">C</text>
+  <text x="8" y="59" font-size="12" font-weight="500" fill="#555555">나중에 실행</text>
+  <text x="8" y="107" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="15" font-weight="700" fill="#111111">boot.s</text>
+  <text x="8" y="126" font-size="12" font-weight="500" fill="#555555">먼저 준비</text>
+</svg>
