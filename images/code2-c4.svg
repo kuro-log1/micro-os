@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 232" width="612" height="232" role="img" aria-labelledby="code2-c4-title code2-c4-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code2-c4-title">$ 하나로 esp에 들어가는 값이 달라진다</title>
+  <desc id="code2-c4-desc">mov $stack_top, %esp는 주소 0x00105010 자체를 esp에 넣고, mov stack_top, %esp는 0x105010번지 메모리 칸에 남아 있던 0x00100b60을 꺼내 esp에 넣는다.</desc>
+  <defs>
+    <marker id="code2-c4-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <text x="8" y="69" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111">mov $stack_top, %esp</text>
+  <text x="8" y="90" font-size="12" font-weight="500" fill="#555555">주소 자체를 넣음</text>
+  <text x="8" y="177" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111">mov stack_top, %esp</text>
+  <text x="8" y="198" font-size="12" font-weight="500" fill="#555555">그 번지의 칸을 열어 봄</text>
+  <path d="M184,64 L228,64" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-c4-arrow)"/>
+  <path d="M184,172 L228,172" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-c4-arrow)"/>
+  <text x="304" y="28" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">stack_top의 주소</text>
+  <rect x="232" y="40" width="144" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="304" y="70" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">0x00105010</text>
+  <path d="M304,88 L304,144" fill="none" stroke="#555555" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#code2-c4-arrow)"/>
+  <text x="312" y="114" font-size="12" font-weight="500" fill="#555555">이 번지의 칸</text>
+  <path d="M232,138 L232,148 M376,138 L376,148 M232,196 L232,206 M376,196 L376,206" fill="none" stroke="#8a8a8a" stroke-width="1" stroke-dasharray="2,3"/>
+  <rect x="232" y="148" width="144" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="304" y="178" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">0x00100b60</text>
+  <text x="304" y="222" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">메모리에 남아 있던 값</text>
+  <path d="M376,64 L456,64" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-c4-arrow)"/>
+  <path d="M376,172 L456,172" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-c4-arrow)"/>
+  <text x="416" y="54" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">그대로</text>
+  <text x="416" y="162" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">꺼내서</text>
+  <text x="532" y="28" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">esp</text>
+  <text x="532" y="136" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">esp</text>
+  <rect x="460" y="40" width="144" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="532" y="70" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">0x00105010</text>
+  <rect x="460" y="148" width="144" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="532" y="178" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">0x00100b60</text>
+  <text x="532" y="108" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">잡아 둔 16KB의 끝</text>
+  <text x="532" y="216" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">잡아 두지 않은 자리</text>
+</svg>

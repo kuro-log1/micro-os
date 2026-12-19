@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 264" width="612" height="264" role="img" aria-labelledby="code2-d1-title code2-d1-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code2-d1-title">1-2 커널의 다섯 단계와 건드리는 곳</title>
+  <desc id="code2-d1-desc">커널은 cli로 인터럽트를 막고, eax와 ebx를 .data의 변수로 옮기고, esp를 .bss 스택 자리의 끝 0x105010에 맞추고, 0xB8000에 OK를 쓰고, hlt로 쉰다.</desc>
+  <defs>
+    <marker id="code2-d1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <path d="M8,88 L604,88 M8,176 L604,176" fill="none" stroke="#d4d4d0" stroke-width="1"/>
+  <path d="M108,36 L128,36" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-d1-arrow)"/>
+  <path d="M58,64 L58,112" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-d1-arrow)"/>
+  <rect x="8" y="8" width="100" height="56" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="58" y="31" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">① 인터럽트 막기</text>
+  <text x="58" y="51" font-size="12" font-weight="500" fill="#555555" text-anchor="middle"><tspan font-family="'JetBrains Mono', 'SUIT', monospace">cli</tspan></text>
+  <path d="M232,36 L252,36" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-d1-arrow)"/>
+  <path d="M182,64 L182,112" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-d1-arrow)"/>
+  <rect x="132" y="8" width="100" height="56" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="182" y="31" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">② 값 옮기기</text>
+  <text x="182" y="51" font-size="12" font-weight="500" fill="#555555" text-anchor="middle"><tspan font-family="'JetBrains Mono', 'SUIT', monospace">mov</tspan> 두 줄</text>
+  <path d="M356,36 L376,36" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-d1-arrow)"/>
+  <path d="M306,64 L306,112" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-d1-arrow)"/>
+  <rect x="256" y="8" width="100" height="56" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="306" y="31" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">③ 스택 만들기</text>
+  <text x="306" y="51" font-size="12" font-weight="500" fill="#555555" text-anchor="middle"><tspan font-family="'JetBrains Mono', 'SUIT', monospace">mov</tspan> 두 줄</text>
+  <path d="M480,36 L500,36" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-d1-arrow)"/>
+  <path d="M430,64 L430,200" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-d1-arrow)"/>
+  <rect x="380" y="8" width="100" height="56" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="430" y="31" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">④ OK 쓰기</text>
+  <text x="430" y="51" font-size="12" font-weight="500" fill="#555555" text-anchor="middle"><tspan font-family="'JetBrains Mono', 'SUIT', monospace">movb</tspan> 네 줄</text>
+  <path d="M554,64 L554,112" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-d1-arrow)"/>
+  <rect x="504" y="8" width="100" height="56" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="554" y="31" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">⑤ 쉬기</text>
+  <text x="554" y="51" font-size="12" font-weight="500" fill="#555555" text-anchor="middle"><tspan font-family="'JetBrains Mono', 'SUIT', monospace">hlt, jmp</tspan></text>
+  <text x="8" y="106" font-size="13" font-weight="700" fill="#111111">CPU</text>
+  <text x="8" y="194" font-size="13" font-weight="700" fill="#111111">메모리</text>
+  <rect x="8" y="116" width="100" height="44" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="58" y="135" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">인터럽트</text>
+  <text x="58" y="152" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">막힘</text>
+  <rect x="132" y="116" width="100" height="44" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="182" y="135" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">eax, ebx</text>
+  <text x="182" y="152" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">GRUB이 준 값</text>
+  <rect x="256" y="116" width="100" height="44" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="306" y="135" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">esp</text>
+  <text x="306" y="152" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0x105010</text>
+  <rect x="504" y="116" width="100" height="44" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="554" y="135" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">HLT=1</text>
+  <text x="554" y="152" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">쉬는 중</text>
+  <path d="M182,160 L182,200" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-d1-arrow)"/>
+  <path d="M306,160 L306,200" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-d1-arrow)"/>
+  <text x="190" y="193" font-size="12" font-weight="500" fill="#555555">옮김</text>
+  <text x="314" y="193" font-size="12" font-weight="500" fill="#555555">끝을 가리킴</text>
+  <rect x="132" y="204" width="100" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="182" y="225" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">.data</text>
+  <text x="182" y="243" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">변수 두 개</text>
+  <rect x="256" y="204" width="100" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="306" y="225" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">.bss</text>
+  <text x="306" y="243" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">스택 16KB</text>
+  <rect x="380" y="204" width="100" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="430" y="225" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0xB8000</text>
+  <text x="430" y="243" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">OK 4바이트</text>
+</svg>

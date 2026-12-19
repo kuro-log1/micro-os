@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 276" width="612" height="276" role="img" aria-labelledby="code2-c2-title code2-c2-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code2-c2-title">ld가 주소를 거꾸로 채운다</title>
+  <desc id="code2-c2-desc">boot.o의 바이트 a3 00 00 00 00에서 a3는 그대로 두고, ld가 saved_magic의 주소 0x00101000을 뒤의 바이트부터 채워 kernel.elf의 a3 00 10 10 00을 만든다.</desc>
+  <defs>
+    <marker id="code2-c2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <text x="8" y="44" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111">boot.o</text>
+  <text x="8" y="64" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555">mov %eax,0x0</text>
+  <text x="604" y="14" font-size="12" font-weight="500" fill="#555555" text-anchor="end">주소 자리 4바이트, 아직 0</text>
+  <rect x="148" y="24" width="72" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="220" y="24" width="384" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="184" y="54" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">a3</text>
+  <text x="268" y="54" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="18" font-weight="700" fill="#555555" text-anchor="middle">00</text>
+  <path d="M316,25 L316,71" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="364" y="54" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="18" font-weight="700" fill="#555555" text-anchor="middle">00</text>
+  <path d="M412,25 L412,71" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="460" y="54" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="18" font-weight="700" fill="#555555" text-anchor="middle">00</text>
+  <path d="M508,25 L508,71" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="556" y="54" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="18" font-weight="700" fill="#555555" text-anchor="middle">00</text>
+  <path d="M184,72 L184,216" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-c2-arrow)"/>
+  <text x="176" y="148" font-size="12" font-weight="500" fill="#555555" text-anchor="end">그대로</text>
+  <text x="212" y="110" font-size="12" font-weight="700" fill="#111111">saved_magic의 주소</text>
+  <text x="212" y="128" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111">0x00101000</text>
+  <rect x="336" y="96" width="64" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="346" y="119" font-size="12" font-weight="500" fill="#555555">①</text>
+  <text x="376" y="120" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">00</text>
+  <rect x="400" y="96" width="64" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="410" y="119" font-size="12" font-weight="500" fill="#555555">②</text>
+  <text x="440" y="120" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">10</text>
+  <rect x="464" y="96" width="64" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="474" y="119" font-size="12" font-weight="500" fill="#555555">③</text>
+  <text x="504" y="120" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">10</text>
+  <rect x="528" y="96" width="64" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="538" y="119" font-size="12" font-weight="500" fill="#555555">④</text>
+  <text x="568" y="120" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">00</text>
+  <!-- 뒤의 바이트부터 앞 칸으로 -->
+  <path d="M368,132 L556,216" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-c2-arrow)"/>
+  <path d="M432,132 L460,216" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-c2-arrow)"/>
+  <path d="M496,132 L364,216" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-c2-arrow)"/>
+  <path d="M560,132 L268,216" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-c2-arrow)"/>
+  <text x="8" y="184" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="16" font-weight="700" fill="#111111">ld</text>
+  <text x="32" y="184" font-size="12" font-weight="500" fill="#555555">뒤부터 거꾸로 채움</text>
+  <text x="8" y="240" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111">kernel.elf</text>
+  <text x="8" y="260" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555">mov %eax,0x101000</text>
+  <rect x="148" y="220" width="72" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="220" y="220" width="384" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="184" y="250" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">a3</text>
+  <text x="230" y="249" font-size="12" font-weight="500" fill="#555555">④</text>
+  <text x="268" y="250" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">00</text>
+  <path d="M316,221 L316,267" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="326" y="249" font-size="12" font-weight="500" fill="#555555">③</text>
+  <text x="364" y="250" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">10</text>
+  <path d="M412,221 L412,267" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="422" y="249" font-size="12" font-weight="500" fill="#555555">②</text>
+  <text x="460" y="250" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">10</text>
+  <path d="M508,221 L508,267" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="518" y="249" font-size="12" font-weight="500" fill="#555555">①</text>
+  <text x="556" y="250" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">00</text>
+</svg>

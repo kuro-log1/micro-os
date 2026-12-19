@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 308" width="612" height="308" role="img" aria-labelledby="code2-c3-title code2-c3-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code2-c3-title">esp의 출발점에 따라 값이 쌓이는 자리</title>
+  <desc id="code2-c3-desc">esp가 stack_top 0x105010에서 출발하면 값이 잡아 둔 16KB 안에 쌓이고, stack_bottom 0x101010에서 출발하면 빈칸 8바이트를 지나 0x101004의 saved_boot_info와 0x101000의 saved_magic을 덮어쓴다.</desc>
+  <defs>
+    <marker id="code2-c3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <text x="178.0" y="16" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">mov $stack_top, %esp</text>
+  <text x="434.0" y="16" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">mov $stack_bottom, %esp</text>
+  <text x="306" y="16" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">높은 주소</text>
+  <path d="M108,32 L108,44 M248,32 L248,44 M108,292 L108,304 M248,292 L248,304" fill="none" stroke="#8a8a8a" stroke-width="1" stroke-dasharray="2,3"/>
+  <rect x="108" y="44" width="140" height="136" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M252,44 L264,44 M348,44 L360,44 M252,180 L260,180 M352,180 L360,180 M252,264 L268,264 M344,264 L360,264 M252,292 L268,292 M344,292 L360,292" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <path d="M364,32 L364,44 M504,32 L504,44 M364,292 L364,304 M504,292 L504,304" fill="none" stroke="#8a8a8a" stroke-width="1" stroke-dasharray="2,3"/>
+  <rect x="364" y="44" width="140" height="136" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M108,72 L248,72" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="120" y="62" font-size="12" font-weight="500" fill="#555555">①</text>
+  <text x="188" y="62" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">쌓은 값</text>
+  <path d="M108,100 L248,100" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="120" y="90" font-size="12" font-weight="500" fill="#555555">②</text>
+  <text x="188" y="90" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">쌓은 값</text>
+  <path d="M108,128 L248,128" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="120" y="118" font-size="12" font-weight="500" fill="#555555">③</text>
+  <text x="188" y="118" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">쌓은 값</text>
+  <text x="178.0" y="150" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">잡아 둔 16KB 안</text>
+  <text x="178.0" y="167" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">남은 자리</text>
+  <rect x="108" y="180" width="140" height="56" fill="#ebebeb" stroke="#111111" stroke-width="1"/>
+  <text x="178.0" y="212" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">빈칸 8바이트</text>
+  <rect x="108" y="236" width="140" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="178.0" y="254" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">saved_boot_info</text>
+  <rect x="108" y="264" width="140" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="178.0" y="282" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">saved_magic</text>
+  <text x="434.0" y="108" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">잡아 둔 16KB</text>
+  <text x="434.0" y="126" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">쓰지 못함</text>
+  <rect x="364" y="180" width="140" height="56" fill="#ebebeb" stroke="#111111" stroke-width="1"/>
+  <path d="M364,208 L504,208" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="376" y="198" font-size="12" font-weight="500" fill="#555555">①</text>
+  <text x="444" y="198" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">빈칸</text>
+  <text x="376" y="226" font-size="12" font-weight="500" fill="#555555">②</text>
+  <text x="444" y="226" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">빈칸</text>
+  <rect x="364" y="236" width="140" height="56" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <path d="M364,264 L504,264" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="376" y="254" font-size="12" font-weight="500" fill="#555555">③</text>
+  <text x="444" y="254" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">saved_boot_info</text>
+  <text x="376" y="282" font-size="12" font-weight="500" fill="#555555">④</text>
+  <text x="444" y="282" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">saved_magic</text>
+  <text x="306" y="44" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">stack_top</text>
+  <text x="306" y="60" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0x105010</text>
+  <text x="306" y="180" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">stack_bottom</text>
+  <text x="306" y="196" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0x101010</text>
+  <text x="306" y="268" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0x101004</text>
+  <text x="306" y="296" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0x101000</text>
+  <text x="64" y="49" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="end">esp</text>
+  <path d="M72,44 L106,44" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-c3-arrow)"/>
+  <path d="M92,56 L92,128" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-c3-arrow)"/>
+  <text x="84" y="84" font-size="12" font-weight="500" fill="#555555" text-anchor="end">쌓을수록</text>
+  <text x="84" y="101" font-size="12" font-weight="500" fill="#555555" text-anchor="end">아래로</text>
+  <text x="548" y="185" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111">esp</text>
+  <path d="M540,180 L506,180" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-c3-arrow)"/>
+  <path d="M520,192 L520,290" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-c3-arrow)"/>
+  <text x="528" y="259" font-size="12" font-weight="700" fill="#111111">변수 두 개를</text>
+  <text x="528" y="276" font-size="12" font-weight="700" fill="#111111">덮어씀</text>
+</svg>

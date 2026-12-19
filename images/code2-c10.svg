@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 276" width="612" height="276" role="img" aria-labelledby="code2-c10-title code2-c10-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code2-c10-title">멈춘 뒤의 값은 누가 넣었나</title>
+  <desc id="code2-c10-desc">GRUB이 EAX와 EBX에 넣은 36d76289와 00100458을 커널이 mov로 0x101000과 0x101004에 옮겨 적었다. 커널은 ESP에 00105010, EBP에 00000000을 직접 넣고 마지막에 hlt로 쉬어 HLT=1이 되었다.</desc>
+  <defs>
+    <marker id="code2-c10-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <rect x="8" y="28" width="84" height="64" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="50" y="65" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">GRUB</text>
+  <path d="M92,60 L176,60" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-c10-arrow)"/>
+  <text x="132" y="50" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">넣어 줌</text>
+  <text x="180" y="18" font-size="12" font-weight="700" fill="#111111">GRUB이 넣어 준 값</text>
+  <rect x="180" y="28" width="156" height="64" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M181,60 L335,60" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="192" y="49" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="500" fill="#555555">EAX</text>
+  <text x="324" y="49" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="end">36d76289</text>
+  <text x="192" y="81" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="500" fill="#555555">EBX</text>
+  <text x="324" y="81" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="end">00100458</text>
+  <path d="M336,44 L424,44" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-c10-arrow)"/>
+  <path d="M336,76 L424,76" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-c10-arrow)"/>
+  <text x="378" y="34" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">커널의 <tspan font-family="'JetBrains Mono', 'SUIT', monospace">mov</tspan></text>
+  <text x="428" y="18" font-size="12" font-weight="700" fill="#111111">커널이 옮겨 적은 값</text>
+  <rect x="428" y="28" width="176" height="64" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <path d="M429,60 L603,60" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="440" y="49" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="500" fill="#555555">0x101000</text>
+  <text x="592" y="49" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="end">36d76289</text>
+  <text x="440" y="81" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="500" fill="#555555">0x101004</text>
+  <text x="592" y="81" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="end">00100458</text>
+  <rect x="8" y="148" width="84" height="120" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="50" y="213" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">커널</text>
+  <path d="M92,180 L176,180" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-c10-arrow)"/>
+  <text x="132" y="170" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">mov</text>
+  <text x="180" y="138" font-size="12" font-weight="700" fill="#111111">커널이 직접 넣은 값</text>
+  <rect x="180" y="148" width="156" height="64" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M181,180 L335,180" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="192" y="169" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="500" fill="#555555">ESP</text>
+  <text x="324" y="169" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="end">00105010</text>
+  <text x="192" y="201" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="500" fill="#555555">EBP</text>
+  <text x="324" y="201" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="end">00000000</text>
+  <text x="348" y="169" font-size="12" font-weight="500" fill="#555555">스택의 출발점</text>
+  <text x="348" y="201" font-size="12" font-weight="500" fill="#555555">호출 기록의 처음 표시</text>
+  <path d="M92,252 L176,252" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code2-c10-arrow)"/>
+  <text x="132" y="242" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">마지막에 <tspan font-family="'JetBrains Mono', 'SUIT', monospace">hlt</tspan></text>
+  <rect x="180" y="236" width="156" height="32" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="192" y="257" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="500" fill="#555555">HLT</text>
+  <text x="324" y="257" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="end">1</text>
+  <text x="348" y="257" font-size="12" font-weight="500" fill="#555555">CPU가 쉬는 중</text>
+</svg>

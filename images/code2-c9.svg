@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 288" width="612" height="288" role="img" aria-labelledby="code2-c9-title code2-c9-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code2-c9-title">파일의 두 조각이 메모리에 놓인 모습</title>
+  <desc id="code2-c9-desc">첫 세그먼트는 파일과 메모리에서 모두 0x80바이트로 0x100000에 놓이고 권한은 R E이다. 둘째 세그먼트는 파일에 8바이트뿐이지만 0x101000부터 0x4010바이트로 늘어나고 나머지는 0으로 채워지며 권한은 RW이다.</desc>
+  <defs>
+    <marker id="code2-c9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <text x="8" y="104" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111">kernel.elf</text>
+  <text x="100" y="104" font-size="12" font-weight="500" fill="#555555">파일</text>
+  <rect x="8" y="116" width="188" height="164" rx="8" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M184,140 L360,32 M184,168 L360,168" fill="none" stroke="#555555" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <path d="M184,216 L360,216 M184,264 L360,264" fill="none" stroke="#555555" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <rect x="24" y="140" width="160" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="34" y="159" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555">FileSiz</text>
+  <text x="176" y="159" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="end">0x000008</text>
+  <rect x="24" y="216" width="160" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="34" y="245" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555">FileSiz</text>
+  <text x="176" y="245" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="end">0x000080</text>
+  <text x="272" y="130" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">RW</text>
+  <text x="272" y="149" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">읽기 · 쓰기</text>
+  <text x="272" y="239" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">R E</text>
+  <text x="272" y="256" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">읽기 · 실행</text>
+  <text x="360" y="16" font-size="13" font-weight="700" fill="#111111">메모리</text>
+  <text x="402" y="16" font-size="12" font-weight="500" fill="#555555">위가 높은 주소 · 비율 무시</text>
+  <path d="M360,168 L360,216 M504,168 L504,216" fill="none" stroke="#8a8a8a" stroke-width="1" stroke-dasharray="2,3"/>
+  <rect x="360" y="140" width="144" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="432" y="159" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">변수 8바이트</text>
+  <rect x="360" y="32" width="144" height="108" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="432" y="74" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0으로 채움</text>
+  <text x="432" y="94" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">빈칸 8바이트와 스택</text>
+  <text x="432" y="111" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">파일에는 없음</text>
+  <rect x="360" y="216" width="144" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="432" y="245" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">헤더와 코드</text>
+  <path d="M510,34 L518,34 L518,162 L510,162" fill="none" stroke="#555555" stroke-width="1.2"/>
+  <text x="526" y="92" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555">MemSiz</text>
+  <text x="526" y="110" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111">0x004010</text>
+  <path d="M510,218 L518,218 L518,258 L510,258" fill="none" stroke="#555555" stroke-width="1.2"/>
+  <text x="526" y="233" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555">MemSiz</text>
+  <text x="526" y="250" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111">0x000080</text>
+  <text x="510" y="180" font-size="12" font-weight="500" fill="#555555">0x101000부터</text>
+  <text x="510" y="277" font-size="12" font-weight="500" fill="#555555">0x100000부터</text>
+</svg>
