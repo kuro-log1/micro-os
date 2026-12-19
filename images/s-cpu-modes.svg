@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 152" width="612" height="152" role="img" aria-labelledby="smode-title smode-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="smode-title">CPU는 리얼 모드로 켜진다</title>
+  <desc id="smode-desc">전원 직후 CPU는 16비트에 1MB까지 쓰는 리얼 모드이고, GRUB이 32비트에 4GB까지 쓰는 보호 모드로 바꿔 _start에 들어오며, 64비트 롱 모드는 1-3에서 커널이 바꾸므로 1-1에는 아직 없다.</desc>
+  <defs>
+    <marker id="smode-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <!-- 화살표 (상자보다 먼저) -->
+  <g stroke="#555555" stroke-width="1.2">
+    <line x1="164" y1="88" x2="228" y2="88" marker-end="url(#smode-arrow)"/>
+    <line x1="384" y1="88" x2="448" y2="88" stroke-dasharray="4,3" marker-end="url(#smode-arrow)"/>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555" text-anchor="middle">
+    <text x="196" y="62">GRUB이</text>
+    <text x="196" y="78">바꿈</text>
+    <text x="416" y="62">커널이</text>
+    <text x="416" y="78">바꿈</text>
+  </g>
+
+  <!-- 언제 -->
+  <g font-size="12" font-weight="600" fill="#555555" text-anchor="middle">
+    <text x="86" y="20">전원 직후</text>
+    <text x="306" y="20">_start에 들어올 때</text>
+    <text x="526" y="20">1-3에서</text>
+  </g>
+
+  <!-- 리얼 모드 (파랑은 여기 한 곳) -->
+  <rect x="8" y="32" width="156" height="112" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <rect x="228" y="32" width="156" height="112" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <!-- 롱 모드는 아직 없음 -->
+  <rect x="448" y="32" width="156" height="112" rx="6" fill="#ffffff" stroke="#555555" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <g font-size="16" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="86" y="68">리얼 모드</text>
+    <text x="306" y="68">보호 모드</text>
+    <text x="526" y="68" fill="#555555">롱 모드</text>
+  </g>
+  <g font-size="13" font-weight="500" fill="#555555" text-anchor="middle">
+    <text x="86" y="97">16비트</text>
+    <text x="86" y="119">1MB까지</text>
+    <text x="306" y="97">32비트</text>
+    <text x="306" y="119">4GB까지</text>
+    <text x="526" y="97">64비트</text>
+    <text x="526" y="119">1-1에는 아직 없음</text>
+  </g>
+</svg>

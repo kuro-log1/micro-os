@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 216" width="612" height="216" role="img" aria-labelledby="scli-title scli-desc" style="max-width:100%;height:auto" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="scli-title">인터럽트의 문을 닫는 cli</title>
+  <desc id="scli-desc">cli가 CPU의 IF 비트를 0으로 만들면 키보드와 타이머 인터럽트는 닫힌 문에서 막히고, 긴급 신호인 NMI는 문을 거치지 않고 CPU에 닿는다.</desc>
+  <defs>
+    <marker id="scli-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+
+  <!-- 문에서 막히는 두 신호 -->
+  <g stroke="#111111" stroke-width="1.2" fill="none">
+    <line x1="132" y1="56" x2="344" y2="56"/>
+    <line x1="132" y1="112" x2="344" y2="112"/>
+  </g>
+  <g stroke="#111111" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M346,50 L358,62 M358,50 L346,62"/>
+    <path d="M346,106 L358,118 M358,106 L346,118"/>
+  </g>
+  <!-- 문을 거치지 않는 NMI -->
+  <line x1="132" y1="188" x2="479" y2="188" stroke="#111111" stroke-width="1.2" marker-end="url(#scli-arrow)"/>
+  <text x="240" y="180" text-anchor="middle" font-size="12" font-weight="500" fill="#555555">문을 거치지 않음</text>
+
+  <!-- 신호와 CPU -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="4" y="36" width="128" height="40" rx="6"/>
+    <rect x="4" y="92" width="128" height="40" rx="6"/>
+    <rect x="4" y="164" width="128" height="48" rx="6"/>
+    <rect x="480" y="36" width="128" height="176" rx="6"/>
+  </g>
+  <g text-anchor="middle" font-size="14" font-weight="700" fill="#111111">
+    <text x="68" y="61">키보드</text>
+    <text x="68" y="117">타이머</text>
+    <text x="68" y="184">NMI</text>
+    <text x="68" y="202" font-size="12" font-weight="500" fill="#555555">긴급 신호</text>
+    <text x="544" y="130" font-size="18">CPU</text>
+  </g>
+
+  <!-- cli로 닫힌 문: 유일한 파랑 -->
+  <rect x="372" y="32" width="20" height="104" rx="2" fill="#2F6FD0"/>
+  <circle cx="378" cy="84" r="2.5" fill="#ffffff"/>
+  <g text-anchor="middle" font-weight="700" fill="#2F6FD0">
+    <text x="382" y="20" font-size="14"><tspan font-family="'JetBrains Mono', 'SUIT', monospace">cli</tspan>로 닫힌 문</text>
+    <text x="382" y="156" font-size="13">IF 비트 = 0</text>
+  </g>
+</svg>

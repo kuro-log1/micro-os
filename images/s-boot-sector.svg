@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 216" width="612" height="216" role="img" aria-labelledby="sbsec-title sbsec-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="sbsec-title">부트 섹터는 하드디스크의 0번 칸</title>
+  <desc id="sbsec-desc">하드디스크는 512바이트 칸의 줄이고 맨 앞 0번 칸이 부트 섹터다. 0~445번 바이트는 다음 프로그램을 불러오는 코드, 446~509번은 파티션 표, 510~511번은 55 aa 표시이며 이 표시가 있어야 BIOS가 실행한다.</desc>
+  <defs>
+    <marker id="sbsec-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <!-- 하드디스크 (512바이트 칸의 줄) -->
+  <text x="8" y="20" font-size="13" font-weight="700" fill="#111111">하드디스크</text>
+  <text x="80" y="20" font-size="12" font-weight="500" fill="#555555">512바이트 칸이 번호 순으로</text>
+  <rect x="8" y="32" width="596" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <g stroke="#bdbdbd" stroke-width="1"><line x1="248" y1="32" x2="248" y2="72"/><line x1="352" y1="32" x2="352" y2="72"/><line x1="456" y1="32" x2="456" y2="72"/></g>
+  <text x="196" y="57" font-size="12" font-weight="600" fill="#555555" text-anchor="middle">1번</text>
+  <text x="300" y="57" font-size="12" font-weight="600" fill="#555555" text-anchor="middle">2번</text>
+  <text x="404" y="57" font-size="12" font-weight="600" fill="#555555" text-anchor="middle">3번</text>
+  <text x="530" y="57" font-size="12" font-weight="600" fill="#555555" text-anchor="middle">⋯</text>
+
+  <!-- 0번 칸 확대선 -->
+  <g stroke="#555555" stroke-width="1" stroke-dasharray="4,3"><line x1="8" y1="72" x2="8" y2="120"/><line x1="144" y1="72" x2="604" y2="120"/></g>
+
+  <!-- 0번 칸 (파랑은 여기 한 곳) -->
+  <rect x="8" y="32" width="136" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="76" y="57" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">0번 부트 섹터</text>
+
+  <!-- 확대한 0번 칸 -->
+  <rect x="8" y="120" width="596" height="64" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <g stroke="#111111" stroke-width="1"><line x1="272" y1="120" x2="272" y2="184"/><line x1="432" y1="120" x2="432" y2="184"/></g>
+  <text x="140" y="148" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">코드</text>
+  <text x="140" y="168" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">다음 프로그램을 불러옴</text>
+  <text x="352" y="157" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">파티션 표</text>
+  <text x="518" y="148" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">표시 55 aa</text>
+  <text x="518" y="168" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">있어야 BIOS가 실행</text>
+  <text x="140" y="204" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0~445번 바이트</text>
+  <text x="352" y="204" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">446~509번</text>
+  <text x="518" y="204" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">510~511번</text>
+</svg>

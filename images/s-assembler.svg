@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 180" width="612" height="180" role="img" aria-labelledby="sasm-title sasm-desc" style="max-width:100%;height:auto" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="sasm-title">명령을 기계어로 바꾸는 어셈블러 as</title>
+  <desc id="sasm-desc">boot.s에 글자로 적힌 cli, hlt, jmp halt_forever가 어셈블러 as를 지나 boot.o의 기계어 바이트 fa, f4, eb fd로 한 줄씩 바뀐다.</desc>
+  <defs>
+    <marker id="sasm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+
+  <!-- 화살표: 줄마다 하나씩 들어가고 나옴 -->
+  <g stroke="#111111" stroke-width="1.2" fill="none">
+    <line x1="204" y1="56" x2="251" y2="56" marker-end="url(#sasm-arrow)"/>
+    <line x1="204" y1="104" x2="251" y2="104" marker-end="url(#sasm-arrow)"/>
+    <line x1="204" y1="152" x2="251" y2="152" marker-end="url(#sasm-arrow)"/>
+    <line x1="360" y1="56" x2="407" y2="56" marker-end="url(#sasm-arrow)"/>
+    <line x1="360" y1="104" x2="407" y2="104" marker-end="url(#sasm-arrow)"/>
+    <line x1="360" y1="152" x2="407" y2="152" marker-end="url(#sasm-arrow)"/>
+  </g>
+
+  <!-- 파일 이름 -->
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="4" y="20"><tspan font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111">boot.s</tspan><tspan dx="8">사람이 읽는 글자</tspan></text>
+    <text x="408" y="20"><tspan font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111">boot.o</tspan><tspan dx="8">기계어 바이트</tspan></text>
+  </g>
+
+  <!-- 두 파일 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="4" y="32" width="200" height="144" rx="6"/>
+    <rect x="408" y="32" width="200" height="144" rx="6"/>
+  </g>
+  <g stroke="#bdbdbd" stroke-width="1">
+    <line x1="16" y1="80" x2="192" y2="80"/>
+    <line x1="16" y1="128" x2="192" y2="128"/>
+    <line x1="420" y1="80" x2="596" y2="80"/>
+    <line x1="420" y1="128" x2="596" y2="128"/>
+  </g>
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-weight="700" fill="#111111" text-anchor="middle">
+    <g font-size="15">
+      <text x="104" y="61">cli</text>
+      <text x="104" y="109">hlt</text>
+      <text x="104" y="157">jmp halt_forever</text>
+    </g>
+    <g font-size="18">
+      <text x="508" y="62">fa</text>
+      <text x="508" y="110">f4</text>
+      <text x="508" y="158">eb fd</text>
+    </g>
+  </g>
+
+  <!-- 어셈블러: 유일한 파랑 -->
+  <rect x="252" y="32" width="108" height="144" rx="6" fill="#ffffff" stroke="#2F6FD0" stroke-width="1.6"/>
+  <g text-anchor="middle" fill="#2F6FD0" font-weight="700">
+    <text x="306" y="106" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="28">as</text>
+    <text x="306" y="130" font-size="13">어셈블러</text>
+  </g>
+</svg>
