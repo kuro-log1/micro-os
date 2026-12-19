@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 228" width="612" height="228" role="img" aria-labelledby="q5num-title q5num-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q5num-title">숫자 42와 글자 42의 차이</title>
+  <desc id="q5num-desc">숫자 42는 한 바이트 0x2A라서 그대로 화면에 보내면 별표가 찍히고, 글자 '4'(0x34)와 '2'(0x32)로 바꿔 보내야 42가 보인다.</desc>
+  <defs>
+    <marker id="q5num-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="68" y="76" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">메모리</text>
+  <text x="546" y="20" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">화면</text>
+  <path d="M128,104 H142 Q148,104 148,98 V66 Q148,60 154,60 H487" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#q5num-arrow)"/>
+  <path d="M128,124 H142 Q148,124 148,130 V162 Q148,168 154,168 H271" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#q5num-arrow)"/>
+  <path d="M432,168 H487" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#q5num-arrow)"/>
+  <rect x="8" y="88" width="120" height="56" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="68" y="112" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">숫자 42</text>
+  <text x="68" y="132" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0x2A</text>
+  <text x="68" y="164" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">한 바이트</text>
+  <text x="318" y="50" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">그대로 보냄</text>
+  <text x="318" y="80" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0x2A는 별표의 글자 번호</text>
+  <rect x="488" y="32" width="116" height="56" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="546" y="67" font-size="24" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">*</text>
+  <text x="546" y="106" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">틀림</text>
+  <text x="210" y="158" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">글자로 바꿈</text>
+  <rect x="272" y="140" width="76" height="56" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="310" y="164" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">'4'</text>
+  <text x="310" y="184" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0x34</text>
+  <rect x="356" y="140" width="76" height="56" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="394" y="164" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">'2'</text>
+  <text x="394" y="184" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0x32</text>
+  <text x="352" y="214" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">글자 두 개</text>
+  <rect x="488" y="140" width="116" height="56" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="546" y="174" font-size="18" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">42</text>
+  <text x="546" y="214" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">맞음</text>
+</svg>

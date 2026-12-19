@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 240" width="612" height="240" role="img" aria-labelledby="q5rem-title q5rem-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q5rem-title">10으로 나눈 나머지로 자릿수 떼기</title>
+  <desc id="q5rem-desc">305를 10으로 계속 나누면 나머지가 5, 0, 3 순서로 나오고, 몫이 0이 되면 끝난다.</desc>
+  <defs>
+    <marker id="q5rem-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="64" y="20" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">나눌 수</text>
+  <text x="260" y="20" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">몫</text>
+  <text x="424" y="20" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="middle">나머지</text>
+  <path d="M260,72 V80 Q260,86 254,86 H70 Q64,86 64,92 V99" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#q5rem-arrow)"/>
+  <rect x="8" y="32" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="64" y="58" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">305</text>
+  <text x="148" y="58" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">÷ 10</text>
+  <text x="188" y="58" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">=</text>
+  <rect x="204" y="32" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="260" y="58" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">30</text>
+  <rect x="368" y="32" width="112" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="424" y="58" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">5</text>
+  <path d="M260,140 V148 Q260,154 254,154 H70 Q64,154 64,160 V167" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#q5rem-arrow)"/>
+  <rect x="8" y="100" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="64" y="126" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">30</text>
+  <text x="148" y="126" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">÷ 10</text>
+  <text x="188" y="126" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">=</text>
+  <rect x="204" y="100" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="260" y="126" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">3</text>
+  <rect x="368" y="100" width="112" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="424" y="126" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">0</text>
+  <rect x="8" y="168" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="64" y="194" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">3</text>
+  <text x="148" y="194" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">÷ 10</text>
+  <text x="188" y="194" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">=</text>
+  <rect x="204" y="168" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="260" y="194" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0</text>
+  <rect x="368" y="168" width="112" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="424" y="194" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">3</text>
+  <path d="M508,32 V207" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#q5rem-arrow)"/>
+  <text x="520" y="116" font-size="13" font-weight="700" fill="#111111" text-anchor="start">끝자리부터</text>
+  <text x="520" y="134" font-size="13" font-weight="700" fill="#111111" text-anchor="start">나옴</text>
+  <text x="260" y="228" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">몫이 0이면 끝</text>
+</svg>

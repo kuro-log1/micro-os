@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 212" width="612" height="212" role="img" aria-labelledby="q5pad-title q5pad-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q5pad-title">주소를 16자리로 맞추는 0 채우기</title>
+  <desc id="q5pad-desc">주소 0xB8000은 b8000 5자리라서 앞에 0을 11개 채워 16자리로 만들고, 화면에는 0x00000000000b8000이 나온다.</desc>
+  <defs>
+    <marker id="q5pad-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="8" y="30" font-size="13" font-weight="700" fill="#111111" text-anchor="start">주소</text>
+  <text x="8" y="48" font-size="12" font-weight="500" fill="#555555" text-anchor="start">0xB8000</text>
+  <text x="8" y="102" font-size="13" font-weight="700" fill="#111111" text-anchor="start">0 채우기</text>
+  <text x="8" y="120" font-size="12" font-weight="500" fill="#555555" text-anchor="start">16자리</text>
+  <path d="M530,52 V83" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#q5pad-arrow)"/>
+  <rect x="460" y="16" width="28" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="474" y="40" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">b</text>
+  <rect x="488" y="16" width="28" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="502" y="40" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">8</text>
+  <rect x="516" y="16" width="28" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="530" y="40" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0</text>
+  <rect x="544" y="16" width="28" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="558" y="40" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0</text>
+  <rect x="572" y="16" width="28" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="586" y="40" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0</text>
+  <rect x="460" y="84" width="28" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="474" y="108" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">b</text>
+  <rect x="488" y="84" width="28" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="502" y="108" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">8</text>
+  <rect x="516" y="84" width="28" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="530" y="108" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0</text>
+  <rect x="544" y="84" width="28" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="558" y="108" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0</text>
+  <rect x="572" y="84" width="28" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="586" y="108" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0</text>
+  <rect x="152" y="84" width="28" height="36" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="166" y="108" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">0</text>
+  <rect x="180" y="84" width="28" height="36" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="194" y="108" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">0</text>
+  <rect x="208" y="84" width="28" height="36" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="222" y="108" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">0</text>
+  <rect x="236" y="84" width="28" height="36" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="250" y="108" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">0</text>
+  <rect x="264" y="84" width="28" height="36" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="278" y="108" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">0</text>
+  <rect x="292" y="84" width="28" height="36" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="306" y="108" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">0</text>
+  <rect x="320" y="84" width="28" height="36" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="334" y="108" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">0</text>
+  <rect x="348" y="84" width="28" height="36" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="362" y="108" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">0</text>
+  <rect x="376" y="84" width="28" height="36" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="390" y="108" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">0</text>
+  <rect x="404" y="84" width="28" height="36" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="418" y="108" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">0</text>
+  <rect x="432" y="84" width="28" height="36" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="446" y="108" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">0</text>
+  <text x="306" y="140" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="middle">채운 0 11개</text>
+  <text x="530" y="140" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">원래 5자리</text>
+  <text x="8" y="177" font-size="13" font-weight="700" fill="#111111" text-anchor="start">화면</text>
+  <text x="8" y="195" font-size="12" font-weight="500" fill="#555555" text-anchor="start">%p로 찍음</text>
+  <rect x="152" y="160" width="448" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="376" y="186" font-size="18" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">0x00000000000b8000</text>
+</svg>

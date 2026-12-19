@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 180" width="612" height="180" role="img" aria-labelledby="q5two-title q5two-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q5two-title">같은 비트를 읽는 두 가지 방법</title>
+  <desc id="q5two-desc">메모리의 32비트 값 0xFFFFFFFF를 %d로 부호 있는 수로 읽으면 -1, %u로 부호 없는 수로 읽으면 4294967295이다.</desc>
+  <defs>
+    <marker id="q5two-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="8" y="29" font-size="13" font-weight="700" fill="#111111" text-anchor="start">메모리</text>
+  <text x="8" y="47" font-size="12" font-weight="500" fill="#555555" text-anchor="start">32비트</text>
+  <text x="8" y="153" font-size="13" font-weight="700" fill="#111111" text-anchor="start">읽은 값</text>
+  <line x1="208" y1="56" x2="208" y2="123" stroke="#111111" stroke-width="1.2" marker-end="url(#q5two-arrow)"/>
+  <line x1="480" y1="56" x2="480" y2="123" stroke="#111111" stroke-width="1.2" marker-end="url(#q5two-arrow)"/>
+  <rect x="88" y="8" width="512" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="344" y="38" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">0xFFFFFFFF</text>
+  <text x="220" y="83" font-size="16" font-weight="700" fill="#111111" text-anchor="start">%d</text>
+  <text x="220" y="103" font-size="12" font-weight="500" fill="#555555" text-anchor="start">부호 있는 수로</text>
+  <rect x="88" y="124" width="240" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="208" y="154" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">-1</text>
+  <text x="492" y="83" font-size="16" font-weight="700" fill="#111111" text-anchor="start">%u</text>
+  <text x="492" y="103" font-size="12" font-weight="500" fill="#555555" text-anchor="start">부호 없는 수로</text>
+  <rect x="360" y="124" width="240" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="480" y="154" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">4294967295</text>
+</svg>

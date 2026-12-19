@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 192" width="612" height="192" role="img" aria-labelledby="q5val-title q5val-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q5val-title">va_arg가 인자를 하나씩 꺼내는 순서</title>
+  <desc id="q5val-desc">서식 %s, %d, %x를 만날 때마다 va_arg가 이름 없는 인자 &quot;OK&quot;, 42, 255를 차례로 하나씩 꺼낸다. 지금은 %d를 만나 42를 꺼내는 중이다.</desc>
+  <defs>
+    <marker id="q5val-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <g font-size="13" font-weight="700" fill="#111111">
+    <text x="8" y="33">서식</text>
+    <text x="8" y="77" font-family="'JetBrains Mono', 'SUIT', monospace">va_arg</text>
+    <text x="8" y="141">이름 없는 인자</text>
+  </g>
+  <text x="8" y="94" font-size="12" font-weight="500" fill="#555555">하나씩 꺼냄</text>
+
+  <g stroke="#111111" stroke-width="1.2" fill="none">
+    <line x1="200" y1="112" x2="200" y2="49" marker-end="url(#q5val-arrow)"/>
+    <line x1="360" y1="111" x2="360" y2="49" marker-end="url(#q5val-arrow)"/>
+    <line x1="520" y1="112" x2="520" y2="49" stroke-dasharray="4,3" marker-end="url(#q5val-arrow)"/>
+  </g>
+
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="152" y="8" width="96" height="40" rx="6"/>
+    <rect x="312" y="8" width="96" height="40" rx="6"/>
+    <rect x="472" y="8" width="96" height="40" rx="6"/>
+    <rect x="120" y="112" width="160" height="48"/>
+    <rect x="440" y="112" width="160" height="48"/>
+  </g>
+  <!-- 지금 꺼내는 인자: 유일한 파랑 -->
+  <rect x="280" y="112" width="160" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="200" y="34">%s</text>
+    <text x="360" y="34">%d</text>
+    <text x="520" y="34">%x</text>
+    <text x="200" y="142">"OK"</text>
+    <text x="360" y="142" fill="#2F6FD0">42</text>
+    <text x="520" y="142">255</text>
+  </g>
+  <g font-size="13" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="200" y="184">꺼냄</text>
+    <text x="360" y="184">지금 꺼내는 중</text>
+    <text x="520" y="184">다음 차례</text>
+  </g>
+</svg>

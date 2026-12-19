@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 216" width="612" height="216" role="img" aria-labelledby="q5buf-title q5buf-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q5buf-title">거꾸로 담고 뒤에서부터 찍기</title>
+  <desc id="q5buf-desc">digits 배열에 '5', '0', '3'을 왼쪽부터 담고 오른쪽부터 찍으면 화면에 305가 나온다.</desc>
+  <defs>
+    <marker id="q5buf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="8" y="25" font-size="13" font-weight="700" fill="#111111" text-anchor="start">담는 순서</text>
+  <path d="M112,20 H603" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#q5buf-arrow)"/>
+  <text x="8" y="90" font-size="13" font-weight="700" fill="#111111" text-anchor="start">digits 배열</text>
+  <text x="194" y="50" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">[0]</text>
+  <rect x="112" y="60" width="164" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="194" y="91" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">'5'</text>
+  <text x="358" y="50" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">[1]</text>
+  <rect x="276" y="60" width="164" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="358" y="91" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">'0'</text>
+  <text x="522" y="50" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">[2]</text>
+  <rect x="440" y="60" width="164" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="522" y="91" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">'3'</text>
+  <text x="8" y="141" font-size="13" font-weight="700" fill="#111111" text-anchor="start">찍는 순서</text>
+  <path d="M604,136 H113" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#q5buf-arrow)"/>
+  <text x="8" y="189" font-size="13" font-weight="700" fill="#111111" text-anchor="start">화면</text>
+  <rect x="112" y="164" width="492" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="358" y="190" font-size="18" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">305</text>
+</svg>
