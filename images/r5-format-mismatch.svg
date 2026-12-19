@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 224" width="612" height="224" role="img" aria-labelledby="r5fmt-title r5fmt-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="r5fmt-title">서식은 둘인데 값은 하나일 때</title>
+  <desc id="r5fmt-desc">printf에 서식 %d와 %s를 적고 값은 1 하나만 넘겼다. %d는 1을 꺼내지만 %s는 넘기지 않은 자리를 읽어 엉뚱한 값을 주소로 여긴다.</desc>
+  <defs>
+    <marker id="r5fmt-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="8" y="26" font-size="15" font-weight="700" fill="#111111" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace">printf("%d %s\n", 1)</text>
+  <text x="604" y="26" font-size="12" font-weight="500" fill="#555555" text-anchor="end">서식은 둘, 값은 하나</text>
+  <text x="8" y="73" font-size="13" font-weight="700" fill="#111111" text-anchor="start">서식</text>
+  <text x="8" y="169" font-size="13" font-weight="700" fill="#111111" text-anchor="start">값</text>
+  <path d="M220,140 L220,89" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r5fmt-arrow)"/>
+  <path d="M480,140 L480,89" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r5fmt-arrow)"/>
+  <rect x="172" y="48" width="96" height="40" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="220" y="74" font-size="18" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">%d</text>
+  <rect x="432" y="48" width="96" height="40" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="480" y="74" font-size="18" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">%s</text>
+  <rect x="120" y="140" width="200" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="220" y="170" font-size="18" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">1</text>
+  <rect x="380" y="140" width="200" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <text x="480" y="169" font-size="15" font-weight="700" fill="#2F6FD0" text-anchor="middle">넘기지 않은 자리</text>
+  <text x="220" y="212" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">1을 꺼냄</text>
+  <text x="480" y="212" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">엉뚱한 값을 주소로 여김</text>
+</svg>

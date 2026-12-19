@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 212" width="612" height="212" role="img" aria-labelledby="r5dow-title r5dow-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="r5dow-title">값이 0일 때 while과 do while</title>
+  <desc id="r5dow-desc">값이 0이면 while은 조건을 먼저 봐서 한 번도 돌지 않아 글자가 없다. do while은 한 번 실행한 뒤 조건을 보므로 글자 0이 하나 찍힌다.</desc>
+  <defs>
+    <marker id="r5dow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="8" y="20" font-size="13" font-weight="700" fill="#111111" text-anchor="start">값이 0일 때</text>
+  <text x="540" y="20" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">찍힌 글자</text>
+  <text x="8" y="77" font-size="14" font-weight="700" fill="#111111" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace">while</text>
+  <text x="8" y="173" font-size="14" font-weight="700" fill="#111111" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace">do while</text>
+  <path d="M232,72 L475,72" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r5dow-arrow)"/>
+  <path d="M232,168 L287,168" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r5dow-arrow)"/>
+  <path d="M416,168 L475,168" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r5dow-arrow)"/>
+  <path d="M168,36 L232,72 L168,108 L104,72 z" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="168" y="77" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">값 &gt; 0</text>
+  <path d="M352,132 L416,168 L352,204 L288,168 z" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="352" y="173" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">값 &gt; 0</text>
+  <text x="354" y="60" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">거짓이라 한 번도 안 돎</text>
+  <text x="444" y="158" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">거짓</text>
+  <rect x="104" y="144" width="128" height="48" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="168" y="173" font-size="15" font-weight="700" fill="#2F6FD0" text-anchor="middle">한 번 실행</text>
+  <rect x="476" y="48" width="128" height="48" rx="6" fill="none" stroke="#555555" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="540" y="76" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">없음</text>
+  <rect x="476" y="144" width="128" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="540" y="174" font-size="18" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">0</text>
+</svg>
