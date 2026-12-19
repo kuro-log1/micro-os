@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 296" width="612" height="296" role="img" aria-labelledby="ap-title ap-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="ap-title">printf의 인자 여덟 개가 놓이는 곳</title>
+  <desc id="ap-desc">앞의 여섯 인자는 레지스터 rdi, rsi, rdx, rcx, r8, r9에 들어간다. 나머지 6과 7은 스택의 rsp+8과 rsp+16에 놓이고, rsp가 가리키는 칸에는 돌아올 주소가 있다.</desc>
+  <defs>
+    <marker id="ap-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="8" y="20" font-size="14" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">printf("%d %d %d %d %d %d %d\n", 1, 2, 3, 4, 5, 6, 7)</text>
+  <text x="8" y="60" font-size="14" font-weight="700" fill="#111111">앞의 6개는 레지스터</text>
+  <text x="412" y="60" font-size="14" font-weight="700" fill="#111111">나머지는 스택</text>
+  <text x="604" y="60" font-size="12" font-weight="500" fill="#555555" text-anchor="end">call 직후</text>
+  <text x="8" y="93" font-size="14" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">rdi</text>
+  <rect x="52" y="72" width="212" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="158" y="93" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">서식 문자열의 주소</text>
+  <text x="8" y="125" font-size="14" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">rsi</text>
+  <rect x="52" y="104" width="212" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="158" y="125" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">1</text>
+  <text x="8" y="157" font-size="14" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">rdx</text>
+  <rect x="52" y="136" width="212" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="158" y="157" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">2</text>
+  <text x="8" y="189" font-size="14" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">rcx</text>
+  <rect x="52" y="168" width="212" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="158" y="189" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">3</text>
+  <text x="8" y="221" font-size="14" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">r8</text>
+  <rect x="52" y="200" width="212" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="158" y="221" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">4</text>
+  <text x="8" y="253" font-size="14" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">r9</text>
+  <rect x="52" y="232" width="212" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="158" y="253" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">5</text>
+  <text x="508" y="108" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">높은 주소</text>
+  <text x="508" y="284" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">낮은 주소</text>
+  <rect x="412" y="216" width="192" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <!-- 유일한 파랑 -->
+  <rect x="412" y="120" width="192" height="96" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <path d="M412,168 H604" fill="none" stroke="#2F6FD0" stroke-width="1"/>
+  <text x="508" y="150" font-size="16" font-weight="700" fill="#2F6FD0" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">7</text>
+  <text x="508" y="198" font-size="16" font-weight="700" fill="#2F6FD0" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">6</text>
+  <text x="508" y="245" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">돌아올 주소</text>
+  <text x="400" y="149" font-size="14" font-weight="700" fill="#111111" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace">rsp+16</text>
+  <text x="400" y="197" font-size="14" font-weight="700" fill="#111111" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace">rsp+8</text>
+  <text x="340" y="245" font-size="14" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">rsp</text>
+  <line x1="372" y1="240" x2="411" y2="240" stroke="#111111" stroke-width="1.2" marker-end="url(#ap-arrow)"/>
+</svg>

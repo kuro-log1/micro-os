@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 288" width="612" height="288" role="img" aria-labelledby="ls-title ls-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="ls-title">컴퓨터가 다시 켜진 뒤에도 남는 시리얼 기록</title>
+  <desc id="ls-desc">같은 printf 글이 화면과 시리얼로 나간다. 커널이 고장 나 컴퓨터가 다시 켜지면 화면의 글은 지워지고, 시리얼을 받는 쪽 컴퓨터의 터미널에는 세 줄이 그대로 남는다.</desc>
+  <defs>
+    <marker id="ls-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <g stroke="#111111" stroke-width="1.2" fill="none">
+    <path d="M80,152 H100"/>
+    <path d="M100,152 V104 Q100,96 108,96 H119" marker-end="url(#ls-arrow)"/>
+    <path d="M100,152 V200 Q100,208 108,208 H119" marker-end="url(#ls-arrow)"/>
+  </g>
+  <line x1="362" y1="8" x2="362" y2="260" stroke="#555555" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="8" y="132" width="72" height="40" rx="6"/>
+    <rect x="120" y="56" width="220" height="76" rx="6"/>
+    <rect x="384" y="56" width="220" height="76" rx="6"/>
+    <rect x="120" y="172" width="220" height="76" rx="6"/>
+  </g>
+  <!-- 시리얼에 남은 기록: 유일한 파랑 -->
+  <rect x="384" y="172" width="220" height="76" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+
+  <g font-size="14" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="230" y="20">고장 나기 전</text>
+    <text x="494" y="20">다시 켜진 뒤</text>
+    <text x="44" y="157" font-family="'JetBrains Mono', 'SUIT', monospace">printf</text>
+  </g>
+  <g font-size="13" font-weight="700" fill="#111111">
+    <text x="120" y="48">화면</text>
+    <text x="120" y="164">시리얼</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="164" y="164">받는 쪽 컴퓨터의 터미널</text>
+    <text x="494" y="98" font-size="13" text-anchor="middle">지워짐</text>
+    <text x="362" y="279" text-anchor="middle">커널이 고장 나 컴퓨터가 다시 켜짐</text>
+  </g>
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="500" fill="#111111">
+    <text x="136" y="79">1: drivers ready</text>
+    <text x="136" y="99">2: read 0x3ffffff8</text>
+    <text x="136" y="119">3: read 0x40000000</text>
+    <text x="136" y="195">1: drivers ready</text>
+    <text x="136" y="215">2: read 0x3ffffff8</text>
+    <text x="136" y="235">3: read 0x40000000</text>
+    <text x="400" y="195" fill="#2F6FD0">1: drivers ready</text>
+    <text x="400" y="215" fill="#2F6FD0">2: read 0x3ffffff8</text>
+    <text x="400" y="235" fill="#2F6FD0">3: read 0x40000000</text>
+  </g>
+</svg>

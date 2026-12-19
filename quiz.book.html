@@ -1,75 +1,35 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><title>printf 만들기</title>
+<html lang="ko"><head><meta charset="utf-8"><title>커널의 printf</title>
 <link rel="stylesheet" href="file:///home/kuro/.claude/skills/problem-book-design/problem.css">
 <script type="application/json" id="running-data">{"book": "micro-os 1-5 문제집"}</script>
 <script src="file:///home/kuro/.claude/skills/book-design/designs/clear/vendor/paged.polyfill.js"></script>
 <script src="file:///home/kuro/.claude/skills/problem-book-design/problem-running.js"></script>
 </head><body>
-<section class="cover"><h1>printf 만들기<em>micro-os 1-5 문제집 · 단답형 24 · 개념 서술형 4 · 코드 해석 10 · 졸업 과제 1</em></h1><div class="abs"><b>요약</b><p>글과 값을 섞어 찍는 함수 printf를 만드는 단계예요. 낱말은 단답형으로, 밑바탕 원리는 짧은 문장으로 외우고, 실제 코드와 실행 결과를 해석해요.</p></div><div class="meta"><div><span>지은이</span><b>kuro</b></div><div><span>출판일</span><b>2026년 12월 20일</b></div></div></section>
-<section class="plist"><h1>문제 목록</h1><div class="pl-grp one"><span class="gl"></span><div class="gt">시작하기</div><span class="p"><a href="#guide"></a></span></div><div class="pl-grp"><span class="gl">A</span><div class="gt">단답형</div><p class="gd">낱말 하나로 답해요. 글과 값 섞어 찍기, 값 꺼내기, 숫자를 글자로 바꾸기, C 문법 순서예요.</p><div class="pl-unit">글과 값 섞어 찍기</div><div class="pl-row"><span class="n">A1</span><span class="t">이 첫 번째 인자를 무엇이라고 부를까요?</span><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A1"></a></span></div><div class="pl-row"><span class="n">A2</span><span class="t">값의 자리와 모양을 알려 주는 이 표시를 무엇이라고 부를까요?</span><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A2"></a></span></div><div class="pl-row"><span class="n">A3</span><span class="t">이 서식 지정자는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A3"></a></span></div><div class="pl-row"><span class="n">A4</span><span class="t">이 서식 지정자는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A4"></a></span></div><div class="pl-row"><span class="n">A5</span><span class="t">값을 16진수로 바꿔 찍는 서식 지정자는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A5"></a></span></div><div class="pl-row"><span class="n">A6</span><span class="t">이 서식 지정자는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A6"></a></span></div><div class="pl-row"><span class="n">A7</span><span class="t">서식 문자열에 무엇이라고 적어야 화면에 <code>%</code> 하나가 나올까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A7"></a></span></div><div class="pl-unit">값 꺼내기</div><div class="pl-row"><span class="n">A8</span><span class="t">이렇게 부를 때마다 개수가 달라질 수 있는 인자를 무엇이라고 부를까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A8"></a></span></div><div class="pl-row"><span class="n">A9</span><span class="t">이 기호는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A9"></a></span></div><div class="pl-row"><span class="n">A10</span><span class="t">이 헤더의 이름은 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-A10"></a></span></div><div class="pl-row"><span class="n">A11</span><span class="t">함수 첫머리에서 <code>args</code>와 <code>format</code>을 넘겨 한 번만 부르는 이 도구는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-A11"></a></span></div><div class="pl-row"><span class="n">A12</span><span class="t">이 도구는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-A12"></a></span></div><div class="pl-row"><span class="n">A13</span><span class="t">이 글자는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-A13"></a></span></div><div class="pl-unit">숫자를 글자로 바꾸기</div><div class="pl-row"><span class="n">A14</span><span class="t">이렇게 숫자를 몇 개씩 묶어 적는지 정하는 방법을 무엇이라고 부를까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-A14"></a></span></div><div class="pl-row"><span class="n">A15</span><span class="t">C에서 <code>%</code> 기호로 쓰는 이 계산의 이름은 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-A15"></a></span></div><div class="pl-row"><span class="n">A16</span><span class="t">이 계산의 결과는 얼마일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-A16"></a></span></div><div class="pl-row"><span class="n">A17</span><span class="t">데이터를 잠시 담아 두는 이런 공간을 무엇이라고 부를까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-A17"></a></span></div><div class="pl-row"><span class="n">A18</span><span class="t">이 배열은 몇 칸이면 어떤 값이든 다 담을 수 있을까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-A18"></a></span></div><div class="pl-row"><span class="n">A19</span><span class="t">모자란 앞자리를 이렇게 메우는 일을 무엇이라고 부를까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-A19"></a></span></div><div class="pl-row"><span class="n">A20</span><span class="t"><code>uint64_t</code>의 맨 앞 글자 u가 뜻하는, 음수가 없는 이런 정수를 무엇이라고 부를까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-A20"></a></span></div><div class="pl-row"><span class="n">A21</span><span class="t">음수를 비트로 적는 이 방법의 이름은 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-A21"></a></span></div><div class="pl-unit">C 문법</div><div class="pl-row"><span class="n">A22</span><span class="t">이 문법은 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-A22"></a></span></div><div class="pl-row"><span class="n">A23</span><span class="t">이 낱말은 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-A23"></a></span></div><div class="pl-row"><span class="n">A24</span><span class="t">일단 한 번 실행한 다음 조건을 검사하는 C의 반복문은 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-A24"></a></span></div></div><div class="pl-grp short"><span class="gl">B</span><div class="gt">개념 서술형</div><p class="gd">핵심 원리를 번호가 붙은 짧은 문장으로 외워요. 답을 가리고 번호 순서대로 말해 봐요.</p><div class="pl-unit">출력 함수</div><div class="pl-row"><span class="n">B1</span><span class="t">커널이 직접 만든 <b><code>printf</code>가 글을 내보내는 원리</b>는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-B1"></a></span></div><div class="pl-row"><span class="n">B2</span><span class="t">메모리에 든 숫자 42를 화면에 <code>42</code>로 보이게 하는 <b>숫자 출력의 원리</b>는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-B2"></a></span></div><div class="pl-unit">값 꺼내기</div><div class="pl-row"><span class="n">B3</span><span class="t"><code>printf</code>가 개수도 타입도 정해지지 않은 값들을 꺼내는 <b>가변 인자의 원리</b>는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-B3"></a></span></div><div class="pl-unit">숫자를 글자로 바꾸기</div><div class="pl-row"><span class="n">B4</span><span class="t">커널이 주소와 비트를 10진수 대신 찍는 <b>16진수의 원리</b>는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-B4"></a></span></div></div><div class="pl-grp"><span class="gl">C</span><div class="gt">코드 해석</div><p class="gd">1-5에서 추가한 코드를 조각으로 나눠 읽고, 실제 실행 결과도 해석해요. 명령 하나하나보다 무슨 일을 왜 하는지를 말할 수 있으면 돼요.</p><div class="pl-unit">서식 읽기</div><div class="pl-row"><span class="n">C1</span><span class="t">보통 글자와 <code>%</code>를 만났을 때 하는 일은 어떻게 다르고, <code>i++</code>는 왜 하나 더 있을까요?</span><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="p"><a href="#p-C1"></a></span></div><div class="pl-row"><span class="n">C2</span><span class="t">두 <code>va_arg</code>는 각각 무엇을 돌려주고, 타입은 왜 적어야 할까요?</span><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="p"><a href="#p-C2"></a></span></div><div class="pl-row"><span class="n">C3</span><span class="t">두 줄은 각각 어떻게 나올까요?<span class="tag">예측</span></span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-C3"></a></span></div><div class="pl-unit">숫자를 글자로 바꾸기</div><div class="pl-row"><span class="n">C4</span><span class="t"><code>number</code>가 42이고 <code>base</code>가 16이면 <code>digits</code>에는 무엇이 어떤 순서로 담길까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-C4"></a></span></div><div class="pl-row"><span class="n">C5</span><span class="t">두 숫자는 각각 어떻게 나올까요?<span class="tag">예측</span></span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-C5"></a></span></div><div class="pl-row"><span class="n">C6</span><span class="t">화면에는 각각 무엇이 나올까요?<span class="tag">예측</span></span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-C6"></a></span></div><div class="pl-row"><span class="n">C7</span><span class="t"><code>while</code>은 몇 번 돌고, <code>0</code>은 왜 앞에 나올까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-C7"></a></span></div><div class="pl-row"><span class="n">C8</span><span class="t">어떤 순서로 무엇을 찍고, <code>size = 0 - size</code>는 왜 필요할까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-C8"></a></span></div><div class="pl-unit">실행 결과 읽기</div><div class="pl-row"><span class="n">C9</span><span class="t">넘긴 값은 모두 −1인데 네 줄이 다르게 나온 이유는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-C9"></a></span></div><div class="pl-row"><span class="n">C10</span><span class="t">이 커널에서 <code>printf("100%%\n")</code>을 부르면 화면에 무엇이 나올까요?<span class="tag">예측</span></span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-C10"></a></span></div></div><div class="pl-grp short"><span class="gl">D</span><div class="gt">졸업 과제</div><p class="gd">1-5의 코드 전체를 처음부터 끝까지 따라가는 한 문제예요. 답을 가리고 종이에 먼저 적어 본 뒤 맞춰 봐요. 막힘없이 설명할 수 있으면 1-5는 통과예요.</p><div class="pl-unit">전체 흐름</div><div class="pl-row"><span class="n">D1</span><span class="t">서식을 읽고 값을 꺼내 글자로 찍을 때까지 무슨 일이 차례로 일어날까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-D1"></a></span></div></div></section>
-<section class="guide" id="guide" data-rm='{"g": "시작하기"}'><h1>시작하기</h1><p>이 커밋의 커널은 글과 값을 섞어 찍는 함수 <code>printf</code>를 만들어요. 이제 주소나 크기 같은 숫자를 화면과 시리얼에서 바로 볼 수 있어서, 앞으로 커널이 잘 도는지 확인할 때 계속 써요.</p>
+<section class="cover"><h1>커널의 printf<em>micro-os 1-5 문제집 · 단답형 24 · 개념 서술형 4 · 코드 해석 10 · 졸업 과제 1</em></h1><div class="abs"><b>요약</b><p>커널이 글과 값을 찍는 함수 printf를 만들고, 그 출력으로 커널 속을 들여다보며 고장을 찾는 단계예요. 낱말은 단답형으로, 밑바탕 원리는 짧은 문장으로 외우고, 실제 코드와 고장 기록을 해석해요.</p></div><div class="meta"><div><span>지은이</span><b>kuro</b></div><div><span>출판일</span><b>2026년 12월 20일</b></div></div></section>
+<section class="plist"><h1>문제 목록</h1><div class="pl-grp one"><span class="gl"></span><div class="gt">시작하기</div><span class="p"><a href="#guide"></a></span></div><div class="pl-grp"><span class="gl">A</span><div class="gt">단답형</div><p class="gd">낱말 하나로 답해요. 커널의 출력, 인자가 지나가는 길, 서식과 숫자, 고장 찾기 순서예요.</p><div class="pl-unit">커널의 출력</div><div class="pl-row"><span class="n">A1</span><span class="t">프로그램이 운영체제에 일을 부탁하는 이 방법을 무엇이라고 부를까요?</span><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A1"></a></span></div><div class="pl-row"><span class="n">A2</span><span class="t">커널이 도는, 제한이 없는 이 상태를 무엇이라고 부를까요?</span><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A2"></a></span></div><div class="pl-row"><span class="n">A3</span><span class="t">이 옵션은 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A3"></a></span></div><div class="pl-row"><span class="n">A4</span><span class="t">이 함수의 이름은 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A4"></a></span></div><div class="pl-unit">인자가 지나가는 길</div><div class="pl-row"><span class="n">A5</span><span class="t">그다음 인자인 42가 들어가는 레지스터는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A5"></a></span></div><div class="pl-row"><span class="n">A6</span><span class="t">레지스터로 넘기는 정수 인자는 몇 개까지일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A6"></a></span></div><div class="pl-row"><span class="n">A7</span><span class="t">이렇게 부를 때마다 개수가 달라질 수 있는 인자를 무엇이라고 부를까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A7"></a></span></div><div class="pl-row"><span class="n">A8</span><span class="t">꺼낼 값의 타입을 함께 알려 주면 값을 돌려주고 다음 인자로 넘어가는 이 도구는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A8"></a></span></div><div class="pl-unit">서식과 숫자</div><div class="pl-row"><span class="n">A9</span><span class="t">값의 자리와 모양을 알려 주는 이 표시를 무엇이라고 부를까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A9"></a></span></div><div class="pl-row"><span class="n">A10</span><span class="t">값을 16진수로 바꿔 찍는 서식 지정자는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-A10"></a></span></div><div class="pl-row"><span class="n">A11</span><span class="t">이 서식 지정자는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-A11"></a></span></div><div class="pl-row"><span class="n">A12</span><span class="t">이 글자는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-A12"></a></span></div><div class="pl-row"><span class="n">A13</span><span class="t">이렇게 숫자를 몇 개씩 묶어 적는지 정하는 방법을 무엇이라고 부를까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-A13"></a></span></div><div class="pl-row"><span class="n">A14</span><span class="t">C에서 <code>%</code> 기호로 쓰는 이 계산의 이름은 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-A14"></a></span></div><div class="pl-row"><span class="n">A15</span><span class="t">데이터를 잠시 담아 두는 이런 공간을 무엇이라고 부를까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-A15"></a></span></div><div class="pl-row"><span class="n">A16</span><span class="t">음수를 비트로 적는 이 방법의 이름은 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-A16"></a></span></div><div class="pl-unit">고장 찾기</div><div class="pl-row"><span class="n">A17</span><span class="t">프로그램이 한 일을 시간 순서대로 남긴 이런 기록을 무엇이라고 부를까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-A17"></a></span></div><div class="pl-row"><span class="n">A18</span><span class="t">커널이 스스로 멈추는 이 일을 무엇이라고 부를까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-A18"></a></span></div><div class="pl-row"><span class="n">A19</span><span class="t">64비트 롱 모드에서 이 일을 하는 레지스터의 이름은 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-A19"></a></span></div><div class="pl-row"><span class="n">A20</span><span class="t">이 표를 무엇이라고 부를까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-A20"></a></span></div><div class="pl-row"><span class="n">A21</span><span class="t">names의 줄임인 이 도구는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-A21"></a></span></div><div class="pl-row"><span class="n">A22</span><span class="t">주소를 번역하지 못해서 생기는 이 고장의 이름은 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-A22"></a></span></div><div class="pl-row"><span class="n">A23</span><span class="t">이 레지스터는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-A23"></a></span></div><div class="pl-row"><span class="n">A24</span><span class="t">이 세 번째 고장의 이름은 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-A24"></a></span></div></div><div class="pl-grp short"><span class="gl">B</span><div class="gt">개념 서술형</div><p class="gd">핵심 원리를 번호가 붙은 짧은 문장으로 외워요. 답을 가리고 번호 순서대로 말해 봐요.</p><div class="pl-unit">커널의 출력</div><div class="pl-row"><span class="n">B1</span><span class="t">커널이 직접 만든 <b><code>printf</code>가 글을 내보내는 원리</b>는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-B1"></a></span></div><div class="pl-unit">인자가 지나가는 길</div><div class="pl-row"><span class="n">B2</span><span class="t">64비트 커널에서 한 함수가 다른 함수를 부를 때 <b>인자를 넘기는 원리</b>는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-B2"></a></span></div><div class="pl-row"><span class="n">B3</span><span class="t"><code>printf</code>가 개수도 타입도 정해지지 않은 값들을 꺼내는 <b>가변 인자의 원리</b>는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-B3"></a></span></div><div class="pl-unit">고장 찾기</div><div class="pl-row"><span class="n">B4</span><span class="t">커널이 고장 났을 때 <b>고장 난 곳을 찾는 원리</b>는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-B4"></a></span></div></div><div class="pl-grp"><span class="gl">C</span><div class="gt">코드 해석</div><p class="gd">1-5의 코드와 실제 실행 결과, 고장 기록을 해석해요. 명령 하나하나보다 무슨 일을 왜 하는지를 말할 수 있으면 돼요.</p><div class="pl-unit">커널의 출력</div><div class="pl-row"><span class="n">C1</span><span class="t">어느 도구가 낸 오류이고, 컴파일은 되는데 여기서 막힌 이유는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="p"><a href="#p-C1"></a></span></div><div class="pl-row"><span class="n">C2</span><span class="t">보통 글자와 <code>%</code>를 만났을 때 하는 일은 어떻게 다르고, <code>i++</code>는 왜 하나 더 있을까요?</span><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="p"><a href="#p-C2"></a></span></div><div class="pl-unit">인자가 지나가는 길</div><div class="pl-row"><span class="n">C3</span><span class="t">값 6과 7만 <code>push</code>를 쓴 이유는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-C3"></a></span></div><div class="pl-row"><span class="n">C4</span><span class="t">1016은 어디에서 온 값일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-C4"></a></span></div><div class="pl-row"><span class="n">C5</span><span class="t">1-3에서 0부터 1GB까지를 같은 주소로 번역해 둔 우리 커널에서는 어떻게 될까요?<span class="tag">예측</span></span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-C5"></a></span></div><div class="pl-unit">커널 속 들여다보기</div><div class="pl-row"><span class="n">C6</span><span class="t">두 줄은 각각 어떻게 나올까요?<span class="tag">예측</span></span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-C6"></a></span></div><div class="pl-row"><span class="n">C7</span><span class="t">QEMU에서 켜면 화면과 시리얼에는 각각 어떤 글이 남을까요?<span class="tag">예측</span></span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-C7"></a></span></div><div class="pl-row"><span class="n">C8</span><span class="t">GRUB이 제대로 불렀는지와 지역 변수가 스택에 있는지를 이 출력에서 어떻게 확인할까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-C8"></a></span></div><div class="pl-unit">고장 찾기</div><div class="pl-row"><span class="n">C9</span><span class="t">커널은 어느 줄에서 멈췄고, 앞의 읽기는 되는데 그 줄은 안 되는 이유는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-C9"></a></span></div><div class="pl-row"><span class="n">C10</span><span class="t">커널은 어느 함수 안에서 어느 주소를 건드리다 멈췄을까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-C10"></a></span></div></div><div class="pl-grp short"><span class="gl">D</span><div class="gt">졸업 과제</div><p class="gd">1-5의 코드 전체를 처음부터 끝까지 따라가는 한 문제예요. 답을 가리고 종이에 먼저 적어 본 뒤 맞춰 봐요. 막힘없이 설명할 수 있으면 1-5는 통과예요.</p><div class="pl-unit">전체 흐름</div><div class="pl-row"><span class="n">D1</span><span class="t">값을 레지스터에 담을 때부터 글자가 화면과 시리얼에 나올 때까지 무슨 일이 차례로 일어날까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-D1"></a></span></div></div></section>
+<section class="guide" id="guide" data-rm='{"g": "시작하기"}'><h1>시작하기</h1><p>이 커밋의 커널은 글과 값을 섞어 찍는 함수 <code>printf</code>를 만들어요. <code>printf</code>는 운영체제의 원리라기보다 <b>커널 속을 들여다보는 도구</b>예요. 다음 단계부터 주소와 레지스터 값을 찍어 보며 고장을 찾을 때 계속 써요.</p>
 <h2 id="g0">이번에 하는 일</h2><table><thead><tr><th>순서</th><th>하는 일</th><th>파일</th></tr></thead><tbody><tr><td>1</td><td>글자 하나를 화면과 시리얼에 같이 보내기</td><td><code>lib/printf.c</code>의 <code>put_char</code></td></tr><tr><td>2</td><td>숫자를 글자로 바꿔 찍기</td><td><code>lib/printf.c</code>의 <code>put_number</code>, <code>put_signed</code></td></tr><tr><td>3</td><td>서식을 읽고 값을 꺼내 찍기</td><td><code>lib/printf.c</code>의 <code>printf</code></td></tr><tr><td>4</td><td>커널에서 불러 보기</td><td><code>kernel/main.c</code></td></tr></tbody></table>
-<h2 id="g1">퀴즈 구성</h2><ul><li><b>A. 단답형 24문제</b>: 이름과 역할을 물어요. 답은 낱말 하나예요. 이것만 외우면 돼요.</li><li><b>B. 개념 서술형 4문제</b>: 핵심 원리를 짧은 문장 세 개로 외워요.</li><li><b>C. 코드 해석 10문제</b>: 1-5에서 추가한 코드와 실행 결과를 해석해요.</li><li><b>D. 졸업 과제 1문제</b>: 1-5의 코드 전체를 처음부터 끝까지 따라가요.</li><li>필요한 코드는 문제 안에 모두 있어요. 파일을 열지 않아도 돼요.</li><li>문제 바로 밑에 <b>답</b>이 있고, 그 아래 <b>해설</b>이 있어요. 해설은 외우지 않아도 돼요.</li></ul>
+<h2 id="g1">퀴즈 구성</h2><ul><li><b>A. 단답형 24문제</b>: 커널의 출력과 고장 찾기가 14문제, C로 <code>printf</code>를 만드는 데 필요한 낱말이 10문제예요.</li><li><b>B. 개념 서술형 4문제</b>: 핵심 원리를 짧은 문장 세 개로 외워요.</li><li><b>C. 코드 해석 10문제</b>: 커널의 코드와 실제 실행 결과, 고장 기록을 해석해요.</li><li><b>D. 졸업 과제 1문제</b>: 1-5의 코드 전체를 처음부터 끝까지 따라가요.</li><li>C가 익숙하면 A의 "서식과 숫자" 단원은 건너뛰어도 돼요.</li><li>필요한 코드는 문제 안에 모두 있어요. 파일을 열지 않아도 돼요.</li><li>문제 바로 밑에 <b>답</b>이 있고, 그 아래 <b>해설</b>이 있어요. 해설은 외우지 않아도 돼요.</li></ul>
 <h2 id="g2">마스터 기준</h2><ol><li>A 24문제의 답을 보지 않고 바로 말할 수 있다.</li><li>B 4문제의 원리를 번호 순서대로 말할 수 있다.</li><li>C와 D의 코드를 보고 무슨 일을 왜 하는지 말할 수 있다.</li></ol>
 </section>
-<section class="part" id="part-A"><header class="part-head" data-rm='{"g": "A 단답형"}'><span class="pl">A</span><h1>단답형</h1><p>낱말 하나로 답해요. 글과 값 섞어 찍기, 값 꺼내기, 숫자를 글자로 바꾸기, C 문법 순서예요.</p></header>
-<article class="prob" data-rm='{"g": "A 단답형", "n": "A1", "t": "글과 값 섞어 찍기", "i": 1, "of": 24}'><header class="ph" id="p-A1"><span class="pn">A1</span><h2>글과 값 섞어 찍기</h2><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span></header><div class="pq"><p>커널이 <code>printf("x = %d\n", 42)</code>를 부르면 화면에는 <code>x = 42</code>가 나와요. 첫 번째 인자는 그대로 찍을 글과 값이 들어갈 자리를 함께 적은 틀이에요. 이 첫 번째 인자를 무엇이라고 부를까요?</p></div><div class="pa"><span class="al">답</span><p><b>서식 문자열</b>(format string)</p><div class="pe"><span class="el">해설</span><p><code>printf</code>의 f가 바로 format(서식)이에요.</p>
-<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 204" width="612" height="204" role="img" aria-labelledby="q5fmt-title q5fmt-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
-  <title id="q5fmt-title">서식 문자열과 값이 들어갈 자리</title>
-  <desc id="q5fmt-desc">printf의 첫 인자 &quot;x = %d\n&quot;이 틀이고, %d 자리에 둘째 인자 42가 들어가 화면에 x = 42가 나온다.</desc>
-  <defs>
-    <marker id="q5fmt-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
-  </defs>
-  <g font-size="13" font-weight="700" fill="#111111">
-    <text x="8" y="72">서식 문자열</text>
-    <text x="8" y="177">화면</text>
-  </g>
-  <text x="8" y="90" font-size="12" font-weight="500" fill="#555555">첫 인자 (틀)</text>
-
-  <g fill="#ffffff" stroke="#111111" stroke-width="1">
-    <rect x="120" y="52" width="280" height="48"/>
-    <rect x="476" y="52" width="120" height="48"/>
-    <rect x="120" y="148" width="280" height="48"/>
-  </g>
-  <!-- %d 자리: 유일한 파랑 -->
-  <rect x="252" y="52" width="48" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
-
-  <g stroke="#111111" stroke-width="1.2" fill="none">
-    <path d="M536,52 L536,36 Q536,28 528,28 L284,28 Q276,28 276,36 L276,50" marker-end="url(#q5fmt-arrow)"/>
-    <line x1="276" y1="101" x2="276" y2="147" marker-end="url(#q5fmt-arrow)"/>
-  </g>
-  <text x="406" y="18" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">이 자리에 들어감</text>
-
-  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="28" font-weight="700" fill="#111111">
-    <text x="175.2" y="86">"x =</text>
-    <text x="276" y="86" fill="#2F6FD0" text-anchor="middle">%d</text>
-    <text x="303" y="86">\n"</text>
-    <text x="536" y="86" text-anchor="middle">42</text>
-    <text x="192" y="182">x =</text>
-    <text x="276" y="182" text-anchor="middle">42</text>
-  </g>
-  <text x="536" y="120" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">둘째 인자 (값)</text>
-</svg><figcaption>서식 문자열의 %d 자리에 42가 들어가 화면에 x = 42가 나온다.</figcaption></figure></div></div></article>
-<article class="prob" data-rm='{"g": "A 단답형", "n": "A2", "t": "글과 값 섞어 찍기", "i": 2, "of": 24}'><header class="ph" id="p-A2"><span class="pn">A2</span><h2>글과 값 섞어 찍기</h2><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span></header><div class="pq"><p>서식 문자열 안에는 <code>%d</code>나 <code>%s</code>처럼 <code>%</code>로 시작하는 짧은 표시가 있어요. <code>printf</code>는 이 표시를 만나면 다음 값을 가져와 정해진 모양으로 바꿔 찍어요. 값의 자리와 모양을 알려 주는 이 표시를 무엇이라고 부를까요?</p></div><div class="pa"><span class="al">답</span><p><b>서식 지정자</b>(format specifier)</p><div class="pe"><span class="el">해설</span><p><code>"x = %d\n"</code>은 이렇게 나뉘어요.</p>
-<table><thead><tr><th>부분</th><th>종류</th><th>하는 일</th></tr></thead><tbody><tr><td><code>x = </code></td><td>보통 글자</td><td>그대로 찍음</td></tr><tr><td><code>%d</code></td><td>서식 지정자</td><td>값을 꺼내 바꿔 찍음</td></tr><tr><td><code>\n</code></td><td>줄바꿈 문자</td><td>드라이버가 커서를 옮김</td></tr></tbody></table></div></div></article>
-<article class="prob" data-rm='{"g": "A 단답형", "n": "A3", "t": "글과 값 섞어 찍기", "i": 3, "of": 24}'><header class="ph" id="p-A3"><span class="pn">A3</span><h2>글과 값 섞어 찍기</h2><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span></header><div class="pq"><p>커널이 프로세스 번호나 오류 번호처럼 음수일 수도 있는 정수를 사람이 읽기 쉽게 찍으려고 해요. 이럴 때는 값을 부호가 있는 10진수로 바꿔 찍는 서식 지정자를 써요. 이 서식 지정자는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>%d</code></p><div class="pe"><span class="el">해설</span><p>d는 decimal(10진수)의 첫 글자예요.</p>
-<table><thead><tr><th>서식</th><th>값</th><th>찍히는 글</th></tr></thead><tbody><tr><td><code>%d</code></td><td>−42</td><td><code>-42</code></td></tr><tr><td><code>%u</code></td><td>42</td><td><code>42</code> (음수가 없는 수, unsigned)</td></tr></tbody></table></div></div></article>
-<article class="prob" data-rm='{"g": "A 단답형", "n": "A4", "t": "글과 값 섞어 찍기", "i": 4, "of": 24}'><header class="ph" id="p-A4"><span class="pn">A4</span><h2>글과 값 섞어 찍기</h2><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span></header><div class="pq"><p>커널이 장치 이름이나 오류 설명처럼 이미 글로 된 값을 문장 사이에 끼워 넣으려고 해요. 이때 인자로는 글이 시작하는 주소를 넘기고, <code>printf</code>는 널 문자가 나올 때까지 글자를 찍어요. 이 서식 지정자는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>%s</code></p><div class="pe"><span class="el">해설</span><p>s는 string(문자열)의 첫 글자예요.</p>
-<table><thead><tr><th>서식</th><th>넘기는 값</th><th>찍히는 글</th></tr></thead><tbody><tr><td><code>%s</code></td><td><code>"OK"</code>의 시작 주소</td><td><code>OK</code></td></tr><tr><td><code>%c</code></td><td>글자 하나 (<code>'A'</code>)</td><td><code>A</code></td></tr></tbody></table></div></div></article>
-<article class="prob" data-rm='{"g": "A 단답형", "n": "A5", "t": "글과 값 섞어 찍기", "i": 5, "of": 24}'><header class="ph" id="p-A5"><span class="pn">A5</span><h2>글과 값 섞어 찍기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>메모리 크기나 레지스터 값은 10진수보다 16진수로 볼 때 비트의 모양이 잘 드러나요. 예를 들어 255를 이 서식으로 찍으면 <code>ff</code>가 나와요. 값을 16진수로 바꿔 찍는 서식 지정자는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>%x</code></p><div class="pe"><span class="el">해설</span><p>x는 hexadecimal(16진수)의 x예요. 앞에 <code>0x</code>는 붙지 않아서 필요하면 직접 적어요.</p>
-<table><thead><tr><th>부르는 코드</th><th>찍히는 글</th></tr></thead><tbody><tr><td><code>printf("%x", 255)</code></td><td><code>ff</code></td></tr><tr><td><code>printf("0x%x", 1048576)</code></td><td><code>0x100000</code></td></tr></tbody></table></div></div></article>
-<article class="prob" data-rm='{"g": "A 단답형", "n": "A6", "t": "글과 값 섞어 찍기", "i": 6, "of": 24}'><header class="ph" id="p-A6"><span class="pn">A6</span><h2>글과 값 섞어 찍기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>커널을 만들다 보면 변수나 함수가 메모리의 어디에 있는지 찍어 볼 일이 많아요. 주소는 길이가 늘 같아야 비교하기 쉬워서, <code>0x</code>를 붙이고 16자리로 맞춰 찍는 서식 지정자가 따로 있어요. 이 서식 지정자는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>%p</code></p><div class="pe"><span class="el">해설</span><p>p는 pointer(포인터)의 첫 글자예요.</p>
-<table><thead><tr><th>서식</th><th>화면 메모리 주소를 찍으면</th></tr></thead><tbody><tr><td><code>%p</code></td><td><code>0x00000000000b8000</code></td></tr><tr><td><code>%x</code></td><td><code>b8000</code></td></tr></tbody></table></div></div></article>
-<article class="prob" data-rm='{"g": "A 단답형", "n": "A7", "t": "글과 값 섞어 찍기", "i": 7, "of": 24}'><header class="ph" id="p-A7"><span class="pn">A7</span><h2>글과 값 섞어 찍기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p><code>printf</code>는 <code>%</code>를 만나면 값의 자리라고 생각하기 때문에, "100%"처럼 퍼센트 글자를 그대로 찍으려면 다른 방법이 필요해요. 서식 문자열에 무엇이라고 적어야 화면에 <code>%</code> 하나가 나올까요?</p></div><div class="pa"><span class="al">답</span><p><code>%%</code></p><div class="pe"><span class="el">해설</span><p>이 표시는 값을 꺼내지 않아요.</p>
-<table><thead><tr><th>부르는 코드</th><th>찍히는 글</th></tr></thead><tbody><tr><td><code>printf("100%%\n")</code></td><td><code>100%</code></td></tr><tr><td><code>printf("%d%%\n", 50)</code></td><td><code>50%</code></td></tr></tbody></table></div></div></article>
-<article class="prob" data-rm='{"g": "A 단답형", "n": "A8", "t": "값 꺼내기", "i": 8, "of": 24}'><header class="ph" id="p-A8"><span class="pn">A8</span><h2>값 꺼내기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p><code>vga_putchar</code>는 늘 글자 하나만 받지만, <code>printf</code>는 서식 뒤에 값을 하나도 안 받을 수도 있고 다섯 개를 받을 수도 있어요. 이렇게 부를 때마다 개수가 달라질 수 있는 인자를 무엇이라고 부를까요?</p></div><div class="pa"><span class="al">답</span><p><b>가변 인자</b>(variable arguments)</p><div class="pe"><span class="el">해설</span><p>A11부터 나오는 도구의 이름 앞에 붙는 va가 이 말의 줄임이에요.</p>
+<section class="part" id="part-A"><header class="part-head" data-rm='{"g": "A 단답형"}'><span class="pl">A</span><h1>단답형</h1><p>낱말 하나로 답해요. 커널의 출력, 인자가 지나가는 길, 서식과 숫자, 고장 찾기 순서예요.</p></header>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A1", "t": "커널의 출력", "i": 1, "of": 24}'><header class="ph" id="p-A1"><span class="pn">A1</span><h2>커널의 출력</h2><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span></header><div class="pq"><p>리눅스에서 도는 보통 프로그램은 화면 장치를 직접 만질 수 없어요. 그래서 <code>printf</code>는 글자를 다 만든 다음, 정해진 방법으로 운영체제를 불러 "이 글을 내보내 줘"라고 부탁해요. 프로그램이 운영체제에 일을 부탁하는 이 방법을 무엇이라고 부를까요?</p></div><div class="pa"><span class="al">답</span><p><b>시스템 콜</b>(system call)</p><div class="pe"><span class="el">해설</span><p>출력에 쓰는 시스템 콜은 <code>write</code>예요. micro-os도 뒤 단계에서 시스템 콜을 만들어요.</p>
+<table><thead><tr><th>프로그램이 하고 싶은 일</th><th>리눅스의 시스템 콜</th></tr></thead><tbody><tr><td>글 내보내기</td><td><code>write</code></td></tr><tr><td>파일 열기</td><td><code>open</code></td></tr><tr><td>프로그램 끝내기</td><td><code>exit</code></td></tr></tbody></table></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A2", "t": "커널의 출력", "i": 2, "of": 24}'><header class="ph" id="p-A2"><span class="pn">A2</span><h2>커널의 출력</h2><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span></header><div class="pq"><p>CPU는 지금 도는 코드에 어디까지 허락할지를 나눠 두었어요. 보통 프로그램은 <code>outb</code>나 <code>hlt</code> 같은 명령을 쓸 수 없지만, 커널은 모든 명령과 모든 장치를 쓸 수 있어요. 커널이 도는, 제한이 없는 이 상태를 무엇이라고 부를까요?</p></div><div class="pa"><span class="al">답</span><p><b>커널 모드</b>(kernel mode)</p><div class="pe"><span class="el">해설</span><p>1-1부터 지금까지 쓴 코드는 모두 커널 모드에서 돌아요.</p>
+<table><thead><tr><th></th><th>커널 모드</th><th>사용자 모드</th></tr></thead><tbody><tr><td>도는 코드</td><td>커널</td><td>보통 프로그램</td></tr><tr><td><code>outb</code>, <code>hlt</code></td><td>쓸 수 있음</td><td>막힘</td></tr><tr><td>x86에서 부르는 이름</td><td>링 0</td><td>링 3</td></tr></tbody></table></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A3", "t": "커널의 출력", "i": 3, "of": 24}'><header class="ph" id="p-A3"><span class="pn">A3</span><h2>커널의 출력</h2><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span></header><div class="pq"><p><code>gcc</code>는 보통 프로그램이 운영체제 위에서 돌고 표준 라이브러리도 있다고 생각하고 코드를 만들어요. 커널에는 둘 다 없으니, 컴파일할 때 그 사실을 알려 주는 옵션을 붙여요. 이 옵션은 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>-ffreestanding</code></p><div class="pe"><span class="el">해설</span><p>freestanding은 "혼자 서 있는"이라는 뜻이에요.</p>
+<table><thead><tr><th>헤더</th><th>주는 것</th><th>커널에서</th></tr></thead><tbody><tr><td><code>&lt;stdint.h&gt;</code></td><td><code>uint64_t</code> 같은 타입</td><td>쓸 수 있음</td></tr><tr><td><code>&lt;stdarg.h&gt;</code></td><td>이름 없는 인자를 꺼내는 도구</td><td>쓸 수 있음</td></tr><tr><td><code>&lt;stdio.h&gt;</code></td><td><code>printf</code>의 선언</td><td>함수 내용이 없어서 못 씀</td></tr></tbody></table>
+<p>위의 두 헤더는 컴파일러가 직접 주기 때문에 라이브러리가 없어도 돼요.</p></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A4", "t": "커널의 출력", "i": 4, "of": 24}'><header class="ph" id="p-A4"><span class="pn">A4</span><h2>커널의 출력</h2><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span></header><div class="pq"><p>리눅스 커널도 표준 라이브러리의 <code>printf</code>를 쓸 수 없어서, 개발자들이 커널 안에 출력 함수를 따로 만들었어요. 이름은 원래 이름의 끝 글자를 kernel의 첫 글자로 바꾼 거예요. 이 함수의 이름은 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>printk</code></p><div class="pe"><span class="el">해설</span><p>우리가 만드는 <code>printf</code>와 같은 일을 하는 함수예요.</p>
+<table><thead><tr><th></th><th>만든 곳</th><th>글을 보내는 곳</th></tr></thead><tbody><tr><td>보통 프로그램의 <code>printf</code></td><td>표준 라이브러리</td><td>운영체제에 부탁</td></tr><tr><td>리눅스의 <code>printk</code></td><td>리눅스 커널</td><td>커널 안의 기록 버퍼와 콘솔</td></tr><tr><td>micro-os의 <code>printf</code></td><td><code>lib/printf.c</code></td><td>화면과 시리얼 드라이버</td></tr></tbody></table></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A5", "t": "인자가 지나가는 길", "i": 5, "of": 24}'><header class="ph" id="p-A5"><span class="pn">A5</span><h2>인자가 지나가는 길</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>커널이 <code>printf("%d\n", 42)</code>를 부르면, 호출 규약에 따라 서식 문자열의 주소는 <code>rdi</code>에 들어가요. 그다음 인자인 42가 들어가는 레지스터는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>rsi</code></p><div class="pe"><span class="el">해설</span><p>42는 32비트라서 실제 명령에는 <code>rsi</code>의 아래쪽 절반인 <code>esi</code>가 나와요.</p>
+<table><thead><tr><th>인자</th><th>레지스터</th></tr></thead><tbody><tr><td>첫째 (서식 문자열의 주소)</td><td><code>rdi</code></td></tr><tr><td>둘째 (42)</td><td><code>rsi</code></td></tr><tr><td>셋째</td><td><code>rdx</code></td></tr></tbody></table></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A6", "t": "인자가 지나가는 길", "i": 6, "of": 24}'><header class="ph" id="p-A6"><span class="pn">A6</span><h2>인자가 지나가는 길</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>64비트 호출 규약은 정수와 주소 인자를 앞에서부터 레지스터에 담고, 레지스터가 모자라면 나머지를 스택에 쌓아요. 레지스터로 넘기는 정수 인자는 몇 개까지일까요?</p></div><div class="pa"><span class="al">답</span><p><b>6개</b></p><div class="pe"><span class="el">해설</span><p>순서는 <code>rdi</code>, <code>rsi</code>, <code>rdx</code>, <code>rcx</code>, <code>r8</code>, <code>r9</code>예요.</p>
+<table><thead><tr><th>인자</th><th>놓이는 곳</th></tr></thead><tbody><tr><td>1~6째</td><td>레지스터</td></tr><tr><td>7째부터</td><td>스택</td></tr></tbody></table>
+<p>레지스터는 CPU 안에 있어서 메모리인 스택보다 빨라요.</p></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A7", "t": "인자가 지나가는 길", "i": 7, "of": 24}'><header class="ph" id="p-A7"><span class="pn">A7</span><h2>인자가 지나가는 길</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p><code>vga_putchar</code>는 늘 글자 하나만 받지만, <code>printf</code>는 서식 뒤에 값을 하나도 안 받을 수도 있고 다섯 개를 받을 수도 있어요. 이렇게 부를 때마다 개수가 달라질 수 있는 인자를 무엇이라고 부를까요?</p></div><div class="pa"><span class="al">답</span><p><b>가변 인자</b>(variable arguments)</p><div class="pe"><span class="el">해설</span><p>다음 문제에 나오는 도구의 이름 앞에 붙는 va가 이 말의 줄임이에요.</p>
 <table><thead><tr><th>부르는 코드</th><th>서식 뒤의 인자</th></tr></thead><tbody><tr><td><code>printf("booted!\n")</code></td><td>0개</td></tr><tr><td><code>printf("%d\n", 42)</code></td><td>1개</td></tr><tr><td><code>printf("%s %d\n", "x", 42)</code></td><td>2개</td></tr></tbody></table></div></div></article>
-<article class="prob" data-rm='{"g": "A 단답형", "n": "A9", "t": "값 꺼내기", "i": 9, "of": 24}'><header class="ph" id="p-A9"><span class="pn">A9</span><h2>값 꺼내기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>C에서 함수를 선언할 때는 보통 인자의 타입과 이름을 모두 적어요. 그런데 <code>printf</code>처럼 뒤에 몇 개가 올지 모르는 함수는 <code>format</code> 다음에 "여기부터는 몇 개든 온다"는 기호를 적어요. 이 기호는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>...</code></p><div class="pe"><span class="el">해설</span><pre class="code"><span class="d">void</span> <span class="l">printf</span>(<span class="k">const</span> <span class="d">char</span> *format, ...);</pre>
-<p>점 앞에는 이름이 있는 인자가 적어도 하나 있어야 해요. 그 인자를 기준으로 나머지를 찾기 때문이에요.</p></div></div></article>
-<article class="prob" data-rm='{"g": "A 단답형", "n": "A10", "t": "값 꺼내기", "i": 10, "of": 24}'><header class="ph" id="p-A10"><span class="pn">A10</span><h2>값 꺼내기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p>서식 뒤의 인자에는 이름이 없어서 보통 변수처럼 쓸 수 없어요. 이 인자들을 꺼내는 도구가 들어 있는 헤더는 컴파일러가 주는 것이라 표준 라이브러리가 없는 커널에서도 쓸 수 있어요. 이 헤더의 이름은 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>&lt;stdarg.h&gt;</code></p><div class="pe"><span class="el">해설</span><p>standard arguments의 줄임이에요.</p>
-<table><thead><tr><th>헤더</th><th>주는 것</th><th>커널에서</th></tr></thead><tbody><tr><td><code>&lt;stdarg.h&gt;</code></td><td>이름 없는 인자를 꺼내는 도구</td><td>쓸 수 있음</td></tr><tr><td><code>&lt;stdint.h&gt;</code></td><td><code>uint64_t</code>, <code>uint8_t</code> …</td><td>쓸 수 있음</td></tr><tr><td><code>&lt;stdio.h&gt;</code></td><td>원래 <code>printf</code></td><td>못 씀 (함수 내용이 libc에 있음)</td></tr></tbody></table></div></div></article>
-<article class="prob" data-rm='{"g": "A 단답형", "n": "A11", "t": "값 꺼내기", "i": 11, "of": 24}'><header class="ph" id="p-A11"><span class="pn">A11</span><h2>값 꺼내기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p><code>printf</code>가 이름 없는 인자를 꺼내려면, 먼저 "format 바로 다음 인자부터 읽겠다"고 시작 자리를 맞춰 두어야 해요. 함수 첫머리에서 <code>args</code>와 <code>format</code>을 넘겨 한 번만 부르는 이 도구는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>va_start</code></p><div class="pe"><span class="el">해설</span><table><thead><tr><th>순서</th><th>도구</th><th>하는 일</th></tr></thead><tbody><tr><td>1</td><td><code>va_list args</code></td><td>지금 어디까지 꺼냈는지 적어 둘 변수</td></tr><tr><td>2</td><td><code>va_start</code></td><td>첫 번째 이름 없는 인자에 맞춤</td></tr><tr><td>3</td><td>꺼내는 도구 (A12)</td><td>인자를 하나씩 꺼냄</td></tr><tr><td>4</td><td><code>va_end</code></td><td>다 썼다고 알림</td></tr></tbody></table></div></div></article>
-<article class="prob" data-rm='{"g": "A 단답형", "n": "A12", "t": "값 꺼내기", "i": 12, "of": 24}'><header class="ph" id="p-A12"><span class="pn">A12</span><h2>값 꺼내기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p>시작 자리를 맞춘 다음, <code>printf</code>는 서식 지정자를 만날 때마다 인자를 하나씩 꺼내요. 꺼낼 값의 타입을 함께 알려 주면 값을 돌려주고 다음 인자로 넘어가는 도구가 있어요. 이 도구는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>va_arg</code></p><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 192" width="612" height="192" role="img" aria-labelledby="q5val-title q5val-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A8", "t": "인자가 지나가는 길", "i": 8, "of": 24}'><header class="ph" id="p-A8"><span class="pn">A8</span><h2>인자가 지나가는 길</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>서식 뒤의 인자에는 이름이 없어서 보통 변수처럼 쓸 수 없어요. 그래서 <code>printf</code>는 서식 지정자를 만날 때마다 <code>&lt;stdarg.h&gt;</code>의 도구로 인자를 하나씩 꺼내요. 꺼낼 값의 타입을 함께 알려 주면 값을 돌려주고 다음 인자로 넘어가는 이 도구는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>va_arg</code></p><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 192" width="612" height="192" role="img" aria-labelledby="q5val-title q5val-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
   <title id="q5val-title">va_arg가 인자를 하나씩 꺼내는 순서</title>
   <desc id="q5val-desc">서식 %s, %d, %x를 만날 때마다 va_arg가 이름 없는 인자 &quot;OK&quot;, 42, 255를 차례로 하나씩 꺼낸다. 지금은 %d를 만나 42를 꺼내는 중이다.</desc>
   <defs>
@@ -112,130 +72,37 @@
     <text x="520" y="184">다음 차례</text>
   </g>
 </svg><figcaption>서식을 하나 만날 때마다 va_arg가 다음 인자를 하나씩 꺼낸다.</figcaption></figure></div></div></article>
-<article class="prob" data-rm='{"g": "A 단답형", "n": "A13", "t": "값 꺼내기", "i": 13, "of": 24}'><header class="ph" id="p-A13"><span class="pn">A13</span><h2>값 꺼내기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p><code>%x</code>는 인자를 32비트로 읽어서, 64비트 값을 넘기면 앞부분이 잘려요. 그래서 64비트 값은 <code>%</code>와 <code>x</code> 사이에 글자 하나를 더 적어서 "긴 값"이라고 알려 줘요. 이 글자는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>l</code></p><div class="pe"><span class="el">해설</span><p>long의 첫 글자예요. <code>%ld</code>, <code>%lu</code>, <code>%lx</code>처럼 써요.</p>
-<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 220" width="612" height="220" role="img" aria-labelledby="q5lng-title q5lng-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
-  <title id="q5lng-title">%x와 %lx가 읽는 범위</title>
-  <desc id="q5lng-desc">64비트 값 0x000000123456789A를 %x는 뒤 32비트만 읽어 3456789a로, %lx는 64비트를 모두 읽어 123456789a로 찍는다.</desc>
-  <text x="216" y="20" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">앞 32비트</text>
-  <text x="472" y="20" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">뒤 32비트</text>
-  <text x="8" y="49" font-size="13" font-weight="700" fill="#111111" text-anchor="start">값</text>
-  <text x="8" y="67" font-size="12" font-weight="500" fill="#555555" text-anchor="start">64비트</text>
-  <text x="8" y="117" font-size="13" font-weight="700" fill="#111111" text-anchor="start">%x</text>
-  <text x="8" y="135" font-size="12" font-weight="500" fill="#555555" text-anchor="start">뒤 32비트만</text>
-  <text x="8" y="185" font-size="13" font-weight="700" fill="#111111" text-anchor="start">%lx</text>
-  <text x="8" y="203" font-size="12" font-weight="500" fill="#555555" text-anchor="start">64비트 모두</text>
-  <rect x="344" y="32" width="256" height="44" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <rect x="88" y="32" width="256" height="44" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
-  <text x="216" y="60" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">00000012</text>
-  <text x="472" y="60" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">3456789A</text>
-  <rect x="88" y="100" width="256" height="44" fill="none" stroke="#6b6b6b" stroke-width="1" stroke-dasharray="4,3"/>
-  <text x="216" y="126" font-size="13" font-weight="500" fill="#555555" text-anchor="middle">읽지 않음</text>
-  <rect x="344" y="100" width="256" height="44" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="472" y="128" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">3456789a</text>
-  <rect x="88" y="168" width="512" height="44" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="344" y="196" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">123456789a</text>
-</svg><figcaption>%x는 뒤의 32비트만 읽고, %lx는 64비트를 모두 읽는다.</figcaption></figure></div></div></article>
-<article class="prob" data-rm='{"g": "A 단답형", "n": "A14", "t": "숫자를 글자로 바꾸기", "i": 14, "of": 24}'><header class="ph" id="p-A14"><span class="pn">A14</span><h2>숫자를 글자로 바꾸기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p>255라는 값은 10개씩 묶어 세면 <code>255</code>, 16개씩 묶어 세면 <code>ff</code>로 적어요. <code>put_number</code>는 몇 개씩 묶어 셀지를 <code>base</code>라는 인자로 받아서 두 가지를 한 함수로 처리해요. 이렇게 숫자를 몇 개씩 묶어 적는지 정하는 방법을 무엇이라고 부를까요?</p></div><div class="pa"><span class="al">답</span><p><b>진법</b></p><div class="pe"><span class="el">해설</span><p>값은 같고 적는 방법만 달라요.</p>
-<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 200" width="612" height="200" role="img" aria-labelledby="q5bas-title q5bas-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
-  <title id="q5bas-title">255를 적는 세 가지 방법</title>
-  <desc id="q5bas-desc">같은 값 255는 10진수로 255, 16진수로 ff, 2진수로 11111111이다. 16진수 한 자리 f는 2진수 네 자리 1111에 맞는다.</desc>
-  <text x="8" y="33" font-size="13" font-weight="700" fill="#111111" text-anchor="start">10진수</text>
-  <text x="8" y="105" font-size="13" font-weight="700" fill="#111111" text-anchor="start">16진수</text>
-  <text x="8" y="177" font-size="13" font-weight="700" fill="#111111" text-anchor="start">2진수</text>
-  <rect x="88" y="8" width="512" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="344" y="34" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">255</text>
-  <text x="344" y="69" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">같은 값</text>
-  <line x1="88" y1="120" x2="88" y2="152" stroke="#555555" stroke-width="1"/>
-  <line x1="344" y1="120" x2="344" y2="152" stroke="#555555" stroke-width="1"/>
-  <line x1="600" y1="120" x2="600" y2="152" stroke="#555555" stroke-width="1"/>
-  <rect x="88" y="80" width="512" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
-  <line x1="344" y1="80" x2="344" y2="120" stroke="#2F6FD0" stroke-width="1"/>
-  <rect x="88" y="152" width="512" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <line x1="344" y1="152" x2="344" y2="192" stroke="#111111" stroke-width="1"/>
-  <text x="216" y="106" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">f</text>
-  <text x="216" y="141" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">한 자리에 네 자리씩</text>
-  <text x="120" y="178" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
-  <text x="184" y="178" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
-  <text x="248" y="178" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
-  <text x="312" y="178" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
-  <text x="472" y="106" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">f</text>
-  <text x="472" y="141" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">한 자리에 네 자리씩</text>
-  <text x="376" y="178" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
-  <text x="440" y="178" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
-  <text x="504" y="178" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
-  <text x="568" y="178" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
-</svg><figcaption>255는 16진수로 ff, 2진수로 11111111이고, 16진수 한 자리가 2진수 네 자리와 맞는다.</figcaption></figure></div></div></article>
-<article class="prob" data-rm='{"g": "A 단답형", "n": "A15", "t": "숫자를 글자로 바꾸기", "i": 15, "of": 24}'><header class="ph" id="p-A15"><span class="pn">A15</span><h2>숫자를 글자로 바꾸기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p>숫자 305를 글자로 찍으려면 305에서 끝자리 5만 떼어 내야 해요. 305를 10으로 나누고 남은 수가 바로 5예요. C에서 <code>%</code> 기호로 쓰는 이 계산의 이름은 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><b>나머지 연산</b></p><div class="pe"><span class="el">해설</span><p>서식 문자열 안의 <code>%</code>와 모양만 같고 관계는 없어요.</p>
-<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 240" width="612" height="240" role="img" aria-labelledby="q5rem-title q5rem-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
-  <title id="q5rem-title">10으로 나눈 나머지로 자릿수 떼기</title>
-  <desc id="q5rem-desc">305를 10으로 계속 나누면 나머지가 5, 0, 3 순서로 나오고, 몫이 0이 되면 끝난다.</desc>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A9", "t": "서식과 숫자", "i": 9, "of": 24}'><header class="ph" id="p-A9"><span class="pn">A9</span><h2>서식과 숫자</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>서식 문자열 안에는 <code>%d</code>나 <code>%s</code>처럼 <code>%</code>로 시작하는 짧은 표시가 있어요. <code>printf</code>는 이 표시를 만나면 다음 값을 가져와 정해진 모양으로 바꿔 찍어요. 값의 자리와 모양을 알려 주는 이 표시를 무엇이라고 부를까요?</p></div><div class="pa"><span class="al">답</span><p><b>서식 지정자</b>(format specifier)</p><div class="pe"><span class="el">해설</span><p><code>"x = %d\n"</code>은 이렇게 나뉘어요. 이런 틀 전체는 서식 문자열이라고 불러요.</p>
+<table><thead><tr><th>부분</th><th>종류</th><th>하는 일</th></tr></thead><tbody><tr><td><code>x = </code></td><td>보통 글자</td><td>그대로 찍음</td></tr><tr><td><code>%d</code></td><td>서식 지정자</td><td>값을 꺼내 바꿔 찍음</td></tr><tr><td><code>\n</code></td><td>줄바꿈 문자</td><td>드라이버가 커서를 옮김</td></tr></tbody></table></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A10", "t": "서식과 숫자", "i": 10, "of": 24}'><header class="ph" id="p-A10"><span class="pn">A10</span><h2>서식과 숫자</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p>메모리 크기나 레지스터 값은 10진수보다 16진수로 볼 때 비트의 모양이 잘 드러나요. 예를 들어 255를 이 서식으로 찍으면 <code>ff</code>가 나와요. 값을 16진수로 바꿔 찍는 서식 지정자는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>%x</code></p><div class="pe"><span class="el">해설</span><p>x는 hexadecimal(16진수)의 x예요. 앞에 <code>0x</code>는 붙지 않아서 필요하면 직접 적어요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 192" width="612" height="192" role="img" aria-labelledby="r5hex-title r5hex-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="r5hex-title">화면 한 칸을 16진수와 10진수로 볼 때</title>
+  <desc id="r5hex-desc">화면 한 칸의 값 0x0F41은 16진수로 보면 색 0F와 글자 41로 바로 나뉘지만, 같은 값을 10진수 3905로 보면 나뉘는 곳이 보이지 않는다.</desc>
   <defs>
-    <marker id="q5rem-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+    <marker id="r5hex-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
   </defs>
-  <text x="64" y="20" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">나눌 수</text>
-  <text x="260" y="20" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">몫</text>
-  <text x="424" y="20" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="middle">나머지</text>
-  <path d="M260,72 V80 Q260,86 254,86 H70 Q64,86 64,92 V99" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#q5rem-arrow)"/>
-  <rect x="8" y="32" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="64" y="58" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">305</text>
-  <text x="148" y="58" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">÷ 10</text>
-  <text x="188" y="58" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">=</text>
-  <rect x="204" y="32" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="260" y="58" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">30</text>
-  <rect x="368" y="32" width="112" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
-  <text x="424" y="58" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">5</text>
-  <path d="M260,140 V148 Q260,154 254,154 H70 Q64,154 64,160 V167" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#q5rem-arrow)"/>
-  <rect x="8" y="100" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="64" y="126" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">30</text>
-  <text x="148" y="126" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">÷ 10</text>
-  <text x="188" y="126" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">=</text>
-  <rect x="204" y="100" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="260" y="126" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">3</text>
-  <rect x="368" y="100" width="112" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
-  <text x="424" y="126" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">0</text>
-  <rect x="8" y="168" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="64" y="194" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">3</text>
-  <text x="148" y="194" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">÷ 10</text>
-  <text x="188" y="194" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">=</text>
-  <rect x="204" y="168" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="260" y="194" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0</text>
-  <rect x="368" y="168" width="112" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
-  <text x="424" y="194" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">3</text>
-  <path d="M508,32 V207" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#q5rem-arrow)"/>
-  <text x="520" y="116" font-size="13" font-weight="700" fill="#111111" text-anchor="start">끝자리부터</text>
-  <text x="520" y="134" font-size="13" font-weight="700" fill="#111111" text-anchor="start">나옴</text>
-  <text x="260" y="228" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">몫이 0이면 끝</text>
-</svg><figcaption>305를 10으로 계속 나누면 나머지가 5, 0, 3 순서로 나온다.</figcaption></figure></div></div></article>
-<article class="prob" data-rm='{"g": "A 단답형", "n": "A16", "t": "숫자를 글자로 바꾸기", "i": 16, "of": 24}'><header class="ph" id="p-A16"><span class="pn">A16</span><h2>숫자를 글자로 바꾸기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p>305의 끝자리를 떼어 낸 다음에는 남은 앞자리를 구하려고 <code>305 / 10</code>을 계산해요. C에서 정수끼리 나누면 소수점 아래는 버려요. 이 계산의 결과는 얼마일까요?</p></div><div class="pa"><span class="al">답</span><p><b>30</b></p><div class="pe"><span class="el">해설</span><table><thead><tr><th>식</th><th>결과</th><th>뜻</th></tr></thead><tbody><tr><td><code>305 % 10</code></td><td>5</td><td>끝자리</td></tr><tr><td><code>305 / 10</code></td><td>30</td><td>끝자리를 뺀 앞자리</td></tr><tr><td><code>30 / 10</code></td><td>3</td><td>한 번 더 뺀 것</td></tr></tbody></table></div></div></article>
-<article class="prob" data-rm='{"g": "A 단답형", "n": "A17", "t": "숫자를 글자로 바꾸기", "i": 17, "of": 24}'><header class="ph" id="p-A17"><span class="pn">A17</span><h2>숫자를 글자로 바꾸기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p>숫자를 나누면 자릿수가 끝자리부터 나오는데, 화면에는 앞자리부터 찍어야 해요. 그래서 <code>put_number</code>는 글자들을 배열에 잠시 담아 두었다가 나중에 꺼내 찍어요. 데이터를 잠시 담아 두는 이런 공간을 무엇이라고 부를까요?</p></div><div class="pa"><span class="al">답</span><p><b>버퍼</b></p><div class="pe"><span class="el">해설</span><p>왼쪽부터 담고 오른쪽부터 찍으면 순서가 뒤집혀요.</p>
-<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 216" width="612" height="216" role="img" aria-labelledby="q5buf-title q5buf-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
-  <title id="q5buf-title">거꾸로 담고 뒤에서부터 찍기</title>
-  <desc id="q5buf-desc">digits 배열에 '5', '0', '3'을 왼쪽부터 담고 오른쪽부터 찍으면 화면에 305가 나온다.</desc>
-  <defs>
-    <marker id="q5buf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
-  </defs>
-  <text x="8" y="25" font-size="13" font-weight="700" fill="#111111" text-anchor="start">담는 순서</text>
-  <path d="M112,20 H603" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#q5buf-arrow)"/>
-  <text x="8" y="90" font-size="13" font-weight="700" fill="#111111" text-anchor="start">digits 배열</text>
-  <text x="194" y="50" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">[0]</text>
-  <rect x="112" y="60" width="164" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
-  <text x="194" y="91" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">'5'</text>
-  <text x="358" y="50" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">[1]</text>
-  <rect x="276" y="60" width="164" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
-  <text x="358" y="91" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">'0'</text>
-  <text x="522" y="50" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">[2]</text>
-  <rect x="440" y="60" width="164" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
-  <text x="522" y="91" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">'3'</text>
-  <text x="8" y="141" font-size="13" font-weight="700" fill="#111111" text-anchor="start">찍는 순서</text>
-  <path d="M604,136 H113" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#q5buf-arrow)"/>
-  <text x="8" y="189" font-size="13" font-weight="700" fill="#111111" text-anchor="start">화면</text>
-  <rect x="112" y="164" width="492" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="358" y="190" font-size="18" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">305</text>
-</svg><figcaption>배열에 5, 0, 3을 담고 거꾸로 찍으면 305가 된다.</figcaption></figure></div></div></article>
-<article class="prob" data-rm='{"g": "A 단답형", "n": "A18", "t": "숫자를 글자로 바꾸기", "i": 18, "of": 24}'><header class="ph" id="p-A18"><span class="pn">A18</span><h2>숫자를 글자로 바꾸기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p><code>put_number</code>는 숫자를 글자로 바꾸기 전에 글자를 담을 배열의 크기를 미리 정해야 해요. 64비트 값을 적을 때 글자가 가장 많이 필요한 진법은 2진수예요. 이 배열은 몇 칸이면 어떤 값이든 다 담을 수 있을까요?</p></div><div class="pa"><span class="al">답</span><p><b>64칸</b></p><div class="pe"><span class="el">해설</span><p>가장 큰 64비트 값을 적을 때 필요한 글자 수예요.</p>
-<table><thead><tr><th>진법</th><th>글자 수</th></tr></thead><tbody><tr><td>2진수</td><td>64</td></tr><tr><td>10진수</td><td>20</td></tr><tr><td>16진수</td><td>16</td></tr></tbody></table>
-<p>배열이 모자라면 배열 밖의 스택을 덮어써요.</p></div></div></article>
-<article class="prob" data-rm='{"g": "A 단답형", "n": "A19", "t": "숫자를 글자로 바꾸기", "i": 19, "of": 24}'><header class="ph" id="p-A19"><span class="pn">A19</span><h2>숫자를 글자로 바꾸기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p>화면 메모리 주소 <code>0xB8000</code>은 16진수로 다섯 자리뿐이에요. 그런데 주소를 찍을 때는 자릿수를 늘 16자리로 맞추려고 <code>00000000000b8000</code>처럼 앞을 메워요. 모자란 앞자리를 이렇게 메우는 일을 무엇이라고 부를까요?</p></div><div class="pa"><span class="al">답</span><p><b>0 채우기</b>(zero padding)</p><div class="pe"><span class="el">해설</span><p>자릿수가 같으면 주소를 위아래로 놓고 비교하기 쉬워요.</p>
+  <text x="8" y="49" font-size="13" font-weight="700" fill="#111111" text-anchor="start">16진수</text>
+  <text x="8" y="153" font-size="13" font-weight="700" fill="#111111" text-anchor="start">10진수</text>
+  <path d="M248,44 L311,44" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r5hex-arrow)"/>
+  <path d="M248,148 L311,148" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r5hex-arrow)"/>
+  <rect x="88" y="16" width="160" height="56" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="168" y="51" font-size="18" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">0x0F41</text>
+  <rect x="88" y="120" width="160" height="56" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="168" y="155" font-size="18" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">3905</text>
+  <line x1="168" y1="72" x2="168" y2="84" stroke="#555555" stroke-width="1"/>
+  <line x1="168" y1="108" x2="168" y2="120" stroke="#555555" stroke-width="1"/>
+  <text x="168" y="100" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">같은 값</text>
+  <rect x="312" y="16" width="136" height="56" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="380" y="41" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">0F</text>
+  <text x="380" y="61" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">색</text>
+  <rect x="464" y="16" width="136" height="56" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="532" y="41" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">41</text>
+  <text x="532" y="61" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">글자</text>
+  <rect x="312" y="120" width="288" height="56" fill="none" stroke="#555555" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="456" y="152" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">나뉘는 곳이 안 보임</text>
+</svg><figcaption>0x0F41은 색 0F와 글자 41로 바로 나뉘지만, 10진수 3905에서는 나뉘는 곳이 안 보인다.</figcaption></figure>
+<table><thead><tr><th>부르는 코드</th><th>찍히는 글</th></tr></thead><tbody><tr><td><code>printf("%x", 255)</code></td><td><code>ff</code></td></tr><tr><td><code>printf("0x%x", 1048576)</code></td><td><code>0x100000</code></td></tr></tbody></table></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A11", "t": "서식과 숫자", "i": 11, "of": 24}'><header class="ph" id="p-A11"><span class="pn">A11</span><h2>서식과 숫자</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p>커널을 만들다 보면 변수나 함수가 메모리의 어디에 있는지 찍어 볼 일이 많아요. 주소는 길이가 늘 같아야 비교하기 쉬워서, <code>0x</code>를 붙이고 16자리로 맞춰 찍는 서식 지정자가 따로 있어요. 이 서식 지정자는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>%p</code></p><div class="pe"><span class="el">해설</span><p>p는 pointer(포인터)의 첫 글자예요.</p>
 <figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 212" width="612" height="212" role="img" aria-labelledby="q5pad-title q5pad-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
   <title id="q5pad-title">주소를 16자리로 맞추는 0 채우기</title>
   <desc id="q5pad-desc">주소 0xB8000은 b8000 5자리라서 앞에 0을 11개 채워 16자리로 만들고, 화면에는 0x00000000000b8000이 나온다.</desc>
@@ -295,33 +162,128 @@
   <text x="8" y="195" font-size="12" font-weight="500" fill="#555555" text-anchor="start">%p로 찍음</text>
   <rect x="152" y="160" width="448" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
   <text x="376" y="186" font-size="18" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">0x00000000000b8000</text>
-</svg><figcaption>다섯 자리 b8000 앞에 0을 열한 개 채워 16자리로 만든다.</figcaption></figure></div></div></article>
-<article class="prob" data-rm='{"g": "A 단답형", "n": "A20", "t": "숫자를 글자로 바꾸기", "i": 20, "of": 24}'><header class="ph" id="p-A20"><span class="pn">A20</span><h2>숫자를 글자로 바꾸기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>주소나 메모리 크기는 음수가 될 일이 없어요. 그래서 이런 값을 담는 <code>uint64_t</code>는 모든 비트를 크기를 나타내는 데에만 써요. <code>uint64_t</code>의 맨 앞 글자 u가 뜻하는, 음수가 없는 이런 정수를 무엇이라고 부를까요?</p></div><div class="pa"><span class="al">답</span><p><b>부호 없는 정수</b>(unsigned integer)</p><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 180" width="612" height="180" role="img" aria-labelledby="r5sgn-title r5sgn-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
-  <title id="r5sgn-title">8비트로 나타내는 범위</title>
-  <desc id="r5sgn-desc">부호 있는 int8_t는 −128부터 127까지, 부호 없는 uint8_t는 0부터 255까지 나타낸다. 범위는 달라도 둘 다 256가지다.</desc>
-  <text x="8" y="56" font-size="14" font-weight="700" fill="#111111" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace">int8_t</text>
-  <text x="8" y="74" font-size="12" font-weight="500" fill="#555555" text-anchor="start">부호 있음</text>
-  <line x1="100" y1="56" x2="604" y2="56" stroke="#555555" stroke-width="1"/>
-  <line x1="112.0" y1="56" x2="430.75" y2="56" stroke="#111111" stroke-width="5"/>
-  <line x1="112.0" y1="48" x2="112.0" y2="64" stroke="#111111" stroke-width="1.6"/>
-  <text x="112.0" y="82" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">−128</text>
-  <line x1="272.0" y1="48" x2="272.0" y2="64" stroke="#111111" stroke-width="1.6"/>
-  <text x="272.0" y="82" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">0</text>
-  <line x1="430.75" y1="48" x2="430.75" y2="64" stroke="#111111" stroke-width="1.6"/>
-  <text x="430.75" y="82" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">127</text>
-  <text x="271.975" y="40" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">256가지</text>
-  <text x="8" y="144" font-size="14" font-weight="700" fill="#2F6FD0" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace">uint8_t</text>
-  <text x="8" y="162" font-size="12" font-weight="500" fill="#555555" text-anchor="start">부호 없음</text>
-  <line x1="100" y1="144" x2="604" y2="144" stroke="#555555" stroke-width="1"/>
-  <line x1="272.0" y1="144" x2="590.75" y2="144" stroke="#2F6FD0" stroke-width="5"/>
-  <line x1="272.0" y1="136" x2="272.0" y2="152" stroke="#2F6FD0" stroke-width="1.6"/>
-  <text x="272.0" y="170" font-size="14" font-weight="700" fill="#2F6FD0" text-anchor="middle">0</text>
-  <line x1="590.75" y1="136" x2="590.75" y2="152" stroke="#2F6FD0" stroke-width="1.6"/>
-  <text x="590.75" y="170" font-size="14" font-weight="700" fill="#2F6FD0" text-anchor="middle">255</text>
-  <text x="431.975" y="128" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">256가지</text>
-  <line x1="272" y1="90" x2="272" y2="132" stroke="#555555" stroke-width="1" stroke-dasharray="4,3"/>
-</svg><figcaption>int8_t는 -128부터 127까지, uint8_t는 0부터 255까지 담고, 둘 다 256가지다.</figcaption></figure></div></div></article>
-<article class="prob" data-rm='{"g": "A 단답형", "n": "A21", "t": "숫자를 글자로 바꾸기", "i": 21, "of": 24}'><header class="ph" id="p-A21"><span class="pn">A21</span><h2>숫자를 글자로 바꾸기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>컴퓨터의 메모리에는 빼기 기호를 적을 곳이 없고 0과 1만 있어요. 그래서 −1은 모든 비트가 1인 값으로, −2는 거기서 1을 뺀 값으로 적기로 약속했어요. 음수를 비트로 적는 이 방법의 이름은 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><b>2의 보수</b></p><div class="pe"><span class="el">해설</span><p>모든 비트를 뒤집고 1을 더하면 부호가 바뀌어요. 같은 비트를 부호 없는 수로 읽으면 아주 큰 수가 돼요.</p>
+</svg><figcaption>다섯 자리 b8000 앞에 0을 열한 개 채워 16자리로 만든다.</figcaption></figure>
+<table><thead><tr><th>서식</th><th>화면 메모리 주소를 찍으면</th></tr></thead><tbody><tr><td><code>%p</code></td><td><code>0x00000000000b8000</code></td></tr><tr><td><code>%x</code></td><td><code>b8000</code></td></tr></tbody></table></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A12", "t": "서식과 숫자", "i": 12, "of": 24}'><header class="ph" id="p-A12"><span class="pn">A12</span><h2>서식과 숫자</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p><code>%x</code>는 인자를 32비트로 읽어서, 64비트 값을 넘기면 앞부분이 잘려요. 그래서 64비트 값은 <code>%</code>와 <code>x</code> 사이에 글자 하나를 더 적어서 "긴 값"이라고 알려 줘요. 이 글자는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>l</code></p><div class="pe"><span class="el">해설</span><p>long의 첫 글자예요. <code>%ld</code>, <code>%lu</code>, <code>%lx</code>처럼 써요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 220" width="612" height="220" role="img" aria-labelledby="q5lng-title q5lng-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q5lng-title">%x와 %lx가 읽는 범위</title>
+  <desc id="q5lng-desc">64비트 값 0x000000123456789A를 %x는 뒤 32비트만 읽어 3456789a로, %lx는 64비트를 모두 읽어 123456789a로 찍는다.</desc>
+  <text x="216" y="20" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">앞 32비트</text>
+  <text x="472" y="20" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">뒤 32비트</text>
+  <text x="8" y="49" font-size="13" font-weight="700" fill="#111111" text-anchor="start">값</text>
+  <text x="8" y="67" font-size="12" font-weight="500" fill="#555555" text-anchor="start">64비트</text>
+  <text x="8" y="117" font-size="13" font-weight="700" fill="#111111" text-anchor="start">%x</text>
+  <text x="8" y="135" font-size="12" font-weight="500" fill="#555555" text-anchor="start">뒤 32비트만</text>
+  <text x="8" y="185" font-size="13" font-weight="700" fill="#111111" text-anchor="start">%lx</text>
+  <text x="8" y="203" font-size="12" font-weight="500" fill="#555555" text-anchor="start">64비트 모두</text>
+  <rect x="344" y="32" width="256" height="44" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="88" y="32" width="256" height="44" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="216" y="60" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">00000012</text>
+  <text x="472" y="60" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">3456789A</text>
+  <rect x="88" y="100" width="256" height="44" fill="none" stroke="#6b6b6b" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="216" y="126" font-size="13" font-weight="500" fill="#555555" text-anchor="middle">읽지 않음</text>
+  <rect x="344" y="100" width="256" height="44" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="472" y="128" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">3456789a</text>
+  <rect x="88" y="168" width="512" height="44" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="344" y="196" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">123456789a</text>
+</svg><figcaption>%x는 뒤의 32비트만 읽고, %lx는 64비트를 모두 읽는다.</figcaption></figure></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A13", "t": "서식과 숫자", "i": 13, "of": 24}'><header class="ph" id="p-A13"><span class="pn">A13</span><h2>서식과 숫자</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p>255라는 값은 10개씩 묶어 세면 <code>255</code>, 16개씩 묶어 세면 <code>ff</code>로 적어요. <code>put_number</code>는 몇 개씩 묶어 셀지를 <code>base</code>라는 인자로 받아서 두 가지를 한 함수로 처리해요. 이렇게 숫자를 몇 개씩 묶어 적는지 정하는 방법을 무엇이라고 부를까요?</p></div><div class="pa"><span class="al">답</span><p><b>진법</b></p><div class="pe"><span class="el">해설</span><p>값은 같고 적는 방법만 달라요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 200" width="612" height="200" role="img" aria-labelledby="q5bas-title q5bas-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q5bas-title">255를 적는 세 가지 방법</title>
+  <desc id="q5bas-desc">같은 값 255는 10진수로 255, 16진수로 ff, 2진수로 11111111이다. 16진수 한 자리 f는 2진수 네 자리 1111에 맞는다.</desc>
+  <text x="8" y="33" font-size="13" font-weight="700" fill="#111111" text-anchor="start">10진수</text>
+  <text x="8" y="105" font-size="13" font-weight="700" fill="#111111" text-anchor="start">16진수</text>
+  <text x="8" y="177" font-size="13" font-weight="700" fill="#111111" text-anchor="start">2진수</text>
+  <rect x="88" y="8" width="512" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="344" y="34" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">255</text>
+  <text x="344" y="69" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">같은 값</text>
+  <line x1="88" y1="120" x2="88" y2="152" stroke="#555555" stroke-width="1"/>
+  <line x1="344" y1="120" x2="344" y2="152" stroke="#555555" stroke-width="1"/>
+  <line x1="600" y1="120" x2="600" y2="152" stroke="#555555" stroke-width="1"/>
+  <rect x="88" y="80" width="512" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <line x1="344" y1="80" x2="344" y2="120" stroke="#2F6FD0" stroke-width="1"/>
+  <rect x="88" y="152" width="512" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="344" y1="152" x2="344" y2="192" stroke="#111111" stroke-width="1"/>
+  <text x="216" y="106" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">f</text>
+  <text x="216" y="141" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">한 자리에 네 자리씩</text>
+  <text x="120" y="178" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="184" y="178" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="248" y="178" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="312" y="178" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="472" y="106" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">f</text>
+  <text x="472" y="141" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">한 자리에 네 자리씩</text>
+  <text x="376" y="178" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="440" y="178" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="504" y="178" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="568" y="178" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+</svg><figcaption>255는 16진수로 ff, 2진수로 11111111이고, 16진수 한 자리가 2진수 네 자리와 맞는다.</figcaption></figure></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A14", "t": "서식과 숫자", "i": 14, "of": 24}'><header class="ph" id="p-A14"><span class="pn">A14</span><h2>서식과 숫자</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p>숫자 305를 글자로 찍으려면 305에서 끝자리 5만 떼어 내야 해요. 305를 10으로 나누고 남은 수가 바로 5예요. C에서 <code>%</code> 기호로 쓰는 이 계산의 이름은 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><b>나머지 연산</b></p><div class="pe"><span class="el">해설</span><p>서식 문자열 안의 <code>%</code>와 모양만 같고 관계는 없어요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 240" width="612" height="240" role="img" aria-labelledby="q5rem-title q5rem-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q5rem-title">10으로 나눈 나머지로 자릿수 떼기</title>
+  <desc id="q5rem-desc">305를 10으로 계속 나누면 나머지가 5, 0, 3 순서로 나오고, 몫이 0이 되면 끝난다.</desc>
+  <defs>
+    <marker id="q5rem-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="64" y="20" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">나눌 수</text>
+  <text x="260" y="20" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">몫</text>
+  <text x="424" y="20" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="middle">나머지</text>
+  <path d="M260,72 V80 Q260,86 254,86 H70 Q64,86 64,92 V99" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#q5rem-arrow)"/>
+  <rect x="8" y="32" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="64" y="58" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">305</text>
+  <text x="148" y="58" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">÷ 10</text>
+  <text x="188" y="58" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">=</text>
+  <rect x="204" y="32" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="260" y="58" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">30</text>
+  <rect x="368" y="32" width="112" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="424" y="58" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">5</text>
+  <path d="M260,140 V148 Q260,154 254,154 H70 Q64,154 64,160 V167" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#q5rem-arrow)"/>
+  <rect x="8" y="100" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="64" y="126" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">30</text>
+  <text x="148" y="126" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">÷ 10</text>
+  <text x="188" y="126" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">=</text>
+  <rect x="204" y="100" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="260" y="126" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">3</text>
+  <rect x="368" y="100" width="112" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="424" y="126" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">0</text>
+  <rect x="8" y="168" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="64" y="194" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">3</text>
+  <text x="148" y="194" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">÷ 10</text>
+  <text x="188" y="194" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">=</text>
+  <rect x="204" y="168" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="260" y="194" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0</text>
+  <rect x="368" y="168" width="112" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="424" y="194" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">3</text>
+  <path d="M508,32 V207" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#q5rem-arrow)"/>
+  <text x="520" y="116" font-size="13" font-weight="700" fill="#111111" text-anchor="start">끝자리부터</text>
+  <text x="520" y="134" font-size="13" font-weight="700" fill="#111111" text-anchor="start">나옴</text>
+  <text x="260" y="228" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">몫이 0이면 끝</text>
+</svg><figcaption>305를 10으로 계속 나누면 나머지가 5, 0, 3 순서로 나온다.</figcaption></figure></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A15", "t": "서식과 숫자", "i": 15, "of": 24}'><header class="ph" id="p-A15"><span class="pn">A15</span><h2>서식과 숫자</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p>숫자를 나누면 자릿수가 끝자리부터 나오는데, 화면에는 앞자리부터 찍어야 해요. 그래서 <code>put_number</code>는 글자들을 배열에 잠시 담아 두었다가 나중에 꺼내 찍어요. 데이터를 잠시 담아 두는 이런 공간을 무엇이라고 부를까요?</p></div><div class="pa"><span class="al">답</span><p><b>버퍼</b></p><div class="pe"><span class="el">해설</span><p>왼쪽부터 담고 오른쪽부터 찍으면 순서가 뒤집혀요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 216" width="612" height="216" role="img" aria-labelledby="q5buf-title q5buf-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q5buf-title">거꾸로 담고 뒤에서부터 찍기</title>
+  <desc id="q5buf-desc">digits 배열에 '5', '0', '3'을 왼쪽부터 담고 오른쪽부터 찍으면 화면에 305가 나온다.</desc>
+  <defs>
+    <marker id="q5buf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="8" y="25" font-size="13" font-weight="700" fill="#111111" text-anchor="start">담는 순서</text>
+  <path d="M112,20 H603" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#q5buf-arrow)"/>
+  <text x="8" y="90" font-size="13" font-weight="700" fill="#111111" text-anchor="start">digits 배열</text>
+  <text x="194" y="50" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">[0]</text>
+  <rect x="112" y="60" width="164" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="194" y="91" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">'5'</text>
+  <text x="358" y="50" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">[1]</text>
+  <rect x="276" y="60" width="164" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="358" y="91" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">'0'</text>
+  <text x="522" y="50" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">[2]</text>
+  <rect x="440" y="60" width="164" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="522" y="91" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">'3'</text>
+  <text x="8" y="141" font-size="13" font-weight="700" fill="#111111" text-anchor="start">찍는 순서</text>
+  <path d="M604,136 H113" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#q5buf-arrow)"/>
+  <text x="8" y="189" font-size="13" font-weight="700" fill="#111111" text-anchor="start">화면</text>
+  <rect x="112" y="164" width="492" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="358" y="190" font-size="18" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">305</text>
+</svg><figcaption>배열에 5, 0, 3을 담고 거꾸로 찍으면 305가 된다.</figcaption></figure></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A16", "t": "서식과 숫자", "i": 16, "of": 24}'><header class="ph" id="p-A16"><span class="pn">A16</span><h2>서식과 숫자</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p>컴퓨터의 메모리에는 빼기 기호를 적을 곳이 없고 0과 1만 있어요. 그래서 −1은 모든 비트가 1인 값으로, −2는 거기서 1을 뺀 값으로 적기로 약속했어요. 음수를 비트로 적는 이 방법의 이름은 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><b>2의 보수</b></p><div class="pe"><span class="el">해설</span><p>모든 비트를 뒤집고 1을 더하면 부호가 바뀌어요. 같은 비트를 부호 없는 수로 읽으면 아주 큰 수가 돼요.</p>
 <figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 180" width="612" height="180" role="img" aria-labelledby="q5two-title q5two-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
   <title id="q5two-title">같은 비트를 읽는 두 가지 방법</title>
   <desc id="q5two-desc">메모리의 32비트 값 0xFFFFFFFF를 %d로 부호 있는 수로 읽으면 -1, %u로 부호 없는 수로 읽으면 4294967295이다.</desc>
@@ -344,156 +306,202 @@
   <rect x="360" y="124" width="240" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
   <text x="480" y="154" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">4294967295</text>
 </svg><figcaption>같은 비트 0xFFFFFFFF를 %d로 읽으면 -1, %u로 읽으면 4294967295다.</figcaption></figure></div></div></article>
-<article class="prob" data-rm='{"g": "A 단답형", "n": "A22", "t": "C 문법", "i": 22, "of": 24}'><header class="ph" id="p-A22"><span class="pn">A22</span><h2>C 문법</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p><code>printf</code>는 <code>%</code> 다음 글자가 <code>c</code>인지, <code>s</code>인지, <code>d</code>인지에 따라 서로 다른 일을 해야 해요. <code>if</code>를 여러 번 쓰는 대신, 값 하나를 여러 <code>case</code>와 비교해 맞는 곳으로 바로 가는 C의 문법을 써요. 이 문법은 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>switch</code></p><div class="pe"><span class="el">해설</span><p>맞는 <code>case</code>가 없으면 <code>default</code>로 가요.</p>
-<table><thead><tr><th><code>%</code> 다음 글자</th><th>가는 곳</th></tr></thead><tbody><tr><td><code>d</code></td><td><code>case 'd'</code></td></tr><tr><td><code>s</code></td><td><code>case 's'</code></td></tr><tr><td><code>q</code> (모르는 서식)</td><td><code>default</code> (<code>%q</code>를 그대로 찍음)</td></tr></tbody></table></div></div></article>
-<article class="prob" data-rm='{"g": "A 단답형", "n": "A23", "t": "C 문법", "i": 23, "of": 24}'><header class="ph" id="p-A23"><span class="pn">A23</span><h2>C 문법</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p><code>case</code>는 들어가는 문일 뿐이라서, 할 일을 마쳐도 저절로 멈추지 않고 다음 <code>case</code>의 코드까지 이어서 실행해요. 그래서 <code>case</code>마다 맨 끝에 "여기서 빠져나가라"는 낱말을 적어요. 이 낱말은 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>break</code></p><div class="pe"><span class="el">해설</span><table><thead><tr><th>낱말</th><th><code>printf</code>의 반복문 안에서 하는 일</th></tr></thead><tbody><tr><td><code>break</code> (<code>switch</code> 안)</td><td><code>switch</code>만 빠져나감</td></tr><tr><td><code>break</code> (<code>switch</code> 밖)</td><td>반복문을 빠져나감</td></tr><tr><td><code>continue</code></td><td>이번 글자를 끝내고 다음 글자로</td></tr></tbody></table>
-<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 256" width="612" height="256" role="img" aria-labelledby="r5brk-title r5brk-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
-  <title id="r5brk-title">break가 있을 때와 없을 때</title>
-  <desc id="r5brk-desc">break가 있으면 case '%'를 하고 switch를 빠져나간다. 없으면 바로 아래 default까지 흘러내려 실행한다.</desc>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A17", "t": "고장 찾기", "i": 17, "of": 24}'><header class="ph" id="p-A17"><span class="pn">A17</span><h2>고장 찾기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p>커널은 켜지는 동안 "드라이버 준비 끝", "메모리 512MB 찾음" 같은 글을 차례로 남겨요. 나중에 고장이 나면 이 글을 거꾸로 읽으며 어디까지 잘됐는지 봐요. 프로그램이 한 일을 시간 순서대로 남긴 이런 기록을 무엇이라고 부를까요?</p></div><div class="pa"><span class="al">답</span><p><b>로그</b>(log)</p><div class="pe"><span class="el">해설</span><p>화면의 글은 다시 켜지면 사라지지만, 시리얼로 보낸 글은 받는 쪽 컴퓨터에 남아요. 그래서 커널의 로그는 시리얼로도 보내요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 288" width="612" height="288" role="img" aria-labelledby="ls-title ls-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="ls-title">컴퓨터가 다시 켜진 뒤에도 남는 시리얼 기록</title>
+  <desc id="ls-desc">같은 printf 글이 화면과 시리얼로 나간다. 커널이 고장 나 컴퓨터가 다시 켜지면 화면의 글은 지워지고, 시리얼을 받는 쪽 컴퓨터의 터미널에는 세 줄이 그대로 남는다.</desc>
   <defs>
-    <marker id="r5brk-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
-  </defs>
-  <text x="8" y="18" font-size="13" font-weight="700" fill="#111111" text-anchor="start">break가 있으면</text>
-  <text x="348" y="18" font-size="13" font-weight="700" fill="#111111" text-anchor="start">break가 없으면</text>
-  <path d="M98,68 L98,91" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r5brk-arrow)"/>
-  <path d="M188,110 L204,110 Q212,110 212,118 L212,222 Q212,230 204,230 L189,230" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r5brk-arrow)"/>
-  <text x="222" y="174" font-size="13" font-weight="700" fill="#111111" text-anchor="start">빠져나감</text>
-  <path d="M438,68 L438,151" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r5brk-arrow)"/>
-  <path d="M438,188 L438,211" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r5brk-arrow)"/>
-  <text x="450" y="114" font-size="13" font-weight="700" fill="#111111" text-anchor="start">그대로 흘러내림</text>
-  <rect x="8" y="32" width="180" height="36" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="98" y="55" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">case '%'</text>
-  <rect x="8" y="212" width="180" height="36" rx="16" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="98" y="235" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">switch 끝</text>
-  <rect x="348" y="32" width="180" height="36" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="438" y="55" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">case '%'</text>
-  <rect x="348" y="212" width="180" height="36" rx="16" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="438" y="235" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">switch 끝</text>
-  <rect x="8" y="92" width="180" height="36" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
-  <text x="98" y="115" font-size="14" font-weight="700" fill="#2F6FD0" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">break</text>
-  <rect x="8" y="152" width="180" height="36" rx="6" fill="none" stroke="#555555" stroke-width="1" stroke-dasharray="4,3"/>
-  <text x="98" y="175" font-size="14" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">default</text>
-  <rect x="348" y="152" width="180" height="36" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="438" y="175" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">default</text>
-</svg><figcaption>break가 있으면 switch를 빠져나가고, 없으면 default까지 흘러내린다.</figcaption></figure></div></div></article>
-<article class="prob" data-rm='{"g": "A 단답형", "n": "A24", "t": "C 문법", "i": 24, "of": 24}'><header class="ph" id="p-A24"><span class="pn">A24</span><h2>C 문법</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p><code>put_number</code>는 값이 0이어도 글자 <code>0</code> 하나는 찍어야 해요. <code>while</code>은 조건부터 검사해서 값이 0이면 한 번도 안 돌 수 있어요. 일단 한 번 실행한 다음 조건을 검사하는 C의 반복문은 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>do … while</code></p><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 212" width="612" height="212" role="img" aria-labelledby="r5dow-title r5dow-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
-  <title id="r5dow-title">값이 0일 때 while과 do while</title>
-  <desc id="r5dow-desc">값이 0이면 while은 조건을 먼저 봐서 한 번도 돌지 않아 글자가 없다. do while은 한 번 실행한 뒤 조건을 보므로 글자 0이 하나 찍힌다.</desc>
-  <defs>
-    <marker id="r5dow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
-  </defs>
-  <text x="8" y="20" font-size="13" font-weight="700" fill="#111111" text-anchor="start">값이 0일 때</text>
-  <text x="540" y="20" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">찍힌 글자</text>
-  <text x="8" y="77" font-size="14" font-weight="700" fill="#111111" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace">while</text>
-  <text x="8" y="173" font-size="14" font-weight="700" fill="#111111" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace">do while</text>
-  <path d="M232,72 L475,72" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r5dow-arrow)"/>
-  <path d="M232,168 L287,168" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r5dow-arrow)"/>
-  <path d="M416,168 L475,168" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r5dow-arrow)"/>
-  <path d="M168,36 L232,72 L168,108 L104,72 z" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="168" y="77" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">값 &gt; 0</text>
-  <path d="M352,132 L416,168 L352,204 L288,168 z" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="352" y="173" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">값 &gt; 0</text>
-  <text x="354" y="60" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">거짓이라 한 번도 안 돎</text>
-  <text x="444" y="158" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">거짓</text>
-  <rect x="104" y="144" width="128" height="48" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
-  <text x="168" y="173" font-size="15" font-weight="700" fill="#2F6FD0" text-anchor="middle">한 번 실행</text>
-  <rect x="476" y="48" width="128" height="48" rx="6" fill="none" stroke="#555555" stroke-width="1" stroke-dasharray="4,3"/>
-  <text x="540" y="76" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">없음</text>
-  <rect x="476" y="144" width="128" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="540" y="174" font-size="18" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">0</text>
-</svg><figcaption>값이 0이면 while은 한 번도 안 돌고, do while은 한 번 돌아 글자 0을 남긴다.</figcaption></figure></div></div></article>
-</section>
-<section class="part" id="part-B"><header class="part-head" data-rm='{"g": "B 개념 서술형"}'><span class="pl">B</span><h1>개념 서술형</h1><p>핵심 원리를 번호가 붙은 짧은 문장으로 외워요. 답을 가리고 번호 순서대로 말해 봐요.</p></header>
-<article class="prob" data-rm='{"g": "B 개념 서술형", "n": "B1", "t": "출력 함수", "i": 1, "of": 4}'><header class="ph" id="p-B1"><span class="pn">B1</span><h2>출력 함수</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>보통 프로그램의 <code>printf</code>를 커널에서는 쓸 수 없어요. 커널이 직접 만든 <b><code>printf</code>가 글을 내보내는 원리</b>는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><ol><li>원래 <code>printf</code>는 표준 라이브러리에 있고 운영체제에 출력을 부탁하는데, 커널에는 둘 다 없어요.</li><li>그래서 커널은 서식을 읽어 값을 글자로 바꾸는 일을 직접 해요.</li><li>바꾼 글자는 하나씩 화면과 시리얼 드라이버로 보내요.</li></ol><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 284" width="612" height="284" role="img" aria-labelledby="q5lay-title q5lay-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
-  <title id="q5lay-title">put_char 하나로 모이는 함수의 층</title>
-  <desc id="q5lay-desc">kernel_main이 printf를 부르고, printf는 put_string, put_number, put_signed를 쓴다. 모두 put_char로 모이고, put_char가 vga_putchar와 serial_putchar를 부른다.</desc>
-  <defs>
-    <marker id="q5lay-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+    <marker id="ls-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
   </defs>
   <g stroke="#111111" stroke-width="1.2" fill="none">
-    <line x1="356" y1="40" x2="356" y2="63" marker-end="url(#q5lay-arrow)"/>
-    <path d="M356,100 L356,110 M184,123 L184,110 L528,110 L528,123"/>
-    <line x1="184" y1="110" x2="184" y2="123" marker-end="url(#q5lay-arrow)"/>
-    <line x1="356" y1="110" x2="356" y2="123" marker-end="url(#q5lay-arrow)"/>
-    <line x1="528" y1="110" x2="528" y2="123" marker-end="url(#q5lay-arrow)"/>
-    <path d="M184,160 L184,170 L528,170 L528,160"/>
-    <line x1="356" y1="160" x2="356" y2="183" marker-end="url(#q5lay-arrow)"/>
-    <path d="M356,220 L356,230 M224,230 L488,230"/>
-    <line x1="224" y1="229.4" x2="224" y2="243" marker-end="url(#q5lay-arrow)"/>
-    <line x1="488" y1="229.4" x2="488" y2="243" marker-end="url(#q5lay-arrow)"/>
+    <path d="M80,152 H100"/>
+    <path d="M100,152 V104 Q100,96 108,96 H119" marker-end="url(#ls-arrow)"/>
+    <path d="M100,152 V200 Q100,208 108,208 H119" marker-end="url(#ls-arrow)"/>
+  </g>
+  <line x1="362" y1="8" x2="362" y2="260" stroke="#555555" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="8" y="132" width="72" height="40" rx="6"/>
+    <rect x="120" y="56" width="220" height="76" rx="6"/>
+    <rect x="384" y="56" width="220" height="76" rx="6"/>
+    <rect x="120" y="172" width="220" height="76" rx="6"/>
+  </g>
+  <!-- 시리얼에 남은 기록: 유일한 파랑 -->
+  <rect x="384" y="172" width="220" height="76" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+
+  <g font-size="14" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="230" y="20">고장 나기 전</text>
+    <text x="494" y="20">다시 켜진 뒤</text>
+    <text x="44" y="157" font-family="'JetBrains Mono', 'SUIT', monospace">printf</text>
+  </g>
+  <g font-size="13" font-weight="700" fill="#111111">
+    <text x="120" y="48">화면</text>
+    <text x="120" y="164">시리얼</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="164" y="164">받는 쪽 컴퓨터의 터미널</text>
+    <text x="494" y="98" font-size="13" text-anchor="middle">지워짐</text>
+    <text x="362" y="279" text-anchor="middle">커널이 고장 나 컴퓨터가 다시 켜짐</text>
+  </g>
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="500" fill="#111111">
+    <text x="136" y="79">1: drivers ready</text>
+    <text x="136" y="99">2: read 0x3ffffff8</text>
+    <text x="136" y="119">3: read 0x40000000</text>
+    <text x="136" y="195">1: drivers ready</text>
+    <text x="136" y="215">2: read 0x3ffffff8</text>
+    <text x="136" y="235">3: read 0x40000000</text>
+    <text x="400" y="195" fill="#2F6FD0">1: drivers ready</text>
+    <text x="400" y="215" fill="#2F6FD0">2: read 0x3ffffff8</text>
+    <text x="400" y="235" fill="#2F6FD0">3: read 0x40000000</text>
+  </g>
+</svg><figcaption>고장 나 다시 켜지면 화면의 글은 지워지고, 시리얼로 받은 글은 그대로 남는다.</figcaption></figure></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A18", "t": "고장 찾기", "i": 18, "of": 24}'><header class="ph" id="p-A18"><span class="pn">A18</span><h2>고장 찾기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p>보통 프로그램이 고장 나면 운영체제가 그 프로그램만 끝내면 돼요. 그런데 커널이 더는 믿고 돌 수 없는 고장을 만나면 대신 처리해 줄 것이 없어서, 원인을 찍고 컴퓨터를 세워요. 커널이 스스로 멈추는 이 일을 무엇이라고 부를까요?</p></div><div class="pa"><span class="al">답</span><p><b>커널 패닉</b>(kernel panic)</p><div class="pe"><span class="el">해설</span><p>윈도우의 파란 화면도 같은 일이에요.</p>
+<table><thead><tr><th>고장 난 것</th><th>처리하는 쪽</th><th>결과</th></tr></thead><tbody><tr><td>보통 프로그램</td><td>운영체제</td><td>그 프로그램만 끝남</td></tr><tr><td>커널</td><td>없음</td><td>원인을 찍고 컴퓨터 전체가 멈춤</td></tr></tbody></table>
+<p>1-5의 커널에는 아직 패닉 함수가 없어요. 이런 함수를 만들려면 값을 찍는 <code>printf</code>가 먼저 있어야 해요.</p></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A19", "t": "고장 찾기", "i": 19, "of": 24}'><header class="ph" id="p-A19"><span class="pn">A19</span><h2>고장 찾기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p>커널이 어디에서 멈췄는지 알려면 CPU가 실행하던 명령의 주소를 봐야 해요. 32비트에서는 이 주소가 <code>eip</code>에 들어 있었어요. 64비트 롱 모드에서 이 일을 하는 레지스터의 이름은 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>rip</code></p><div class="pe"><span class="el">해설</span><p>고장을 볼 때 가장 먼저 찾는 레지스터들이에요.</p>
+<table><thead><tr><th>레지스터</th><th>알려 주는 것</th></tr></thead><tbody><tr><td><code>rip</code></td><td>어느 명령에서</td></tr><tr><td><code>rsp</code></td><td>스택이 제자리에 있는지</td></tr><tr><td><code>cr3</code></td><td>어느 페이지 테이블을 쓰는지</td></tr></tbody></table></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A20", "t": "고장 찾기", "i": 20, "of": 24}'><header class="ph" id="p-A20"><span class="pn">A20</span><h2>고장 찾기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>CPU는 <code>0x1000e0</code> 같은 주소만 알고 <code>kernel_main</code>이라는 이름은 몰라요. 하지만 커널 파일에는 함수와 변수의 이름이 각각 어느 주소인지 적어 둔 표가 있어서, 주소를 이름으로 바꿀 수 있어요. 이 표를 무엇이라고 부를까요?</p></div><div class="pa"><span class="al">답</span><p><b>심벌 테이블</b>(symbol table)</p><div class="pe"><span class="el">해설</span><p>함수와 변수의 이름을 심벌이라고 불러요. 1-5 커널에서 몇 줄을 옮기면 이래요.</p>
+<table><thead><tr><th>주소</th><th>심벌</th></tr></thead><tbody><tr><td><code>0x100018</code></td><td><code>_start</code></td></tr><tr><td><code>0x1000e0</code></td><td><code>kernel_main</code></td></tr><tr><td><code>0x103000</code></td><td><code>pml4</code></td></tr><tr><td><code>0x10b000</code></td><td><code>_kernel_end</code></td></tr></tbody></table></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A21", "t": "고장 찾기", "i": 21, "of": 24}'><header class="ph" id="p-A21"><span class="pn">A21</span><h2>고장 찾기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>커널이 멈춘 주소가 어느 함수인지 찾으려고 해요. <code>kernel.elf</code>를 넘기면 이름과 주소의 표를 화면에 찍어 주는 도구를 써요. names의 줄임인 이 도구는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>nm</code></p><div class="pe"><span class="el">해설</span><p><code>-n</code>을 붙이면 주소 순서로 나와서 찾기 쉬워요.</p>
+<table><thead><tr><th>도구</th><th>보여 주는 것</th></tr></thead><tbody><tr><td><code>nm -n kernel.elf</code></td><td>이름과 주소</td></tr><tr><td><code>objdump -d kernel.elf</code></td><td>주소마다 들어 있는 명령</td></tr><tr><td><code>readelf -l kernel.elf</code></td><td>메모리에 올릴 세그먼트</td></tr></tbody></table></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A22", "t": "고장 찾기", "i": 22, "of": 24}'><header class="ph" id="p-A22"><span class="pn">A22</span><h2>고장 찾기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>1-3에서 만든 페이지 테이블은 0부터 1GB까지만 번역해요. 커널이 그 밖의 주소를 읽으면 CPU는 번역을 찾지 못하고, 하던 일을 멈추며 고장을 알려요. 주소를 번역하지 못해서 생기는 이 고장의 이름은 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><b>페이지 폴트</b>(page fault)</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>커널이 읽은 주소</th><th>페이지 테이블</th><th>결과</th></tr></thead><tbody><tr><td><code>0x3FFFFFF8</code> (1GB 바로 앞)</td><td>있음</td><td>그냥 읽힘</td></tr><tr><td><code>0x40000000</code> (1GB)</td><td>없음</td><td>페이지 폴트</td></tr></tbody></table>
+<p>CPU는 고장마다 번호를 붙여요. 이 고장은 14번(16진수로 <code>0e</code>)이에요.</p></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A23", "t": "고장 찾기", "i": 23, "of": 24}'><header class="ph" id="p-A23"><span class="pn">A23</span><h2>고장 찾기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>주소를 번역하지 못하면 CPU는 커널이 어느 주소를 쓰려다 실패했는지를 제어 레지스터 하나에 적어 둬요. 페이지 테이블의 주소를 담는 <code>cr3</code>의 바로 앞 번호예요. 이 레지스터는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>cr2</code></p><div class="pe"><span class="el">해설</span><table><thead><tr><th>레지스터</th><th>담는 것</th></tr></thead><tbody><tr><td><code>rip</code></td><td>고장을 일으킨 명령의 주소</td></tr><tr><td><code>cr2</code></td><td>그 명령이 쓰려던 주소</td></tr><tr><td><code>cr3</code></td><td>페이지 테이블의 주소</td></tr></tbody></table>
+<p><code>rip</code>은 "누가", <code>cr2</code>는 "어디를 건드리다"를 알려 줘요.</p></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A24", "t": "고장 찾기", "i": 24, "of": 24}'><header class="ph" id="p-A24"><span class="pn">A24</span><h2>고장 찾기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>고장이 나면 CPU는 커널이 정해 둔 함수를 부르려고 해요. 1-5의 커널에는 그런 함수가 없어서 부르다가 또 고장 나고, 그 고장을 처리하려다 세 번째로 실패하면 컴퓨터가 다시 켜져요. 이 세 번째 고장의 이름은 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><b>트리플 폴트</b>(triple fault)</p><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 232" width="612" height="232" role="img" aria-labelledby="tf-title tf-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="tf-title">번역이 없는 주소에서 트리플 폴트까지</title>
+  <desc id="tf-desc">번역이 없는 주소 0x40000000을 읽으면 페이지 폴트가 나고, 처리할 함수가 없어 더블 폴트, 또 처리할 함수가 없어 트리플 폴트가 되며 컴퓨터가 다시 켜진다.</desc>
+  <defs>
+    <marker id="tf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <g stroke="#111111" stroke-width="1.2" fill="none">
+    <line x1="136" y1="44" x2="163" y2="44" marker-end="url(#tf-arrow)"/>
+    <line x1="292" y1="44" x2="319" y2="44" marker-end="url(#tf-arrow)"/>
+    <line x1="448" y1="44" x2="475" y2="44" marker-end="url(#tf-arrow)"/>
+    <path d="M540,80 V92 Q540,100 532,100 H80 Q72,100 72,108 V119" marker-end="url(#tf-arrow)"/>
+    <line x1="136" y1="156" x2="163" y2="156" marker-end="url(#tf-arrow)"/>
+    <line x1="292" y1="156" x2="319" y2="156" marker-end="url(#tf-arrow)"/>
   </g>
 
   <g fill="#ffffff" stroke="#111111" stroke-width="1">
-    <rect x="240" y="4" width="232" height="36" rx="6"/>
-    <rect x="240" y="64" width="232" height="36" rx="6"/>
-    <rect x="108" y="124" width="152" height="36" rx="6"/>
-    <rect x="280" y="124" width="152" height="36" rx="6"/>
-    <rect x="452" y="124" width="152" height="36" rx="6"/>
-    <rect x="108" y="244" width="232" height="36" rx="6"/>
-    <rect x="372" y="244" width="232" height="36" rx="6"/>
+    <rect x="8" y="8" width="128" height="72" rx="6"/>
+    <rect x="164" y="8" width="128" height="72" rx="6"/>
+    <rect x="476" y="8" width="128" height="72" rx="6"/>
+    <rect x="320" y="120" width="128" height="72" rx="6"/>
   </g>
-  <!-- 모이는 곳: 유일한 파랑 -->
-  <rect x="240" y="184" width="232" height="36" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <!-- 점선 칸: 아직 없는 함수 -->
+  <g fill="none" stroke="#555555" stroke-width="1" stroke-dasharray="4,3">
+    <rect x="320" y="8" width="128" height="72" rx="6"/>
+    <rect x="8" y="120" width="128" height="72" rx="6"/>
+    <rect x="8" y="208" width="24" height="16" rx="4"/>
+  </g>
+  <!-- 트리플 폴트: 유일한 파랑 -->
+  <rect x="164" y="120" width="128" height="72" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
 
-  <g font-size="13" font-weight="700" fill="#111111">
-    <text x="8" y="27">커널</text>
-    <text x="8" y="87">서식 읽기</text>
-    <text x="8" y="147">바꿔 찍기</text>
-    <text x="8" y="207">글자 하나</text>
-    <text x="8" y="267">드라이버</text>
+  <g font-size="13" font-weight="500" fill="#111111" text-anchor="middle">
+    <text x="72" y="31">번역이 없는</text>
+    <text x="72" y="48">주소를 읽음</text>
+    <text x="72" y="68" font-family="'JetBrains Mono', 'SUIT', monospace">0x40000000</text>
+    <text x="384" y="40">처리할</text>
+    <text x="384" y="58">함수가 없음</text>
+    <text x="72" y="152">또 처리할</text>
+    <text x="72" y="170">함수가 없음</text>
+    <text x="384" y="152">컴퓨터가</text>
+    <text x="384" y="170">다시 켜짐</text>
   </g>
-
-  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">
-    <text x="356" y="27">kernel_main</text>
-    <text x="356" y="87">printf</text>
-    <text x="184" y="147">put_string</text>
-    <text x="356" y="147">put_number</text>
-    <text x="528" y="147">put_signed</text>
-    <text x="356" y="207" fill="#2F6FD0">put_char</text>
+  <g font-size="15" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="228" y="49">페이지 폴트</text>
+    <text x="540" y="49">더블 폴트</text>
+    <text x="228" y="161" fill="#2F6FD0">트리플 폴트</text>
   </g>
-  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111">
-    <text x="160" y="267">vga_putchar</text>
-    <text x="408" y="267">serial_putchar</text>
-  </g>
-  <g font-size="12" font-weight="500" fill="#555555">
-    <text x="264" y="267">화면</text>
-    <text x="536" y="267">시리얼</text>
-  </g>
-</svg><figcaption>printf는 작은 함수들을 쓰고, 모두 put_char를 거쳐 화면과 시리얼로 나간다.</figcaption></figure></div></div></article>
-<article class="prob" data-rm='{"g": "B 개념 서술형", "n": "B2", "t": "출력 함수", "i": 2, "of": 4}'><header class="ph" id="p-B2"><span class="pn">B2</span><h2>출력 함수</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p>메모리에 든 숫자 42를 화면에 <code>42</code>로 보이게 하는 <b>숫자 출력의 원리</b>는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><ol><li>화면은 받은 값을 글자 번호로 여겨서, 숫자를 그대로 보내면 다른 글자가 나와요.</li><li>그래서 숫자를 10으로 계속 나눠, 나머지를 한 자리씩 글자로 바꿔요.</li><li>끝자리부터 나오니, 버퍼에 담았다가 거꾸로 찍어요.</li></ol><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 228" width="612" height="228" role="img" aria-labelledby="q5num-title q5num-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
-  <title id="q5num-title">숫자 42와 글자 42의 차이</title>
-  <desc id="q5num-desc">숫자 42는 한 바이트 0x2A라서 그대로 화면에 보내면 별표가 찍히고, 글자 '4'(0x34)와 '2'(0x32)로 바꿔 보내야 42가 보인다.</desc>
+  <text x="40" y="220" font-size="12" font-weight="500" fill="#555555">처리할 함수는 2단계에서 만들어요</text>
+</svg><figcaption>페이지 폴트를 처리할 함수가 없어 더블 폴트, 다시 트리플 폴트가 되고 컴퓨터가 다시 켜진다.</figcaption></figure>
+<p>고장을 처리하는 함수는 2단계에서 만들어요.</p></div></div></article>
+</section>
+<section class="part" id="part-B"><header class="part-head" data-rm='{"g": "B 개념 서술형"}'><span class="pl">B</span><h1>개념 서술형</h1><p>핵심 원리를 번호가 붙은 짧은 문장으로 외워요. 답을 가리고 번호 순서대로 말해 봐요.</p></header>
+<article class="prob" data-rm='{"g": "B 개념 서술형", "n": "B1", "t": "커널의 출력", "i": 1, "of": 4}'><header class="ph" id="p-B1"><span class="pn">B1</span><h2>커널의 출력</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>보통 프로그램의 <code>printf</code>를 커널에서는 쓸 수 없어요. 커널이 직접 만든 <b><code>printf</code>가 글을 내보내는 원리</b>는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><ol><li>원래 <code>printf</code>는 표준 라이브러리에 있고 운영체제에 출력을 부탁하는데, 커널에는 둘 다 없어요.</li><li>그래서 커널은 서식을 읽어 값을 글자로 바꾸는 일을 직접 해요.</li><li>바꾼 글자는 하나씩 화면과 시리얼 드라이버로 보내요.</li></ol><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 280" width="612" height="280" role="img" aria-labelledby="tp-title tp-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="tp-title">printf가 장치에 닿는 두 길</title>
+  <desc id="tp-desc">보통 프로그램의 printf는 시스템 콜로 운영체제에 부탁해 장치에 닿는다. micro-os 커널의 printf는 처음부터 커널 모드라 시스템 콜 없이 드라이버를 바로 부른다.</desc>
   <defs>
-    <marker id="q5num-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+    <marker id="tp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
   </defs>
-  <text x="68" y="76" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">메모리</text>
-  <text x="546" y="20" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">화면</text>
-  <path d="M128,104 H142 Q148,104 148,98 V66 Q148,60 154,60 H487" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#q5num-arrow)"/>
-  <path d="M128,124 H142 Q148,124 148,130 V162 Q148,168 154,168 H271" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#q5num-arrow)"/>
-  <path d="M432,168 H487" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#q5num-arrow)"/>
-  <rect x="8" y="88" width="120" height="56" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="68" y="112" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">숫자 42</text>
-  <text x="68" y="132" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0x2A</text>
-  <text x="68" y="164" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">한 바이트</text>
-  <text x="318" y="50" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">그대로 보냄</text>
-  <text x="318" y="80" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0x2A는 별표의 글자 번호</text>
-  <rect x="488" y="32" width="116" height="56" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="546" y="67" font-size="24" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">*</text>
-  <text x="546" y="106" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">틀림</text>
-  <text x="210" y="158" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">글자로 바꿈</text>
-  <rect x="272" y="140" width="76" height="56" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
-  <text x="310" y="164" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">'4'</text>
-  <text x="310" y="184" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0x34</text>
-  <rect x="356" y="140" width="76" height="56" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
-  <text x="394" y="164" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">'2'</text>
-  <text x="394" y="184" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0x32</text>
-  <text x="352" y="214" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">글자 두 개</text>
-  <rect x="488" y="140" width="116" height="56" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="546" y="174" font-size="18" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">42</text>
-  <text x="546" y="214" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">맞음</text>
-</svg><figcaption>숫자 42를 그대로 보내면 별표가 나오고, 글자 4와 2로 바꿔 보내면 42가 나온다.</figcaption></figure>
-<p>16진수로 찍을 때는 10 대신 16으로 나눠요.</p></div></div></article>
-<article class="prob" data-rm='{"g": "B 개념 서술형", "n": "B3", "t": "값 꺼내기", "i": 3, "of": 4}'><header class="ph" id="p-B3"><span class="pn">B3</span><h2>값 꺼내기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p><code>printf</code>가 개수도 타입도 정해지지 않은 값들을 꺼내는 <b>가변 인자의 원리</b>는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><ol><li>함수는 값이 몇 개인지, 무슨 타입인지 따로 전달받지 않아요.</li><li>서식 문자열의 <code>%d</code>, <code>%s</code>를 보고 개수와 타입을 알아내 하나씩 꺼내요.</li><li>그래서 서식과 값이 안 맞으면 엉뚱한 값을 읽어요.</li></ol><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 224" width="612" height="224" role="img" aria-labelledby="r5fmt-title r5fmt-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <text x="8" y="20" font-size="14" font-weight="700" fill="#111111">보통 프로그램</text>
+  <path d="M8,56 V50 H218 V56" fill="none" stroke="#555555" stroke-width="1"/>
+  <path d="M234,56 V50 H600 V56" fill="none" stroke="#555555" stroke-width="1"/>
+  <text x="113" y="42" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">사용자 모드</text>
+  <text x="417" y="42" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">커널 모드</text>
+  <path d="M226,32 V132" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="132" y1="90" x2="163" y2="90" stroke="#111111" stroke-width="1.2" marker-end="url(#tp-arrow)"/>
+  <line x1="288" y1="90" x2="319" y2="90" stroke="#111111" stroke-width="1.2" marker-end="url(#tp-arrow)"/>
+  <line x1="444" y1="90" x2="475" y2="90" stroke="#111111" stroke-width="1.2" marker-end="url(#tp-arrow)"/>
+  <rect x="8" y="64" width="124" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="320" y="64" width="124" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="476" y="64" width="124" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <!-- 유일한 파랑 -->
+  <rect x="164" y="64" width="124" height="52" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="70" y="87" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">printf</text>
+  <text x="70" y="105" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">libc</text>
+  <text x="226" y="95" font-size="14" font-weight="700" fill="#2F6FD0" text-anchor="middle">시스템 콜</text>
+  <text x="382" y="87" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">운영체제</text>
+  <text x="382" y="105" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">커널</text>
+  <text x="538" y="95" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">장치</text>
+  <text x="8" y="172" font-size="14" font-weight="700" fill="#111111">micro-os 커널</text>
+  <path d="M8,208 V202 H600 V208" fill="none" stroke="#555555" stroke-width="1"/>
+  <text x="304" y="194" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">전부 커널 모드, 시스템 콜 없음</text>
+  <line x1="132" y1="242" x2="163" y2="242" stroke="#111111" stroke-width="1.2" marker-end="url(#tp-arrow)"/>
+  <line x1="444" y1="242" x2="475" y2="242" stroke="#111111" stroke-width="1.2" marker-end="url(#tp-arrow)"/>
+  <rect x="8" y="216" width="124" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="164" y="216" width="280" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="476" y="216" width="124" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="70" y="239" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">printf</text>
+  <text x="70" y="257" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">직접 만든 것</text>
+  <text x="304" y="247" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">화면·시리얼 드라이버</text>
+  <text x="538" y="247" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">장치</text>
+</svg><figcaption>보통 프로그램의 printf는 시스템 콜로 커널에 부탁하고, 커널의 printf는 드라이버를 바로 부른다.</figcaption></figure></div></div></article>
+<article class="prob" data-rm='{"g": "B 개념 서술형", "n": "B2", "t": "인자가 지나가는 길", "i": 2, "of": 4}'><header class="ph" id="p-B2"><span class="pn">B2</span><h2>인자가 지나가는 길</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p>64비트 커널에서 한 함수가 다른 함수를 부를 때 <b>인자를 넘기는 원리</b>는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><ol><li>부르는 쪽과 받는 쪽은 값을 어디에 둘지 호출 규약으로 미리 정해 둬요.</li><li>정수와 주소는 앞의 여섯 개까지 레지스터에 담아요.</li><li>일곱째부터는 스택에 쌓아요.</li></ol><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 296" width="612" height="296" role="img" aria-labelledby="ap-title ap-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="ap-title">printf의 인자 여덟 개가 놓이는 곳</title>
+  <desc id="ap-desc">앞의 여섯 인자는 레지스터 rdi, rsi, rdx, rcx, r8, r9에 들어간다. 나머지 6과 7은 스택의 rsp+8과 rsp+16에 놓이고, rsp가 가리키는 칸에는 돌아올 주소가 있다.</desc>
+  <defs>
+    <marker id="ap-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="8" y="20" font-size="14" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">printf("%d %d %d %d %d %d %d\n", 1, 2, 3, 4, 5, 6, 7)</text>
+  <text x="8" y="60" font-size="14" font-weight="700" fill="#111111">앞의 6개는 레지스터</text>
+  <text x="412" y="60" font-size="14" font-weight="700" fill="#111111">나머지는 스택</text>
+  <text x="604" y="60" font-size="12" font-weight="500" fill="#555555" text-anchor="end">call 직후</text>
+  <text x="8" y="93" font-size="14" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">rdi</text>
+  <rect x="52" y="72" width="212" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="158" y="93" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">서식 문자열의 주소</text>
+  <text x="8" y="125" font-size="14" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">rsi</text>
+  <rect x="52" y="104" width="212" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="158" y="125" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">1</text>
+  <text x="8" y="157" font-size="14" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">rdx</text>
+  <rect x="52" y="136" width="212" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="158" y="157" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">2</text>
+  <text x="8" y="189" font-size="14" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">rcx</text>
+  <rect x="52" y="168" width="212" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="158" y="189" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">3</text>
+  <text x="8" y="221" font-size="14" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">r8</text>
+  <rect x="52" y="200" width="212" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="158" y="221" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">4</text>
+  <text x="8" y="253" font-size="14" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">r9</text>
+  <rect x="52" y="232" width="212" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="158" y="253" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">5</text>
+  <text x="508" y="108" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">높은 주소</text>
+  <text x="508" y="284" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">낮은 주소</text>
+  <rect x="412" y="216" width="192" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <!-- 유일한 파랑 -->
+  <rect x="412" y="120" width="192" height="96" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <path d="M412,168 H604" fill="none" stroke="#2F6FD0" stroke-width="1"/>
+  <text x="508" y="150" font-size="16" font-weight="700" fill="#2F6FD0" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">7</text>
+  <text x="508" y="198" font-size="16" font-weight="700" fill="#2F6FD0" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">6</text>
+  <text x="508" y="245" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">돌아올 주소</text>
+  <text x="400" y="149" font-size="14" font-weight="700" fill="#111111" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace">rsp+16</text>
+  <text x="400" y="197" font-size="14" font-weight="700" fill="#111111" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace">rsp+8</text>
+  <text x="340" y="245" font-size="14" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">rsp</text>
+  <line x1="372" y1="240" x2="411" y2="240" stroke="#111111" stroke-width="1.2" marker-end="url(#ap-arrow)"/>
+</svg><figcaption>인자 여덟 개 가운데 앞의 여섯 개는 레지스터, 나머지 둘은 스택의 돌아올 주소 위에 놓인다.</figcaption></figure>
+<p>어셈블리 코드인 boot.s가 C 함수를 부를 수 있는 것도 같은 규약을 지키기 때문이에요.</p></div></div></article>
+<article class="prob" data-rm='{"g": "B 개념 서술형", "n": "B3", "t": "인자가 지나가는 길", "i": 3, "of": 4}'><header class="ph" id="p-B3"><span class="pn">B3</span><h2>인자가 지나가는 길</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p><code>printf</code>가 개수도 타입도 정해지지 않은 값들을 꺼내는 <b>가변 인자의 원리</b>는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><ol><li>함수는 값이 몇 개인지, 무슨 타입인지 따로 전달받지 않아요.</li><li>서식 문자열의 <code>%d</code>, <code>%s</code>를 보고 개수와 타입을 알아내 하나씩 꺼내요.</li><li>그래서 서식과 값이 안 맞으면 엉뚱한 값을 읽어요.</li></ol><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 224" width="612" height="224" role="img" aria-labelledby="r5fmt-title r5fmt-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
   <title id="r5fmt-title">서식은 둘인데 값은 하나일 때</title>
   <desc id="r5fmt-desc">printf에 서식 %d와 %s를 적고 값은 1 하나만 넘겼다. %d는 1을 꺼내지만 %s는 넘기지 않은 자리를 읽어 엉뚱한 값을 주소로 여긴다.</desc>
   <defs>
@@ -516,38 +524,67 @@
   <text x="220" y="212" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">1을 꺼냄</text>
   <text x="480" y="212" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">엉뚱한 값을 주소로 여김</text>
 </svg><figcaption>서식은 둘인데 값은 하나라서, %s가 넘기지 않은 자리의 엉뚱한 값을 주소로 여긴다.</figcaption></figure>
-<table><thead><tr><th>잘못 부른 코드</th><th>생기는 일</th></tr></thead><tbody><tr><td><code>printf("%d %d\n", 1)</code></td><td>둘째 값으로 레지스터에 남은 아무 값이나 찍음</td></tr><tr><td><code>printf("%s\n", 5)</code></td><td>5번지를 글의 시작으로 알고 읽음</td></tr></tbody></table>
+<table><thead><tr><th>잘못 부른 코드</th><th>생기는 일</th></tr></thead><tbody><tr><td><code>printf("%d %d\n", 1)</code></td><td>둘째 값으로 레지스터에 남은 아무 값이나 찍음</td></tr><tr><td><code>printf("%s\n", 42)</code></td><td>42번지를 글의 시작으로 알고 읽음</td></tr></tbody></table>
 <p>보통 프로그램에서는 <code>gcc</code>가 이런 실수를 경고해 주지만, 1-5의 <code>printf</code>는 직접 만든 함수라 경고가 나오지 않아요.</p></div></div></article>
-<article class="prob" data-rm='{"g": "B 개념 서술형", "n": "B4", "t": "숫자를 글자로 바꾸기", "i": 4, "of": 4}'><header class="ph" id="p-B4"><span class="pn">B4</span><h2>숫자를 글자로 바꾸기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>커널이 주소와 비트를 10진수 대신 찍는 <b>16진수의 원리</b>는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><ol><li>16진수 한 자리는 2진수 네 자리와 딱 맞아요.</li><li>그래서 두 자리가 1바이트이고, 자리만 봐도 어느 비트가 켜졌는지 알 수 있어요.</li><li>10진수는 자리와 비트가 맞지 않아서 이렇게 나눠 볼 수 없어요.</li></ol><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 192" width="612" height="192" role="img" aria-labelledby="r5hex-title r5hex-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
-  <title id="r5hex-title">화면 한 칸을 16진수와 10진수로 볼 때</title>
-  <desc id="r5hex-desc">화면 한 칸의 값 0x0F41은 16진수로 보면 색 0F와 글자 41로 바로 나뉘지만, 같은 값을 10진수 3905로 보면 나뉘는 곳이 보이지 않는다.</desc>
+<article class="prob" data-rm='{"g": "B 개념 서술형", "n": "B4", "t": "고장 찾기", "i": 4, "of": 4}'><header class="ph" id="p-B4"><span class="pn">B4</span><h2>고장 찾기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>커널이 고장 났을 때 <b>고장 난 곳을 찾는 원리</b>는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><ol><li>로그의 마지막 줄을 보고, 그다음 일에서 멈췄다고 범위를 좁혀요.</li><li><code>rip</code>을 심벌 테이블과 견줘 어느 함수에서 멈췄는지 찾아요.</li><li>페이지 폴트라면 <code>cr2</code>를 보고 어느 주소를 건드렸는지 알아내요.</li></ol><div class="pe"><span class="el">해설</span><p>멈춘 주소보다 작거나 같은 심벌 가운데 가장 가까운 것이 그 함수예요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 288" width="612" height="288" role="img" aria-labelledby="sl-title sl-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="sl-title">멈춘 명령의 주소로 함수를 찾는 법</title>
+  <desc id="sl-desc">멈춘 명령의 주소 0x100124는 kernel_main의 시작 0x1000E0과 vga_clear의 시작 0x100160 사이에 있으므로 kernel_main 안이고, 시작에서 0x44 바이트 떨어진 곳이다.</desc>
   <defs>
-    <marker id="r5hex-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+    <marker id="sl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
   </defs>
-  <text x="8" y="49" font-size="13" font-weight="700" fill="#111111" text-anchor="start">16진수</text>
-  <text x="8" y="153" font-size="13" font-weight="700" fill="#111111" text-anchor="start">10진수</text>
-  <path d="M248,44 L311,44" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r5hex-arrow)"/>
-  <path d="M248,148 L311,148" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r5hex-arrow)"/>
-  <rect x="88" y="16" width="160" height="56" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="168" y="51" font-size="18" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">0x0F41</text>
-  <rect x="88" y="120" width="160" height="56" fill="#ffffff" stroke="#111111" stroke-width="1"/>
-  <text x="168" y="155" font-size="18" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">3905</text>
-  <line x1="168" y1="72" x2="168" y2="84" stroke="#555555" stroke-width="1"/>
-  <line x1="168" y1="108" x2="168" y2="120" stroke="#555555" stroke-width="1"/>
-  <text x="168" y="100" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">같은 값</text>
-  <rect x="312" y="16" width="136" height="56" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
-  <text x="380" y="41" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">0F</text>
-  <text x="380" y="61" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">색</text>
-  <rect x="464" y="16" width="136" height="56" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
-  <text x="532" y="41" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">41</text>
-  <text x="532" y="61" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">글자</text>
-  <rect x="312" y="120" width="288" height="56" fill="none" stroke="#555555" stroke-width="1" stroke-dasharray="4,3"/>
-  <text x="456" y="152" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">나뉘는 곳이 안 보임</text>
-</svg><figcaption>0x0F41은 색 0F와 글자 41로 바로 나뉘지만, 10진수 3905에서는 나뉘는 곳이 안 보인다.</figcaption></figure>
-<table><thead><tr><th>값</th><th>10진수</th><th>16진수</th></tr></thead><tbody><tr><td>커널이 놓인 1MB</td><td>1048576</td><td><code>0x100000</code></td></tr><tr><td>화면 메모리</td><td>753664</td><td><code>0xB8000</code></td></tr></tbody></table></div></div></article>
+  <g font-size="13" font-weight="700" fill="#111111">
+    <text x="304" y="20">심벌 테이블</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="376" y="20">주소 순</text>
+    <text x="288" y="20" text-anchor="end">시작 주소</text>
+  </g>
+
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="8" y="112" width="152" height="64" rx="6"/>
+    <rect x="304" y="40" width="168" height="48"/>
+    <rect x="304" y="192" width="168" height="44"/>
+    <rect x="304" y="236" width="168" height="44"/>
+  </g>
+  <!-- 찾은 함수: 유일한 파랑 -->
+  <rect x="304" y="88" width="168" height="104" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+
+  <g stroke="#111111" stroke-width="1.2" fill="none">
+    <path d="M292,40 H304 M292,88 H303 M292,192 H303 M292,236 H304" stroke-width="1"/>
+    <line x1="160" y1="144" x2="303" y2="144" marker-end="url(#sl-arrow)"/>
+    <line x1="308" y1="144" x2="480" y2="144" stroke-width="1" stroke-dasharray="4,3"/>
+    <path d="M480,88 H488 V144 H480"/>
+  </g>
+
+  <text x="84" y="136" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">멈춘 명령의 주소</text>
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="84" y="161" font-size="16">0x100124</text>
+    <text x="388" y="69">_start</text>
+    <text x="388" y="121" fill="#2F6FD0">kernel_main</text>
+    <text x="388" y="219">vga_clear</text>
+    <text x="388" y="263">vga_init</text>
+  </g>
+  <text x="388" y="172" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">이 안에서 멈춤</text>
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="500" fill="#111111" text-anchor="end">
+    <text x="288" y="45">0x100018</text>
+    <text x="288" y="93">0x1000E0</text>
+    <text x="288" y="197">0x100160</text>
+    <text x="288" y="241">0x1001C0</text>
+  </g>
+  <text x="500" y="112" font-size="13" font-weight="700" fill="#111111">0x44 바이트</text>
+  <text x="500" y="130" font-size="12" font-weight="500" fill="#555555">시작에서 떨어진 거리</text>
+</svg><figcaption>0x100124는 kernel_main과 vga_clear의 시작 사이라서 kernel_main 안이다.</figcaption></figure></div></div></article>
 </section>
-<section class="part" id="part-C"><header class="part-head" data-rm='{"g": "C 코드 해석"}'><span class="pl">C</span><h1>코드 해석</h1><p>1-5에서 추가한 코드를 조각으로 나눠 읽고, 실제 실행 결과도 해석해요. 명령 하나하나보다 <b>무슨 일을 왜 하는지</b>를 말할 수 있으면 돼요.</p></header>
-<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C1", "t": "서식 읽기", "i": 1, "of": 10}'><header class="ph" id="p-C1"><span class="pn">C1</span><h2>서식 읽기</h2><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span></header><div class="pq"><p>아래는 <code>printf</code>의 뼈대예요. 반복문은 서식 문자열을 한 글자씩 읽어요. 보통 글자와 <code>%</code>를 만났을 때 하는 일은 어떻게 다르고, <code>i++</code>는 왜 하나 더 있을까요?</p>
+<section class="part" id="part-C"><header class="part-head" data-rm='{"g": "C 코드 해석"}'><span class="pl">C</span><h1>코드 해석</h1><p>1-5의 코드와 실제 실행 결과, 고장 기록을 해석해요. 명령 하나하나보다 <b>무슨 일을 왜 하는지</b>를 말할 수 있으면 돼요.</p></header>
+<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C1", "t": "커널의 출력", "i": 1, "of": 10}'><header class="ph" id="p-C1"><span class="pn">C1</span><h2>커널의 출력</h2><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span></header><div class="pq"><p>커널의 main.c에서 우리가 만든 헤더 대신 <code>&lt;stdio.h&gt;</code>를 넣고, <code>lib/printf.o</code> 없이 빌드해 봤어요. <code>gcc</code>는 아무 말 없이 끝났는데 다음 단계에서 아래 오류가 나왔어요. 어느 도구가 낸 오류이고, 컴파일은 되는데 여기서 막힌 이유는 무엇일까요?</p>
+<pre class="code"><span class="d">#include</span> <span class="d">&lt;stdio.h&gt;</span>
+
+<span class="l">printf</span>(<span class="s">"  micro-os booted!\n"</span>);</pre>
+<pre class="code">/usr/bin/ld: build/kernel/main.o: in function `kernel_main':
+main.c:(.text+0x16): undefined reference to `printf'</pre></div><div class="pa"><span class="al">답</span><p>링커 <code>ld</code>가 낸 오류이고, 헤더에는 <code>printf</code>의 선언만 있어서 컴파일은 되지만 함수의 내용은 커널에 넣지 않은 libc에 있기 때문이에요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>단계</th><th>필요한 것</th><th>결과</th></tr></thead><tbody><tr><td><code>gcc -c</code></td><td>함수의 선언 (이름과 인자의 타입)</td><td>통과</td></tr><tr><td><code>ld</code></td><td>함수의 내용 (실제 기계어)</td><td>못 찾음</td></tr></tbody></table>
+<p>libc를 붙여도 해결되지 않아요. 그 <code>printf</code>는 끝에서 운영체제에 글을 부탁하는데, 부탁받을 운영체제가 바로 우리가 만드는 커널이에요.</p></div></div></article>
+<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C2", "t": "커널의 출력", "i": 2, "of": 10}'><header class="ph" id="p-C2"><span class="pn">C2</span><h2>커널의 출력</h2><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span></header><div class="pq"><p>아래는 <code>printf</code>의 뼈대예요. 반복문은 서식 문자열을 한 글자씩 읽어요. 보통 글자와 <code>%</code>를 만났을 때 하는 일은 어떻게 다르고, <code>i++</code>는 왜 하나 더 있을까요?</p>
 <pre class="code"><span class="k">for</span> (<span class="d">int</span> i = <span class="n">0</span>; format[i]; i++) {
     <span class="k">if</span> (format[i] != <span class="s">'%'</span>) {
         <span class="l">put_char</span>(format[i]);
@@ -602,21 +639,65 @@
   </g>
 </svg><figcaption>글자를 하나 읽어 %가 아니면 찍고, %면 다음 글자로 종류를 골라 바꿔 찍는다.</figcaption></figure>
 <p>실제 코드는 <code>%</code> 바로 뒤에서 서식이 끝나는 경우도 확인해요. 확인하지 않으면 널 문자를 지나쳐 메모리를 계속 읽어요.</p></div></div></article>
-<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C2", "t": "서식 읽기", "i": 2, "of": 10}'><header class="ph" id="p-C2"><span class="pn">C2</span><h2>서식 읽기</h2><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span></header><div class="pq"><p>아래는 <code>printf</code>에서 값을 꺼내는 부분만 모은 거예요. <code>va_arg</code>의 둘째 자리에는 값이 아니라 타입을 적어요. <code>printf("%s %d", "OK", 42)</code>를 불렀어요. 두 <code>va_arg</code>는 각각 무엇을 돌려주고, 타입은 왜 적어야 할까요?</p>
-<pre class="code">va_list args;
-<span class="l">va_start</span>(args, format);
-
-<span class="k">case</span> <span class="s">'s'</span>:
-    <span class="l">put_string</span>(<span class="l">va_arg</span>(args, <span class="k">const</span> <span class="d">char</span> *));
-    <span class="k">break</span>;
-<span class="k">case</span> <span class="s">'d'</span>:
-    <span class="l">put_signed</span>(is_long ? <span class="l">va_arg</span>(args, <span class="d">long</span>)
-                       : <span class="l">va_arg</span>(args, <span class="d">int</span>));
-    <span class="k">break</span>;
-
-<span class="l">va_end</span>(args);</pre></div><div class="pa"><span class="al">답</span><p>차례로 <code>"OK"</code>의 시작 주소와 42를 돌려주며, 이름 없는 인자에는 타입이 남아 있지 않아 몇 바이트를 어떻게 읽을지 직접 알려 줘야 해요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>만난 서식</th><th>적은 타입</th><th>읽는 크기</th><th>돌려주는 값</th></tr></thead><tbody><tr><td><code>%s</code></td><td><code>const char *</code></td><td>8바이트</td><td><code>"OK"</code>의 시작 주소</td></tr><tr><td><code>%d</code></td><td><code>int</code></td><td>4바이트</td><td>42</td></tr></tbody></table>
-<p><code>?</code>와 <code>:</code>는 짧은 <code>if</code>예요. <code>is_long</code>이 참이면 앞의 것을, 아니면 뒤의 것을 써요. <code>%c</code>도 <code>int</code>로 꺼내는데, C가 이름 없는 인자로 넘기는 <code>char</code>를 <code>int</code>로 늘려서 보내기 때문이에요.</p></div></div></article>
-<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C3", "t": "서식 읽기", "i": 3, "of": 10}'><header class="ph" id="p-C3"><span class="pn">C3</span><h2>서식 읽기<span class="tag">예측</span></h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>아래는 <code>%</code> 다음에 <code>l</code>이 있는지 확인하는 부분이에요. 64비트 값 <code>0x123456789A</code>를 한 번은 <code>%x</code>로, 한 번은 <code>%lx</code>로 찍었어요. 두 줄은 각각 어떻게 나올까요?</p>
+<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C3", "t": "인자가 지나가는 길", "i": 3, "of": 10}'><header class="ph" id="p-C3"><span class="pn">C3</span><h2>인자가 지나가는 길</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>아래는 값 일곱 개를 찍는 <code>printf</code>와, 그 줄을 컴파일한 결과에서 인자를 준비하는 명령만 모은 거예요. <code>0x101000</code>은 서식 문자열의 주소예요. 값 6과 7만 <code>push</code>를 쓴 이유는 무엇일까요?</p>
+<pre class="code"><span class="l">printf</span>(<span class="s">"%d %d %d %d %d %d %d\n"</span>, <span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>, <span class="n">6</span>, <span class="n">7</span>);</pre>
+<pre class="code"><span class="k">push</span>   <span class="n">$0x7</span>
+<span class="k">mov</span>    <span class="n">$0x2</span>,<span class="r">%edx</span>
+<span class="k">push</span>   <span class="n">$0x6</span>
+<span class="k">mov</span>    <span class="n">$0x5</span>,<span class="r">%r9d</span>
+<span class="k">mov</span>    <span class="n">$0x4</span>,<span class="r">%r8d</span>
+<span class="k">mov</span>    <span class="n">$0x3</span>,<span class="r">%ecx</span>
+<span class="k">mov</span>    <span class="n">$0x1</span>,<span class="r">%esi</span>
+<span class="k">mov</span>    <span class="n">$0x101000</span>,<span class="r">%edi</span>
+<span class="k">call</span>   printf</pre></div><div class="pa"><span class="al">답</span><p>서식 문자열까지 세면 값 5가 여섯째 인자라서, 레지스터 여섯 개가 다 찼고 남은 6과 7은 스택으로 넘겨야 하기 때문이에요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>인자</th><th>값</th><th>놓인 곳</th></tr></thead><tbody><tr><td>1째</td><td>서식 문자열의 주소</td><td><code>rdi</code></td></tr><tr><td>2~6째</td><td>1, 2, 3, 4, 5</td><td><code>rsi</code>, <code>rdx</code>, <code>rcx</code>, <code>r8</code>, <code>r9</code></td></tr><tr><td>7~8째</td><td>6, 7</td><td>스택</td></tr></tbody></table>
+<p>7을 6보다 먼저 쌓아요. 스택은 낮은 주소 쪽으로 자라서, 나중에 쌓은 6이 더 앞에 놓여 먼저 꺼내지기 때문이에요. 명령의 순서가 뒤섞인 것은 컴파일러가 빠르게 돌도록 바꾼 거예요.</p></div></div></article>
+<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C4", "t": "인자가 지나가는 길", "i": 4, "of": 10}'><header class="ph" id="p-C4"><span class="pn">C4</span><h2>인자가 지나가는 길</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>커널에서 <code>%d</code>를 두 개 적고 값은 하나만 넘겼더니, 넘긴 적 없는 1016이 나왔어요. <code>serial_putchar</code>는 글자를 보낼 때 포트 번호 <code>0x3F8</code>을 <code>rdx</code>에 담아요. 1016은 어디에서 온 값일까요?</p>
+<pre class="code"><span class="l">printf</span>(<span class="s">"[%d %d]\n"</span>, <span class="n">1</span>);</pre>
+<pre class="code">[1 1016]</pre></div><div class="pa"><span class="al">답</span><p>둘째 <code>%d</code>는 셋째 인자 자리인 <code>rdx</code>를 읽는데, 거기에 앞서 시리얼로 글자를 보낼 때 쓴 포트 번호 <code>0x3F8</code>(10진수 1016)이 남아 있었기 때문이에요.</p><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 292" width="612" height="292" role="img" aria-labelledby="lo-title lo-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="lo-title">넘기지 않은 값 자리에서 읽히는 남은 값</title>
+  <desc id="lo-desc">값을 하나만 넘기면 첫 %d는 rsi에서 1을 읽고, 둘째 %d는 rdx에 남아 있던 포트 번호 0x3F8을 읽어 1016을 찍는다.</desc>
+  <defs>
+    <marker id="lo-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="108" y="20" font-size="14" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">printf("[%d %d]\n", 1)</text>
+  <text x="8" y="20" font-size="13" font-weight="700" fill="#111111">호출</text>
+  <text x="8" y="110" font-size="13" font-weight="700" fill="#111111">레지스터</text>
+  <text x="8" y="194" font-size="13" font-weight="700" fill="#111111">읽는 서식</text>
+  <text x="8" y="268" font-size="13" font-weight="700" fill="#111111">출력</text>
+  <line x1="356" y1="144" x2="356" y2="171" stroke="#111111" stroke-width="1.2" marker-end="url(#lo-arrow)"/>
+  <line x1="528" y1="144" x2="528" y2="171" stroke="#111111" stroke-width="1.2" marker-end="url(#lo-arrow)"/>
+  <line x1="356" y1="208" x2="356" y2="243" stroke="#111111" stroke-width="1.2" marker-end="url(#lo-arrow)"/>
+  <line x1="528" y1="208" x2="528" y2="243" stroke="#111111" stroke-width="1.2" marker-end="url(#lo-arrow)"/>
+  <text x="108" y="56" font-size="14" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">rdi</text>
+  <text x="260" y="56" font-size="12" font-weight="500" fill="#555555" text-anchor="end">넘김</text>
+  <text x="280" y="56" font-size="14" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">rsi</text>
+  <text x="432" y="56" font-size="12" font-weight="500" fill="#555555" text-anchor="end">넘김</text>
+  <text x="452" y="56" font-size="14" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">rdx</text>
+  <text x="604" y="56" font-size="12" font-weight="500" fill="#555555" text-anchor="end">넘기지 않음</text>
+  <rect x="108" y="64" width="152" height="80" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="280" y="64" width="152" height="80" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <!-- 유일한 파랑 -->
+  <rect x="452" y="64" width="152" height="80" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="184" y="109" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">서식 문자열의 주소</text>
+  <text x="356" y="110" font-size="16" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">1</text>
+  <text x="528" y="90" font-size="16" font-weight="700" fill="#2F6FD0" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">0x3F8</text>
+  <text x="528" y="112" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">바로 앞에 시리얼로</text>
+  <text x="528" y="130" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">보낼 때 쓴 포트 번호</text>
+  <rect x="304" y="172" width="104" height="36" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="356" y="195" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">첫 <tspan font-family="'JetBrains Mono', 'SUIT', monospace">%d</tspan></text>
+  <rect x="476" y="172" width="104" height="36" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="528" y="195" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">둘째 <tspan font-family="'JetBrains Mono', 'SUIT', monospace">%d</tspan></text>
+  <text x="516" y="230" font-size="12" font-weight="500" fill="#555555" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace">0x3F8 = 1016</text>
+  <rect x="280" y="244" width="324" height="40" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="442" y="270" font-size="16" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">[1 1016]</text>
+</svg><figcaption>rdx에는 값을 넘기지 않았지만 앞에서 쓴 0x3F8이 남아 있어, 둘째 %d가 1016을 읽는다.</figcaption></figure>
+<p>레지스터는 저절로 지워지지 않아요. 커널이 다른 프로그램에 남의 값이 든 레지스터를 그대로 넘기면 비밀이 새기 때문에, 뒤에서 프로그램을 바꿔 실행할 때도 레지스터를 챙겨야 해요.</p></div></div></article>
+<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C5", "t": "인자가 지나가는 길", "i": 5, "of": 10}'><header class="ph" id="p-C5"><span class="pn">C5</span><h2>인자가 지나가는 길<span class="tag">예측</span></h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p>글이 아닌 숫자 5를 <code>%s</code>에 넘겼어요. <code>printf</code>는 5번지에 글이 있다고 믿고 읽어요. 리눅스의 보통 프로그램에서는 이렇게 하면 <code>Segmentation fault</code>로 죽어요. 1-3에서 0부터 1GB까지를 같은 주소로 번역해 둔 우리 커널에서는 어떻게 될까요?</p>
+<pre class="code"><span class="l">printf</span>(<span class="s">"[%s]\n"</span>, <span class="n">5</span>);
+<span class="l">printf</span>(<span class="s">"after\n"</span>);</pre></div><div class="pa"><span class="al">답</span><p>죽지 않고 5번지에 있던 엉뚱한 바이트를 글자로 찍은 다음, <code>after</code>까지 계속 실행돼요.</p><div class="pe"><span class="el">해설</span><p>실제로는 대괄호 사이에 빈칸처럼 보이는 글자 하나(<code>0xFF</code>)가 나왔어요. 5번지에는 BIOS가 쓰던 표가 남아 있어요.</p>
+<table><thead><tr><th></th><th>보통 프로그램</th><th>우리 커널</th></tr></thead><tbody><tr><td>5번지의 번역</td><td>없음</td><td>있음</td></tr><tr><td>읽으면</td><td>페이지 폴트가 나고 운영체제가 끝냄</td><td>아무 값이나 읽힘</td></tr><tr><td>잘못을</td><td>바로 알게 됨</td><td>모르고 지나감</td></tr></tbody></table>
+<p>그래서 커널의 잘못된 주소는 찾기 어려워요. 진짜 운영체제는 0번지 근처를 일부러 번역하지 않고 비워 둬서 이런 실수를 바로 잡아요.</p></div></div></article>
+<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C6", "t": "커널 속 들여다보기", "i": 6, "of": 10}'><header class="ph" id="p-C6"><span class="pn">C6</span><h2>커널 속 들여다보기<span class="tag">예측</span></h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p>아래는 <code>%</code> 다음에 <code>l</code>이 있는지 확인하는 부분이에요. 64비트 값 <code>0x123456789A</code>를 한 번은 <code>%x</code>로, 한 번은 <code>%lx</code>로 찍었어요. 두 줄은 각각 어떻게 나올까요?</p>
 <pre class="code"><span class="d">int</span> is_long = <span class="n">0</span>;
 <span class="k">if</span> (format[i] == <span class="s">'l'</span>) {
     is_long = <span class="n">1</span>;
@@ -628,73 +709,101 @@
 <span class="l">printf</span>(<span class="s">"%x\n"</span>, address);
 <span class="l">printf</span>(<span class="s">"%lx\n"</span>, address);</pre></div><div class="pa"><span class="al">답</span><p><code>%x</code>는 앞부분이 잘린 <code>3456789a</code>를, <code>%lx</code>는 온전한 <code>123456789a</code>를 찍어요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>서식</th><th><code>is_long</code></th><th>꺼내는 타입</th><th>찍힌 글</th></tr></thead><tbody><tr><td><code>%x</code></td><td>0</td><td><code>unsigned int</code> (32비트)</td><td><code>3456789a</code></td></tr><tr><td><code>%lx</code></td><td>1</td><td><code>unsigned long</code> (64비트)</td><td><code>123456789a</code></td></tr></tbody></table>
 <p>16진수 한 자리가 4비트라서 32비트는 여덟 자리예요. 오류 없이 틀린 값이 찍히기 때문에, 주소를 볼 때는 <code>%lx</code>나 <code>%p</code>를 써야 해요.</p></div></div></article>
-<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C4", "t": "숫자를 글자로 바꾸기", "i": 4, "of": 10}'><header class="ph" id="p-C4"><span class="pn">C4</span><h2>숫자를 글자로 바꾸기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>아래는 숫자를 글자로 바꿔 담는 반복문이에요. 큰따옴표 문자열 뒤의 대괄호는 그 문자열의 몇 번째 글자인지 고르는 거예요. <code>number</code>가 42이고 <code>base</code>가 16이면 <code>digits</code>에는 무엇이 어떤 순서로 담길까요?</p>
-<pre class="code"><span class="d">char</span> digits[<span class="n">MAX_DIGITS</span>];
-<span class="d">int</span> count = <span class="n">0</span>;
+<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C7", "t": "커널 속 들여다보기", "i": 7, "of": 10}'><header class="ph" id="p-C7"><span class="pn">C7</span><h2>커널 속 들여다보기<span class="tag">예측</span></h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p><code>printf</code>는 화면과 시리얼 두 곳에 글을 보내고, <code>vga_init</code>은 화면을 모두 지워요. 첫 <code>printf</code>를 드라이버를 준비하기 전에 불러 봤어요. QEMU에서 켜면 화면과 시리얼에는 각각 어떤 글이 남을까요?</p>
+<pre class="code"><span class="l">printf</span>(<span class="s">"1: start\n"</span>);
+<span class="l">vga_init</span>();
+<span class="l">serial_init</span>();
+<span class="l">printf</span>(<span class="s">"2: ready\n"</span>);</pre></div><div class="pa"><span class="al">답</span><p>화면에는 <code>2: ready</code>만 남고, 시리얼에는 두 줄이 모두 남아요.</p><div class="pe"><span class="el">해설</span><figure class="fig"><img src="file:///home/kuro/git/micro-os-stage1-5/images/r5-screen-early.png" alt="화면에는 첫 줄이 지워지고 2: ready만 남았다."><figcaption>화면에는 첫 줄이 지워지고 2: ready만 남았다.</figcaption></figure>
+<table><thead><tr><th>순서</th><th>화면</th><th>시리얼</th></tr></thead><tbody><tr><td>첫 <code>printf</code></td><td><code>1: start</code></td><td><code>1: start</code></td></tr><tr><td><code>vga_init</code></td><td>모두 지워짐</td><td>그대로</td></tr><tr><td>둘째 <code>printf</code></td><td><code>2: ready</code></td><td>두 줄</td></tr></tbody></table>
+<p>이미 보낸 시리얼 글은 지울 수 없어요. 다만 QEMU라서 첫 줄이 제대로 간 거예요. 진짜 기계에서는 <code>serial_init</code>이 속도를 맞추기 전이라 글자가 깨질 수 있어요. 그래서 커널은 출력 드라이버부터 준비해요.</p></div></div></article>
+<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C8", "t": "커널 속 들여다보기", "i": 8, "of": 10}'><header class="ph" id="p-C8"><span class="pn">C8</span><h2>커널 속 들여다보기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p>커널이 자기 속의 값을 찍게 해 봤어요. <code>local</code>은 <code>kernel_main</code>의 지역 변수예요. 스택은 <code>0x106000</code>부터 <code>0x10A000</code>까지이고, GRUB이 주기로 약속한 확인 값은 <code>0x36D76289</code>예요. GRUB이 제대로 불렀는지와 지역 변수가 스택에 있는지를 이 출력에서 어떻게 확인할까요?</p>
+<pre class="code"><span class="l">printf</span>(<span class="s">"magic       = %x\n"</span>, magic);
+<span class="l">printf</span>(<span class="s">"boot_info   = %p\n"</span>, (<span class="d">void</span> *)boot_info);
+<span class="l">printf</span>(<span class="s">"kernel_main = %p\n"</span>, (<span class="d">void</span> *)kernel_main);
+<span class="l">printf</span>(<span class="s">"local       = %p\n"</span>, (<span class="d">void</span> *)&amp;local);
+<span class="l">printf</span>(<span class="s">"kernel_end  = %p\n"</span>, (<span class="d">void</span> *)_kernel_end);
+<span class="l">printf</span>(<span class="s">"cr3         = %p\n"</span>, (<span class="d">void</span> *)cr3);</pre>
+<pre class="code">magic       = 36d76289
+boot_info   = 0x0000000000101780
+kernel_main = 0x00000000001000e0
+local       = 0x0000000000109fdc
+kernel_end  = 0x000000000010b000
+cr3         = 0x0000000000103000</pre></div><div class="pa"><span class="al">답</span><p><code>magic</code>이 약속한 값 <code>36d76289</code>와 같으니 GRUB이 제대로 불렀고, <code>local</code>의 주소 <code>0x109fdc</code>가 스택의 범위 안에 있으니 지역 변수는 스택에 있어요.</p><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 328" width="612" height="328" role="img" aria-labelledby="mm-title mm-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="mm-title">printf로 찍은 주소들의 자리</title>
+  <desc id="mm-desc">커널은 0x100000부터 0x10B000까지 놓인다. 아래부터 kernel_main, 부팅 정보, pml4, 지역 변수 local, stack_top, _kernel_end 순서이고, local은 스택 안 stack_top 바로 아래에 있다.</desc>
+  <text x="8" y="152" font-size="14" font-weight="700" fill="#111111">커널 전체</text>
+  <text x="8" y="172" font-size="12" font-weight="500" fill="#555555" font-family="'JetBrains Mono', 'SUIT', monospace">0x100000</text>
+  <text x="8" y="188" font-size="12" font-weight="500" fill="#555555" font-family="'JetBrains Mono', 'SUIT', monospace">~0x10B000</text>
+  <path d="M116,24 H108 V304 H116" fill="none" stroke="#111111" stroke-width="1.2"/>
+  <rect x="248" y="24" width="120" height="280" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M248,68 H368" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M248,148 H368" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M248,184 H368" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M248,208 H368" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M248,256 H368" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M248,232 H368" fill="none" stroke="#555555" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="308" y="14" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">높은 주소</text>
+  <text x="308" y="322" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">낮은 주소</text>
+  <text x="604" y="322" font-size="12" font-weight="500" fill="#555555" text-anchor="end">실제 비율 아님</text>
+  <text x="308" y="130" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">스택 <tspan font-family="'JetBrains Mono', 'SUIT', monospace">(.bss)</tspan></text>
+  <text x="308" y="171" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">.bss</text>
+  <text x="308" y="201" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">.data</text>
+  <text x="308" y="249" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">.rodata</text>
+  <text x="308" y="277" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">.text</text>
+  <path d="M232,24 H248 M368,24 H384" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="224" y="29" font-size="13" font-weight="700" fill="#111111" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace">0x10B000</text>
+  <path d="M232,68 H248 M368,68 H384" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="224" y="73" font-size="13" font-weight="700" fill="#111111" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace">0x10A000</text>
+  <path d="M232,184 H248 M368,184 H384" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="224" y="189" font-size="13" font-weight="700" fill="#111111" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace">0x103000</text>
+  <path d="M232,220 H248 M368,220 H384" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="224" y="225" font-size="13" font-weight="700" fill="#111111" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace">0x101780</text>
+  <path d="M232,292 H248 M368,292 H384" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="224" y="297" font-size="13" font-weight="700" fill="#111111" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace">0x1000E0</text>
+  <!-- 유일한 파랑 -->
+  <rect x="248" y="84" width="120" height="20" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <path d="M232,94 H248 M368,94 H384" fill="none" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="224" y="99" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace">0x109FDC</text>
+  <text x="392" y="29" font-size="13" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">_kernel_end</text>
+  <text x="392" y="73" font-size="13" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">stack_top</text>
+  <text x="392" y="99" font-size="13" font-weight="700" fill="#2F6FD0" font-family="'JetBrains Mono', 'SUIT', monospace">local</text>
+  <text x="440" y="99" font-size="12" font-weight="500" fill="#555555">지역 변수, 스택 안</text>
+  <text x="392" y="189" font-size="13" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">pml4</text>
+  <text x="432" y="189" font-size="12" font-weight="500" fill="#555555">cr3의 값</text>
+  <text x="392" y="225" font-size="13" font-weight="700" fill="#111111">부팅 정보</text>
+  <text x="452" y="225" font-size="12" font-weight="500" fill="#555555">GRUB이 둔 자리</text>
+  <text x="392" y="243" font-size="12" font-weight="500" fill="#555555">.rodata 페이지의 빈 뒷부분</text>
+  <text x="392" y="297" font-size="13" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">kernel_main</text>
+</svg><figcaption>커널이 찍은 주소들을 메모리 위에 놓은 모습. local은 stack_top 바로 아래에 있다.</figcaption></figure>
+<p><code>local</code>이 <code>stack_top</code>에서 조금 아래인 것은 스택이 낮은 주소 쪽으로 자라기 때문이에요. <code>cr3</code>의 값은 1-3에서 만든 첫째 표 <code>pml4</code>의 주소예요.</p></div></div></article>
+<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C9", "t": "고장 찾기", "i": 9, "of": 10}'><header class="ph" id="p-C9"><span class="pn">C9</span><h2>고장 찾기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>아래 커널은 켜자마자 컴퓨터가 계속 다시 켜져요. 화면은 매번 지워졌지만, 한 번 켜질 때마다 시리얼에는 세 줄이 남았어요. 커널은 어느 줄에서 멈췄고, 앞의 읽기는 되는데 그 줄은 안 되는 이유는 무엇일까요?</p>
+<pre class="code"><span class="l">printf</span>(<span class="s">"1: drivers ready\n"</span>);
 
-<span class="k">do</span> {
-    digits[count++] = <span class="s">"0123456789abcdef"</span>[number % base];
-    number /= base;
-} <span class="k">while</span> (number &gt; <span class="n">0</span>);</pre></div><div class="pa"><span class="al">답</span><p><code>digits[0]</code>에 <code>a</code>, <code>digits[1]</code>에 <code>2</code>가 담겨요, 끝자리부터 담기기 때문이에요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>번</th><th><code>number</code></th><th><code>number % 16</code></th><th>담는 글자</th><th>다음 <code>number</code></th></tr></thead><tbody><tr><td>1</td><td>42</td><td>10</td><td><code>a</code></td><td>2</td></tr><tr><td>2</td><td>2</td><td>2</td><td><code>2</code></td><td>0 (끝)</td></tr></tbody></table>
-<p>나머지 10을 10번째 글자 <code>a</code>로 바꾸는 게 문자열의 역할이에요. <code>count++</code>는 지금 칸에 담은 다음 <code>count</code>를 1 늘려요.</p></div></div></article>
-<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C5", "t": "숫자를 글자로 바꾸기", "i": 5, "of": 10}'><header class="ph" id="p-C5"><span class="pn">C5</span><h2>숫자를 글자로 바꾸기<span class="tag">예측</span></h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p><code>put_number</code>의 마지막 부분은 <code>digits</code>를 뒤에서부터 찍어요. 이 부분을 아래처럼 앞에서부터 찍도록 바꿨어요. 그리고 <code>printf("%d\n", 1234)</code>와 <code>printf("%x\n", 0xB8000)</code>을 불렀어요. 두 숫자는 각각 어떻게 나올까요?</p>
-<pre class="code"><span class="c">/* 원래 코드 */</span>
-<span class="k">while</span> (count &gt; <span class="n">0</span>)
-    <span class="l">put_char</span>(digits[--count]);
+<span class="k">volatile</span> <span class="d">uint64_t</span> *inside = (<span class="d">uint64_t</span> *)<span class="n">0x3FFFFFF8</span>;
+<span class="l">printf</span>(<span class="s">"2: read %p\n"</span>, inside);
+(<span class="d">void</span>)*inside;
 
-<span class="c">/* 바꾼 코드 */</span>
-<span class="k">for</span> (<span class="d">int</span> i = <span class="n">0</span>; i &lt; count; i++)
-    <span class="l">put_char</span>(digits[i]);</pre></div><div class="pa"><span class="al">답</span><p>자릿수가 뒤집혀서 <code>4321</code>과 <code>0008b</code>가 나와요.</p><div class="pe"><span class="el">해설</span><figure class="fig"><img src="file:///home/kuro/git/micro-os-stage1-5/images/q5-screen-norev.png" alt="바꾼 커널을 켠 화면. 두 숫자가 모두 거꾸로 찍혔다."><figcaption>바꾼 커널을 켠 화면. 두 숫자가 모두 거꾸로 찍혔다.</figcaption></figure>
-<p><code>--count</code>는 먼저 1을 줄인 다음 그 값을 써요. <code>count</code>가 4이면 마지막 글자가 있는 3번 칸부터 찍어요.</p></div></div></article>
-<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C6", "t": "숫자를 글자로 바꾸기", "i": 6, "of": 10}'><header class="ph" id="p-C6"><span class="pn">C6</span><h2>숫자를 글자로 바꾸기<span class="tag">예측</span></h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p><code>put_number</code>의 <code>do … while</code>을 아래처럼 보통 <code>while</code>로 바꿨어요. 그리고 <code>printf("a = %d\n", 0)</code>과 <code>printf("b = %d\n", 10)</code>을 불렀어요. 화면에는 각각 무엇이 나올까요?</p>
-<pre class="code"><span class="k">while</span> (number &gt; <span class="n">0</span>) {
-    digits[count++] = <span class="s">"0123456789abcdef"</span>[number % base];
-    number /= base;
-}</pre></div><div class="pa"><span class="al">답</span><p>첫 줄은 숫자 없이 <code>a = </code>만 나오고, 둘째 줄은 <code>b = 10</code>으로 제대로 나와요.</p><div class="pe"><span class="el">해설</span><figure class="fig"><img src="file:///home/kuro/git/micro-os-stage1-5/images/q5-screen-nozero.png" alt="바꾼 커널을 켠 화면. 값이 0인 첫 줄에는 숫자가 없다."><figcaption>바꾼 커널을 켠 화면. 값이 0인 첫 줄에는 숫자가 없다.</figcaption></figure>
-<p>값이 0이면 조건이 처음부터 거짓이라 글자가 하나도 담기지 않아요. 10은 끝자리가 0이어도 처음 값이 0보다 커서 두 번 돌아요.</p></div></div></article>
-<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C7", "t": "숫자를 글자로 바꾸기", "i": 7, "of": 10}'><header class="ph" id="p-C7"><span class="pn">C7</span><h2>숫자를 글자로 바꾸기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p>아래는 <code>%p</code>를 처리하는 코드와 <code>put_number</code>의 가운데 부분이에요. <code>POINTER_DIGITS</code>는 16이에요. 주소 <code>0xB8000</code>을 <code>%p</code>로 찍으면, <code>0</code>은 숫자를 다 담은 뒤에 담기는데도 화면에는 앞쪽에 나와요. <code>while</code>은 몇 번 돌고, <code>0</code>은 왜 앞에 나올까요?</p>
-<pre class="code"><span class="k">case</span> <span class="s">'p'</span>:
-    <span class="l">put_string</span>(<span class="s">"0x"</span>);
-    <span class="l">put_number</span>((<span class="d">uint64_t</span>)<span class="l">va_arg</span>(args, <span class="d">void</span> *),
-               <span class="n">HEXADECIMAL</span>, <span class="n">POINTER_DIGITS</span>);
-    <span class="k">break</span>;
+<span class="k">volatile</span> <span class="d">uint64_t</span> *outside = (<span class="d">uint64_t</span> *)<span class="n">0x40000000</span>;
+<span class="l">printf</span>(<span class="s">"3: read %p\n"</span>, outside);
+(<span class="d">void</span>)*outside;
 
-<span class="c">/* put_number의 가운데 부분 */</span>
-<span class="k">while</span> (count &lt; min_digits)
-    digits[count++] = <span class="s">'0'</span>;</pre></div><div class="pa"><span class="al">답</span><p>이미 다섯 글자가 담겨 있어 11번 돌고, 마지막에 뒤에서부터 거꾸로 찍으니 나중에 담은 <code>0</code>이 앞에 나와요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th></th><th>담긴 글자 (왼쪽부터)</th><th><code>count</code></th></tr></thead><tbody><tr><td>숫자를 바꾼 뒤</td><td><code>0 0 0 8 b</code></td><td>5</td></tr><tr><td>0을 채운 뒤</td><td><code>0 0 0 8 b 0 0 … 0</code></td><td>16</td></tr><tr><td>거꾸로 찍으면</td><td><code>00000000000b8000</code></td><td>0</td></tr></tbody></table>
-<p>다른 서식은 <code>NO_PADDING</code>, 곧 0을 넘겨서 이 반복문이 한 번도 안 돌아요.</p></div></div></article>
-<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C8", "t": "숫자를 글자로 바꾸기", "i": 8, "of": 10}'><header class="ph" id="p-C8"><span class="pn">C8</span><h2>숫자를 글자로 바꾸기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p>아래는 음수일 수도 있는 정수를 찍는 함수예요. <code>put_number</code>는 부호 없는 정수만 받아요. <code>put_signed(-42)</code>를 불렀어요. 어떤 순서로 무엇을 찍고, <code>size = 0 - size</code>는 왜 필요할까요?</p>
-<pre class="code"><span class="k">static</span> <span class="d">void</span> <span class="l">put_signed</span>(<span class="d">int64_t</span> number) {
-    <span class="d">uint64_t</span> size = (<span class="d">uint64_t</span>)number;
-    <span class="k">if</span> (number &lt; <span class="n">0</span>) {
-        <span class="l">put_char</span>(<span class="s">'-'</span>);
-        size = <span class="n">0</span> - size;
-    }
-    <span class="l">put_number</span>(size, <span class="n">DECIMAL</span>, <span class="n">NO_PADDING</span>);
-}</pre></div><div class="pa"><span class="al">답</span><p><code>-</code>를 먼저 찍고 <code>42</code>를 찍으며, 부호 없는 수로 본 −42는 아주 큰 수라서 0에서 빼서 크기 42로 되돌려야 해요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>줄</th><th><code>size</code>의 값</th></tr></thead><tbody><tr><td><code>(uint64_t)number</code></td><td><code>0xFFFFFFFFFFFFFFD6</code> (2의 보수로 적은 −42)</td></tr><tr><td><code>0 - size</code></td><td>42</td></tr></tbody></table>
-<p><code>number</code>의 부호를 바로 뒤집지 않는 이유도 있어요. 가장 작은 64비트 음수는 부호를 뒤집은 값이 <code>int64_t</code>에 들어가지 않는데, 부호 없는 수로 빼면 이 값도 제대로 처리돼요.</p></div></div></article>
-<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C9", "t": "실행 결과 읽기", "i": 9, "of": 10}'><header class="ph" id="p-C9"><span class="pn">C9</span><h2>실행 결과 읽기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>아래는 −1을 네 가지 서식으로 찍는 코드와, 실제로 켜서 시리얼로 받은 결과예요. 넘긴 값은 모두 −1인데 네 줄이 다르게 나온 이유는 무엇일까요?</p>
-<pre class="code"><span class="l">printf</span>(<span class="s">"%d\n"</span>, -<span class="n">1</span>);
-<span class="l">printf</span>(<span class="s">"%u\n"</span>, -<span class="n">1</span>);
-<span class="l">printf</span>(<span class="s">"%x\n"</span>, -<span class="n">1</span>);
-<span class="l">printf</span>(<span class="s">"%lx\n"</span>, -1L);</pre>
-<pre class="code">-1
-4294967295
-ffffffff
-ffffffffffffffff</pre></div><div class="pa"><span class="al">답</span><p>메모리의 비트는 모두 1로 같지만, 서식마다 부호를 따질지, 몇 진법으로 적을지, 몇 비트를 읽을지가 다르기 때문이에요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>서식</th><th>부호</th><th>진법</th><th>읽는 비트</th></tr></thead><tbody><tr><td><code>%d</code></td><td>있음</td><td>10</td><td>32</td></tr><tr><td><code>%u</code></td><td>없음</td><td>10</td><td>32</td></tr><tr><td><code>%x</code></td><td>없음</td><td>16</td><td>32</td></tr><tr><td><code>%lx</code></td><td>없음</td><td>16</td><td>64</td></tr></tbody></table>
-<p><code>-1L</code>의 L은 64비트 <code>long</code>으로 적으라는 뜻이에요. 커널에서 <code>ffffffff</code>나 <code>4294967295</code>가 찍히면, 어떤 함수가 −1(실패)을 돌려준 건 아닌지 먼저 의심해 봐요.</p></div></div></article>
-<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C10", "t": "실행 결과 읽기", "i": 10, "of": 10}'><header class="ph" id="p-C10"><span class="pn">C10</span><h2>실행 결과 읽기<span class="tag">예측</span></h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p><code>case '%'</code>에 있던 <code>break</code> 한 줄을 실수로 지웠더니, 빌드는 됐지만 아래 경고가 나왔어요. 이 커널에서 <code>printf("100%%\n")</code>을 부르면 화면에 무엇이 나올까요?</p>
-<pre class="code"><span class="k">case</span> <span class="s">'%'</span>:
-    <span class="l">put_char</span>(<span class="s">'%'</span>);
-<span class="k">default</span>:                    <span class="c">/* 모르는 서식은 그대로 찍는다 */</span>
-    <span class="l">put_char</span>(<span class="s">'%'</span>);
-    <span class="l">put_char</span>(format[i]);
-    <span class="k">break</span>;</pre>
-<pre class="code">warning: this statement may fall through</pre></div><div class="pa"><span class="al">답</span><p><code>case '%'</code>에서 멈추지 않고 <code>default</code>까지 이어서 실행해, <code>%</code>가 세 개인 <code>100%%%</code>가 나와요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>실행한 줄</th><th>찍힌 글자</th></tr></thead><tbody><tr><td><code>case '%'</code>의 <code>put_char('%')</code></td><td><code>%</code></td></tr><tr><td><code>default</code>의 <code>put_char('%')</code></td><td><code>%</code></td></tr><tr><td><code>default</code>의 <code>put_char(format[i])</code></td><td><code>%</code></td></tr></tbody></table>
-<p>경고의 fall through가 "다음 <code>case</code>로 흘러내린다"는 뜻이에요. 오류가 아니라서 커널은 만들어지지만, 이런 경고는 대부분 진짜 실수예요.</p></div></div></article>
+<span class="l">printf</span>(<span class="s">"4: done\n"</span>);</pre>
+<pre class="code">1: drivers ready
+2: read 0x000000003ffffff8
+3: read 0x0000000040000000</pre></div><div class="pa"><span class="al">답</span><p><code>(void)*outside;</code>에서 멈췄고, 1-3의 페이지 테이블이 0부터 1GB 바로 앞까지만 번역해서 딱 1GB인 <code>0x40000000</code>은 번역할 수 없기 때문이에요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>마지막으로 찍힌 줄</th><th>알 수 있는 것</th></tr></thead><tbody><tr><td><code>3: read …</code></td><td>여기까지는 잘 돌았음</td></tr><tr><td><code>4: done</code>이 없음</td><td>3번과 4번 사이에서 멈췄음</td></tr></tbody></table>
+<p>읽기 <b>전에</b> 주소를 찍어 둔 것이 중요해요. 읽은 뒤에 찍었다면 어느 주소가 문제인지 남지 않아요. <code>(void)*outside</code>는 읽기만 하고 값은 버린다는 뜻이에요.</p></div></div></article>
+<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C10", "t": "고장 찾기", "i": 10, "of": 10}'><header class="ph" id="p-C10"><span class="pn">C10</span><h2>고장 찾기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>C9의 커널을 QEMU의 고장 기록 기능(<code>-d int</code>)을 켜고 다시 돌렸어요. 아래는 첫 고장의 기록과 <code>nm -n</code>의 결과에서 필요한 부분이에요. <code>v</code>는 고장 번호이고 <code>0e</code>는 페이지 폴트예요. 커널은 어느 함수 안에서 어느 주소를 건드리다 멈췄을까요?</p>
+<pre class="code">v=0e  IP=0008:0000000000100124  CR2=0000000040000000</pre>
+<pre class="code">0000000000100018 T _start
+00000000001000e0 T kernel_main
+0000000000100160 T vga_clear
+00000000001001c0 T vga_init</pre></div><div class="pa"><span class="al">답</span><p><code>0x100124</code>는 <code>kernel_main</code>의 시작과 <code>vga_clear</code>의 시작 사이라서 <code>kernel_main</code> 안이고, <code>CR2</code>에 적힌 <code>0x40000000</code>을 건드리다 멈췄어요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>기록</th><th>뜻</th></tr></thead><tbody><tr><td><code>v=0e</code></td><td>14번 고장, 페이지 폴트</td></tr><tr><td><code>IP=0008:…100124</code></td><td>코드 세그먼트 <code>0x08</code>, 멈춘 명령의 주소</td></tr><tr><td><code>CR2=…40000000</code></td><td>번역하지 못한 주소</td></tr></tbody></table>
+<p><code>objdump -d</code>로 그 주소의 명령을 보면 정말 <code>0x40000000</code>을 읽고 있어요.</p>
+<pre class="code"><span class="l">100124:</span>   <span class="k">mov</span>    <span class="n">0x40000000</span>,<span class="r">%rax</span></pre>
+<p>지금은 이 기록을 QEMU가 대신 남겨 줘요. 2단계에서 고장을 처리하는 함수를 만들면, 커널이 <code>printf</code>로 직접 찍을 수 있어요.</p></div></div></article>
 </section>
 <section class="part" id="part-D"><header class="part-head" data-rm='{"g": "D 졸업 과제"}'><span class="pl">D</span><h1>졸업 과제</h1><p>1-5의 코드 전체를 처음부터 끝까지 따라가는 한 문제예요. 답을 가리고 종이에 먼저 적어 본 뒤 맞춰 봐요. 막힘없이 설명할 수 있으면 1-5는 통과예요.</p></header>
-<article class="prob" data-rm='{"g": "D 졸업 과제", "n": "D1", "t": "전체 흐름", "i": 1, "of": 1}'><header class="ph" id="p-D1"><span class="pn">D1</span><h2>전체 흐름</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>아래는 1-5의 핵심 코드를 모은 거예요(C에서 본 부분은 줄였어요). <code>printf("%s = %d\n", "x", -305)</code>를 부르면 화면에 <code>x = -305</code>가 나와요. 서식을 읽고 값을 꺼내 글자로 찍을 때까지 무슨 일이 차례로 일어날까요?</p>
+<article class="prob" data-rm='{"g": "D 졸업 과제", "n": "D1", "t": "전체 흐름", "i": 1, "of": 1}'><header class="ph" id="p-D1"><span class="pn">D1</span><h2>전체 흐름</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>아래는 1-5의 핵심 코드를 모은 거예요(긴 값과 0 채우기는 뺐어요). <code>printf("%s = %d\n", "x", -305)</code>를 부르면 화면에 <code>x = -305</code>가 나와요. 값을 레지스터에 담을 때부터 글자가 화면과 시리얼에 나올 때까지 무슨 일이 차례로 일어날까요?</p>
 <pre class="code"><span class="d">void</span> <span class="l">printf</span>(<span class="k">const</span> <span class="d">char</span> *format, ...) {
     va_list args;
     <span class="l">va_start</span>(args, format);
@@ -709,20 +818,77 @@ ffffffffffffffff</pre></div><div class="pa"><span class="al">답</span><p>메모
     <span class="l">va_end</span>(args);
 }
 
+<span class="k">static</span> <span class="d">void</span> <span class="l">put_char</span>(<span class="d">char</span> c) { <span class="l">vga_putchar</span>(c); <span class="l">serial_putchar</span>(c); }
+
 <span class="c">/* put_signed는 '-'를 찍고 크기 305를 여기로 넘긴다 */</span>
-<span class="k">static</span> <span class="d">void</span> <span class="l">put_number</span>(<span class="d">uint64_t</span> number, <span class="d">int</span> base, <span class="d">int</span> min_digits) {
+<span class="k">static</span> <span class="d">void</span> <span class="l">put_number</span>(<span class="d">uint64_t</span> number, <span class="d">int</span> base) {
     <span class="d">char</span> digits[<span class="n">MAX_DIGITS</span>];
     <span class="d">int</span> count = <span class="n">0</span>;
     <span class="k">do</span> {
         digits[count++] = <span class="s">"0123456789abcdef"</span>[number % base];
         number /= base;
     } <span class="k">while</span> (number &gt; <span class="n">0</span>);
-    <span class="k">while</span> (count &lt; min_digits) digits[count++] = <span class="s">'0'</span>;
     <span class="k">while</span> (count &gt; <span class="n">0</span>) <span class="l">put_char</span>(digits[--count]);
-}</pre></div><div class="pa"><span class="al">답</span><p><code>%s</code>에서 첫 값을 꺼내 <code>x</code>를 찍고, <code> = </code>는 그대로 찍고, <code>%d</code>에서 −305를 꺼내 <code>-</code>를 찍은 뒤 305를 끝자리부터 나눠 담아 거꾸로 찍고, <code>\n</code>을 찍은 다음 널 문자를 만나 끝나요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>읽은 서식</th><th>꺼낸 값</th><th>하는 일</th><th>찍힌 글</th></tr></thead><tbody><tr><td><code>%s</code></td><td><code>"x"</code>의 주소</td><td>널 문자까지 찍음</td><td><code>x</code></td></tr><tr><td><code> = </code></td><td>없음</td><td>그대로 찍음</td><td><code> = </code></td></tr><tr><td><code>%d</code></td><td>−305</td><td><code>-</code>를 찍고, <code>5 0 3</code>을 담아 거꾸로 찍음</td><td><code>-305</code></td></tr><tr><td><code>\n</code></td><td>없음</td><td>그대로 보냄</td><td>다음 줄로</td></tr><tr><td>널 문자</td><td>없음</td><td>반복이 끝남</td><td>없음</td></tr></tbody></table>
+}</pre></div><div class="pa"><span class="al">답</span><ol><li>부르는 쪽이 서식의 주소, <code>"x"</code>의 주소, −305를 <code>rdi</code>, <code>rsi</code>, <code>rdx</code>에 담고 <code>printf</code>를 불러요.</li><li><code>printf</code>는 서식을 한 글자씩 읽어 보통 글자는 그대로 보내고, <code>%s</code>와 <code>%d</code>를 만나면 값을 하나씩 꺼내요.</li><li>−305는 <code>-</code>를 먼저 보내고, 305를 10으로 나눠 끝자리부터 버퍼에 담은 뒤 거꾸로 보내요.</li><li>모든 글자는 <code>put_char</code>를 거쳐 화면과 시리얼 드라이버로 나가고, 널 문자를 만나면 끝나요.</li></ol><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 284" width="612" height="284" role="img" aria-labelledby="q5lay-title q5lay-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q5lay-title">put_char 하나로 모이는 함수의 층</title>
+  <desc id="q5lay-desc">kernel_main이 printf를 부르고, printf는 put_string, put_number, put_signed를 쓴다. 모두 put_char로 모이고, put_char가 vga_putchar와 serial_putchar를 부른다.</desc>
+  <defs>
+    <marker id="q5lay-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <g stroke="#111111" stroke-width="1.2" fill="none">
+    <line x1="356" y1="40" x2="356" y2="63" marker-end="url(#q5lay-arrow)"/>
+    <path d="M356,100 L356,110 M184,123 L184,110 L528,110 L528,123"/>
+    <line x1="184" y1="110" x2="184" y2="123" marker-end="url(#q5lay-arrow)"/>
+    <line x1="356" y1="110" x2="356" y2="123" marker-end="url(#q5lay-arrow)"/>
+    <line x1="528" y1="110" x2="528" y2="123" marker-end="url(#q5lay-arrow)"/>
+    <path d="M184,160 L184,170 L528,170 L528,160"/>
+    <line x1="356" y1="160" x2="356" y2="183" marker-end="url(#q5lay-arrow)"/>
+    <path d="M356,220 L356,230 M224,230 L488,230"/>
+    <line x1="224" y1="229.4" x2="224" y2="243" marker-end="url(#q5lay-arrow)"/>
+    <line x1="488" y1="229.4" x2="488" y2="243" marker-end="url(#q5lay-arrow)"/>
+  </g>
+
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="240" y="4" width="232" height="36" rx="6"/>
+    <rect x="240" y="64" width="232" height="36" rx="6"/>
+    <rect x="108" y="124" width="152" height="36" rx="6"/>
+    <rect x="280" y="124" width="152" height="36" rx="6"/>
+    <rect x="452" y="124" width="152" height="36" rx="6"/>
+    <rect x="108" y="244" width="232" height="36" rx="6"/>
+    <rect x="372" y="244" width="232" height="36" rx="6"/>
+  </g>
+  <!-- 모이는 곳: 유일한 파랑 -->
+  <rect x="240" y="184" width="232" height="36" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+
+  <g font-size="13" font-weight="700" fill="#111111">
+    <text x="8" y="27">커널</text>
+    <text x="8" y="87">서식 읽기</text>
+    <text x="8" y="147">바꿔 찍기</text>
+    <text x="8" y="207">글자 하나</text>
+    <text x="8" y="267">드라이버</text>
+  </g>
+
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="356" y="27">kernel_main</text>
+    <text x="356" y="87">printf</text>
+    <text x="184" y="147">put_string</text>
+    <text x="356" y="147">put_number</text>
+    <text x="528" y="147">put_signed</text>
+    <text x="356" y="207" fill="#2F6FD0">put_char</text>
+  </g>
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111">
+    <text x="160" y="267">vga_putchar</text>
+    <text x="408" y="267">serial_putchar</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="264" y="267">화면</text>
+    <text x="536" y="267">시리얼</text>
+  </g>
+</svg><figcaption>printf는 작은 함수들을 쓰고, 모두 put_char를 거쳐 화면과 시리얼로 나간다.</figcaption></figure>
+<table><thead><tr><th>읽은 서식</th><th>꺼낸 값</th><th>하는 일</th><th>찍힌 글</th></tr></thead><tbody><tr><td><code>%s</code></td><td><code>"x"</code>의 주소</td><td>널 문자까지 찍음</td><td><code>x</code></td></tr><tr><td><code> = </code></td><td>없음</td><td>그대로 찍음</td><td><code> = </code></td></tr><tr><td><code>%d</code></td><td>−305</td><td><code>-</code>를 찍고, <code>5 0 3</code>을 담아 거꾸로 찍음</td><td><code>-305</code></td></tr><tr><td><code>\n</code></td><td>없음</td><td>그대로 보냄</td><td>다음 줄로</td></tr><tr><td>널 문자</td><td>없음</td><td>반복이 끝남</td><td>없음</td></tr></tbody></table>
 <p>실제로 켠 화면이에요. 마지막 줄이 이 문제의 결과이고, 터미널에도 똑같이 나와요.</p>
 <figure class="fig"><img src="file:///home/kuro/git/micro-os-stage1-5/images/q5-screen-formats.png" alt="여러 서식을 찍어 본 화면. 맨 아랫줄이 x = -305다."><figcaption>여러 서식을 찍어 본 화면. 맨 아랫줄이 x = -305다.</figcaption></figure>
 <p>스스로 확인할 것은 네 가지예요.</p>
-<ol><li><code>printf</code>는 값의 개수와 타입을 서식 문자열로만 안다고 말했나요?</li><li><code>va_arg</code>가 값을 앞에서부터 하나씩 꺼낸다고 말했나요?</li><li>음수는 <code>-</code>와 크기로 나눠 찍는다고 말했나요?</li><li>끝자리부터 나오니 버퍼에 담았다가 거꾸로 찍는다고 말했나요?</li></ol></div></div></article>
+<ol><li>인자가 호출 규약대로 레지스터에 담긴다고 말했나요?</li><li><code>printf</code>는 값의 개수와 타입을 서식 문자열로만 안다고 말했나요?</li><li>끝자리부터 나오니 버퍼에 담았다가 거꾸로 보낸다고 말했나요?</li><li>운영체제에 부탁하지 않고 드라이버를 직접 부른다고 말했나요?</li></ol></div></div></article>
 </section>
 </body></html>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 328" width="612" height="328" role="img" aria-labelledby="mm-title mm-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="mm-title">printf로 찍은 주소들의 자리</title>
+  <desc id="mm-desc">커널은 0x100000부터 0x10B000까지 놓인다. 아래부터 kernel_main, 부팅 정보, pml4, 지역 변수 local, stack_top, _kernel_end 순서이고, local은 스택 안 stack_top 바로 아래에 있다.</desc>
+  <text x="8" y="152" font-size="14" font-weight="700" fill="#111111">커널 전체</text>
+  <text x="8" y="172" font-size="12" font-weight="500" fill="#555555" font-family="'JetBrains Mono', 'SUIT', monospace">0x100000</text>
+  <text x="8" y="188" font-size="12" font-weight="500" fill="#555555" font-family="'JetBrains Mono', 'SUIT', monospace">~0x10B000</text>
+  <path d="M116,24 H108 V304 H116" fill="none" stroke="#111111" stroke-width="1.2"/>
+  <rect x="248" y="24" width="120" height="280" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M248,68 H368" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M248,148 H368" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M248,184 H368" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M248,208 H368" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M248,256 H368" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M248,232 H368" fill="none" stroke="#555555" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="308" y="14" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">높은 주소</text>
+  <text x="308" y="322" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">낮은 주소</text>
+  <text x="604" y="322" font-size="12" font-weight="500" fill="#555555" text-anchor="end">실제 비율 아님</text>
+  <text x="308" y="130" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">스택 <tspan font-family="'JetBrains Mono', 'SUIT', monospace">(.bss)</tspan></text>
+  <text x="308" y="171" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">.bss</text>
+  <text x="308" y="201" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">.data</text>
+  <text x="308" y="249" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">.rodata</text>
+  <text x="308" y="277" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">.text</text>
+  <path d="M232,24 H248 M368,24 H384" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="224" y="29" font-size="13" font-weight="700" fill="#111111" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace">0x10B000</text>
+  <path d="M232,68 H248 M368,68 H384" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="224" y="73" font-size="13" font-weight="700" fill="#111111" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace">0x10A000</text>
+  <path d="M232,184 H248 M368,184 H384" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="224" y="189" font-size="13" font-weight="700" fill="#111111" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace">0x103000</text>
+  <path d="M232,220 H248 M368,220 H384" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="224" y="225" font-size="13" font-weight="700" fill="#111111" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace">0x101780</text>
+  <path d="M232,292 H248 M368,292 H384" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="224" y="297" font-size="13" font-weight="700" fill="#111111" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace">0x1000E0</text>
+  <!-- 유일한 파랑 -->
+  <rect x="248" y="84" width="120" height="20" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <path d="M232,94 H248 M368,94 H384" fill="none" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="224" y="99" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace">0x109FDC</text>
+  <text x="392" y="29" font-size="13" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">_kernel_end</text>
+  <text x="392" y="73" font-size="13" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">stack_top</text>
+  <text x="392" y="99" font-size="13" font-weight="700" fill="#2F6FD0" font-family="'JetBrains Mono', 'SUIT', monospace">local</text>
+  <text x="440" y="99" font-size="12" font-weight="500" fill="#555555">지역 변수, 스택 안</text>
+  <text x="392" y="189" font-size="13" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">pml4</text>
+  <text x="432" y="189" font-size="12" font-weight="500" fill="#555555">cr3의 값</text>
+  <text x="392" y="225" font-size="13" font-weight="700" fill="#111111">부팅 정보</text>
+  <text x="452" y="225" font-size="12" font-weight="500" fill="#555555">GRUB이 둔 자리</text>
+  <text x="392" y="243" font-size="12" font-weight="500" fill="#555555">.rodata 페이지의 빈 뒷부분</text>
+  <text x="392" y="297" font-size="13" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">kernel_main</text>
+</svg>

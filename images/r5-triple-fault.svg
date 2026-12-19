@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 232" width="612" height="232" role="img" aria-labelledby="tf-title tf-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="tf-title">번역이 없는 주소에서 트리플 폴트까지</title>
+  <desc id="tf-desc">번역이 없는 주소 0x40000000을 읽으면 페이지 폴트가 나고, 처리할 함수가 없어 더블 폴트, 또 처리할 함수가 없어 트리플 폴트가 되며 컴퓨터가 다시 켜진다.</desc>
+  <defs>
+    <marker id="tf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <g stroke="#111111" stroke-width="1.2" fill="none">
+    <line x1="136" y1="44" x2="163" y2="44" marker-end="url(#tf-arrow)"/>
+    <line x1="292" y1="44" x2="319" y2="44" marker-end="url(#tf-arrow)"/>
+    <line x1="448" y1="44" x2="475" y2="44" marker-end="url(#tf-arrow)"/>
+    <path d="M540,80 V92 Q540,100 532,100 H80 Q72,100 72,108 V119" marker-end="url(#tf-arrow)"/>
+    <line x1="136" y1="156" x2="163" y2="156" marker-end="url(#tf-arrow)"/>
+    <line x1="292" y1="156" x2="319" y2="156" marker-end="url(#tf-arrow)"/>
+  </g>
+
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="8" y="8" width="128" height="72" rx="6"/>
+    <rect x="164" y="8" width="128" height="72" rx="6"/>
+    <rect x="476" y="8" width="128" height="72" rx="6"/>
+    <rect x="320" y="120" width="128" height="72" rx="6"/>
+  </g>
+  <!-- 점선 칸: 아직 없는 함수 -->
+  <g fill="none" stroke="#555555" stroke-width="1" stroke-dasharray="4,3">
+    <rect x="320" y="8" width="128" height="72" rx="6"/>
+    <rect x="8" y="120" width="128" height="72" rx="6"/>
+    <rect x="8" y="208" width="24" height="16" rx="4"/>
+  </g>
+  <!-- 트리플 폴트: 유일한 파랑 -->
+  <rect x="164" y="120" width="128" height="72" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+
+  <g font-size="13" font-weight="500" fill="#111111" text-anchor="middle">
+    <text x="72" y="31">번역이 없는</text>
+    <text x="72" y="48">주소를 읽음</text>
+    <text x="72" y="68" font-family="'JetBrains Mono', 'SUIT', monospace">0x40000000</text>
+    <text x="384" y="40">처리할</text>
+    <text x="384" y="58">함수가 없음</text>
+    <text x="72" y="152">또 처리할</text>
+    <text x="72" y="170">함수가 없음</text>
+    <text x="384" y="152">컴퓨터가</text>
+    <text x="384" y="170">다시 켜짐</text>
+  </g>
+  <g font-size="15" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="228" y="49">페이지 폴트</text>
+    <text x="540" y="49">더블 폴트</text>
+    <text x="228" y="161" fill="#2F6FD0">트리플 폴트</text>
+  </g>
+  <text x="40" y="220" font-size="12" font-weight="500" fill="#555555">처리할 함수는 2단계에서 만들어요</text>
+</svg>
