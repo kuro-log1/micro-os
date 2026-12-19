@@ -582,7 +582,54 @@
 
 <span class="l">printf</span>(<span class="s">"  micro-os booted!\n"</span>);</pre>
 <pre class="code">/usr/bin/ld: build/kernel/main.o: in function `kernel_main':
-main.c:(.text+0x16): undefined reference to `printf'</pre></div><div class="pa"><span class="al">답</span><p>링커 <code>ld</code>가 낸 오류이고, 헤더에는 <code>printf</code>의 선언만 있어서 컴파일은 되지만 함수의 내용은 커널에 넣지 않은 libc에 있기 때문이에요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>단계</th><th>필요한 것</th><th>결과</th></tr></thead><tbody><tr><td><code>gcc -c</code></td><td>함수의 선언 (이름과 인자의 타입)</td><td>통과</td></tr><tr><td><code>ld</code></td><td>함수의 내용 (실제 기계어)</td><td>못 찾음</td></tr></tbody></table>
+main.c:(.text+0x16): undefined reference to `printf'</pre></div><div class="pa"><span class="al">답</span><p>링커 <code>ld</code>가 낸 오류이고, 헤더에는 <code>printf</code>의 선언만 있어서 컴파일은 되지만 함수의 내용은 커널에 넣지 않은 libc에 있기 때문이에요.</p><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 288" width="612" height="288" role="img" aria-labelledby="code5-c1-title code5-c1-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code5-c1-title">선언만 있는 printf가 링크에서 막히는 과정</title>
+  <desc id="code5-c1-desc">gcc는 stdio.h의 선언만 보고 main.o를 만들고 printf 자리를 비워 둔다. ld는 boot.o, main.o, vga.o, serial.o, string.o에서 내용을 찾지 못해 undefined reference를 낸다. 내용은 커널에 넣지 않은 libc에 있다.</desc>
+  <defs>
+    <marker id="code5-c1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="8" y="20" font-size="14" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">main.c</text>
+  <path d="M264,64 H375" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c1-arrow)"/>
+  <text x="318" y="54" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">gcc -c</text>
+  <text x="318" y="84" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">통과</text>
+  <rect x="8" y="32" width="256" height="64" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="20" y="58" font-size="12" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">#include &lt;stdio.h&gt;</text>
+  <text x="162" y="58" font-size="12" font-weight="500" fill="#555555" text-anchor="start" xml:space="preserve">printf의 선언만</text>
+  <text x="20" y="82" font-size="12" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">printf(&quot;  micro-os booted!\n&quot;);</text>
+  <text x="376" y="20" font-size="14" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">main.o</text>
+  <rect x="376" y="32" width="228" height="64" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="388" y="69" font-size="13" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">call</text>
+  <rect x="432" y="44" width="160" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="444" y="69" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">printf</text>
+  <text x="580" y="69" font-size="12" font-weight="700" fill="#2F6FD0" text-anchor="end" xml:space="preserve">자리 비어 있음</text>
+  <path d="M512,84 V116 Q512,124 504,124 H222 Q214,124 214,132 V155" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c1-arrow)"/>
+  <text x="226" y="144" font-size="13" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">ld</text>
+  <text x="242" y="144" font-size="12" font-weight="500" fill="#555555" text-anchor="start" xml:space="preserve">가 커널의 파일에서 printf의 내용을 찾음</text>
+  <path d="M8,166 V160 H420 V166" fill="none" stroke="#555555" stroke-width="1"/>
+  <rect x="8" y="172" width="76" height="44" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="46" y="191" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">boot.o</text>
+  <text x="46" y="208" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">없음</text>
+  <rect x="92" y="172" width="76" height="44" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="130" y="191" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">main.o</text>
+  <text x="130" y="208" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">없음</text>
+  <rect x="176" y="172" width="76" height="44" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="214" y="191" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">vga.o</text>
+  <text x="214" y="208" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">없음</text>
+  <rect x="260" y="172" width="76" height="44" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="298" y="191" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">serial.o</text>
+  <text x="298" y="208" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">없음</text>
+  <rect x="344" y="172" width="76" height="44" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="382" y="191" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">string.o</text>
+  <text x="382" y="208" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">없음</text>
+  <path d="M214,216 V243" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c1-arrow)"/>
+  <rect x="8" y="244" width="412" height="36" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="214" y="267" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">undefined reference to `printf&#x27;</text>
+  <rect x="452" y="172" width="152" height="64" rx="6" fill="none" stroke="#6b6b6b" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="528" y="194" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">libc</text>
+  <text x="528" y="212" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve">printf의 내용</text>
+  <text x="528" y="229" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">커널에 넣지 않음</text>
+</svg><figcaption>선언만 보고 통과한 printf의 빈자리를 ld가 커널의 파일에서 채우지 못해 오류가 난다.</figcaption></figure>
+<table><thead><tr><th>단계</th><th>필요한 것</th><th>결과</th></tr></thead><tbody><tr><td><code>gcc -c</code></td><td>함수의 선언 (이름과 인자의 타입)</td><td>통과</td></tr><tr><td><code>ld</code></td><td>함수의 내용 (실제 기계어)</td><td>못 찾음</td></tr></tbody></table>
 <p>libc를 붙여도 해결되지 않아요. 그 <code>printf</code>는 끝에서 운영체제에 글을 부탁하는데, 부탁받을 운영체제가 바로 우리가 만드는 커널이에요.</p></div></div></article>
 <article class="prob" data-rm='{"g": "C 코드 해석", "n": "C2", "t": "커널의 출력", "i": 2, "of": 10}'><header class="ph" id="p-C2"><span class="pn">C2</span><h2>커널의 출력</h2><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span></header><div class="pq"><p>아래는 <code>printf</code>의 뼈대예요. 반복문은 서식 문자열을 한 글자씩 읽어요. 보통 글자와 <code>%</code>를 만났을 때 하는 일은 어떻게 다르고, <code>i++</code>는 왜 하나 더 있을까요?</p>
 <pre class="code"><span class="k">for</span> (<span class="d">int</span> i = <span class="n">0</span>; format[i]; i++) {
@@ -649,7 +696,63 @@ main.c:(.text+0x16): undefined reference to `printf'</pre></div><div class="pa">
 <span class="k">mov</span>    <span class="n">$0x3</span>,<span class="r">%ecx</span>
 <span class="k">mov</span>    <span class="n">$0x1</span>,<span class="r">%esi</span>
 <span class="k">mov</span>    <span class="n">$0x101000</span>,<span class="r">%edi</span>
-<span class="k">call</span>   printf</pre></div><div class="pa"><span class="al">답</span><p>서식 문자열까지 세면 값 5가 여섯째 인자라서, 레지스터 여섯 개가 다 찼고 남은 6과 7은 스택으로 넘겨야 하기 때문이에요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>인자</th><th>값</th><th>놓인 곳</th></tr></thead><tbody><tr><td>1째</td><td>서식 문자열의 주소</td><td><code>rdi</code></td></tr><tr><td>2~6째</td><td>1, 2, 3, 4, 5</td><td><code>rsi</code>, <code>rdx</code>, <code>rcx</code>, <code>r8</code>, <code>r9</code></td></tr><tr><td>7~8째</td><td>6, 7</td><td>스택</td></tr></tbody></table>
+<span class="k">call</span>   printf</pre></div><div class="pa"><span class="al">답</span><p>서식 문자열까지 세면 값 5가 여섯째 인자라서, 레지스터 여섯 개가 다 찼고 남은 6과 7은 스택으로 넘겨야 하기 때문이에요.</p><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 296" width="612" height="296" role="img" aria-labelledby="code5-c3-title code5-c3-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code5-c3-title">push와 call을 거치며 스택이 자라는 순서</title>
+  <desc id="code5-c3-desc">push 7, push 6, call printf 순서로 스택에 7, 6, 돌아올 주소가 높은 주소에서 낮은 주소 쪽으로 차례로 쌓이고 rsp가 매번 한 칸 내려간다. 여섯 mov는 레지스터만 채운다.</desc>
+  <defs>
+    <marker id="code5-c3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="8" y="60" font-size="12" font-weight="500" fill="#555555" text-anchor="start" xml:space="preserve">높은 주소</text>
+  <path d="M20,72 V187" fill="none" stroke="#555555" stroke-width="1" marker-end="url(#code5-c3-arrow)"/>
+  <text x="8" y="206" font-size="12" font-weight="500" fill="#555555" text-anchor="start" xml:space="preserve">낮은 주소</text>
+  <text x="142" y="24" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">push $0x7</text>
+  <path d="M204,19 H279" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c3-arrow)"/>
+  <path d="M80,112 V152 H204 V112" fill="none" stroke="#6b6b6b" stroke-width="1" stroke-dasharray="4,3"/>
+  <path d="M80,152 V192 H204 V152" fill="none" stroke="#6b6b6b" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="80" y="72" width="124" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="142" y="98" font-size="16" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">7</text>
+  <text x="32" y="97" font-size="14" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">rsp</text>
+  <path d="M60,92 H79" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c3-arrow)"/>
+  <text x="342" y="24" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">push $0x6</text>
+  <path d="M404,19 H479" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c3-arrow)"/>
+  <path d="M280,152 V192 H404 V152" fill="none" stroke="#6b6b6b" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="280" y="72" width="124" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="342" y="98" font-size="16" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">7</text>
+  <rect x="280" y="112" width="124" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="342" y="138" font-size="16" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">6</text>
+  <text x="232" y="137" font-size="14" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">rsp</text>
+  <path d="M260,132 H279" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c3-arrow)"/>
+  <text x="542" y="24" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">call printf</text>
+  <rect x="480" y="72" width="124" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="542" y="98" font-size="16" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">7</text>
+  <rect x="480" y="112" width="124" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="542" y="138" font-size="16" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">6</text>
+  <rect x="480" y="152" width="124" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="542" y="178" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="middle" xml:space="preserve">돌아올 주소</text>
+  <text x="432" y="177" font-size="14" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">rsp</text>
+  <path d="M460,172 H479" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c3-arrow)"/>
+  <text x="8" y="242" font-size="13" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve">mov는 레지스터만 채움</text>
+  <text x="144" y="242" font-size="12" font-weight="500" fill="#555555" text-anchor="start" xml:space="preserve">스택은 그대로</text>
+  <text x="8" y="273" font-size="13" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">rdi</text>
+  <rect x="36" y="256" width="80" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="76" y="273" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">0x101000</text>
+  <text x="140" y="273" font-size="13" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">rsi</text>
+  <rect x="168" y="256" width="52" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="194" y="273" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">1</text>
+  <text x="236" y="273" font-size="13" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">rdx</text>
+  <rect x="264" y="256" width="52" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="290" y="273" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">2</text>
+  <text x="332" y="273" font-size="13" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">rcx</text>
+  <rect x="360" y="256" width="52" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="386" y="273" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">3</text>
+  <text x="436" y="273" font-size="13" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">r8</text>
+  <rect x="456" y="256" width="52" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="482" y="273" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">4</text>
+  <text x="532" y="273" font-size="13" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">r9</text>
+  <rect x="552" y="256" width="52" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="578" y="273" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">5</text>
+</svg><figcaption>push와 call을 거칠 때마다 rsp가 한 칸씩 내려가며 7, 6, 돌아올 주소가 차례로 쌓인다.</figcaption></figure>
+<table><thead><tr><th>인자</th><th>값</th><th>놓인 곳</th></tr></thead><tbody><tr><td>1째</td><td>서식 문자열의 주소</td><td><code>rdi</code></td></tr><tr><td>2~6째</td><td>1, 2, 3, 4, 5</td><td><code>rsi</code>, <code>rdx</code>, <code>rcx</code>, <code>r8</code>, <code>r9</code></td></tr><tr><td>7~8째</td><td>6, 7</td><td>스택</td></tr></tbody></table>
 <p>7을 6보다 먼저 쌓아요. 스택은 낮은 주소 쪽으로 자라서, 나중에 쌓은 6이 더 앞에 놓여 먼저 꺼내지기 때문이에요. 명령의 순서가 뒤섞인 것은 컴파일러가 빠르게 돌도록 바꾼 거예요.</p></div></div></article>
 <article class="prob" data-rm='{"g": "C 코드 해석", "n": "C4", "t": "인자가 지나가는 길", "i": 4, "of": 10}'><header class="ph" id="p-C4"><span class="pn">C4</span><h2>인자가 지나가는 길</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>커널에서 <code>%d</code>를 두 개 적고 값은 하나만 넘겼더니, 넘긴 적 없는 1016이 나왔어요. <code>serial_putchar</code>는 글자를 보낼 때 포트 번호 <code>0x3F8</code>을 <code>rdx</code>에 담아요. 1016은 어디에서 온 값일까요?</p>
 <pre class="code"><span class="l">printf</span>(<span class="s">"[%d %d]\n"</span>, <span class="n">1</span>);</pre>
@@ -694,7 +797,51 @@ main.c:(.text+0x16): undefined reference to `printf'</pre></div><div class="pa">
 <p>레지스터는 저절로 지워지지 않아요. 커널이 다른 프로그램에 남의 값이 든 레지스터를 그대로 넘기면 비밀이 새기 때문에, 뒤에서 프로그램을 바꿔 실행할 때도 레지스터를 챙겨야 해요.</p></div></div></article>
 <article class="prob" data-rm='{"g": "C 코드 해석", "n": "C5", "t": "인자가 지나가는 길", "i": 5, "of": 10}'><header class="ph" id="p-C5"><span class="pn">C5</span><h2>인자가 지나가는 길<span class="tag">예측</span></h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p>글이 아닌 숫자 5를 <code>%s</code>에 넘겼어요. <code>printf</code>는 5번지에 글이 있다고 믿고 읽어요. 리눅스의 보통 프로그램에서는 이렇게 하면 <code>Segmentation fault</code>로 죽어요. 1-3에서 0부터 1GB까지를 같은 주소로 번역해 둔 우리 커널에서는 어떻게 될까요?</p>
 <pre class="code"><span class="l">printf</span>(<span class="s">"[%s]\n"</span>, <span class="n">5</span>);
-<span class="l">printf</span>(<span class="s">"after\n"</span>);</pre></div><div class="pa"><span class="al">답</span><p>죽지 않고 5번지에 있던 엉뚱한 바이트를 글자로 찍은 다음, <code>after</code>까지 계속 실행돼요.</p><div class="pe"><span class="el">해설</span><p>실제로는 대괄호 사이에 빈칸처럼 보이는 글자 하나(<code>0xFF</code>)가 나왔어요. 5번지에는 BIOS가 쓰던 표가 남아 있어요.</p>
+<span class="l">printf</span>(<span class="s">"after\n"</span>);</pre></div><div class="pa"><span class="al">답</span><p>죽지 않고 5번지에 있던 엉뚱한 바이트를 글자로 찍은 다음, <code>after</code>까지 계속 실행돼요.</p><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 264" width="612" height="264" role="img" aria-labelledby="code5-c5-title code5-c5-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code5-c5-title">같은 5번지를 읽은 두 세계</title>
+  <desc id="code5-c5-desc">보통 프로그램은 5번지의 번역이 없어 페이지 폴트가 나고 운영체제가 끝낸다. 우리 커널은 0부터 1GB까지 모두 번역돼 물리 5번지의 0xFF를 읽어 찍고 after까지 계속 실행된다.</desc>
+  <defs>
+    <marker id="code5-c5-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <path d="M168,136 H180 Q188,136 188,128 V86 Q188,78 196,78 H207" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c5-arrow)"/>
+  <path d="M168,156 H180 Q188,156 188,164 V206 Q188,214 196,214 H207" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c5-arrow)"/>
+  <rect x="8" y="116" width="160" height="60" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="88" y="142" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">printf(&quot;[%s]\n&quot;, 5)</text>
+  <text x="88" y="162" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">5번지의 글을 읽음</text>
+  <text x="208" y="20" font-size="14" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve">보통 프로그램</text>
+  <text x="208" y="44" font-size="12" font-weight="500" fill="#555555" text-anchor="start" xml:space="preserve">페이지 테이블</text>
+  <rect x="208" y="52" width="52" height="52" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="234" y="83" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve">5번지</text>
+  <text x="208" y="156" font-size="14" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve">우리 커널</text>
+  <text x="208" y="180" font-size="12" font-weight="500" fill="#555555" text-anchor="start" xml:space="preserve">페이지 테이블</text>
+  <rect x="208" y="188" width="52" height="52" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="234" y="219" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve">5번지</text>
+  <path d="M260,52 H332 V104 H260" fill="none" stroke="#6b6b6b" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="296" y="83" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">번역 없음</text>
+  <rect x="260" y="188" width="72" height="52" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="296" y="219" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve">물리 5번지</text>
+  <path d="M332,78 H351" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c5-arrow)"/>
+  <rect x="352" y="52" width="84" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="394" y="83" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve">페이지 폴트</text>
+  <path d="M436,78 H455" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c5-arrow)"/>
+  <rect x="456" y="52" width="148" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="530" y="74" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">Segmentation fault</text>
+  <text x="530" y="93" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">운영체제가 끝냄</text>
+  <text x="394" y="180" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">물리 메모리</text>
+  <path d="M332,214 H351" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c5-arrow)"/>
+  <path d="M436,214 H455" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c5-arrow)"/>
+  <rect x="352" y="188" width="84" height="16" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="352" y="224" width="84" height="16" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="352" y="200" width="84" height="28" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="394" y="219" font-size="14" font-weight="700" fill="#2F6FD0" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">0xFF</text>
+  <rect x="456" y="188" width="148" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="468" y="210" font-size="13" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">[ ]</text>
+  <text x="468" y="229" font-size="13" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">after</text>
+  <text x="592" y="229" font-size="12" font-weight="500" fill="#555555" text-anchor="end" xml:space="preserve">계속 실행</text>
+  <text x="592" y="210" font-size="12" font-weight="500" fill="#555555" text-anchor="end" xml:space="preserve">빈칸 같은 글자</text>
+  <text x="208" y="258" font-size="12" font-weight="500" fill="#555555" text-anchor="start" xml:space="preserve">0~1GB를 모두 번역</text>
+</svg><figcaption>같은 5번지를 읽어도 보통 프로그램은 페이지 폴트로 끝나고, 우리 커널은 0xFF를 읽고 계속 돈다.</figcaption></figure>
+<p>실제로는 대괄호 사이에 빈칸처럼 보이는 글자 하나(<code>0xFF</code>)가 나왔어요. 5번지에는 BIOS가 쓰던 표가 남아 있어요.</p>
 <table><thead><tr><th></th><th>보통 프로그램</th><th>우리 커널</th></tr></thead><tbody><tr><td>5번지의 번역</td><td>없음</td><td>있음</td></tr><tr><td>읽으면</td><td>페이지 폴트가 나고 운영체제가 끝냄</td><td>아무 값이나 읽힘</td></tr><tr><td>잘못을</td><td>바로 알게 됨</td><td>모르고 지나감</td></tr></tbody></table>
 <p>그래서 커널의 잘못된 주소는 찾기 어려워요. 진짜 운영체제는 0번지 근처를 일부러 번역하지 않고 비워 둬서 이런 실수를 바로 잡아요.</p></div></div></article>
 <article class="prob" data-rm='{"g": "C 코드 해석", "n": "C6", "t": "커널 속 들여다보기", "i": 6, "of": 10}'><header class="ph" id="p-C6"><span class="pn">C6</span><h2>커널 속 들여다보기<span class="tag">예측</span></h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p>아래는 <code>%</code> 다음에 <code>l</code>이 있는지 확인하는 부분이에요. 64비트 값 <code>0x123456789A</code>를 한 번은 <code>%x</code>로, 한 번은 <code>%lx</code>로 찍었어요. 두 줄은 각각 어떻게 나올까요?</p>
@@ -707,7 +854,65 @@ main.c:(.text+0x16): undefined reference to `printf'</pre></div><div class="pa">
 <span class="c">/* 커널에서 부른 코드 */</span>
 <span class="d">uint64_t</span> address = <span class="n">0x123456789A</span>;
 <span class="l">printf</span>(<span class="s">"%x\n"</span>, address);
-<span class="l">printf</span>(<span class="s">"%lx\n"</span>, address);</pre></div><div class="pa"><span class="al">답</span><p><code>%x</code>는 앞부분이 잘린 <code>3456789a</code>를, <code>%lx</code>는 온전한 <code>123456789a</code>를 찍어요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>서식</th><th><code>is_long</code></th><th>꺼내는 타입</th><th>찍힌 글</th></tr></thead><tbody><tr><td><code>%x</code></td><td>0</td><td><code>unsigned int</code> (32비트)</td><td><code>3456789a</code></td></tr><tr><td><code>%lx</code></td><td>1</td><td><code>unsigned long</code> (64비트)</td><td><code>123456789a</code></td></tr></tbody></table>
+<span class="l">printf</span>(<span class="s">"%lx\n"</span>, address);</pre></div><div class="pa"><span class="al">답</span><p><code>%x</code>는 앞부분이 잘린 <code>3456789a</code>를, <code>%lx</code>는 온전한 <code>123456789a</code>를 찍어요.</p><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 284" width="612" height="284" role="img" aria-labelledby="code5-c6-title code5-c6-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code5-c6-title">is_long이 정하는 꺼내는 크기</title>
+  <desc id="code5-c6-desc">서식에 l이 없으면 is_long이 0이라 unsigned int 32비트로 꺼내 앞의 12가 잘리고 3456789a가 찍힌다. l이 있으면 is_long이 1이라 unsigned long 64비트로 꺼내 123456789a가 온전히 찍힌다.</desc>
+  <defs>
+    <marker id="code5-c6-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="8" y="20" font-size="12" font-weight="500" fill="#555555" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">address</text>
+  <text x="8" y="40" font-size="14" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">0x123456789A</text>
+  <path d="M84,104 V72 Q84,64 92,64 H175" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c6-arrow)"/>
+  <path d="M84,192 V224 Q84,232 92,232 H175" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c6-arrow)"/>
+  <path d="M84,100 L160,148 L84,196 L8,148 z" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="84" y="144" font-size="12" font-weight="700" fill="#2F6FD0" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">format[i]</text>
+  <text x="84" y="161" font-size="12" font-weight="700" fill="#2F6FD0" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">== &#x27;l&#x27;</text>
+  <text x="96" y="88" font-size="12" font-weight="500" fill="#555555" text-anchor="start" xml:space="preserve">아니요</text>
+  <text x="96" y="216" font-size="12" font-weight="500" fill="#555555" text-anchor="start" xml:space="preserve">예</text>
+  <text x="176" y="20" font-size="13" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">printf(&quot;%x\n&quot;, address);</text>
+  <rect x="176" y="40" width="108" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="230" y="69" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">is_long = 0</text>
+  <path d="M284,64 H307" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c6-arrow)"/>
+  <rect x="308" y="40" width="112" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="364" y="61" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">unsigned int</text>
+  <text x="364" y="79" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">32비트로 꺼냄</text>
+  <path d="M420,64 H443" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c6-arrow)"/>
+  <path d="M476,48 H444 V80 H476" fill="none" stroke="#6b6b6b" stroke-width="1" stroke-dasharray="4,3"/>
+  <path d="M446,64 H474" fill="none" stroke="#555555" stroke-width="1"/>
+  <rect x="476" y="48" width="128" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="452" y="69" font-size="14" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">1</text>
+  <text x="468" y="69" font-size="14" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">2</text>
+  <text x="484" y="69" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">3</text>
+  <text x="500" y="69" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">4</text>
+  <text x="516" y="69" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">5</text>
+  <text x="532" y="69" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">6</text>
+  <text x="548" y="69" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">7</text>
+  <text x="564" y="69" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">8</text>
+  <text x="580" y="69" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">9</text>
+  <text x="596" y="69" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">a</text>
+  <text x="444" y="102" font-size="12" font-weight="500" fill="#555555" text-anchor="start" xml:space="preserve">앞의 12가 잘림</text>
+  <text x="176" y="188" font-size="13" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">printf(&quot;%lx\n&quot;, address);</text>
+  <rect x="176" y="208" width="108" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="230" y="237" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">is_long = 1</text>
+  <path d="M284,232 H307" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c6-arrow)"/>
+  <rect x="308" y="208" width="112" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="364" y="229" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">unsigned long</text>
+  <text x="364" y="247" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">64비트로 꺼냄</text>
+  <path d="M420,232 H443" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c6-arrow)"/>
+  <rect x="444" y="216" width="160" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="452" y="237" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">1</text>
+  <text x="468" y="237" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">2</text>
+  <text x="484" y="237" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">3</text>
+  <text x="500" y="237" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">4</text>
+  <text x="516" y="237" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">5</text>
+  <text x="532" y="237" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">6</text>
+  <text x="548" y="237" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">7</text>
+  <text x="564" y="237" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">8</text>
+  <text x="580" y="237" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">9</text>
+  <text x="596" y="237" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">a</text>
+  <text x="444" y="270" font-size="12" font-weight="500" fill="#555555" text-anchor="start" xml:space="preserve">온전히 찍힘</text>
+</svg><figcaption>l이 있는지에 따라 길이 갈려, 32비트로 꺼내면 앞의 12가 잘리고 64비트로 꺼내면 온전히 찍힌다.</figcaption></figure>
+<table><thead><tr><th>서식</th><th><code>is_long</code></th><th>꺼내는 타입</th><th>찍힌 글</th></tr></thead><tbody><tr><td><code>%x</code></td><td>0</td><td><code>unsigned int</code> (32비트)</td><td><code>3456789a</code></td></tr><tr><td><code>%lx</code></td><td>1</td><td><code>unsigned long</code> (64비트)</td><td><code>123456789a</code></td></tr></tbody></table>
 <p>16진수 한 자리가 4비트라서 32비트는 여덟 자리예요. 오류 없이 틀린 값이 찍히기 때문에, 주소를 볼 때는 <code>%lx</code>나 <code>%p</code>를 써야 해요.</p></div></div></article>
 <article class="prob" data-rm='{"g": "C 코드 해석", "n": "C7", "t": "커널 속 들여다보기", "i": 7, "of": 10}'><header class="ph" id="p-C7"><span class="pn">C7</span><h2>커널 속 들여다보기<span class="tag">예측</span></h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p><code>printf</code>는 화면과 시리얼 두 곳에 글을 보내고, <code>vga_init</code>은 화면을 모두 지워요. 첫 <code>printf</code>를 드라이버를 준비하기 전에 불러 봤어요. QEMU에서 켜면 화면과 시리얼에는 각각 어떤 글이 남을까요?</p>
 <pre class="code"><span class="l">printf</span>(<span class="s">"1: start\n"</span>);
@@ -790,14 +995,85 @@ cr3         = 0x0000000000103000</pre></div><div class="pa"><span class="al">답
 <span class="l">printf</span>(<span class="s">"4: done\n"</span>);</pre>
 <pre class="code">1: drivers ready
 2: read 0x000000003ffffff8
-3: read 0x0000000040000000</pre></div><div class="pa"><span class="al">답</span><p><code>(void)*outside;</code>에서 멈췄고, 1-3의 페이지 테이블이 0부터 1GB 바로 앞까지만 번역해서 딱 1GB인 <code>0x40000000</code>은 번역할 수 없기 때문이에요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>마지막으로 찍힌 줄</th><th>알 수 있는 것</th></tr></thead><tbody><tr><td><code>3: read …</code></td><td>여기까지는 잘 돌았음</td></tr><tr><td><code>4: done</code>이 없음</td><td>3번과 4번 사이에서 멈췄음</td></tr></tbody></table>
+3: read 0x0000000040000000</pre></div><div class="pa"><span class="al">답</span><p><code>(void)*outside;</code>에서 멈췄고, 1-3의 페이지 테이블이 0부터 1GB 바로 앞까지만 번역해서 딱 1GB인 <code>0x40000000</code>은 번역할 수 없기 때문이에요.</p><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 276" width="612" height="276" role="img" aria-labelledby="code5-c9-title code5-c9-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code5-c9-title">1GB 경계에서 멈춘 읽기</title>
+  <desc id="code5-c9-desc">0부터 0x3FFFFFFF까지는 번역이 있어 마지막 8바이트인 0x3FFFFFF8은 읽힌다. 0x40000000부터는 번역이 없어 그 읽기에서 멈추고, 시리얼에는 1, 2, 3만 남고 4: done은 나오지 않는다.</desc>
+  <defs>
+    <marker id="code5-c9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="392" y="18" font-size="13" font-weight="700" fill="#111111" text-anchor="end" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">(void)*inside;</text>
+  <text x="392" y="37" font-size="12" font-weight="500" fill="#555555" text-anchor="end" xml:space="preserve">번역된 마지막 8바이트, 읽힘</text>
+  <text x="408" y="18" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">(void)*outside;</text>
+  <text x="408" y="37" font-size="12" font-weight="500" fill="#555555" text-anchor="start" xml:space="preserve">경계 바로 밖, 여기서 멈춤</text>
+  <path d="M384,46 V63" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c9-arrow)"/>
+  <path d="M416,46 V63" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c9-arrow)"/>
+  <rect x="8" y="64" width="392" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M432,64 H604 V112 H432" fill="none" stroke="#6b6b6b" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="368" y="64" width="32" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="400" y="64" width="32" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="188" y="85" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve">번역 있음</text>
+  <text x="188" y="103" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">0 ~ 0x3FFFFFFF</text>
+  <text x="518" y="85" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve">번역 없음</text>
+  <text x="518" y="103" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">0x40000000(1GB)부터</text>
+  <text x="8" y="146" font-size="13" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve">시리얼에 남은 글</text>
+  <path d="M232,202 H376 Q384,202 384,194 V113" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c9-arrow)"/>
+  <path d="M232,230 H408 Q416,230 416,222 V113" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c9-arrow)"/>
+  <rect x="8" y="156" width="224" height="88" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M8,244 V272 H232 V244" fill="none" stroke="#6b6b6b" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="20" y="178" font-size="12" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">1: drivers ready</text>
+  <text x="20" y="206" font-size="12" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">2: read 0x000000003ffffff8</text>
+  <text x="20" y="234" font-size="12" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">3: read 0x0000000040000000</text>
+  <text x="20" y="262" font-size="12" font-weight="500" fill="#555555" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">4: done</text>
+  <text x="244" y="262" font-size="12" font-weight="500" fill="#555555" text-anchor="start" xml:space="preserve">나오지 않음</text>
+  <text x="244" y="194" font-size="12" font-weight="500" fill="#555555" text-anchor="start" xml:space="preserve">찍고 나서 읽음</text>
+</svg><figcaption>1GB 경계 바로 안의 읽기는 되지만 바로 밖의 읽기에서 멈춰, 마지막 줄이 나오지 않는다.</figcaption></figure>
+<table><thead><tr><th>마지막으로 찍힌 줄</th><th>알 수 있는 것</th></tr></thead><tbody><tr><td><code>3: read …</code></td><td>여기까지는 잘 돌았음</td></tr><tr><td><code>4: done</code>이 없음</td><td>3번과 4번 사이에서 멈췄음</td></tr></tbody></table>
 <p>읽기 <b>전에</b> 주소를 찍어 둔 것이 중요해요. 읽은 뒤에 찍었다면 어느 주소가 문제인지 남지 않아요. <code>(void)*outside</code>는 읽기만 하고 값은 버린다는 뜻이에요.</p></div></div></article>
 <article class="prob" data-rm='{"g": "C 코드 해석", "n": "C10", "t": "고장 찾기", "i": 10, "of": 10}'><header class="ph" id="p-C10"><span class="pn">C10</span><h2>고장 찾기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>C9의 커널을 QEMU의 고장 기록 기능(<code>-d int</code>)을 켜고 다시 돌렸어요. 아래는 첫 고장의 기록과 <code>nm -n</code>의 결과에서 필요한 부분이에요. <code>v</code>는 고장 번호이고 <code>0e</code>는 페이지 폴트예요. 커널은 어느 함수 안에서 어느 주소를 건드리다 멈췄을까요?</p>
 <pre class="code">v=0e  IP=0008:0000000000100124  CR2=0000000040000000</pre>
 <pre class="code">0000000000100018 T _start
 00000000001000e0 T kernel_main
 0000000000100160 T vga_clear
-00000000001001c0 T vga_init</pre></div><div class="pa"><span class="al">답</span><p><code>0x100124</code>는 <code>kernel_main</code>의 시작과 <code>vga_clear</code>의 시작 사이라서 <code>kernel_main</code> 안이고, <code>CR2</code>에 적힌 <code>0x40000000</code>을 건드리다 멈췄어요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>기록</th><th>뜻</th></tr></thead><tbody><tr><td><code>v=0e</code></td><td>14번 고장, 페이지 폴트</td></tr><tr><td><code>IP=0008:…100124</code></td><td>코드 세그먼트 <code>0x08</code>, 멈춘 명령의 주소</td></tr><tr><td><code>CR2=…40000000</code></td><td>번역하지 못한 주소</td></tr></tbody></table>
+00000000001001c0 T vga_init</pre></div><div class="pa"><span class="al">답</span><p><code>0x100124</code>는 <code>kernel_main</code>의 시작과 <code>vga_clear</code>의 시작 사이라서 <code>kernel_main</code> 안이고, <code>CR2</code>에 적힌 <code>0x40000000</code>을 건드리다 멈췄어요.</p><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 236" width="612" height="236" role="img" aria-labelledby="code5-c10-title code5-c10-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code5-c10-title">고장 기록 한 줄을 읽는 법</title>
+  <desc id="code5-c10-desc">v=0e는 페이지 폴트, IP의 100124는 kernel_main 1000e0과 vga_clear 100160 사이, CR2의 40000000은 번역이 없는 1GB 주소를 가리킨다.</desc>
+  <defs>
+    <marker id="code5-c10-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="8" y="20" font-size="13" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve">고장 기록 한 줄</text>
+  <path d="M56,72 V103" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c10-arrow)"/>
+  <path d="M252,72 V103" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c10-arrow)"/>
+  <path d="M500,72 V103" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c10-arrow)"/>
+  <rect x="8" y="32" width="596" height="40" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M112,40 V64" fill="none" stroke="#555555" stroke-width="1"/>
+  <path d="M392,40 V64" fill="none" stroke="#555555" stroke-width="1"/>
+  <text x="56" y="57" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none"><tspan fill="#555555" font-weight="500">v=</tspan>0e</text>
+  <text x="252" y="57" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none"><tspan fill="#555555" font-weight="500">IP=0008:0000000000</tspan>100124</text>
+  <text x="500" y="57" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none"><tspan fill="#555555" font-weight="500">CR2=00000000</tspan>40000000</text>
+  <text x="56" y="122" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve">고장 번호</text>
+  <text x="252" y="122" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve">멈춘 명령의 주소</text>
+  <text x="500" y="122" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve">번역하지 못한 주소</text>
+  <rect x="8" y="136" width="96" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="56" y="158" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve">페이지 폴트</text>
+  <text x="56" y="177" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">14번 고장</text>
+  <rect x="128" y="136" width="248" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="128" y="200" width="248" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="128" y="164" width="248" height="36" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="140" y="155" font-size="13" font-weight="500" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">1000e0</text>
+  <text x="208" y="155" font-size="13" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">kernel_main</text>
+  <text x="140" y="187" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">100124</text>
+  <text x="208" y="187" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="start" xml:space="preserve">kernel_main 안에서 멈춤</text>
+  <text x="140" y="219" font-size="13" font-weight="500" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">100160</text>
+  <text x="208" y="219" font-size="13" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">vga_clear</text>
+  <path d="M508,182 V136 H604 V182" fill="none" stroke="#6b6b6b" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="508" y="182" width="96" height="46" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="556" y="163" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">번역 없음</text>
+  <text x="556" y="209" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve">번역 있음</text>
+  <text x="396" y="178" font-size="13" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">0x40000000</text>
+  <text x="396" y="196" font-size="12" font-weight="500" fill="#555555" text-anchor="start" xml:space="preserve">딱 1GB</text>
+  <path d="M480,174 H507" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c10-arrow)"/>
+</svg><figcaption>고장 기록 한 줄에서 v는 고장의 종류, IP는 멈춘 함수, CR2는 번역하지 못한 주소를 알려 준다.</figcaption></figure>
+<table><thead><tr><th>기록</th><th>뜻</th></tr></thead><tbody><tr><td><code>v=0e</code></td><td>14번 고장, 페이지 폴트</td></tr><tr><td><code>IP=0008:…100124</code></td><td>코드 세그먼트 <code>0x08</code>, 멈춘 명령의 주소</td></tr><tr><td><code>CR2=…40000000</code></td><td>번역하지 못한 주소</td></tr></tbody></table>
 <p><code>objdump -d</code>로 그 주소의 명령을 보면 정말 <code>0x40000000</code>을 읽고 있어요.</p>
 <pre class="code"><span class="l">100124:</span>   <span class="k">mov</span>    <span class="n">0x40000000</span>,<span class="r">%rax</span></pre>
 <p>지금은 이 기록을 QEMU가 대신 남겨 줘요. 2단계에서 고장을 처리하는 함수를 만들면, 커널이 <code>printf</code>로 직접 찍을 수 있어요.</p></div></div></article>

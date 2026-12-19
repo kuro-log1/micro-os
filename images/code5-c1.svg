@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 288" width="612" height="288" role="img" aria-labelledby="code5-c1-title code5-c1-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code5-c1-title">선언만 있는 printf가 링크에서 막히는 과정</title>
+  <desc id="code5-c1-desc">gcc는 stdio.h의 선언만 보고 main.o를 만들고 printf 자리를 비워 둔다. ld는 boot.o, main.o, vga.o, serial.o, string.o에서 내용을 찾지 못해 undefined reference를 낸다. 내용은 커널에 넣지 않은 libc에 있다.</desc>
+  <defs>
+    <marker id="code5-c1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="8" y="20" font-size="14" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">main.c</text>
+  <path d="M264,64 H375" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c1-arrow)"/>
+  <text x="318" y="54" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">gcc -c</text>
+  <text x="318" y="84" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">통과</text>
+  <rect x="8" y="32" width="256" height="64" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="20" y="58" font-size="12" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">#include &lt;stdio.h&gt;</text>
+  <text x="162" y="58" font-size="12" font-weight="500" fill="#555555" text-anchor="start" xml:space="preserve">printf의 선언만</text>
+  <text x="20" y="82" font-size="12" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">printf(&quot;  micro-os booted!\n&quot;);</text>
+  <text x="376" y="20" font-size="14" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">main.o</text>
+  <rect x="376" y="32" width="228" height="64" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="388" y="69" font-size="13" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">call</text>
+  <rect x="432" y="44" width="160" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="444" y="69" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">printf</text>
+  <text x="580" y="69" font-size="12" font-weight="700" fill="#2F6FD0" text-anchor="end" xml:space="preserve">자리 비어 있음</text>
+  <path d="M512,84 V116 Q512,124 504,124 H222 Q214,124 214,132 V155" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c1-arrow)"/>
+  <text x="226" y="144" font-size="13" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">ld</text>
+  <text x="242" y="144" font-size="12" font-weight="500" fill="#555555" text-anchor="start" xml:space="preserve">가 커널의 파일에서 printf의 내용을 찾음</text>
+  <path d="M8,166 V160 H420 V166" fill="none" stroke="#555555" stroke-width="1"/>
+  <rect x="8" y="172" width="76" height="44" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="46" y="191" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">boot.o</text>
+  <text x="46" y="208" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">없음</text>
+  <rect x="92" y="172" width="76" height="44" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="130" y="191" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">main.o</text>
+  <text x="130" y="208" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">없음</text>
+  <rect x="176" y="172" width="76" height="44" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="214" y="191" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">vga.o</text>
+  <text x="214" y="208" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">없음</text>
+  <rect x="260" y="172" width="76" height="44" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="298" y="191" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">serial.o</text>
+  <text x="298" y="208" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">없음</text>
+  <rect x="344" y="172" width="76" height="44" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="382" y="191" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">string.o</text>
+  <text x="382" y="208" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">없음</text>
+  <path d="M214,216 V243" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c1-arrow)"/>
+  <rect x="8" y="244" width="412" height="36" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="214" y="267" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">undefined reference to `printf&#x27;</text>
+  <rect x="452" y="172" width="152" height="64" rx="6" fill="none" stroke="#6b6b6b" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="528" y="194" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">libc</text>
+  <text x="528" y="212" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve">printf의 내용</text>
+  <text x="528" y="229" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">커널에 넣지 않음</text>
+</svg>

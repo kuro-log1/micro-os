@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 264" width="612" height="264" role="img" aria-labelledby="code5-c5-title code5-c5-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code5-c5-title">같은 5번지를 읽은 두 세계</title>
+  <desc id="code5-c5-desc">보통 프로그램은 5번지의 번역이 없어 페이지 폴트가 나고 운영체제가 끝낸다. 우리 커널은 0부터 1GB까지 모두 번역돼 물리 5번지의 0xFF를 읽어 찍고 after까지 계속 실행된다.</desc>
+  <defs>
+    <marker id="code5-c5-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <path d="M168,136 H180 Q188,136 188,128 V86 Q188,78 196,78 H207" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c5-arrow)"/>
+  <path d="M168,156 H180 Q188,156 188,164 V206 Q188,214 196,214 H207" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c5-arrow)"/>
+  <rect x="8" y="116" width="160" height="60" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="88" y="142" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">printf(&quot;[%s]\n&quot;, 5)</text>
+  <text x="88" y="162" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">5번지의 글을 읽음</text>
+  <text x="208" y="20" font-size="14" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve">보통 프로그램</text>
+  <text x="208" y="44" font-size="12" font-weight="500" fill="#555555" text-anchor="start" xml:space="preserve">페이지 테이블</text>
+  <rect x="208" y="52" width="52" height="52" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="234" y="83" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve">5번지</text>
+  <text x="208" y="156" font-size="14" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve">우리 커널</text>
+  <text x="208" y="180" font-size="12" font-weight="500" fill="#555555" text-anchor="start" xml:space="preserve">페이지 테이블</text>
+  <rect x="208" y="188" width="52" height="52" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="234" y="219" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve">5번지</text>
+  <path d="M260,52 H332 V104 H260" fill="none" stroke="#6b6b6b" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="296" y="83" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">번역 없음</text>
+  <rect x="260" y="188" width="72" height="52" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="296" y="219" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve">물리 5번지</text>
+  <path d="M332,78 H351" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c5-arrow)"/>
+  <rect x="352" y="52" width="84" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="394" y="83" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve">페이지 폴트</text>
+  <path d="M436,78 H455" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c5-arrow)"/>
+  <rect x="456" y="52" width="148" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="530" y="74" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">Segmentation fault</text>
+  <text x="530" y="93" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">운영체제가 끝냄</text>
+  <text x="394" y="180" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" xml:space="preserve">물리 메모리</text>
+  <path d="M332,214 H351" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c5-arrow)"/>
+  <path d="M436,214 H455" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code5-c5-arrow)"/>
+  <rect x="352" y="188" width="84" height="16" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="352" y="224" width="84" height="16" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="352" y="200" width="84" height="28" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="394" y="219" font-size="14" font-weight="700" fill="#2F6FD0" text-anchor="middle" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">0xFF</text>
+  <rect x="456" y="188" width="148" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="468" y="210" font-size="13" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">[ ]</text>
+  <text x="468" y="229" font-size="13" font-weight="700" fill="#111111" text-anchor="start" xml:space="preserve" font-family="'JetBrains Mono', 'SUIT', monospace" style="font-variant-ligatures:none">after</text>
+  <text x="592" y="229" font-size="12" font-weight="500" fill="#555555" text-anchor="end" xml:space="preserve">계속 실행</text>
+  <text x="592" y="210" font-size="12" font-weight="500" fill="#555555" text-anchor="end" xml:space="preserve">빈칸 같은 글자</text>
+  <text x="208" y="258" font-size="12" font-weight="500" fill="#555555" text-anchor="start" xml:space="preserve">0~1GB를 모두 번역</text>
+</svg>
