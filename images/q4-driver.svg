@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 256" width="612" height="256" role="img" aria-labelledby="q4drv-title q4drv-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q4drv-title">커널과 장치 사이의 드라이버</title>
+  <desc id="q4drv-desc">커널 main.c는 vga_putchar와 serial_putchar를 부르기만 한다. 화면 드라이버 vga.c가 화면 메모리 0xB8000을, 시리얼 드라이버 serial.c가 시리얼 포트 COM1을 다룬다.</desc>
+  <defs>
+    <marker id="q4drv-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+
+  <g stroke="#111111" stroke-width="1.2" fill="none">
+    <line x1="224" y1="52" x2="224" y2="103" marker-end="url(#q4drv-arrow)"/>
+    <line x1="476" y1="52" x2="476" y2="103" marker-end="url(#q4drv-arrow)"/>
+    <line x1="224" y1="152" x2="224" y2="199" marker-end="url(#q4drv-arrow)"/>
+    <line x1="476" y1="152" x2="476" y2="199" marker-end="url(#q4drv-arrow)"/>
+  </g>
+
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="108" y="4" width="484" height="48" rx="6"/>
+    <rect x="108" y="104" width="232" height="48" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+    <rect x="360" y="104" width="232" height="48" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+    <rect x="108" y="200" width="232" height="48" rx="6"/>
+    <rect x="360" y="200" width="232" height="48" rx="6"/>
+  </g>
+
+  <g font-size="13" font-weight="700" fill="#111111">
+    <text x="8" y="33">커널</text>
+    <text x="8" y="133" fill="#2F6FD0">드라이버</text>
+    <text x="8" y="229">장치</text>
+  </g>
+
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="350" y="25">main.c</text>
+    <text x="224" y="125">vga.c</text>
+    <text x="476" y="125">serial.c</text>
+    <text x="224" y="221">0xB8000</text>
+    <text x="476" y="221">COM1</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555" text-anchor="middle">
+    <text x="350" y="43">함수를 부르기만 함</text>
+    <text x="224" y="143">드라이버 1 · 화면 담당</text>
+    <text x="476" y="143">드라이버 2 · 시리얼 담당</text>
+    <text x="224" y="239">화면 메모리</text>
+    <text x="476" y="239">시리얼 포트</text>
+  </g>
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#111111">
+    <text x="234" y="76">vga_putchar</text>
+    <text x="486" y="76">serial_putchar</text>
+  </g>
+</svg>

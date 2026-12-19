@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 236" width="612" height="236" role="img" aria-labelledby="q4com-title q4com-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q4com-title">COM1이 쓰는 포트 여섯 개</title>
+  <desc id="q4com-desc">0x3F9~0x3FC는 초기화 때 쓰고, 글자를 보낼 때마다 0x3FD의 상태를 확인한 다음 0x3F8에 글자를 쓴다.</desc>
+  <defs>
+    <marker id="q4com-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <!-- 확인한 다음 쓰기 -->
+  <path d="M448,208 L480,208 Q488,208 488,200 L488,36 Q488,28 480,28 L448,28" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q4com-arrow)"/>
+  <!-- COM1 포트 -->
+  <rect x="96" y="46" width="352" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="96" y="82" width="352" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="96" y="118" width="352" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="96" y="154" width="352" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="96" y="190" width="352" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <!-- 보낼 글자 (파랑은 여기 한 곳) -->
+  <rect x="96" y="10" width="352" height="36" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <line x1="176" y1="11" x2="176" y2="225" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="136" y="33" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x3F8</text>
+  <text x="192" y="33" font-size="13" font-weight="700" fill="#111111">보낼 글자</text>
+  <text x="136" y="69" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x3F9</text>
+  <text x="192" y="69" font-size="13" font-weight="500" fill="#111111">인터럽트 설정</text>
+  <text x="136" y="105" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x3FA</text>
+  <text x="192" y="105" font-size="13" font-weight="500" fill="#111111">대기 줄(FIFO) 설정</text>
+  <text x="136" y="141" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x3FB</text>
+  <text x="192" y="141" font-size="13" font-weight="500" fill="#111111">글자 모양 설정</text>
+  <text x="136" y="177" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x3FC</text>
+  <text x="192" y="177" font-size="13" font-weight="500" fill="#111111">준비 신호</text>
+  <text x="136" y="213" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x3FD</text>
+  <text x="192" y="213" font-size="13" font-weight="700" fill="#111111">상태, 5번 비트가 1이면 보낼 수 있음</text>
+  <!-- 초기화 때 쓰는 포트 -->
+  <path d="M84,50 L76,50 L76,186 L84,186" fill="none" stroke="#555555" stroke-width="1.2"/>
+  <text x="66" y="122" font-size="12" font-weight="700" fill="#111111" text-anchor="end">초기화 때</text>
+  <text x="500" y="33" font-size="12" font-weight="500" fill="#555555">그다음 쓰기</text>
+  <text x="500" y="122" font-size="12" font-weight="700" fill="#111111">글자 보낼 때마다</text>
+  <text x="500" y="213" font-size="12" font-weight="500" fill="#555555">먼저 확인</text>
+</svg>

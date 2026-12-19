@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 232" width="612" height="232" role="img" aria-labelledby="q4spc-title q4spc-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q4spc-title">CPU가 가진 두 주소 공간</title>
+  <desc id="q4spc-desc">CPU는 메모리를 mov로 읽고 쓰고(예 화면 0xB8000), 번호 0~0xFFFF의 I/O 포트는 out과 in으로 읽고 쓴다(예 COM1 0x3F8).</desc>
+  <defs>
+    <marker id="q4spc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <!-- 연결선 -->
+  <path d="M60,88 L60,64 Q60,56 68,56 L240,56" fill="none" stroke="#555555" stroke-width="1.2" marker-start="url(#q4spc-arrow)" marker-end="url(#q4spc-arrow)"/>
+  <path d="M60,144 L60,168 Q60,176 68,176 L240,176" fill="none" stroke="#555555" stroke-width="1.2" marker-start="url(#q4spc-arrow)" marker-end="url(#q4spc-arrow)"/>
+  <rect x="8" y="88" width="104" height="56" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="60" y="121" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">CPU</text>
+  <text x="152" y="46" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">mov</text>
+  <text x="152" y="166" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">out, in</text>
+  <!-- 메모리 -->
+  <text x="240" y="22" font-size="14" font-weight="700" fill="#111111">메모리</text>
+  <rect x="240" y="32" width="360" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="400" y="32" width="120" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="460" y="53" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">화면</text>
+  <text x="460" y="71" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0xB8000</text>
+  <!-- I/O 포트 (파랑은 여기 한 곳) -->
+  <text x="240" y="142" font-size="14" font-weight="700" fill="#111111">I/O 포트</text>
+  <rect x="240" y="152" width="360" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <rect x="264" y="152" width="120" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M240,152 L600,152 M240,200 L600,200" fill="none" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="324" y="173" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">COM1</text>
+  <text x="324" y="191" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0x3F8</text>
+  <text x="240" y="220" font-size="12" font-weight="500" fill="#555555">번호 0</text>
+  <text x="600" y="220" font-size="12" font-weight="500" fill="#555555" text-anchor="end">0xFFFF</text>
+</svg>

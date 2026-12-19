@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 160" width="612" height="160" role="img" aria-labelledby="q4nul-title q4nul-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q4nul-title">문자열의 끝을 알리는 널 문자</title>
+  <desc id="q4nul-desc">문자열 "OK\n"은 메모리에 4F, 4B, 0A, 00의 4바이트로 놓인다. 반복문은 한 칸씩 읽다가 끝 표시 00을 만나면 멈춘다.</desc>
+  <defs>
+    <marker id="q4nul-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+
+  <g font-size="13" font-weight="700" fill="#111111">
+    <text x="8" y="25">문자열</text>
+    <text x="8" y="71">메모리</text>
+    <text x="8" y="141">반복문</text>
+  </g>
+  <text x="8" y="89" font-size="12" font-weight="500" fill="#555555">4바이트</text>
+  <text x="88" y="26" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="16" font-weight="700" fill="#111111">"OK\n"</text>
+
+  <!-- 메모리 네 칸 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="88" y="44" width="128" height="60"/>
+    <rect x="216" y="44" width="128" height="60"/>
+    <rect x="344" y="44" width="128" height="60"/>
+  </g>
+  <!-- 끝 표시: 유일한 파랑 -->
+  <rect x="472" y="44" width="128" height="60" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+
+  <g font-size="18" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="152" y="72">4F</text>
+    <text x="280" y="72">4B</text>
+    <text x="408" y="72">0A</text>
+    <text x="536" y="72" fill="#2F6FD0">00</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555" text-anchor="middle">
+    <text x="152" y="92">글자 O</text>
+    <text x="280" y="92">글자 K</text>
+    <text x="408" y="92">줄바꿈</text>
+    <text x="536" y="92" font-weight="700" fill="#2F6FD0">끝 표시</text>
+  </g>
+
+  <!-- 한 칸씩 읽다가 멈춤 -->
+  <g stroke="#111111" stroke-width="1.2" fill="none">
+    <line x1="176" y1="136" x2="255" y2="136" marker-end="url(#q4nul-arrow)"/>
+    <line x1="304" y1="136" x2="383" y2="136" marker-end="url(#q4nul-arrow)"/>
+    <line x1="432" y1="136" x2="511" y2="136" marker-end="url(#q4nul-arrow)"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="152" y="141">읽음</text>
+    <text x="280" y="141">읽음</text>
+    <text x="408" y="141">읽음</text>
+    <text x="536" y="141">멈춤</text>
+  </g>
+</svg>

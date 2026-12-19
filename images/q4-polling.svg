@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 164" width="612" height="164" role="img" aria-labelledby="q4pol-title q4pol-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q4pol-title">보낼 수 있을 때까지 다시 읽는 고리</title>
+  <desc id="q4pol-desc">상태 포트 0x3FD를 읽어 5번 비트가 1인지 보고, 아니면 다시 읽고, 맞으면 0x3F8에 글자를 쓴다.</desc>
+  <defs>
+    <marker id="q4pol-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+    <marker id="q4pol-arrowb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2F6FD0"/>
+    </marker>
+  </defs>
+  <!-- 연결선 -->
+  <path d="M152,104 L208,104" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q4pol-arrow)"/>
+  <path d="M376,104 L460,104" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q4pol-arrow)"/>
+  <!-- 되돌아가는 고리 (파랑은 여기 한 곳) -->
+  <path d="M292,56 L292,40 Q292,32 284,32 L88,32 Q80,32 80,40 L80,76" fill="none" stroke="#2F6FD0" stroke-width="1.6" marker-end="url(#q4pol-arrowb)"/>
+  <text x="186" y="22" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">아니면 다시 읽기</text>
+  <rect x="8" y="76" width="144" height="56" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="80" y="101" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">상태 읽기</text>
+  <text x="80" y="120" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0x3FD</text>
+  <path d="M292,56 L376,104 L292,152 L208,104 z" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="292" y="101" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">5번 비트가</text>
+  <text x="292" y="118" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">1인가</text>
+  <text x="414" y="94" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">맞으면</text>
+  <rect x="460" y="76" width="144" height="56" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="532" y="101" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">글자 쓰기</text>
+  <text x="532" y="120" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0x3F8</text>
+</svg>

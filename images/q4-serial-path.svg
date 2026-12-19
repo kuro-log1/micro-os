@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 140" width="612" height="140" role="img" aria-labelledby="q4pth-title q4pth-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q4pth-title">글자가 시리얼 포트를 지나 터미널에 남는 길</title>
+  <desc id="q4pth-desc">커널의 serial_putchar가 보낸 글자가 COM1 시리얼 포트를 지나고, QEMU의 -serial stdio 설정을 거쳐 내 터미널에 남는다.</desc>
+  <defs>
+    <marker id="q4pth-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <!-- 연결선 -->
+  <path d="M132,60 L168,60" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q4pth-arrow)"/>
+  <path d="M288,60 L324,60" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q4pth-arrow)"/>
+  <path d="M444,60 L480,60" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q4pth-arrow)"/>
+  <!-- 커널 -->
+  <rect x="12" y="28" width="120" height="64" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="72" y="57" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">커널</text>
+  <text x="72" y="77" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">serial_putchar</text>
+  <!-- COM1 (파랑은 여기 한 곳) -->
+  <rect x="168" y="28" width="120" height="64" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="228" y="57" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">COM1</text>
+  <text x="228" y="77" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">시리얼 포트</text>
+  <!-- QEMU -->
+  <rect x="324" y="28" width="120" height="64" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="384" y="57" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">QEMU</text>
+  <text x="384" y="77" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">-serial stdio</text>
+  <!-- 내 터미널 -->
+  <rect x="480" y="28" width="120" height="64" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="490" y="48" font-size="15" font-weight="700" fill="#111111">O</text>
+  <text x="540" y="112" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">내 터미널</text>
+  <text x="540" y="130" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">글자가 남음</text>
+</svg>

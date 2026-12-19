@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 208" width="612" height="208" role="img" aria-labelledby="q4frm-title q4frm-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q4frm-title">글자 O를 한 비트씩 보내는 차례</title>
+  <desc id="q4frm-desc">글자 O(0x4F)는 시작 표시 0, 글자 8비트 1 1 1 1 0 0 1 0, 끝 표시 1의 차례로 모두 10비트로 나가므로, 초당 115200비트면 초당 11520글자를 보낸다.</desc>
+  <defs>
+    <marker id="q4frm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <!-- 비트 열 칸 -->
+  <rect x="46" y="36" width="52" height="52" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="514" y="36" width="52" height="52" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <!-- 글자 8비트 (파랑은 여기 한 곳) -->
+  <rect x="98" y="36" width="416" height="52" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <line x1="150" y1="36" x2="150" y2="88" stroke="#111111" stroke-width="1"/>
+  <line x1="202" y1="36" x2="202" y2="88" stroke="#111111" stroke-width="1"/>
+  <line x1="254" y1="36" x2="254" y2="88" stroke="#111111" stroke-width="1"/>
+  <line x1="306" y1="36" x2="306" y2="88" stroke="#111111" stroke-width="1"/>
+  <line x1="358" y1="36" x2="358" y2="88" stroke="#111111" stroke-width="1"/>
+  <line x1="410" y1="36" x2="410" y2="88" stroke="#111111" stroke-width="1"/>
+  <line x1="462" y1="36" x2="462" y2="88" stroke="#111111" stroke-width="1"/>
+  <text x="72" y="69" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0</text>
+  <text x="124" y="69" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="176" y="69" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="228" y="69" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="280" y="69" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="332" y="69" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0</text>
+  <text x="384" y="69" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0</text>
+  <text x="436" y="69" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="488" y="69" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0</text>
+  <text x="540" y="69" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="72" y="24" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">시작 표시</text>
+  <text x="306" y="24" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">글자 O (0x4F) 8비트, 가장 작은 자리부터</text>
+  <text x="540" y="24" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">끝 표시</text>
+  <!-- 보내는 차례 -->
+  <path d="M46,108 L566,108" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q4frm-arrow)"/>
+  <text x="306" y="128" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">전선 한 가닥으로 한 비트씩 차례로</text>
+  <!-- 모두 10비트 -->
+  <path d="M46,144 L46,152 L566,152 L566,144" fill="none" stroke="#555555" stroke-width="1.2"/>
+  <text x="306" y="174" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">모두 10비트</text>
+  <text x="306" y="194" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">초당 115200비트면 초당 11520글자</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 228" width="612" height="228" role="img" aria-labelledby="q4hdr-title q4hdr-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q4hdr-title">두 파일이 함께 쓰는 헤더 파일</title>
+  <desc id="q4hdr-desc">vga.h에는 vga_putchar의 이름과 모양인 선언만 있고, 실제 내용인 정의는 vga.c에 있다. 함수를 부르는 main.c와 함수를 정의하는 vga.c가 둘 다 vga.h를 #include로 가져다 쓴다.</desc>
+  <defs>
+    <marker id="q4hdr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+
+  <!-- 화살표: 가져다 쓰는 파일에서 vga.h로 -->
+  <g stroke="#111111" stroke-width="1.2" fill="none">
+    <path d="M144,140 V56 Q144,48 152,48 H183" marker-end="url(#q4hdr-arrow)"/>
+    <path d="M468,140 V56 Q468,48 460,48 H429" marker-end="url(#q4hdr-arrow)"/>
+  </g>
+
+  <!-- 헤더 파일: 유일한 파랑 -->
+  <rect x="184" y="8" width="244" height="80" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="8" y="140" width="272" height="80" rx="6"/>
+    <rect x="332" y="140" width="272" height="80" rx="6"/>
+  </g>
+
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" fill="#111111" text-anchor="middle">
+    <g font-size="14" font-weight="700">
+      <text x="306" y="30" fill="#2F6FD0">vga.h</text>
+      <text x="144" y="162">main.c</text>
+      <text x="468" y="162">vga.c</text>
+    </g>
+    <g font-size="13" font-weight="500">
+      <text x="306" y="54">void vga_putchar(char c);</text>
+      <text x="144" y="186">vga_putchar(text[i]);</text>
+      <text x="468" y="186">void vga_putchar(char c) {…}</text>
+    </g>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555" text-anchor="middle">
+    <text x="306" y="76">이름과 모양만 (선언)</text>
+    <text x="144" y="208">함수를 부름</text>
+    <text x="468" y="208">실제 내용 (정의)</text>
+  </g>
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#111111">
+    <text x="154" y="118">#include</text>
+    <text x="458" y="118" text-anchor="end">#include</text>
+  </g>
+</svg>

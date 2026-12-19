@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>화면과 시리얼 드라이버</title>
+<link rel="stylesheet" href="file:///home/kuro/.claude/skills/problem-book-design/problem.css">
+<script type="application/json" id="running-data">{"book": "micro-os 1-4 문제집"}</script>
+<script src="file:///home/kuro/.claude/skills/book-design/designs/clear/vendor/paged.polyfill.js"></script>
+<script src="file:///home/kuro/.claude/skills/problem-book-design/problem-running.js"></script>
+</head><body>
+<section class="cover"><h1>화면과 시리얼 드라이버<em>micro-os 1-4 문제집 · 단답형 23 · 서술형 14 · 졸업 과제 1</em></h1><div class="abs"><b>요약</b><p>화면과 시리얼 포트를 다루는 드라이버를 만들고, 같은 글을 양쪽에 보내는 단계예요. 낱말은 단답형으로 외우고, 밑바탕 개념과 코드는 서술형으로 설명해요.</p></div><div class="meta"><div><span>지은이</span><b>kuro</b></div><div><span>출판일</span><b>2026년 12월 20일</b></div></div></section>
+<section class="plist"><h1>문제 목록</h1><div class="pl-grp one"><span class="gl"></span><div class="gt">시작하기</div><span class="p"><a href="#guide"></a></span></div><div class="pl-grp"><span class="gl">A</span><div class="gt">단답형</div><p class="gd">낱말 하나로 답해요. 코드 나누기, 화면 다루기, 글자를 밖으로 보내기, 문자열 순서예요.</p><div class="pl-unit">코드 나누기</div><div class="pl-row"><span class="n">A1</span><span class="t">장치 하나를 다루는 일을 도맡는 이런 코드를 무엇이라고 부를까요?</span><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A1"></a></span></div><div class="pl-row"><span class="n">A2</span><span class="t"><code>.h</code>로 끝나는 이런 파일을 무엇이라고 부를까요?</span><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A2"></a></span></div><div class="pl-row"><span class="n">A3</span><span class="t">이 일을 하는 지시어는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A3"></a></span></div><div class="pl-row"><span class="n">A4</span><span class="t">함수나 변수를 그 파일 안에서만 보이게 하려고 앞에 붙이는 C의 낱말은 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A4"></a></span></div><div class="pl-unit">화면 다루기</div><div class="pl-row"><span class="n">A5</span><span class="t">다음 글자가 놓일 이 자리를 무엇이라고 부를까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A5"></a></span></div><div class="pl-row"><span class="n">A6</span><span class="t">화면이 80칸씩 25줄이면 공백을 모두 몇 칸에 써야 할까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A6"></a></span></div><div class="pl-row"><span class="n">A7</span><span class="t">줄과 칸을 0부터 셀 때, 2번 줄 3번 칸은 <code>screen</code>의 몇 번째 첨자일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A7"></a></span></div><div class="pl-row"><span class="n">A8</span><span class="t">번호가 <code>0x0A</code>인 이 글자의 이름은 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A8"></a></span></div><div class="pl-row"><span class="n">A9</span><span class="t">화면을 이렇게 밀어 올리는 일을 무엇이라고 부를까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-A9"></a></span></div><div class="pl-row"><span class="n">A10</span><span class="t">비트를 왼쪽으로 미는 C의 연산자는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-A10"></a></span></div><div class="pl-row"><span class="n">A11</span><span class="t"><code>0x00FF</code>와 짝지어, 둘 다 1인 비트만 남기는 C의 연산자는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-A11"></a></span></div><div class="pl-unit">글자를 밖으로 보내기</div><div class="pl-row"><span class="n">A12</span><span class="t">이 장치의 이름은 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-A12"></a></span></div><div class="pl-row"><span class="n">A13</span><span class="t">serial.c에 상수 이름으로도 나오는 이 첫 번째 포트의 이름은 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-A13"></a></span></div><div class="pl-row"><span class="n">A14</span><span class="t">0부터 <code>0xFFFF</code>까지 번호가 붙은 이 공간의 이름은 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-A14"></a></span></div><div class="pl-row"><span class="n">A15</span><span class="t">io.h가 C 함수로 감싸 둔, 포트에 1바이트를 쓰는 명령은 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-A15"></a></span></div><div class="pl-row"><span class="n">A16</span><span class="t">C 코드 안에 어셈블리를 넣는 이 방법을 무엇이라고 부를까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-A16"></a></span></div><div class="pl-row"><span class="n">A17</span><span class="t">serial.c의 <code>DATA_PORT</code>, 곧 글자를 쓰는 이 포트의 번호는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-A17"></a></span></div><div class="pl-row"><span class="n">A18</span><span class="t">1초에 몇 비트를 보내는지 나타내는 이 속도의 이름은 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-A18"></a></span></div><div class="pl-row"><span class="n">A19</span><span class="t">장치의 상태를 계속 물어보며 기다리는 이 방식을 무엇이라고 부를까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-A19"></a></span></div><div class="pl-row"><span class="n">A20</span><span class="t">먼저 들어온 것이 먼저 나가는 이런 줄을 네 글자로 무엇이라고 부를까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-A20"></a></span></div><div class="pl-unit">문자열과 라이브러리</div><div class="pl-row"><span class="n">A21</span><span class="t">문자열의 끝을 알리는 이 바이트의 이름은 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-A21"></a></span></div><div class="pl-row"><span class="n">A22</span><span class="t">이 함수 묶음을 무엇이라고 부를까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-A22"></a></span></div><div class="pl-row"><span class="n">A23</span><span class="t">메모리를 복사하는 이 함수의 이름은 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-A23"></a></span></div></div><div class="pl-grp"><span class="gl">B</span><div class="gt">개념 서술형</div><p class="gd">코드를 보지 않고, 가장 밑바탕이 되는 개념을 자기 말로 한두 문장으로 설명해요.</p><div class="pl-unit">드라이버와 파일 나누기</div><div class="pl-row"><span class="n">B1</span><span class="t">그런데도 1-4에서 화면을 다루는 코드를 드라이버로 따로 떼어 낸 이유는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-B1"></a></span></div><div class="pl-unit">시리얼 드라이버</div><div class="pl-row"><span class="n">B2</span><span class="t">커널을 만들 때 화면만으로는 부족하고 시리얼이 필요한 이유는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-B2"></a></span></div><div class="pl-row"><span class="n">B3</span><span class="t">같은 컴퓨터에 달린 장치인데 다루는 방법이 다른 이유는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-B3"></a></span></div><div class="pl-row"><span class="n">B4</span><span class="t">화면에 쓸 때는 하지 않는 이 확인이 시리얼에는 필요한 이유는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-B4"></a></span></div></div><div class="pl-grp"><span class="gl">C</span><div class="gt">코드 해석</div><p class="gd">1-4에서 추가한 코드를 조각으로 나눠 읽고, 실제 실행 결과와 오류도 해석해요. 명령 하나하나보다 무슨 일을 왜 하는지를 말할 수 있으면 돼요.</p><div class="pl-unit">화면 드라이버</div><div class="pl-row"><span class="n">C1</span><span class="t"><code>make_cell('A', 0x0F)</code>와 <code>cell_index(1, 5)</code>는 각각 얼마를 돌려주고, 그 값은 무엇을 뜻할까요?</span><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="p"><a href="#p-C1"></a></span></div><div class="pl-row"><span class="n">C2</span><span class="t">이 함수는 보통 글자와 <code>\n</code>을 어떻게 다르게 다루고, 마지막 두 <code>if</code>는 각각 어떤 때를 위한 것일까요?</span><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="p"><a href="#p-C2"></a></span></div><div class="pl-row"><span class="n">C3</span><span class="t">두 부분은 각각 무엇을 하고, 윗줄부터 차례로 복사하는 이유는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-C3"></a></span></div><div class="pl-row"><span class="n">C4</span><span class="t">이 커널로 부팅하면 화면과 터미널은 각각 어떻게 보일까요?<span class="tag">예측</span></span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="p"><a href="#p-C4"></a></span></div><div class="pl-row"><span class="n">C5</span><span class="t">다 찍고 나면 화면의 맨 윗줄과 맨 아랫줄에는 무엇이 있을까요?<span class="tag">예측</span></span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-C5"></a></span></div><div class="pl-unit">시리얼 드라이버</div><div class="pl-row"><span class="n">C6</span><span class="t"><code>outb(0x3F8, 'A')</code>를 부르면 두 자리에는 각각 무엇이 들어가고, CPU는 무슨 일을 할까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="p"><a href="#p-C6"></a></span></div><div class="pl-row"><span class="n">C7</span><span class="t">이 함수에서 <code>LINE_CONTROL_PORT</code>에 값을 두 번 쓰는 이유는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-C7"></a></span></div><div class="pl-row"><span class="n">C8</span><span class="t"><code>can_send</code>는 언제 0이 아닌 값을 돌려주고, 몸통이 비어 있는 <code>while</code>은 무슨 일을 할까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="p"><a href="#p-C8"></a></span></div><div class="pl-unit">빌드와 오류</div><div class="pl-row"><span class="n">C9</span><span class="t">어느 도구가 낸 오류이고, 원인은 무엇이며 어떻게 고쳐야 할까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-C9"></a></span></div><div class="pl-row"><span class="n">C10</span><span class="t"><code>vga_init</code>은 vga.c에 그대로 있는데도 오류가 나는 이유는 무엇일까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-C10"></a></span></div></div><div class="pl-grp"><span class="gl">D</span><div class="gt">졸업 과제</div><p class="gd">1-4의 코드 전체를 처음부터 끝까지 따라가는 한 문제예요. 답을 가리고 종이에 먼저 적어 본 뒤 맞춰 봐요. 막힘없이 설명할 수 있으면 1-4는 통과예요.</p><div class="pl-unit">전체 흐름</div><div class="pl-row"><span class="n">D1</span><span class="t"><code>kernel_main</code>이 <code>print_both("OK\n")</code>을 부르면, 세 글자는 각각 어떤 함수를 거쳐 화면과 시리얼의 어디에 쓰이고, 반복은 왜 거기서 끝날까요?</span><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="p"><a href="#p-D1"></a></span></div></div></section>
+<section class="guide" id="guide" data-rm='{"g": "시작하기"}'><h1>시작하기</h1><p>이 커밋의 커널은 화면과 시리얼 포트를 다루는 드라이버를 만들고, 같은 글을 양쪽에 보내요. 이제 주소를 직접 계산하지 않고 <code>vga_putchar('A')</code>처럼 함수를 불러 글자를 찍어요.</p>
+<h2 id="g0">이번에 하는 일</h2><table><thead><tr><th>순서</th><th>하는 일</th><th>파일</th></tr></thead><tbody><tr><td>1</td><td>화면 드라이버 만들기</td><td><code>drivers/vga.c</code>, <code>drivers/vga.h</code></td></tr><tr><td>2</td><td>I/O 포트를 읽고 쓰는 함수 만들기</td><td><code>kernel/io.h</code></td></tr><tr><td>3</td><td>시리얼 드라이버 만들기</td><td><code>drivers/serial.c</code>, <code>drivers/serial.h</code></td></tr><tr><td>4</td><td>문자열 함수 만들기</td><td><code>lib/string.c</code>, <code>lib/string.h</code></td></tr><tr><td>5</td><td>두 드라이버에 같은 글 보내기</td><td><code>kernel/main.c</code></td></tr></tbody></table>
+<h2 id="g1">퀴즈 구성</h2><ul><li><b>A. 단답형 23문제</b>: 이름과 역할을 물어요. 답은 낱말 하나예요. 이것만 외우면 돼요.</li><li><b>B. 개념 서술형 4문제</b>: 가장 밑바탕이 되는 "왜"를 물어요. 문장을 외우지 말고 자기 말로 설명해요.</li><li><b>C. 코드 해석 10문제</b>: 1-4에서 추가한 코드와 실행 결과, 빌드 오류를 해석해요.</li><li><b>D. 졸업 과제 1문제</b>: 1-4의 코드 전체를 처음부터 끝까지 따라가요.</li><li>필요한 코드는 문제 안에 모두 있어요. 파일을 열지 않아도 돼요.</li><li>문제 바로 밑에 <b>답</b>이 있고, 그 아래 <b>해설</b>이 있어요. 해설은 외우지 않아도 돼요.</li></ul>
+<h2 id="g2">마스터 기준</h2><ol><li>A 23문제의 답을 보지 않고 바로 말할 수 있다.</li><li>B 4문제를 자기 말로 한두 문장으로 설명할 수 있다.</li><li>C와 D의 코드를 보고 무슨 일을 왜 하는지 말할 수 있다.</li></ol>
+</section>
+<section class="part" id="part-A"><header class="part-head" data-rm='{"g": "A 단답형"}'><span class="pl">A</span><h1>단답형</h1><p>낱말 하나로 답해요. 코드 나누기, 화면 다루기, 글자를 밖으로 보내기, 문자열 순서예요.</p></header>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A1", "t": "코드 나누기", "i": 1, "of": 23}'><header class="ph" id="p-A1"><span class="pn">A1</span><h2>코드 나누기</h2><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span></header><div class="pq"><p>1-3의 <code>kernel_main</code>은 글자를 찍으려고 화면 메모리의 주소와 색을 직접 계산했어요. 1-4에서는 이런 일을 따로 모아 두고, 커널은 <code>vga_putchar('A')</code>처럼 부르기만 해요. 장치 하나를 다루는 일을 도맡는 이런 코드를 무엇이라고 부를까요?</p></div><div class="pa"><span class="al">답</span><p><b>드라이버</b>(device driver)</p><div class="pe"><span class="el">해설</span><p>장치 하나에 드라이버가 하나씩 있어요. 1-4에는 화면 드라이버(<code>vga.c</code>)와 시리얼 드라이버(<code>serial.c</code>), 이렇게 <b>두 개</b>가 있어요. 장치가 바뀌면 그 장치의 드라이버만 고치면 돼요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 256" width="612" height="256" role="img" aria-labelledby="q4drv-title q4drv-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q4drv-title">커널과 장치 사이의 드라이버</title>
+  <desc id="q4drv-desc">커널 main.c는 vga_putchar와 serial_putchar를 부르기만 한다. 화면 드라이버 vga.c가 화면 메모리 0xB8000을, 시리얼 드라이버 serial.c가 시리얼 포트 COM1을 다룬다.</desc>
+  <defs>
+    <marker id="q4drv-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+
+  <g stroke="#111111" stroke-width="1.2" fill="none">
+    <line x1="224" y1="52" x2="224" y2="103" marker-end="url(#q4drv-arrow)"/>
+    <line x1="476" y1="52" x2="476" y2="103" marker-end="url(#q4drv-arrow)"/>
+    <line x1="224" y1="152" x2="224" y2="199" marker-end="url(#q4drv-arrow)"/>
+    <line x1="476" y1="152" x2="476" y2="199" marker-end="url(#q4drv-arrow)"/>
+  </g>
+
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="108" y="4" width="484" height="48" rx="6"/>
+    <rect x="108" y="104" width="232" height="48" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+    <rect x="360" y="104" width="232" height="48" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+    <rect x="108" y="200" width="232" height="48" rx="6"/>
+    <rect x="360" y="200" width="232" height="48" rx="6"/>
+  </g>
+
+  <g font-size="13" font-weight="700" fill="#111111">
+    <text x="8" y="33">커널</text>
+    <text x="8" y="133" fill="#2F6FD0">드라이버</text>
+    <text x="8" y="229">장치</text>
+  </g>
+
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="350" y="25">main.c</text>
+    <text x="224" y="125">vga.c</text>
+    <text x="476" y="125">serial.c</text>
+    <text x="224" y="221">0xB8000</text>
+    <text x="476" y="221">COM1</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555" text-anchor="middle">
+    <text x="350" y="43">함수를 부르기만 함</text>
+    <text x="224" y="143">드라이버 1 · 화면 담당</text>
+    <text x="476" y="143">드라이버 2 · 시리얼 담당</text>
+    <text x="224" y="239">화면 메모리</text>
+    <text x="476" y="239">시리얼 포트</text>
+  </g>
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#111111">
+    <text x="234" y="76">vga_putchar</text>
+    <text x="486" y="76">serial_putchar</text>
+  </g>
+</svg><figcaption>드라이버는 두 개이고, 저마다 장치를 하나씩 맡는다.</figcaption></figure></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A2", "t": "코드 나누기", "i": 2, "of": 23}'><header class="ph" id="p-A2"><span class="pn">A2</span><h2>코드 나누기</h2><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span></header><div class="pq"><p>main.c가 vga.c의 함수를 부르려면, 컴파일러가 그 함수의 이름과 인자의 모양을 미리 알아야 해요. 그래서 vga.c의 함수 목록만 vga.h에 적어 두고 여러 파일이 함께 봐요. <code>.h</code>로 끝나는 이런 파일을 무엇이라고 부를까요?</p></div><div class="pa"><span class="al">답</span><p><b>헤더 파일</b></p><div class="pe"><span class="el">해설</span><p>이름과 모양만 적은 것을 <b>선언</b>, 실제 내용을 적은 것을 <b>정의</b>라고 해요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 228" width="612" height="228" role="img" aria-labelledby="q4hdr-title q4hdr-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q4hdr-title">두 파일이 함께 쓰는 헤더 파일</title>
+  <desc id="q4hdr-desc">vga.h에는 vga_putchar의 이름과 모양인 선언만 있고, 실제 내용인 정의는 vga.c에 있다. 함수를 부르는 main.c와 함수를 정의하는 vga.c가 둘 다 vga.h를 #include로 가져다 쓴다.</desc>
+  <defs>
+    <marker id="q4hdr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+
+  <!-- 화살표: 가져다 쓰는 파일에서 vga.h로 -->
+  <g stroke="#111111" stroke-width="1.2" fill="none">
+    <path d="M144,140 V56 Q144,48 152,48 H183" marker-end="url(#q4hdr-arrow)"/>
+    <path d="M468,140 V56 Q468,48 460,48 H429" marker-end="url(#q4hdr-arrow)"/>
+  </g>
+
+  <!-- 헤더 파일: 유일한 파랑 -->
+  <rect x="184" y="8" width="244" height="80" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="8" y="140" width="272" height="80" rx="6"/>
+    <rect x="332" y="140" width="272" height="80" rx="6"/>
+  </g>
+
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" fill="#111111" text-anchor="middle">
+    <g font-size="14" font-weight="700">
+      <text x="306" y="30" fill="#2F6FD0">vga.h</text>
+      <text x="144" y="162">main.c</text>
+      <text x="468" y="162">vga.c</text>
+    </g>
+    <g font-size="13" font-weight="500">
+      <text x="306" y="54">void vga_putchar(char c);</text>
+      <text x="144" y="186">vga_putchar(text[i]);</text>
+      <text x="468" y="186">void vga_putchar(char c) {…}</text>
+    </g>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555" text-anchor="middle">
+    <text x="306" y="76">이름과 모양만 (선언)</text>
+    <text x="144" y="208">함수를 부름</text>
+    <text x="468" y="208">실제 내용 (정의)</text>
+  </g>
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#111111">
+    <text x="154" y="118">#include</text>
+    <text x="458" y="118" text-anchor="end">#include</text>
+  </g>
+</svg><figcaption>vga.h에는 선언이, vga.c에는 정의가 있고, main.c는 vga.h만 보고 함수를 부른다.</figcaption></figure></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A3", "t": "코드 나누기", "i": 3, "of": 23}'><header class="ph" id="p-A3"><span class="pn">A3</span><h2>코드 나누기</h2><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span></header><div class="pq"><p>헤더 파일을 만들어도 저절로 읽히지는 않아서, 쓰고 싶은 파일의 맨 위에 "이 파일의 내용을 여기에 끼워 넣어라"라고 적어야 해요. main.c의 첫머리에도 <code>"drivers/vga.h"</code>를 끼워 넣는 줄이 있어요. 이 일을 하는 지시어는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>#include</code></p><div class="pe"><span class="el">해설</span><p>컴파일하기 전에 그 자리를 헤더의 내용으로 바꿔요.</p>
+<table><thead><tr><th>쓰는 꼴</th><th>찾는 곳</th><th>예</th></tr></thead><tbody><tr><td><code>#include "…"</code></td><td>우리 프로젝트부터</td><td><code>"drivers/vga.h"</code></td></tr><tr><td><code>#include &lt;…&gt;</code></td><td>컴파일러가 주는 헤더</td><td><code>&lt;stdint.h&gt;</code></td></tr></tbody></table>
+<p>헤더 첫 줄의 <code>#pragma once</code>는 같은 헤더를 두 번 끼워 넣지 않게 해요.</p></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A4", "t": "코드 나누기", "i": 4, "of": 23}'><header class="ph" id="p-A4"><span class="pn">A4</span><h2>코드 나누기</h2><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span></header><div class="pq"><p>vga.c에는 <code>scroll</code>처럼 다른 파일이 부를 일이 없는 함수가 있어요. 이런 함수가 밖에서 보이면 다른 파일의 같은 이름과 부딪칠 수 있어요. 함수나 변수를 그 파일 안에서만 보이게 하려고 앞에 붙이는 C의 낱말은 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>static</code></p><div class="pe"><span class="el">해설</span><p>boot.s에서 <code>.global</code>을 붙이지 않은 라벨과 같아요. C는 거꾸로, 아무것도 안 붙이면 밖에서 보여요.</p>
+<table><thead><tr><th></th><th>밖에서 보임</th><th>파일 안에서만 보임</th></tr></thead><tbody><tr><td>어셈블리</td><td><code>.global _start</code></td><td>그냥 라벨</td></tr><tr><td>C</td><td>그냥 함수 (<code>vga_putchar</code>)</td><td><code>static</code> 함수 (<code>scroll</code>)</td></tr></tbody></table></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A5", "t": "화면 다루기", "i": 5, "of": 23}'><header class="ph" id="p-A5"><span class="pn">A5</span><h2>화면 다루기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>화면 드라이버가 글자를 이어서 찍으려면 다음 글자를 어느 줄, 어느 칸에 쓸지 기억해야 해요. vga.c는 이 자리의 줄 번호와 칸 번호를 변수 두 개에 담아 두고, 글자를 쓸 때마다 한 칸씩 옮겨요. 다음 글자가 놓일 이 자리를 무엇이라고 부를까요?</p></div><div class="pa"><span class="al">답</span><p><b>커서</b></p><div class="pe"><span class="el">해설</span><p>화면에서 깜박이는 밑줄도 커서라고 하지만, 그건 그래픽 카드가 따로 그리는 거예요. 1-4는 그 밑줄을 옮기지 않아서, 글자와 다른 자리에서 깜박여요.</p>
+<table><thead><tr><th></th><th>기억하는 곳</th><th>1-4에서 움직이나</th></tr></thead><tbody><tr><td>드라이버의 커서</td><td>변수 <code>cursor_row</code>, <code>cursor_column</code></td><td>움직임</td></tr><tr><td>깜박이는 밑줄</td><td>그래픽 카드</td><td>안 움직임</td></tr></tbody></table></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A6", "t": "화면 다루기", "i": 6, "of": 23}'><header class="ph" id="p-A6"><span class="pn">A6</span><h2>화면 다루기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>1-3까지는 화면에 GRUB이 남긴 글자가 그대로 있었어요. 1-4의 <code>vga_init</code>은 글자를 찍기 전에 모든 칸에 공백을 써서 화면을 지워요. 화면이 80칸씩 25줄이면 공백을 모두 몇 칸에 써야 할까요?</p></div><div class="pa"><span class="al">답</span><p><b>2,000칸</b></p><div class="pe"><span class="el">해설</span><p>80 × 25 = 2,000칸이고, 한 칸이 2바이트라 화면 메모리는 4,000바이트예요.</p>
+<table><thead><tr><th></th><th>계산</th><th>값</th></tr></thead><tbody><tr><td>칸의 수</td><td>80 × 25</td><td>2,000</td></tr><tr><td>바이트 수</td><td>2,000 × 2</td><td>4,000</td></tr><tr><td>마지막 칸의 첨자</td><td>2,000 − 1</td><td>1,999</td></tr></tbody></table></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A7", "t": "화면 다루기", "i": 7, "of": 23}'><header class="ph" id="p-A7"><span class="pn">A7</span><h2>화면 다루기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>화면은 줄과 칸이 있는 격자지만, 화면 메모리는 한 줄로 이어진 배열이에요. 그래서 드라이버는 "줄 × 80 + 칸"으로 배열의 첨자를 구해요. 줄과 칸을 0부터 셀 때, 2번 줄 3번 칸은 <code>screen</code>의 몇 번째 첨자일까요?</p></div><div class="pa"><span class="al">답</span><p><b>163</b></p><div class="pe"><span class="el">해설</span><p>2 × 80 + 3 = 163이에요. vga.c에서는 <code>cell_index(2, 3)</code>이 이 계산을 해요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 196" width="612" height="196" role="img" aria-labelledby="q4idx-title q4idx-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q4idx-title">2번 줄 3번 칸은 screen[163]</title>
+  <desc id="q4idx-desc">앞의 두 줄 2 × 80 = 160칸을 세고 세 칸을 더 가면 2번 줄 3번 칸이고, 배열에서는 screen[163]이다.</desc>
+  <text x="8" y="16" font-size="13" font-weight="700" fill="#111111">화면</text>
+  <text x="40" y="16" font-size="12" font-weight="500" fill="#555555">위 세 줄만</text>
+  <text x="68" y="36" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0칸</text>
+  <text x="116" y="36" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">1칸</text>
+  <text x="164" y="36" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">2칸</text>
+  <text x="212" y="36" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">3칸</text>
+  <text x="420" y="36" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">79칸</text>
+  <rect x="44" y="44" width="400" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="92" y1="44" x2="92" y2="80" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="140" y1="44" x2="140" y2="80" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="188" y1="44" x2="188" y2="80" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="236" y1="44" x2="236" y2="80" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="396" y1="44" x2="396" y2="80" stroke="#bdbdbd" stroke-width="1"/>
+  <rect x="44" y="44" width="400" height="36" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="36" y="66" font-size="12" font-weight="500" fill="#555555" text-anchor="end">0줄</text>
+  <g fill="#555555"><circle cx="311" cy="62" r="1.3"/><circle cx="316" cy="62" r="1.3"/><circle cx="321" cy="62" r="1.3"/></g>
+  <text x="452" y="67" font-size="13" font-weight="700" fill="#111111">80칸</text>
+  <rect x="44" y="80" width="400" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="92" y1="80" x2="92" y2="116" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="140" y1="80" x2="140" y2="116" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="188" y1="80" x2="188" y2="116" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="236" y1="80" x2="236" y2="116" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="396" y1="80" x2="396" y2="116" stroke="#bdbdbd" stroke-width="1"/>
+  <rect x="44" y="80" width="400" height="36" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="36" y="102" font-size="12" font-weight="500" fill="#555555" text-anchor="end">1줄</text>
+  <g fill="#555555"><circle cx="311" cy="98" r="1.3"/><circle cx="316" cy="98" r="1.3"/><circle cx="321" cy="98" r="1.3"/></g>
+  <text x="452" y="103" font-size="13" font-weight="700" fill="#111111">80칸</text>
+  <rect x="44" y="116" width="400" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="92" y1="116" x2="92" y2="152" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="140" y1="116" x2="140" y2="152" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="188" y1="116" x2="188" y2="152" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="236" y1="116" x2="236" y2="152" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="396" y1="116" x2="396" y2="152" stroke="#bdbdbd" stroke-width="1"/>
+  <rect x="44" y="116" width="400" height="36" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="36" y="138" font-size="12" font-weight="700" fill="#111111" text-anchor="end">2줄</text>
+  <g fill="#555555"><circle cx="311" cy="134" r="1.3"/><circle cx="316" cy="134" r="1.3"/><circle cx="321" cy="134" r="1.3"/></g>
+  <rect x="44" y="116" width="48" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="92" y="116" width="48" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="140" y="116" width="48" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <!-- 강조 파랑 -->
+  <rect x="188" y="116" width="48" height="36" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="212" y="139" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">163</text>
+  <path d="M44,160 L44,166 L188,166 L188,160" fill="none" stroke="#555555" stroke-width="1.2"/>
+  <text x="116" y="184" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">3칸 더</text>
+  <path d="M484,48 L492,48 L492,112 L484,112" fill="none" stroke="#555555" stroke-width="1.2"/>
+  <text x="504" y="74" font-size="12" font-weight="500" fill="#555555">앞의 두 줄</text>
+  <text x="504" y="93" font-size="13" font-weight="700" fill="#111111">2 × 80 = 160칸</text>
+  <text x="504" y="139" font-size="13" font-weight="700" fill="#111111">+ 3칸</text>
+  <line x1="504" y1="152" x2="604" y2="152" stroke="#555555" stroke-width="1.2"/>
+  <text x="504" y="174" font-size="14" font-weight="700" fill="#111111">screen[163]</text>
+</svg><figcaption>앞의 두 줄 160칸을 지나 세 칸을 더 가면 163번 칸이다.</figcaption></figure></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A8", "t": "화면 다루기", "i": 8, "of": 23}'><header class="ph" id="p-A8"><span class="pn">A8</span><h2>화면 다루기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>커널이 <code>"line 1\nline 2"</code>를 찍으면, 화면에는 <code>\n</code>이 글자로 나오지 않고 다음 글자가 아랫줄 맨 앞에서 시작해요. 드라이버가 이 글자를 만나면 커서만 옮기기 때문이에요. 번호가 <code>0x0A</code>인 이 글자의 이름은 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><b>줄바꿈 문자</b>(newline)</p><div class="pe"><span class="el">해설</span><p>코드에는 두 글자 <code>\n</code>으로 적지만, 메모리에는 <code>0x0A</code> 한 바이트로 들어가요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 164" width="612" height="164" role="img" aria-labelledby="q4nln-title q4nln-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q4nln-title">줄바꿈을 받으면 커서는 다음 줄 맨 앞으로</title>
+  <desc id="q4nln-desc">OK를 쓴 뒤 0줄 2칸에 있던 커서가 \n을 받으면 1줄 0칸으로 간다.</desc>
+  <defs>
+    <marker id="q4nln-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <text x="8" y="16" font-size="13" font-weight="700" fill="#111111">OK를 쓴 뒤</text>
+  <text x="68" y="40" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0칸</text>
+  <text x="116" y="40" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">1칸</text>
+  <text x="164" y="40" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">2칸</text>
+  <text x="36" y="73" font-size="12" font-weight="500" fill="#555555" text-anchor="end">0줄</text>
+  <rect x="44" y="48" width="192" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="92" y1="48" x2="92" y2="88" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="140" y1="48" x2="140" y2="88" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="188" y1="48" x2="188" y2="88" stroke="#bdbdbd" stroke-width="1"/>
+  <rect x="44" y="48" width="192" height="40" fill="none" stroke="#111111" stroke-width="1"/>
+  <g fill="#555555"><circle cx="207" cy="68" r="1.3"/><circle cx="212" cy="68" r="1.3"/><circle cx="217" cy="68" r="1.3"/></g>
+  <text x="36" y="113" font-size="12" font-weight="500" fill="#555555" text-anchor="end">1줄</text>
+  <rect x="44" y="88" width="192" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="92" y1="88" x2="92" y2="128" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="140" y1="88" x2="140" y2="128" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="188" y1="88" x2="188" y2="128" stroke="#bdbdbd" stroke-width="1"/>
+  <rect x="44" y="88" width="192" height="40" fill="none" stroke="#111111" stroke-width="1"/>
+  <g fill="#555555"><circle cx="207" cy="108" r="1.3"/><circle cx="212" cy="108" r="1.3"/><circle cx="217" cy="108" r="1.3"/></g>
+  <text x="68" y="74" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">O</text>
+  <text x="116" y="74" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">K</text>
+  <!-- 강조 파랑 -->
+  <rect x="140" y="48" width="48" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="164" y="73" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">커서</text>
+  <text x="140" y="150" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0줄 2칸</text>
+  <text x="376" y="16" font-size="13" font-weight="700" fill="#111111">줄바꿈을 받은 뒤</text>
+  <text x="436" y="40" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0칸</text>
+  <text x="484" y="40" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">1칸</text>
+  <text x="532" y="40" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">2칸</text>
+  <text x="404" y="73" font-size="12" font-weight="500" fill="#555555" text-anchor="end">0줄</text>
+  <rect x="412" y="48" width="192" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="460" y1="48" x2="460" y2="88" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="508" y1="48" x2="508" y2="88" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="556" y1="48" x2="556" y2="88" stroke="#bdbdbd" stroke-width="1"/>
+  <rect x="412" y="48" width="192" height="40" fill="none" stroke="#111111" stroke-width="1"/>
+  <g fill="#555555"><circle cx="575" cy="68" r="1.3"/><circle cx="580" cy="68" r="1.3"/><circle cx="585" cy="68" r="1.3"/></g>
+  <text x="404" y="113" font-size="12" font-weight="500" fill="#555555" text-anchor="end">1줄</text>
+  <rect x="412" y="88" width="192" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="460" y1="88" x2="460" y2="128" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="508" y1="88" x2="508" y2="128" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="556" y1="88" x2="556" y2="128" stroke="#bdbdbd" stroke-width="1"/>
+  <rect x="412" y="88" width="192" height="40" fill="none" stroke="#111111" stroke-width="1"/>
+  <g fill="#555555"><circle cx="575" cy="108" r="1.3"/><circle cx="580" cy="108" r="1.3"/><circle cx="585" cy="108" r="1.3"/></g>
+  <text x="436" y="74" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">O</text>
+  <text x="484" y="74" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">K</text>
+  <!-- 강조 파랑 -->
+  <rect x="412" y="88" width="48" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="436" y="113" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">커서</text>
+  <text x="508" y="150" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">1줄 0칸</text>
+  <text x="306" y="78" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">\n</text>
+  <path d="M252,88 L360,88" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q4nln-arrow)"/>
+  <text x="306" y="110" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">다음 줄</text>
+  <text x="306" y="128" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">맨 앞으로</text>
+</svg><figcaption>줄바꿈 문자를 받으면 글자를 쓰지 않고 커서만 다음 줄의 첫 칸으로 옮긴다.</figcaption></figure></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A9", "t": "화면 다루기", "i": 9, "of": 23}'><header class="ph" id="p-A9"><span class="pn">A9</span><h2>화면 다루기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>글자를 계속 찍다 보면 커서가 25줄짜리 화면의 맨 아래를 넘어가요. 그러면 드라이버는 모든 줄을 한 줄씩 위로 올리고 맨 아랫줄을 비워서 새 글을 쓸 자리를 만들어요. 화면을 이렇게 밀어 올리는 일을 무엇이라고 부를까요?</p></div><div class="pa"><span class="al">답</span><p><b>스크롤</b></p><div class="pe"><span class="el">해설</span><p>맨 윗줄은 덮어써져서 사라져요. 터미널처럼 되돌려 볼 수 없어요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 200" width="612" height="200" role="img" aria-labelledby="q4scr-title q4scr-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q4scr-title">스크롤은 모든 줄을 한 줄 위로 올린다</title>
+  <desc id="q4scr-desc">0줄 A부터 24줄 Y까지 꽉 찬 화면을 한 줄 올리면 A는 사라지고 B가 0줄, Y가 23줄로 가며 24줄은 빈 줄이 된다.</desc>
+  <defs>
+    <marker id="q4scr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <text x="8" y="16" font-size="13" font-weight="700" fill="#111111">꽉 찬 화면</text>
+  <text x="36" y="49" font-size="12" font-weight="500" fill="#555555" text-anchor="end">0줄</text>
+  <rect x="44" y="28" width="184" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="72" y="50" font-size="16" font-weight="500" fill="#555555" text-anchor="middle">A</text>
+  <text x="36" y="81" font-size="12" font-weight="500" fill="#555555" text-anchor="end">1줄</text>
+  <rect x="44" y="60" width="184" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="72" y="82" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">B</text>
+  <text x="36" y="113" font-size="12" font-weight="500" fill="#555555" text-anchor="end">2줄</text>
+  <rect x="44" y="92" width="184" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="72" y="114" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">C</text>
+  <rect x="44" y="124" width="184" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <g fill="#555555"><circle cx="72" cy="135" r="1.3"/><circle cx="72" cy="140" r="1.3"/><circle cx="72" cy="145" r="1.3"/></g>
+  <text x="36" y="177" font-size="12" font-weight="500" fill="#555555" text-anchor="end">24줄</text>
+  <rect x="44" y="156" width="184" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="72" y="178" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">Y</text>
+  <text x="384" y="16" font-size="13" font-weight="700" fill="#111111">한 줄 올린 뒤</text>
+  <text x="412" y="49" font-size="12" font-weight="500" fill="#555555" text-anchor="end">0줄</text>
+  <rect x="420" y="28" width="184" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="448" y="50" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">B</text>
+  <text x="412" y="81" font-size="12" font-weight="500" fill="#555555" text-anchor="end">1줄</text>
+  <rect x="420" y="60" width="184" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="448" y="82" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">C</text>
+  <rect x="420" y="92" width="184" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <g fill="#555555"><circle cx="448" cy="103" r="1.3"/><circle cx="448" cy="108" r="1.3"/><circle cx="448" cy="113" r="1.3"/></g>
+  <text x="412" y="145" font-size="12" font-weight="500" fill="#555555" text-anchor="end">23줄</text>
+  <rect x="420" y="124" width="184" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="448" y="146" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">Y</text>
+  <text x="412" y="177" font-size="12" font-weight="500" fill="#555555" text-anchor="end">24줄</text>
+  <!-- 강조 파랑 -->
+  <rect x="420" y="156" width="184" height="32" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="512" y="177" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">빈 줄</text>
+  <text x="240" y="49" font-size="12" font-weight="500" fill="#555555">A는 사라짐</text>
+  <text x="308" y="98" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">한 줄 위로</text>
+  <path d="M240,108 L376,108" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q4scr-arrow)"/>
+</svg><figcaption>모든 줄이 한 줄씩 위로 올라가고, 맨 아래에 빈 줄이 생긴다.</figcaption></figure></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A10", "t": "화면 다루기", "i": 10, "of": 23}'><header class="ph" id="p-A10"><span class="pn">A10</span><h2>화면 다루기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p>화면 한 칸에 쓸 값은 앞쪽 8비트가 색, 뒤쪽 8비트가 글자인 16비트 숫자예요. 드라이버는 색 <code>0x0F</code>를 8비트 왼쪽으로 밀어 <code>0x0F00</code>으로 만든 다음 글자와 합쳐요. 비트를 왼쪽으로 미는 C의 연산자는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>&lt;&lt;</code></p><div class="pe"><span class="el">해설</span><p>왼쪽 시프트라고 불러요. 1비트 밀 때마다 값이 2배가 되고, 8비트 밀면 16진수로 두 자리가 올라가요.</p>
+<table><thead><tr><th>단계</th><th>값</th></tr></thead><tbody><tr><td>색</td><td><code>0x000F</code></td></tr><tr><td>8비트 왼쪽으로 밀기</td><td><code>0x0F00</code></td></tr><tr><td>글자 <code>A</code>(<code>0x41</code>)와 합치기</td><td><code>0x0F41</code></td></tr></tbody></table></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A11", "t": "화면 다루기", "i": 11, "of": 23}'><header class="ph" id="p-A11"><span class="pn">A11</span><h2>화면 다루기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p><code>vga_set_color_at</code>은 이미 찍힌 글자는 두고 색만 바꿔요. 그러려면 칸에서 읽은 16비트 값 <code>0x0F41</code>에서 뒤쪽 8비트인 글자만 남겨야 해요. <code>0x00FF</code>와 짝지어, 둘 다 1인 비트만 남기는 C의 연산자는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>&amp;</code></p><div class="pe"><span class="el">해설</span><p>이렇게 필요한 비트만 남기는 값(<code>0x00FF</code>)을 <b>마스크</b>라고 해요. <code>|</code>는 비트를 켤 때, <code>&amp;</code>는 골라낼 때 써요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 244" width="612" height="244" role="img" aria-labelledby="q4cel-title q4cel-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q4cel-title">색과 글자를 합치고 다시 꺼내기</title>
+  <desc id="q4cel-desc">색 0x0F를 8비트 왼쪽으로 밀어 0x0F00을 만들고 글자 0x41과 합치면 0x0F41이 되며, 0x0F41 &amp; 0x00FF는 0x0041로 글자만 남는다.</desc>
+  <defs>
+    <marker id="q4cel-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <text x="8" y="16" font-size="13" font-weight="700" fill="#111111">합치기</text>
+  <text x="52" y="16" font-size="12" font-weight="500" fill="#555555">색을 왼쪽 8비트로 밀고 글자와 합침</text>
+  <text x="196" y="44" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">색</text>
+  <text x="252" y="44" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">글자</text>
+  <text x="356" y="44" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">색</text>
+  <text x="412" y="44" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">글자</text>
+  <text x="516" y="44" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">색</text>
+  <text x="572" y="44" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">글자</text>
+  <rect x="8" y="52" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="64" y1="52" x2="64" y2="92" stroke="#111111" stroke-width="1"/>
+  <text x="36" y="78" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">00</text>
+  <text x="92" y="78" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0F</text>
+  <text x="64" y="112" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">색 0x0F</text>
+  <rect x="168" y="52" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="224" y1="52" x2="224" y2="92" stroke="#111111" stroke-width="1"/>
+  <text x="196" y="78" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0F</text>
+  <text x="252" y="78" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">00</text>
+  <text x="224" y="112" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x0F00</text>
+  <rect x="328" y="52" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="384" y1="52" x2="384" y2="92" stroke="#111111" stroke-width="1"/>
+  <text x="356" y="78" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">00</text>
+  <text x="412" y="78" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">41</text>
+  <text x="384" y="112" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">글자 0x41</text>
+  <!-- 강조 파랑 -->
+  <rect x="488" y="52" width="112" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <line x1="544" y1="52" x2="544" y2="92" stroke="#2F6FD0" stroke-width="1"/>
+  <text x="516" y="78" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0F</text>
+  <text x="572" y="78" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">41</text>
+  <text x="544" y="112" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x0F41</text>
+  <text x="144" y="64" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">&lt;&lt; 8</text>
+  <path d="M124,72 L164,72" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q4cel-arrow)"/>
+  <text x="304" y="79" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">|</text>
+  <text x="464" y="79" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">=</text>
+  <line x1="8" y1="132" x2="604" y2="132" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="8" y="156" font-size="13" font-weight="700" fill="#111111">꺼내기</text>
+  <text x="52" y="156" font-size="12" font-weight="500" fill="#555555">글자 자리만 남김</text>
+  <rect x="168" y="172" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="224" y1="172" x2="224" y2="212" stroke="#111111" stroke-width="1"/>
+  <text x="196" y="198" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0F</text>
+  <text x="252" y="198" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">41</text>
+  <text x="224" y="232" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x0F41</text>
+  <rect x="328" y="172" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="384" y1="172" x2="384" y2="212" stroke="#111111" stroke-width="1"/>
+  <text x="356" y="198" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">00</text>
+  <text x="412" y="198" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">FF</text>
+  <text x="384" y="232" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x00FF</text>
+  <rect x="488" y="172" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="544" y1="172" x2="544" y2="212" stroke="#111111" stroke-width="1"/>
+  <text x="516" y="198" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">00</text>
+  <text x="572" y="198" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">41</text>
+  <text x="544" y="232" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x0041</text>
+  <text x="304" y="199" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">&amp;</text>
+  <text x="464" y="199" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">=</text>
+</svg><figcaption>색을 8비트 밀어 글자와 합치면 0x0F41이 되고, 0x00FF와 &amp;하면 글자만 남는다.</figcaption></figure>
+<p>앞쪽의 색을 꺼낼 때는 <code>0x0F41 &gt;&gt; 8</code>처럼 오른쪽으로 밀어요.</p></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A12", "t": "글자를 밖으로 보내기", "i": 12, "of": 23}'><header class="ph" id="p-A12"><span class="pn">A12</span><h2>글자를 밖으로 보내기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p>화면에 찍은 글은 25줄이 넘으면 사라지고 복사할 수도 없어서, 고장을 찾을 때 불편해요. 그래서 커널은 같은 글을 전선 한 가닥으로 한 비트씩 차례로 보내는 옛 통신 장치에도 써요. QEMU에서는 이 글이 내 터미널에 남아요. 이 장치의 이름은 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><b>시리얼 포트</b></p><div class="pe"><span class="el">해설</span><p>serial은 "차례로"라는 뜻이에요. Makefile의 <code>-serial stdio</code>가 이 글을 터미널로 이어 줘요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 140" width="612" height="140" role="img" aria-labelledby="q4pth-title q4pth-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q4pth-title">글자가 시리얼 포트를 지나 터미널에 남는 길</title>
+  <desc id="q4pth-desc">커널의 serial_putchar가 보낸 글자가 COM1 시리얼 포트를 지나고, QEMU의 -serial stdio 설정을 거쳐 내 터미널에 남는다.</desc>
+  <defs>
+    <marker id="q4pth-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <!-- 연결선 -->
+  <path d="M132,60 L168,60" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q4pth-arrow)"/>
+  <path d="M288,60 L324,60" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q4pth-arrow)"/>
+  <path d="M444,60 L480,60" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q4pth-arrow)"/>
+  <!-- 커널 -->
+  <rect x="12" y="28" width="120" height="64" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="72" y="57" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">커널</text>
+  <text x="72" y="77" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">serial_putchar</text>
+  <!-- COM1 (파랑은 여기 한 곳) -->
+  <rect x="168" y="28" width="120" height="64" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="228" y="57" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">COM1</text>
+  <text x="228" y="77" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">시리얼 포트</text>
+  <!-- QEMU -->
+  <rect x="324" y="28" width="120" height="64" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="384" y="57" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">QEMU</text>
+  <text x="384" y="77" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">-serial stdio</text>
+  <!-- 내 터미널 -->
+  <rect x="480" y="28" width="120" height="64" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="490" y="48" font-size="15" font-weight="700" fill="#111111">O</text>
+  <text x="540" y="112" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">내 터미널</text>
+  <text x="540" y="130" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">글자가 남음</text>
+</svg><figcaption>커널이 COM1에 쓴 글자를 QEMU가 받아 터미널에 보여 준다.</figcaption></figure></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A13", "t": "글자를 밖으로 보내기", "i": 13, "of": 23}'><header class="ph" id="p-A13"><span class="pn">A13</span><h2>글자를 밖으로 보내기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p>옛 PC에는 시리얼 포트가 여러 개 있어서 번호를 붙여 구별했어요. 1-4의 커널은 그중 첫 번째 시리얼 포트를 써요. serial.c에 상수 이름으로도 나오는 이 첫 번째 포트의 이름은 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><b>COM1</b></p><div class="pe"><span class="el">해설</span><p>COM은 communication(통신)의 줄임이에요.</p>
+<table><thead><tr><th>이름</th><th>시작 포트 번호</th></tr></thead><tbody><tr><td><b>COM1</b></td><td><code>0x3F8</code></td></tr><tr><td>COM2</td><td><code>0x2F8</code></td></tr></tbody></table></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A14", "t": "글자를 밖으로 보내기", "i": 14, "of": 23}'><header class="ph" id="p-A14"><span class="pn">A14</span><h2>글자를 밖으로 보내기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p>화면은 메모리 주소 <code>0xB8000</code>에 연결돼 있지만, 시리얼 포트에는 메모리 주소가 없어요. x86에는 메모리와 따로 떨어진, 장치에만 쓰는 번호 공간이 하나 더 있어요. 0부터 <code>0xFFFF</code>까지 번호가 붙은 이 공간의 이름은 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><b>I/O 포트</b></p><div class="pe"><span class="el">해설</span><p>I/O 포트 <code>0x3F8</code>과 메모리 주소 <code>0x3F8</code>은 아무 관계가 없어요. "시리얼 포트"의 포트는 꽂는 구멍이고, "I/O 포트"의 포트는 번호예요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 232" width="612" height="232" role="img" aria-labelledby="q4spc-title q4spc-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q4spc-title">CPU가 가진 두 주소 공간</title>
+  <desc id="q4spc-desc">CPU는 메모리를 mov로 읽고 쓰고(예 화면 0xB8000), 번호 0~0xFFFF의 I/O 포트는 out과 in으로 읽고 쓴다(예 COM1 0x3F8).</desc>
+  <defs>
+    <marker id="q4spc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <!-- 연결선 -->
+  <path d="M60,88 L60,64 Q60,56 68,56 L240,56" fill="none" stroke="#555555" stroke-width="1.2" marker-start="url(#q4spc-arrow)" marker-end="url(#q4spc-arrow)"/>
+  <path d="M60,144 L60,168 Q60,176 68,176 L240,176" fill="none" stroke="#555555" stroke-width="1.2" marker-start="url(#q4spc-arrow)" marker-end="url(#q4spc-arrow)"/>
+  <rect x="8" y="88" width="104" height="56" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="60" y="121" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">CPU</text>
+  <text x="152" y="46" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">mov</text>
+  <text x="152" y="166" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">out, in</text>
+  <!-- 메모리 -->
+  <text x="240" y="22" font-size="14" font-weight="700" fill="#111111">메모리</text>
+  <rect x="240" y="32" width="360" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="400" y="32" width="120" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="460" y="53" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">화면</text>
+  <text x="460" y="71" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0xB8000</text>
+  <!-- I/O 포트 (파랑은 여기 한 곳) -->
+  <text x="240" y="142" font-size="14" font-weight="700" fill="#111111">I/O 포트</text>
+  <rect x="240" y="152" width="360" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <rect x="264" y="152" width="120" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M240,152 L600,152 M240,200 L600,200" fill="none" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="324" y="173" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">COM1</text>
+  <text x="324" y="191" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0x3F8</text>
+  <text x="240" y="220" font-size="12" font-weight="500" fill="#555555">번호 0</text>
+  <text x="600" y="220" font-size="12" font-weight="500" fill="#555555" text-anchor="end">0xFFFF</text>
+</svg><figcaption>CPU는 메모리는 mov로, I/O 포트는 in과 out으로 다룬다.</figcaption></figure></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A15", "t": "글자를 밖으로 보내기", "i": 15, "of": 23}'><header class="ph" id="p-A15"><span class="pn">A15</span><h2>글자를 밖으로 보내기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p>드라이버가 글자를 시리얼로 보내려면 COM1의 포트에 1바이트를 써야 해요. I/O 포트는 메모리가 아니라서 <code>mov</code>로는 쓸 수 없고 전용 명령을 써야 해요. io.h가 C 함수로 감싸 둔, 포트에 1바이트를 쓰는 명령은 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>outb</code></p><div class="pe"><span class="el">해설</span><p>out은 "내보낸다", b는 byte예요. <code>outb(0x3F8, 'A')</code>는 포트 <code>0x3F8</code>에 <code>A</code>를 쓰라는 뜻이에요.</p>
+<table><thead><tr><th>하고 싶은 일</th><th>메모리</th><th>I/O 포트</th></tr></thead><tbody><tr><td>쓰기</td><td><code>mov</code></td><td><code>outb</code></td></tr><tr><td>읽기</td><td><code>mov</code></td><td><code>inb</code></td></tr></tbody></table></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A16", "t": "글자를 밖으로 보내기", "i": 16, "of": 23}'><header class="ph" id="p-A16"><span class="pn">A16</span><h2>글자를 밖으로 보내기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p><code>outb</code>와 <code>inb</code>는 CPU의 명령이라 C에는 같은 일을 하는 문법이 없어요. 그래서 io.h는 C 함수 안에 <code>__asm__</code>으로 시작하는 줄을 써서 어셈블리 명령을 직접 끼워 넣어요. C 코드 안에 어셈블리를 넣는 이 방법을 무엇이라고 부를까요?</p></div><div class="pa"><span class="al">답</span><p><b>인라인 어셈블리</b></p><div class="pe"><span class="el">해설</span><p>1-3의 <code>__asm__ volatile("hlt")</code>도 같은 방법이에요.</p>
+<table><thead><tr><th>줄의 부분</th><th>뜻</th></tr></thead><tbody><tr><td><code>"outb %0, %1"</code></td><td>끼워 넣을 명령</td></tr><tr><td><code>"a"(value)</code></td><td><code>value</code>를 <code>al</code> 레지스터에 넣어 달라</td></tr><tr><td><code>"Nd"(port)</code></td><td><code>port</code>를 <code>dx</code> 레지스터(작은 상수면 숫자 그대로)로 달라</td></tr></tbody></table></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A17", "t": "글자를 밖으로 보내기", "i": 17, "of": 23}'><header class="ph" id="p-A17"><span class="pn">A17</span><h2>글자를 밖으로 보내기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p>드라이버가 글자를 보낼 때 쓰는 포트 번호는 COM1의 첫 번째 번호예요. 바로 뒤 번호들은 속도나 상태 같은 설정에 써요. serial.c의 <code>DATA_PORT</code>, 곧 글자를 쓰는 이 포트의 번호는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>0x3F8</code></p><div class="pe"><span class="el">해설</span><p>옛 PC 때 정해진 번호라서 지금도 같아요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 236" width="612" height="236" role="img" aria-labelledby="q4com-title q4com-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q4com-title">COM1이 쓰는 포트 여섯 개</title>
+  <desc id="q4com-desc">0x3F9~0x3FC는 초기화 때 쓰고, 글자를 보낼 때마다 0x3FD의 상태를 확인한 다음 0x3F8에 글자를 쓴다.</desc>
+  <defs>
+    <marker id="q4com-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <!-- 확인한 다음 쓰기 -->
+  <path d="M448,208 L480,208 Q488,208 488,200 L488,36 Q488,28 480,28 L448,28" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q4com-arrow)"/>
+  <!-- COM1 포트 -->
+  <rect x="96" y="46" width="352" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="96" y="82" width="352" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="96" y="118" width="352" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="96" y="154" width="352" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="96" y="190" width="352" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <!-- 보낼 글자 (파랑은 여기 한 곳) -->
+  <rect x="96" y="10" width="352" height="36" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <line x1="176" y1="11" x2="176" y2="225" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="136" y="33" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x3F8</text>
+  <text x="192" y="33" font-size="13" font-weight="700" fill="#111111">보낼 글자</text>
+  <text x="136" y="69" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x3F9</text>
+  <text x="192" y="69" font-size="13" font-weight="500" fill="#111111">인터럽트 설정</text>
+  <text x="136" y="105" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x3FA</text>
+  <text x="192" y="105" font-size="13" font-weight="500" fill="#111111">대기 줄(FIFO) 설정</text>
+  <text x="136" y="141" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x3FB</text>
+  <text x="192" y="141" font-size="13" font-weight="500" fill="#111111">글자 모양 설정</text>
+  <text x="136" y="177" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x3FC</text>
+  <text x="192" y="177" font-size="13" font-weight="500" fill="#111111">준비 신호</text>
+  <text x="136" y="213" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x3FD</text>
+  <text x="192" y="213" font-size="13" font-weight="700" fill="#111111">상태, 5번 비트가 1이면 보낼 수 있음</text>
+  <!-- 초기화 때 쓰는 포트 -->
+  <path d="M84,50 L76,50 L76,186 L84,186" fill="none" stroke="#555555" stroke-width="1.2"/>
+  <text x="66" y="122" font-size="12" font-weight="700" fill="#111111" text-anchor="end">초기화 때</text>
+  <text x="500" y="33" font-size="12" font-weight="500" fill="#555555">그다음 쓰기</text>
+  <text x="500" y="122" font-size="12" font-weight="700" fill="#111111">글자 보낼 때마다</text>
+  <text x="500" y="213" font-size="12" font-weight="500" fill="#555555">먼저 확인</text>
+</svg><figcaption>COM1은 0x3F8부터 이어지는 번호를 쓰고, 0x3F8에 글자를 쓰면 전송된다.</figcaption></figure></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A18", "t": "글자를 밖으로 보내기", "i": 18, "of": 23}'><header class="ph" id="p-A18"><span class="pn">A18</span><h2>글자를 밖으로 보내기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p>시리얼은 전선 한 가닥으로 비트를 하나씩 보내기 때문에, 보내는 쪽과 받는 쪽이 비트 하나의 길이를 똑같이 알아야 해요. <code>serial_init</code>은 1초에 115,200비트를 보내도록 맞춰요. 1초에 몇 비트를 보내는지 나타내는 이 속도의 이름은 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><b>보레이트</b>(baud rate)</p><div class="pe"><span class="el">해설</span><p>양쪽이 다르면 글자가 깨져요. 글자 하나에 시작과 끝 표시가 붙어 10비트가 들어서, 1초에 11,520글자를 보낼 수 있어요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 208" width="612" height="208" role="img" aria-labelledby="q4frm-title q4frm-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q4frm-title">글자 O를 한 비트씩 보내는 차례</title>
+  <desc id="q4frm-desc">글자 O(0x4F)는 시작 표시 0, 글자 8비트 1 1 1 1 0 0 1 0, 끝 표시 1의 차례로 모두 10비트로 나가므로, 초당 115200비트면 초당 11520글자를 보낸다.</desc>
+  <defs>
+    <marker id="q4frm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <!-- 비트 열 칸 -->
+  <rect x="46" y="36" width="52" height="52" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="514" y="36" width="52" height="52" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <!-- 글자 8비트 (파랑은 여기 한 곳) -->
+  <rect x="98" y="36" width="416" height="52" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <line x1="150" y1="36" x2="150" y2="88" stroke="#111111" stroke-width="1"/>
+  <line x1="202" y1="36" x2="202" y2="88" stroke="#111111" stroke-width="1"/>
+  <line x1="254" y1="36" x2="254" y2="88" stroke="#111111" stroke-width="1"/>
+  <line x1="306" y1="36" x2="306" y2="88" stroke="#111111" stroke-width="1"/>
+  <line x1="358" y1="36" x2="358" y2="88" stroke="#111111" stroke-width="1"/>
+  <line x1="410" y1="36" x2="410" y2="88" stroke="#111111" stroke-width="1"/>
+  <line x1="462" y1="36" x2="462" y2="88" stroke="#111111" stroke-width="1"/>
+  <text x="72" y="69" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0</text>
+  <text x="124" y="69" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="176" y="69" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="228" y="69" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="280" y="69" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="332" y="69" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0</text>
+  <text x="384" y="69" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0</text>
+  <text x="436" y="69" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="488" y="69" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0</text>
+  <text x="540" y="69" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="72" y="24" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">시작 표시</text>
+  <text x="306" y="24" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">글자 O (0x4F) 8비트, 가장 작은 자리부터</text>
+  <text x="540" y="24" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">끝 표시</text>
+  <!-- 보내는 차례 -->
+  <path d="M46,108 L566,108" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q4frm-arrow)"/>
+  <text x="306" y="128" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">전선 한 가닥으로 한 비트씩 차례로</text>
+  <!-- 모두 10비트 -->
+  <path d="M46,144 L46,152 L566,152 L566,144" fill="none" stroke="#555555" stroke-width="1.2"/>
+  <text x="306" y="174" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">모두 10비트</text>
+  <text x="306" y="194" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">초당 115200비트면 초당 11520글자</text>
+</svg><figcaption>글자 하나는 시작 표시, 글자 8비트, 끝 표시까지 10비트로 나간다.</figcaption></figure></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A19", "t": "글자를 밖으로 보내기", "i": 19, "of": 23}'><header class="ph" id="p-A19"><span class="pn">A19</span><h2>글자를 밖으로 보내기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>CPU는 시리얼 장치보다 훨씬 빨라서, 앞 글자가 나가기 전에 다음 글자를 쓰면 글자가 사라질 수 있어요. 그래서 드라이버는 상태 포트를 되풀이해서 읽으며 "이제 보내도 된다"는 비트가 켜질 때까지 기다려요. 장치의 상태를 계속 물어보며 기다리는 이 방식을 무엇이라고 부를까요?</p></div><div class="pa"><span class="al">답</span><p><b>폴링</b>(polling)</p><div class="pe"><span class="el">해설</span><p>기다리는 동안 CPU는 다른 일을 못 해요. 장치가 먼저 알려 주는 방식이 인터럽트이고, 1-7부터 배워요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 164" width="612" height="164" role="img" aria-labelledby="q4pol-title q4pol-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q4pol-title">보낼 수 있을 때까지 다시 읽는 고리</title>
+  <desc id="q4pol-desc">상태 포트 0x3FD를 읽어 5번 비트가 1인지 보고, 아니면 다시 읽고, 맞으면 0x3F8에 글자를 쓴다.</desc>
+  <defs>
+    <marker id="q4pol-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+    <marker id="q4pol-arrowb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2F6FD0"/>
+    </marker>
+  </defs>
+  <!-- 연결선 -->
+  <path d="M152,104 L208,104" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q4pol-arrow)"/>
+  <path d="M376,104 L460,104" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q4pol-arrow)"/>
+  <!-- 되돌아가는 고리 (파랑은 여기 한 곳) -->
+  <path d="M292,56 L292,40 Q292,32 284,32 L88,32 Q80,32 80,40 L80,76" fill="none" stroke="#2F6FD0" stroke-width="1.6" marker-end="url(#q4pol-arrowb)"/>
+  <text x="186" y="22" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">아니면 다시 읽기</text>
+  <rect x="8" y="76" width="144" height="56" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="80" y="101" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">상태 읽기</text>
+  <text x="80" y="120" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0x3FD</text>
+  <path d="M292,56 L376,104 L292,152 L208,104 z" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="292" y="101" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">5번 비트가</text>
+  <text x="292" y="118" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">1인가</text>
+  <text x="414" y="94" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">맞으면</text>
+  <rect x="460" y="76" width="144" height="56" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="532" y="101" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">글자 쓰기</text>
+  <text x="532" y="120" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0x3F8</text>
+</svg><figcaption>상태 포트를 읽어 준비가 안 됐으면 다시 읽고, 됐으면 글자를 쓴다.</figcaption></figure></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A20", "t": "글자를 밖으로 보내기", "i": 20, "of": 23}'><header class="ph" id="p-A20"><span class="pn">A20</span><h2>글자를 밖으로 보내기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>시리얼 장치 안에는 글자를 몇 개 미리 받아 두었다가 들어온 순서대로 내보내는 대기 줄이 있어요. <code>serial_init</code>은 <code>0xC7</code>을 써서 이 줄을 비우고 켜요. 먼저 들어온 것이 먼저 나가는 이런 줄을 네 글자로 무엇이라고 부를까요?</p></div><div class="pa"><span class="al">답</span><p><b>FIFO</b></p><div class="pe"><span class="el">해설</span><p>First In, First Out(먼저 들어온 것이 먼저 나감)의 약어예요.</p>
+<table><thead><tr><th></th><th>꺼내는 순서</th><th>비유</th><th>쓰는 곳</th></tr></thead><tbody><tr><td>FIFO</td><td>먼저 넣은 것부터</td><td>매표소 줄</td><td>시리얼 대기 줄</td></tr><tr><td>스택</td><td>나중에 넣은 것부터</td><td>접시 더미</td><td>함수 호출</td></tr></tbody></table></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A21", "t": "문자열과 라이브러리", "i": 21, "of": 23}'><header class="ph" id="p-A21"><span class="pn">A21</span><h2>문자열과 라이브러리</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p><code>print_both</code>는 글의 길이를 따로 받지 않는데도, 글이 끝나는 곳에서 정확히 멈춰요. C 컴파일러가 <code>"OK\n"</code> 같은 문자열의 맨 뒤에 값이 0인 바이트를 하나 붙여 두기 때문이에요. 문자열의 끝을 알리는 이 바이트의 이름은 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><b>널 문자</b>(null character)</p><div class="pe"><span class="el">해설</span><p>코드에는 <code>\0</code>으로 적어요. 숫자를 나타내는 글자 <code>0</code>(<code>0x30</code>)과는 달라요.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 160" width="612" height="160" role="img" aria-labelledby="q4nul-title q4nul-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q4nul-title">문자열의 끝을 알리는 널 문자</title>
+  <desc id="q4nul-desc">문자열 "OK\n"은 메모리에 4F, 4B, 0A, 00의 4바이트로 놓인다. 반복문은 한 칸씩 읽다가 끝 표시 00을 만나면 멈춘다.</desc>
+  <defs>
+    <marker id="q4nul-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+
+  <g font-size="13" font-weight="700" fill="#111111">
+    <text x="8" y="25">문자열</text>
+    <text x="8" y="71">메모리</text>
+    <text x="8" y="141">반복문</text>
+  </g>
+  <text x="8" y="89" font-size="12" font-weight="500" fill="#555555">4바이트</text>
+  <text x="88" y="26" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="16" font-weight="700" fill="#111111">"OK\n"</text>
+
+  <!-- 메모리 네 칸 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="88" y="44" width="128" height="60"/>
+    <rect x="216" y="44" width="128" height="60"/>
+    <rect x="344" y="44" width="128" height="60"/>
+  </g>
+  <!-- 끝 표시: 유일한 파랑 -->
+  <rect x="472" y="44" width="128" height="60" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+
+  <g font-size="18" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="152" y="72">4F</text>
+    <text x="280" y="72">4B</text>
+    <text x="408" y="72">0A</text>
+    <text x="536" y="72" fill="#2F6FD0">00</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555" text-anchor="middle">
+    <text x="152" y="92">글자 O</text>
+    <text x="280" y="92">글자 K</text>
+    <text x="408" y="92">줄바꿈</text>
+    <text x="536" y="92" font-weight="700" fill="#2F6FD0">끝 표시</text>
+  </g>
+
+  <!-- 한 칸씩 읽다가 멈춤 -->
+  <g stroke="#111111" stroke-width="1.2" fill="none">
+    <line x1="176" y1="136" x2="255" y2="136" marker-end="url(#q4nul-arrow)"/>
+    <line x1="304" y1="136" x2="383" y2="136" marker-end="url(#q4nul-arrow)"/>
+    <line x1="432" y1="136" x2="511" y2="136" marker-end="url(#q4nul-arrow)"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="152" y="141">읽음</text>
+    <text x="280" y="141">읽음</text>
+    <text x="408" y="141">읽음</text>
+    <text x="536" y="141">멈춤</text>
+  </g>
+</svg><figcaption>문자열 OK와 줄바꿈 뒤에 00이 붙어 있고, 반복문은 00을 만나면 멈춘다.</figcaption></figure></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A22", "t": "문자열과 라이브러리", "i": 22, "of": 23}'><header class="ph" id="p-A22"><span class="pn">A22</span><h2>문자열과 라이브러리</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>보통 C 프로그램은 <code>printf</code>나 <code>strlen</code>을 만들지 않고 불러 쓰는데, 운영체제와 함께 제공되는 함수 묶음이 있기 때문이에요. 커널에는 이 묶음이 없어서 1-4는 <code>strlen</code>, <code>memcpy</code> 등을 lib/string.c에 직접 만들어요. 이 함수 묶음을 무엇이라고 부를까요?</p></div><div class="pa"><span class="al">답</span><p><b>표준 라이브러리</b>(libc)</p><div class="pe"><span class="el">해설</span><p>Makefile의 <code>-ffreestanding</code>이 "이 묶음이 없는 곳에서 돌 코드"라고 컴파일러에 알려요. <code>&lt;stdint.h&gt;</code>처럼 타입만 정하는 헤더는 컴파일러가 주는 것이라 쓸 수 있어요.</p>
+<table><thead><tr><th>1-4에서 만든 함수</th><th>하는 일</th></tr></thead><tbody><tr><td><code>memset</code></td><td>메모리를 한 값으로 채움</td></tr><tr><td><code>memcpy</code></td><td>메모리를 복사함</td></tr><tr><td><code>strlen</code></td><td>문자열의 길이를 셈</td></tr><tr><td><code>strcmp</code></td><td>두 문자열을 비교함</td></tr></tbody></table></div></div></article>
+<article class="prob" data-rm='{"g": "A 단답형", "n": "A23", "t": "문자열과 라이브러리", "i": 23, "of": 23}'><header class="ph" id="p-A23"><span class="pn">A23</span><h2>문자열과 라이브러리</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>커널이 커지면 메모리의 한 곳에 있는 내용을 다른 곳으로 그대로 옮겨 적을 일이 많아져요. lib/string.c에는 받을 곳, 원본, 바이트 수를 차례로 받아 한 바이트씩 옮겨 적는 함수가 있어요. 메모리를 복사하는 이 함수의 이름은 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p><code>memcpy</code></p><div class="pe"><span class="el">해설</span><p>memory copy의 줄임이에요. 인자 순서가 <code>mov</code>와 반대예요.</p>
+<table><thead><tr><th></th><th>순서</th></tr></thead><tbody><tr><td><code>memcpy(dst, src, n)</code></td><td>받을 곳, 원본, 바이트 수</td></tr><tr><td><code>mov %eax, saved_magic</code></td><td>원본, 받을 곳</td></tr></tbody></table></div></div></article>
+</section>
+<section class="part" id="part-B"><header class="part-head" data-rm='{"g": "B 개념 서술형"}'><span class="pl">B</span><h1>개념 서술형</h1><p>코드를 보지 않고, 가장 밑바탕이 되는 개념을 자기 말로 한두 문장으로 설명해요.</p></header>
+<article class="prob" data-rm='{"g": "B 개념 서술형", "n": "B1", "t": "드라이버와 파일 나누기", "i": 1, "of": 4}'><header class="ph" id="p-B1"><span class="pn">B1</span><h2>드라이버와 파일 나누기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>1-3에서는 <code>kernel_main</code>이 화면 메모리에 직접 글자를 썼고, 그래도 글자는 잘 나왔어요. 그런데도 1-4에서 화면을 다루는 코드를 드라이버로 따로 떼어 낸 이유는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p>커서 옮기기나 스크롤 같은 일을 한곳에만 만들어 두면, 커널의 다른 코드는 장치를 몰라도 글자를 찍을 수 있고 장치가 바뀌어도 드라이버만 고치면 되기 때문이에요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th></th><th>드라이버가 없을 때</th><th>있을 때</th></tr></thead><tbody><tr><td>글자 하나 찍기</td><td>주소, 색, 커서를 매번 계산</td><td><code>vga_putchar(c)</code></td></tr><tr><td>줄바꿈과 스크롤</td><td>찍는 곳마다 다시 만듦</td><td>드라이버가 알아서 함</td></tr><tr><td>화면 방식이 바뀌면</td><td>찍는 곳을 모두 고침</td><td>vga.c만 고침</td></tr></tbody></table></div></div></article>
+<article class="prob" data-rm='{"g": "B 개념 서술형", "n": "B2", "t": "시리얼 드라이버", "i": 2, "of": 4}'><header class="ph" id="p-B2"><span class="pn">B2</span><h2>시리얼 드라이버</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p>화면에 글자가 잘 나오는데도 1-4의 커널은 똑같은 글을 시리얼로도 보내요. 커널을 만들 때 화면만으로는 부족하고 시리얼이 필요한 이유는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p>화면은 25줄이 넘으면 앞의 글이 사라지고 커널이 재부팅되면 지워지지만, 시리얼로 보낸 글은 바깥 컴퓨터에 남아서 나중에 읽고 복사할 수 있기 때문이에요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th></th><th>화면</th><th>시리얼</th></tr></thead><tbody><tr><td>남는 양</td><td>25줄</td><td>제한 없음</td></tr><tr><td>재부팅하면</td><td>지워짐</td><td>터미널에 남음</td></tr><tr><td>복사, 검색</td><td>못 함</td><td>할 수 있음</td></tr><tr><td>색</td><td>있음</td><td>글자만</td></tr></tbody></table>
+<p>커널에는 디버거를 붙이기 어려워서, 죽기 직전까지 찍힌 시리얼 기록이 고장을 찾는 가장 좋은 단서가 돼요.</p></div></div></article>
+<article class="prob" data-rm='{"g": "B 개념 서술형", "n": "B3", "t": "시리얼 드라이버", "i": 3, "of": 4}'><header class="ph" id="p-B3"><span class="pn">B3</span><h2>시리얼 드라이버</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p>화면은 <code>mov</code>로 메모리에 쓰듯 다루는데, 시리얼은 <code>outb</code>라는 다른 명령을 써야 해요. 같은 컴퓨터에 달린 장치인데 다루는 방법이 다른 이유는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p>화면 메모리는 메모리 주소에 연결돼 있지만, 시리얼은 메모리와 따로 떨어진 I/O 포트 번호에 연결돼 있고, 이 공간은 전용 명령으로만 닿을 수 있기 때문이에요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>방식</th><th>명령</th><th>1단계의 예</th></tr></thead><tbody><tr><td>메모리 맵 I/O</td><td><code>mov</code></td><td>화면 <code>0xB8000</code></td></tr><tr><td>포트 I/O</td><td><code>in</code>, <code>out</code></td><td>시리얼 <code>0x3F8</code>, 키보드 <code>0x60</code> (1-9)</td></tr></tbody></table>
+<p>옛 PC는 메모리가 좁아서, 장치 번호를 따로 두면 메모리 주소를 아낄 수 있었어요. 요즘 장치는 대부분 메모리 맵 I/O를 써요.</p></div></div></article>
+<article class="prob" data-rm='{"g": "B 개념 서술형", "n": "B4", "t": "시리얼 드라이버", "i": 4, "of": 4}'><header class="ph" id="p-B4"><span class="pn">B4</span><h2>시리얼 드라이버</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>시리얼로 글자를 보내는 함수는 글자를 쓰기 전에 매번 상태부터 확인하고, 아직이면 기다려요. 화면에 쓸 때는 하지 않는 이 확인이 시리얼에는 필요한 이유는 무엇일까요?</p></div><div class="pa"><span class="al">답</span><p>시리얼은 비트를 하나씩 보내느라 CPU보다 훨씬 느려서, 확인하지 않고 계속 쓰면 아직 못 보낸 글자를 덮어써서 잃어버릴 수 있기 때문이에요.</p><div class="pe"><span class="el">해설</span><ol><li>1초에 11,520글자를 보내니, 글자 하나에 약 87마이크로초가 걸려요.</li><li>그동안 CPU는 명령을 수만 개 넘게 실행할 수 있어요.</li><li>화면 메모리는 쓰는 대로 바로 저장돼서 기다릴 필요가 없어요.</li></ol></div></div></article>
+</section>
+<section class="part" id="part-C"><header class="part-head" data-rm='{"g": "C 코드 해석"}'><span class="pl">C</span><h1>코드 해석</h1><p>1-4에서 추가한 코드를 조각으로 나눠 읽고, 실제 실행 결과와 오류도 해석해요. 명령 하나하나보다 <b>무슨 일을 왜 하는지</b>를 말할 수 있으면 돼요.</p></header>
+<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C1", "t": "화면 드라이버", "i": 1, "of": 10}'><header class="ph" id="p-C1"><span class="pn">C1</span><h2>화면 드라이버</h2><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span></header><div class="pq"><p>아래는 화면 드라이버가 칸에 넣을 값과 칸의 자리를 구하는 두 함수예요. 화면의 한 칸은 색 8비트와 글자 8비트로 되어 있어요. <code>make_cell('A', 0x0F)</code>와 <code>cell_index(1, 5)</code>는 각각 얼마를 돌려주고, 그 값은 무엇을 뜻할까요?</p>
+<pre class="code"><span class="k">static</span> <span class="d">uint16_t</span> <span class="l">make_cell</span>(<span class="d">char</span> c, <span class="d">uint8_t</span> color) {
+    <span class="k">return</span> ((<span class="d">uint16_t</span>)color &lt;&lt; <span class="n">8</span>) | (<span class="d">uint8_t</span>)c;
+}
+
+<span class="k">static</span> <span class="d">int</span> <span class="l">cell_index</span>(<span class="d">int</span> row, <span class="d">int</span> column) {
+    <span class="k">return</span> row * <span class="n">SCREEN_WIDTH</span> + column;
+}</pre></div><div class="pa"><span class="al">답</span><p><code>0x0F41</code>과 85예요, 앞의 것은 검정 바탕에 흰 글자 <code>A</code>인 칸 하나의 값이고 뒤의 것은 둘째 줄 여섯째 칸의 첨자예요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>계산</th><th>과정</th></tr></thead><tbody><tr><td><code>make_cell('A', 0x0F)</code></td><td><code>0x0F &lt;&lt; 8</code> = <code>0x0F00</code>, 여기에 <code>0x41</code>을 합쳐 <code>0x0F41</code></td></tr><tr><td><code>cell_index(1, 5)</code></td><td>1 × 80 + 5 = 85</td></tr></tbody></table>
+<p>줄과 칸은 0부터 세니까 1번 줄은 둘째 줄, 5번 칸은 여섯째 칸이에요. 작은 함수로 이름을 붙여 두면, 쓰는 곳에서 계산을 다시 읽지 않아도 돼요.</p></div></div></article>
+<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C2", "t": "화면 드라이버", "i": 2, "of": 10}'><header class="ph" id="p-C2"><span class="pn">C2</span><h2>화면 드라이버</h2><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span></header><div class="pq"><p>아래는 글자 하나를 화면에 찍는 함수예요. <code>\r</code>과 <code>\b</code>를 다루는 부분은 뺐어요. 이 함수는 보통 글자와 <code>\n</code>을 어떻게 다르게 다루고, 마지막 두 <code>if</code>는 각각 어떤 때를 위한 것일까요?</p>
+<pre class="code"><span class="d">void</span> <span class="l">vga_putchar</span>(<span class="d">char</span> c) {
+    <span class="k">if</span> (c == <span class="s">'\n'</span>) {
+        cursor_column = <span class="n">0</span>;
+        cursor_row++;
+    } <span class="k">else</span> {
+        screen[<span class="l">cell_index</span>(cursor_row, cursor_column)]
+            = <span class="l">make_cell</span>(c, <span class="n">WHITE_ON_BLACK</span>);
+        cursor_column++;
+    }
+
+    <span class="k">if</span> (cursor_column &gt;= <span class="n">SCREEN_WIDTH</span>) {
+        cursor_column = <span class="n">0</span>;
+        cursor_row++;
+    }
+    <span class="k">if</span> (cursor_row &gt;= <span class="n">SCREEN_HEIGHT</span>) {
+        <span class="l">scroll</span>();
+        cursor_row = <span class="n">SCREEN_HEIGHT</span> - <span class="n">1</span>;
+    }
+}</pre></div><div class="pa"><span class="al">답</span><p>보통 글자는 칸에 쓰고 커서를 한 칸 옮기지만 <code>\n</code>은 커서만 다음 줄 앞으로 옮기고, 두 <code>if</code>는 커서가 오른쪽 끝을 넘었을 때와 맨 아래를 넘었을 때를 위한 것이에요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>지금 커서</th><th>받은 글자</th><th>쓰는 칸</th><th>다음 커서</th></tr></thead><tbody><tr><td>0줄 0칸</td><td><code>O</code></td><td>0줄 0칸</td><td>0줄 1칸</td></tr><tr><td>0줄 79칸</td><td><code>X</code></td><td>0줄 79칸</td><td>1줄 0칸 (첫째 <code>if</code>)</td></tr><tr><td>3줄 10칸</td><td><code>\n</code></td><td>없음</td><td>4줄 0칸</td></tr><tr><td>24줄 5칸</td><td><code>\n</code></td><td>없음</td><td>스크롤 뒤 24줄 0칸 (둘째 <code>if</code>)</td></tr></tbody></table></div></div></article>
+<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C3", "t": "화면 드라이버", "i": 3, "of": 10}'><header class="ph" id="p-C3"><span class="pn">C3</span><h2>화면 드라이버</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>아래는 화면을 한 줄 올리는 함수예요. 바깥 반복문은 24번, 안쪽 반복문은 80번 돌아요. 두 부분은 각각 무엇을 하고, 윗줄부터 차례로 복사하는 이유는 무엇일까요?</p>
+<pre class="code"><span class="k">static</span> <span class="d">void</span> <span class="l">scroll</span>(<span class="d">void</span>) {
+    <span class="k">for</span> (<span class="d">int</span> row = <span class="n">0</span>; row &lt; <span class="n">SCREEN_HEIGHT</span> - <span class="n">1</span>; row++)
+        <span class="k">for</span> (<span class="d">int</span> column = <span class="n">0</span>; column &lt; <span class="n">SCREEN_WIDTH</span>; column++)
+            screen[<span class="l">cell_index</span>(row, column)]
+                = screen[<span class="l">cell_index</span>(row + <span class="n">1</span>, column)];
+
+    <span class="k">for</span> (<span class="d">int</span> column = <span class="n">0</span>; column &lt; <span class="n">SCREEN_WIDTH</span>; column++)
+        screen[<span class="l">cell_index</span>(<span class="n">SCREEN_HEIGHT</span> - <span class="n">1</span>, column)]
+            = <span class="l">make_cell</span>(<span class="s">' '</span>, <span class="n">WHITE_ON_BLACK</span>);
+}</pre></div><div class="pa"><span class="al">답</span><p>앞부분은 각 줄에 바로 아랫줄을 복사하고 뒷부분은 맨 아랫줄을 공백으로 채우며, 아랫줄부터 복사하면 아직 옮기지 않은 줄이 먼저 덮어써지기 때문이에요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>순서</th><th>윗줄부터 (맞음)</th><th>아랫줄부터 (틀림)</th></tr></thead><tbody><tr><td>1</td><td>1줄을 0줄에</td><td>24줄을 23줄에</td></tr><tr><td>2</td><td>2줄을 1줄에</td><td>23줄을 22줄에 (이미 24줄의 내용)</td></tr><tr><td>결과</td><td>한 줄씩 올라감</td><td>모든 줄이 24줄과 같아짐</td></tr></tbody></table></div></div></article>
+<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C4", "t": "화면 드라이버", "i": 4, "of": 10}'><header class="ph" id="p-C4"><span class="pn">C4</span><h2>화면 드라이버<span class="tag">예측</span></h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p><code>vga_putchar</code>에서 <code>\n</code>을 다루는 부분을 지우면, <code>\n</code>도 다른 글자처럼 마지막 <code>else</code>로 들어가요. 이 커널로 부팅하면 화면과 터미널은 각각 어떻게 보일까요?</p>
+<pre class="code">    <span class="k">if</span> (c == <span class="s">'\r'</span>) {                  <span class="c">/* 앞에 있던 '\n' 부분을 지움 */</span>
+        cursor_column = <span class="n">0</span>;
+    } <span class="k">else</span> <span class="k">if</span> (c == <span class="s">'\b'</span>) {
+        <span class="l">backspace</span>();
+    } <span class="k">else</span> {
+        screen[<span class="l">cell_index</span>(cursor_row, cursor_column)]
+            = <span class="l">make_cell</span>(c, <span class="n">WHITE_ON_BLACK</span>);
+        cursor_column++;
+    }</pre></div><div class="pa"><span class="al">답</span><p>화면에는 두 줄이 한 줄로 이어지고 줄바꿈 자리에 동그라미 모양 기호가 찍히지만, 터미널에는 그대로 두 줄로 나와요.</p><div class="pe"><span class="el">해설</span><figure class="fig"><img src="file:///home/kuro/git/micro-os-stage1-4/images/q4-screen-no-newline.png" alt="줄바꿈을 처리하지 않은 화면. 0x0A번 글자의 그림이 그대로 찍힌다."><figcaption>줄바꿈을 처리하지 않은 화면. 0x0A번 글자의 그림이 그대로 찍힌다.</figcaption></figure>
+<table><thead><tr><th></th><th><code>0x0A</code>를 받으면</th></tr></thead><tbody><tr><td>그래픽 카드</td><td>글꼴의 10번 그림을 그림</td></tr><tr><td>터미널</td><td>줄을 바꿈</td></tr></tbody></table>
+<p>그래픽 카드는 줄바꿈을 몰라요. 화면에서 줄이 바뀌는 건 우리 드라이버가 커서를 옮겨 주기 때문이에요.</p></div></div></article>
+<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C5", "t": "화면 드라이버", "i": 5, "of": 10}'><header class="ph" id="p-C5"><span class="pn">C5</span><h2>화면 드라이버<span class="tag">예측</span></h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p>main.c의 <code>print_both</code>는 받은 글을 화면과 시리얼에 똑같이 보내요. 이 함수로 A부터 Z까지 26글자를 한 줄에 하나씩 찍었어요. 화면은 25줄이에요. 다 찍고 나면 화면의 맨 윗줄과 맨 아랫줄에는 무엇이 있을까요?</p>
+<pre class="code"><span class="k">for</span> (<span class="d">char</span> letter = <span class="s">'A'</span>; letter &lt;= <span class="s">'Z'</span>; letter++) {
+    <span class="d">char</span> line[] = { letter, <span class="s">'\n'</span>, <span class="n">0</span> };
+    <span class="l">print_both</span>(line);
+}</pre></div><div class="pa"><span class="al">답</span><p>맨 윗줄에는 <code>C</code>가 있고, 맨 아랫줄은 비어 있어요.</p><div class="pe"><span class="el">해설</span><ol><li>25번째 글자 <code>Y</code>를 24번 줄에 찍고 <code>\n</code>을 받으면 커서가 25번 줄로 넘어가요. 첫 번째 스크롤로 <code>A</code>가 사라져요.</li><li><code>Z</code>를 24번 줄에 찍고 <code>\n</code>을 받으면 또 넘어가요. 두 번째 스크롤로 <code>B</code>가 사라져요.</li><li>그래서 맨 위는 <code>C</code>이고, 맨 아래는 스크롤이 비워 둔 줄이에요.</li></ol>
+<figure class="fig"><img src="file:///home/kuro/git/micro-os-stage1-4/images/q4-screen-scroll.png" alt="실제 화면의 맨 위 네 줄과 맨 아래 네 줄. C로 시작해 Z 다음에 빈 줄로 끝난다."><figcaption>실제 화면의 맨 위 네 줄과 맨 아래 네 줄. C로 시작해 Z 다음에 빈 줄로 끝난다.</figcaption></figure>
+<p>시리얼로 받은 터미널에는 A부터 Z까지 모두 남아 있어요. B2에서 말한 차이가 바로 이거예요.</p></div></div></article>
+<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C6", "t": "시리얼 드라이버", "i": 6, "of": 10}'><header class="ph" id="p-C6"><span class="pn">C6</span><h2>시리얼 드라이버</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header><div class="pq"><p>아래는 I/O 포트에 1바이트를 쓰는 함수예요. 따옴표 안의 <code>%0</code>과 <code>%1</code>은 뒤에 적은 값이 차례로 들어갈 자리예요. <code>outb(0x3F8, 'A')</code>를 부르면 두 자리에는 각각 무엇이 들어가고, CPU는 무슨 일을 할까요?</p>
+<pre class="code"><span class="k">static</span> <span class="k">inline</span> <span class="d">void</span> <span class="l">outb</span>(<span class="d">uint16_t</span> port, <span class="d">uint8_t</span> value) {
+    <span class="k">__asm__</span> <span class="k">volatile</span>(<span class="s">"outb %0, %1"</span> : : <span class="s">"a"</span>(value), <span class="s">"Nd"</span>(port));
+}</pre></div><div class="pa"><span class="al">답</span><p><code>%0</code>에는 글자 <code>A</code>를 담은 <code>al</code>이, <code>%1</code>에는 <code>0x3F8</code>을 담은 <code>dx</code>가 들어가고, CPU는 <code>al</code>의 1바이트를 포트 <code>0x3F8</code>에 써요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>자리</th><th>적은 것</th><th>들어가는 레지스터</th><th>담긴 값</th></tr></thead><tbody><tr><td><code>%0</code></td><td><code>"a"(value)</code></td><td><code>al</code></td><td><code>0x41</code></td></tr><tr><td><code>%1</code></td><td><code>"Nd"(port)</code></td><td><code>dx</code></td><td><code>0x3F8</code></td></tr></tbody></table>
+<p>컴파일러는 값을 레지스터에 담는 명령까지 알아서 만들고, 마지막에 <code>outb %al, %dx</code>를 실행해요. <code>volatile</code>은 이 명령을 최적화로 없애지 말라는 뜻이에요.</p></div></div></article>
+<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C7", "t": "시리얼 드라이버", "i": 7, "of": 10}'><header class="ph" id="p-C7"><span class="pn">C7</span><h2>시리얼 드라이버</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p>아래는 시리얼 포트를 준비하는 함수예요. <code>LINE_CONTROL_PORT</code>의 7번 비트를 켜면, 글자를 쓰던 <code>0x3F8</code>과 그다음 포트가 잠시 속도를 정하는 자리로 바뀌어요. 이 함수에서 <code>LINE_CONTROL_PORT</code>에 값을 두 번 쓰는 이유는 무엇일까요?</p>
+<pre class="code"><span class="d">void</span> <span class="l">serial_init</span>(<span class="d">void</span>) {
+    <span class="l">outb</span>(<span class="n">INTERRUPT_PORT</span>, <span class="n">NO_INTERRUPTS</span>);
+
+    <span class="l">outb</span>(<span class="n">LINE_CONTROL_PORT</span>, <span class="n">DIVISOR_MODE</span>);
+    <span class="l">outb</span>(<span class="n">DIVISOR_LOW_PORT</span>, <span class="n">DIVISOR_115200</span>);
+    <span class="l">outb</span>(<span class="n">DIVISOR_HIGH_PORT</span>, <span class="n">0</span>);
+
+    <span class="l">outb</span>(<span class="n">LINE_CONTROL_PORT</span>, <span class="n">EIGHT_BITS_ONE_STOP</span>);
+    <span class="l">outb</span>(<span class="n">FIFO_PORT</span>, <span class="n">FIFO_ENABLE</span>);
+    <span class="l">outb</span>(<span class="n">MODEM_CONTROL_PORT</span>, <span class="n">MODEM_READY</span>);
+}</pre></div><div class="pa"><span class="al">답</span><p>첫 번째는 7번 비트를 켜서 속도를 정하는 자리를 열고, 두 번째는 그 비트를 끄면서 글자의 모양을 정해 포트를 다시 글자를 쓰는 자리로 되돌려요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>줄</th><th>하는 일</th></tr></thead><tbody><tr><td><code>INTERRUPT_PORT</code>에 <code>0x00</code></td><td>인터럽트를 쓰지 않음 (폴링으로 함)</td></tr><tr><td><code>LINE_CONTROL_PORT</code>에 <code>0x80</code></td><td>속도를 정하는 자리를 엶</td></tr><tr><td><code>DIVISOR_…</code>에 1, 0</td><td>115,200 ÷ 1, 곧 가장 빠른 속도</td></tr><tr><td><code>LINE_CONTROL_PORT</code>에 <code>0x03</code></td><td>자리를 닫고, 글자 8비트 + 끝 표시 1비트</td></tr><tr><td><code>FIFO_PORT</code>에 <code>0xC7</code></td><td>대기 줄을 비우고 켬</td></tr><tr><td><code>MODEM_CONTROL_PORT</code>에 <code>0x0B</code></td><td>보낼 준비가 됐다고 알림</td></tr></tbody></table>
+<p>숫자는 외우지 않아도 돼요. 시리얼 장치의 설명서에 나와 있는 값이에요.</p></div></div></article>
+<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C8", "t": "시리얼 드라이버", "i": 8, "of": 10}'><header class="ph" id="p-C8"><span class="pn">C8</span><h2>시리얼 드라이버</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header><div class="pq"><p>아래는 글자 하나를 시리얼로 보내는 코드예요. <code>LINE_STATUS_PORT</code>는 <code>0x3FD</code>, <code>TRANSMIT_EMPTY</code>는 5번 비트만 1인 <code>0x20</code>이에요. <code>can_send</code>는 언제 0이 아닌 값을 돌려주고, 몸통이 비어 있는 <code>while</code>은 무슨 일을 할까요?</p>
+<pre class="code"><span class="k">static</span> <span class="d">int</span> <span class="l">can_send</span>(<span class="d">void</span>) {
+    <span class="k">return</span> <span class="l">inb</span>(<span class="n">LINE_STATUS_PORT</span>) &amp; <span class="n">TRANSMIT_EMPTY</span>;
+}
+
+<span class="d">void</span> <span class="l">serial_putchar</span>(<span class="d">char</span> c) {
+    <span class="k">while</span> (!<span class="l">can_send</span>())
+        ;
+    <span class="l">outb</span>(<span class="n">DATA_PORT</span>, (<span class="d">uint8_t</span>)c);
+}</pre></div><div class="pa"><span class="al">답</span><p><code>can_send</code>는 상태 포트의 5번 비트가 켜져 있을 때 0이 아닌 값을 돌려주고, <code>while</code>은 그 비트가 켜질 때까지 상태를 계속 다시 읽으며 기다려요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>상태 포트에서 읽은 값</th><th><code>&amp; 0x20</code></th><th><code>while</code>은</th></tr></thead><tbody><tr><td><code>0x60</code> (0110 0000)</td><td><code>0x20</code></td><td>끝나고 글자를 보냄</td></tr><tr><td><code>0x00</code> (0000 0000)</td><td><code>0x00</code></td><td>다시 읽음</td></tr></tbody></table>
+<p>할 일은 조건을 확인하는 것뿐이라 몸통이 비어 있어요. <code>;</code>만 따로 한 줄에 둔 건 실수가 아니라고 알려 주려는 거예요.</p></div></div></article>
+<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C9", "t": "빌드와 오류", "i": 9, "of": 10}'><header class="ph" id="p-C9"><span class="pn">C9</span><h2>빌드와 오류</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>vga.c의 <code>make_cell</code>에서 <code>static</code>을 빼고, serial.c에도 우연히 같은 이름의 함수를 만들었더니 빌드가 아래 오류로 멈췄어요. 어느 도구가 낸 오류이고, 원인은 무엇이며 어떻게 고쳐야 할까요?</p>
+<pre class="code">drivers/serial.c: multiple definition of `make_cell';
+drivers/vga.c: first defined here</pre></div><div class="pa"><span class="al">답</span><p>링커 <code>ld</code>가 낸 오류이고, 밖에서 보이는 같은 이름의 함수가 두 파일에 있어 어느 것을 쓸지 정할 수 없어서이니, 각 함수에 <code>static</code>을 붙여 파일 안에서만 보이게 해요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>도구</th><th>보는 범위</th><th>이름이 겹치는 걸 아나</th></tr></thead><tbody><tr><td><code>gcc -c</code></td><td>파일 하나</td><td>모름. 둘 다 성공</td></tr><tr><td><code>ld</code></td><td>모든 <code>.o</code></td><td>앎. 여기서 오류</td></tr></tbody></table>
+<p>오류 메시지는 읽기 쉽게 파일 이름 부분만 남겼어요. 밖에서 부를 함수는 헤더에 적고, 나머지는 모두 <code>static</code>으로 두는 습관이 이 오류를 막아요.</p></div></div></article>
+<article class="prob" data-rm='{"g": "C 코드 해석", "n": "C10", "t": "빌드와 오류", "i": 10, "of": 10}'><header class="ph" id="p-C10"><span class="pn">C10</span><h2>빌드와 오류</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>main.c에서 <code>#include "drivers/vga.h"</code> 한 줄을 지우고 빌드했더니 아래 오류가 나왔어요. <code>vga_init</code>은 vga.c에 그대로 있는데도 오류가 나는 이유는 무엇일까요?</p>
+<pre class="code">kernel/main.c: error: implicit declaration of function 'vga_putchar'
+kernel/main.c: error: implicit declaration of function 'vga_init'</pre></div><div class="pa"><span class="al">답</span><p>컴파일러는 main.c 하나만 보고 기계어로 바꾸기 때문에, 헤더로 알려 주지 않으면 다른 파일에 그 함수가 있다는 것도 인자의 모양도 알 수 없어요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>오류 문구</th><th>낸 도구</th><th>빠진 것</th></tr></thead><tbody><tr><td><code>implicit declaration</code></td><td><code>gcc</code></td><td>선언 (헤더를 <code>#include</code> 안 함)</td></tr><tr><td><code>undefined reference</code> (1-3)</td><td><code>ld</code></td><td>정의 (<code>.o</code>를 안 넘김)</td></tr><tr><td><code>multiple definition</code> (C9)</td><td><code>ld</code></td><td>정의가 두 개</td></tr></tbody></table>
+<p>세 문구만 구별할 줄 알아도 빌드 오류 대부분의 원인을 바로 찾을 수 있어요.</p></div></div></article>
+</section>
+<section class="part" id="part-D"><header class="part-head" data-rm='{"g": "D 졸업 과제"}'><span class="pl">D</span><h1>졸업 과제</h1><p>1-4의 코드 전체를 처음부터 끝까지 따라가는 한 문제예요. 답을 가리고 종이에 먼저 적어 본 뒤 맞춰 봐요. 막힘없이 설명할 수 있으면 1-4는 통과예요.</p></header>
+<article class="prob" data-rm='{"g": "D 졸업 과제", "n": "D1", "t": "전체 흐름", "i": 1, "of": 1}'><header class="ph" id="p-D1"><span class="pn">D1</span><h2>전체 흐름</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>아래는 1-4의 핵심 코드를 한데 모은 거예요(C에서 본 부분은 줄였어요). <code>kernel_main</code>이 <code>print_both("OK\n")</code>을 부르면, 세 글자는 각각 어떤 함수를 거쳐 화면과 시리얼의 어디에 쓰이고, 반복은 왜 거기서 끝날까요?</p>
+<pre class="code"><span class="c">/* kernel/main.c */</span>
+<span class="k">static</span> <span class="d">void</span> <span class="l">print_both</span>(<span class="k">const</span> <span class="d">char</span> *text) {
+    <span class="k">for</span> (<span class="d">int</span> i = <span class="n">0</span>; text[i]; i++) {
+        <span class="l">vga_putchar</span>(text[i]);
+        <span class="l">serial_putchar</span>(text[i]);
+    }
+}
+
+<span class="c">/* drivers/vga.c */</span>
+<span class="d">void</span> <span class="l">vga_putchar</span>(<span class="d">char</span> c) {
+    <span class="k">if</span> (c == <span class="s">'\n'</span>) {
+        cursor_column = <span class="n">0</span>;
+        cursor_row++;
+    } <span class="k">else</span> {
+        screen[<span class="l">cell_index</span>(cursor_row, cursor_column)]
+            = <span class="l">make_cell</span>(c, <span class="n">WHITE_ON_BLACK</span>);
+        cursor_column++;
+    }
+    <span class="c">/* 화면 끝을 넘었을 때의 처리는 C2와 같음 */</span>
+}
+
+<span class="c">/* drivers/serial.c */</span>
+<span class="d">void</span> <span class="l">serial_putchar</span>(<span class="d">char</span> c) {
+    <span class="k">while</span> (!<span class="l">can_send</span>())
+        ;
+    <span class="l">outb</span>(<span class="n">DATA_PORT</span>, (<span class="d">uint8_t</span>)c);
+}</pre></div><div class="pa"><span class="al">답</span><p><code>O</code>와 <code>K</code>는 <code>vga_putchar</code>로 화면 메모리 <code>0xB8000</code>의 칸에, <code>serial_putchar</code>로 포트 <code>0x3F8</code>에 쓰이고, <code>\n</code>은 화면에서는 커서만 옮기고 시리얼로는 그대로 나가며, 그다음 널 문자를 만나 반복이 끝나요.</p><div class="pe"><span class="el">해설</span><p>화면을 막 지워서 커서가 0줄 0칸에 있을 때예요.</p>
+<table><thead><tr><th><code>i</code></th><th>글자</th><th>화면 메모리</th><th>다음 커서</th><th>포트 <code>0x3F8</code></th></tr></thead><tbody><tr><td>0</td><td><code>O</code></td><td><code>0xB8000</code>에 <code>0x0F4F</code></td><td>0줄 1칸</td><td><code>0x4F</code></td></tr><tr><td>1</td><td><code>K</code></td><td><code>0xB8002</code>에 <code>0x0F4B</code></td><td>0줄 2칸</td><td><code>0x4B</code></td></tr><tr><td>2</td><td><code>\n</code></td><td>안 씀</td><td>1줄 0칸</td><td><code>0x0A</code></td></tr><tr><td>3</td><td>널 문자</td><td>반복이 끝남</td><td>그대로</td><td>안 씀</td></tr></tbody></table>
+<p>1-4의 실제 커널은 같은 방법으로 두 줄을 찍어요. 터미널에도 똑같은 두 줄이 나와요.</p>
+<figure class="fig"><img src="file:///home/kuro/git/micro-os-stage1-4/images/q4-screen.png" alt="1-4 커널을 켠 화면. vga_init이 화면을 지워서 GRUB의 글자가 없다."><figcaption>1-4 커널을 켠 화면. vga_init이 화면을 지워서 GRUB의 글자가 없다.</figcaption></figure>
+<p>스스로 확인할 것은 네 가지예요.</p>
+<ol><li>커널이 장치를 직접 다루지 않고 드라이버 함수를 부른다고 말했나요?</li><li>화면은 메모리에, 시리얼은 I/O 포트에 쓴다고 구별했나요?</li><li>시리얼만 보내기 전에 기다린다고 말했나요?</li><li><code>\n</code>을 화면과 시리얼이 다르게 다룬다고 말했나요?</li></ol></div></div></article>
+</section>
+</body></html>

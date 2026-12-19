@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 164" width="612" height="164" role="img" aria-labelledby="q4nln-title q4nln-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q4nln-title">줄바꿈을 받으면 커서는 다음 줄 맨 앞으로</title>
+  <desc id="q4nln-desc">OK를 쓴 뒤 0줄 2칸에 있던 커서가 \n을 받으면 1줄 0칸으로 간다.</desc>
+  <defs>
+    <marker id="q4nln-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <text x="8" y="16" font-size="13" font-weight="700" fill="#111111">OK를 쓴 뒤</text>
+  <text x="68" y="40" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0칸</text>
+  <text x="116" y="40" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">1칸</text>
+  <text x="164" y="40" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">2칸</text>
+  <text x="36" y="73" font-size="12" font-weight="500" fill="#555555" text-anchor="end">0줄</text>
+  <rect x="44" y="48" width="192" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="92" y1="48" x2="92" y2="88" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="140" y1="48" x2="140" y2="88" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="188" y1="48" x2="188" y2="88" stroke="#bdbdbd" stroke-width="1"/>
+  <rect x="44" y="48" width="192" height="40" fill="none" stroke="#111111" stroke-width="1"/>
+  <g fill="#555555"><circle cx="207" cy="68" r="1.3"/><circle cx="212" cy="68" r="1.3"/><circle cx="217" cy="68" r="1.3"/></g>
+  <text x="36" y="113" font-size="12" font-weight="500" fill="#555555" text-anchor="end">1줄</text>
+  <rect x="44" y="88" width="192" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="92" y1="88" x2="92" y2="128" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="140" y1="88" x2="140" y2="128" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="188" y1="88" x2="188" y2="128" stroke="#bdbdbd" stroke-width="1"/>
+  <rect x="44" y="88" width="192" height="40" fill="none" stroke="#111111" stroke-width="1"/>
+  <g fill="#555555"><circle cx="207" cy="108" r="1.3"/><circle cx="212" cy="108" r="1.3"/><circle cx="217" cy="108" r="1.3"/></g>
+  <text x="68" y="74" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">O</text>
+  <text x="116" y="74" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">K</text>
+  <!-- 강조 파랑 -->
+  <rect x="140" y="48" width="48" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="164" y="73" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">커서</text>
+  <text x="140" y="150" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0줄 2칸</text>
+  <text x="376" y="16" font-size="13" font-weight="700" fill="#111111">줄바꿈을 받은 뒤</text>
+  <text x="436" y="40" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0칸</text>
+  <text x="484" y="40" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">1칸</text>
+  <text x="532" y="40" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">2칸</text>
+  <text x="404" y="73" font-size="12" font-weight="500" fill="#555555" text-anchor="end">0줄</text>
+  <rect x="412" y="48" width="192" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="460" y1="48" x2="460" y2="88" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="508" y1="48" x2="508" y2="88" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="556" y1="48" x2="556" y2="88" stroke="#bdbdbd" stroke-width="1"/>
+  <rect x="412" y="48" width="192" height="40" fill="none" stroke="#111111" stroke-width="1"/>
+  <g fill="#555555"><circle cx="575" cy="68" r="1.3"/><circle cx="580" cy="68" r="1.3"/><circle cx="585" cy="68" r="1.3"/></g>
+  <text x="404" y="113" font-size="12" font-weight="500" fill="#555555" text-anchor="end">1줄</text>
+  <rect x="412" y="88" width="192" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="460" y1="88" x2="460" y2="128" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="508" y1="88" x2="508" y2="128" stroke="#bdbdbd" stroke-width="1"/>
+  <line x1="556" y1="88" x2="556" y2="128" stroke="#bdbdbd" stroke-width="1"/>
+  <rect x="412" y="88" width="192" height="40" fill="none" stroke="#111111" stroke-width="1"/>
+  <g fill="#555555"><circle cx="575" cy="108" r="1.3"/><circle cx="580" cy="108" r="1.3"/><circle cx="585" cy="108" r="1.3"/></g>
+  <text x="436" y="74" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">O</text>
+  <text x="484" y="74" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">K</text>
+  <!-- 강조 파랑 -->
+  <rect x="412" y="88" width="48" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="436" y="113" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">커서</text>
+  <text x="508" y="150" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">1줄 0칸</text>
+  <text x="306" y="78" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">\n</text>
+  <path d="M252,88 L360,88" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q4nln-arrow)"/>
+  <text x="306" y="110" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">다음 줄</text>
+  <text x="306" y="128" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">맨 앞으로</text>
+</svg>

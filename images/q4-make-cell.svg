@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 244" width="612" height="244" role="img" aria-labelledby="q4cel-title q4cel-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q4cel-title">색과 글자를 합치고 다시 꺼내기</title>
+  <desc id="q4cel-desc">색 0x0F를 8비트 왼쪽으로 밀어 0x0F00을 만들고 글자 0x41과 합치면 0x0F41이 되며, 0x0F41 &amp; 0x00FF는 0x0041로 글자만 남는다.</desc>
+  <defs>
+    <marker id="q4cel-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <text x="8" y="16" font-size="13" font-weight="700" fill="#111111">합치기</text>
+  <text x="52" y="16" font-size="12" font-weight="500" fill="#555555">색을 왼쪽 8비트로 밀고 글자와 합침</text>
+  <text x="196" y="44" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">색</text>
+  <text x="252" y="44" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">글자</text>
+  <text x="356" y="44" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">색</text>
+  <text x="412" y="44" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">글자</text>
+  <text x="516" y="44" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">색</text>
+  <text x="572" y="44" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">글자</text>
+  <rect x="8" y="52" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="64" y1="52" x2="64" y2="92" stroke="#111111" stroke-width="1"/>
+  <text x="36" y="78" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">00</text>
+  <text x="92" y="78" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0F</text>
+  <text x="64" y="112" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">색 0x0F</text>
+  <rect x="168" y="52" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="224" y1="52" x2="224" y2="92" stroke="#111111" stroke-width="1"/>
+  <text x="196" y="78" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0F</text>
+  <text x="252" y="78" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">00</text>
+  <text x="224" y="112" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x0F00</text>
+  <rect x="328" y="52" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="384" y1="52" x2="384" y2="92" stroke="#111111" stroke-width="1"/>
+  <text x="356" y="78" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">00</text>
+  <text x="412" y="78" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">41</text>
+  <text x="384" y="112" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">글자 0x41</text>
+  <!-- 강조 파랑 -->
+  <rect x="488" y="52" width="112" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <line x1="544" y1="52" x2="544" y2="92" stroke="#2F6FD0" stroke-width="1"/>
+  <text x="516" y="78" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0F</text>
+  <text x="572" y="78" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">41</text>
+  <text x="544" y="112" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x0F41</text>
+  <text x="144" y="64" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">&lt;&lt; 8</text>
+  <path d="M124,72 L164,72" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q4cel-arrow)"/>
+  <text x="304" y="79" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">|</text>
+  <text x="464" y="79" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">=</text>
+  <line x1="8" y1="132" x2="604" y2="132" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="8" y="156" font-size="13" font-weight="700" fill="#111111">꺼내기</text>
+  <text x="52" y="156" font-size="12" font-weight="500" fill="#555555">글자 자리만 남김</text>
+  <rect x="168" y="172" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="224" y1="172" x2="224" y2="212" stroke="#111111" stroke-width="1"/>
+  <text x="196" y="198" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">0F</text>
+  <text x="252" y="198" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">41</text>
+  <text x="224" y="232" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x0F41</text>
+  <rect x="328" y="172" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="384" y1="172" x2="384" y2="212" stroke="#111111" stroke-width="1"/>
+  <text x="356" y="198" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">00</text>
+  <text x="412" y="198" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">FF</text>
+  <text x="384" y="232" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x00FF</text>
+  <rect x="488" y="172" width="112" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="544" y1="172" x2="544" y2="212" stroke="#111111" stroke-width="1"/>
+  <text x="516" y="198" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">00</text>
+  <text x="572" y="198" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">41</text>
+  <text x="544" y="232" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x0041</text>
+  <text x="304" y="199" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">&amp;</text>
+  <text x="464" y="199" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">=</text>
+</svg>
