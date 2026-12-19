@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 220" width="612" height="220" role="img" aria-labelledby="q2mio-title q2mio-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q2mio-title">주소가 정하는 두 갈래, RAM과 화면 메모리</title>
+  <desc id="q2mio-desc">CPU가 같은 mov 명령으로 써도 0x101000은 RAM에 저장되고, 0xB8000은 그래픽 카드의 화면 메모리로 가서 화면에 글자로 나타난다.</desc>
+  <defs>
+    <marker id="q2mio-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <!-- 그래픽 카드 -->
+  <rect x="340" y="112" width="152" height="92" fill="#ffffff" stroke="#8a8a8a" stroke-width="1"/>
+  <!-- 연결선 -->
+  <path d="M112,104 L152,104" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q2mio-arrow)"/>
+  <path d="M192,76 L192,52 Q192,44 200,44 L356,44" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q2mio-arrow)"/>
+  <path d="M192,132 L192,156 Q192,164 200,164 L356,164" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q2mio-arrow)"/>
+  <path d="M476,164 L528,164" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q2mio-arrow)"/>
+  <!-- CPU -->
+  <rect x="8" y="76" width="104" height="56" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="60" y="101" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">CPU</text>
+  <text x="60" y="120" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">같은 mov 명령</text>
+  <path d="M192,76 L232,104 L192,132 L152,104 z" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="192" y="109" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">주소</text>
+  <text x="272" y="34" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x101000</text>
+  <text x="272" y="154" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0xB8000</text>
+  <!-- RAM -->
+  <rect x="356" y="20" width="120" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="416" y="41" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">RAM</text>
+  <text x="416" y="59" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">저장</text>
+  <text x="416" y="131" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">그래픽 카드 (VGA)</text>
+  <!-- 화면 메모리 (파랑은 여기 한 곳) -->
+  <rect x="356" y="140" width="120" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="416" y="169" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">화면 메모리</text>
+  <!-- 화면 -->
+  <rect x="528" y="136" width="76" height="56" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="535" y="153" font-size="13" font-weight="700" fill="#111111">OK</text>
+  <text x="566" y="210" font-size="12" font-weight="600" fill="#555555" text-anchor="middle">화면에 글자</text>
+</svg>

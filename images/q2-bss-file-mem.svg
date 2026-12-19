@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 232" width="612" height="232" role="img" aria-labelledby="q2bss-title q2bss-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q2bss-title">스택 16KB가 파일에 없는 이유</title>
+  <desc id="q2bss-desc">kernel.elf에는 .data 8바이트와 메모리 크기 0x4010만 들어 있고, GRUB이 메모리에 .data를 복사한 뒤 나머지 빈칸과 .bss 16KB 자리를 0으로 채운다.</desc>
+  <defs>
+    <marker id="q2bss-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <!-- 파일 -->
+  <text x="8" y="20" font-size="13" font-weight="700" fill="#111111">kernel.elf <tspan font-size="12" font-weight="500" fill="#555555">파일</tspan></text>
+  <rect x="8" y="32" width="200" height="192" rx="8" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="192" y1="92" x2="362" y2="92" stroke="#555555" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#q2bss-arrow)"/>
+  <line x1="192" y1="192" x2="362" y2="192" stroke="#555555" stroke-width="1.2" marker-end="url(#q2bss-arrow)"/>
+  <rect x="24" y="56" width="168" height="72" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="24" y="172" width="168" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="36" y="76" font-size="13" font-weight="700" fill="#111111">LOAD 줄 2</text>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="36" y="97">파일 크기 0x8</text>
+    <text x="36" y="115">메모리 크기 <tspan font-weight="700" fill="#111111">0x4010</tspan></text>
+    <text x="24" y="148">.bss는 메모리 크기만 적힘</text>
+  </g>
+  <text x="108" y="197" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">.data 8바이트</text>
+
+  <!-- GRUB이 하는 일 -->
+  <g font-size="12" font-weight="600" fill="#555555" text-anchor="middle">
+    <text x="286" y="82">GRUB이 0으로 채움</text>
+    <text x="286" y="182">GRUB이 복사</text>
+  </g>
+
+  <!-- 메모리 -->
+  <text x="364" y="20" font-size="13" font-weight="700" fill="#111111">메모리 <tspan font-size="12" font-weight="500" fill="#555555">위가 높은 주소 · 비율 무시</tspan></text>
+  <rect x="364" y="172" width="144" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="436" y="197" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">.data 8바이트</text>
+  <!-- 0으로 채운 자리 (파랑은 여기 한 곳) -->
+  <rect x="364" y="36" width="144" height="136" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <line x1="365" y1="148" x2="507" y2="148" stroke="#8a8a8a" stroke-width="1" stroke-dasharray="2,3"/>
+  <g text-anchor="middle" font-size="12" font-weight="500" fill="#555555">
+    <text x="436" y="88" font-size="13" font-weight="700" fill="#111111">.bss 16KB</text>
+    <text x="436" y="106">스택 자리, 전부 0</text>
+    <text x="436" y="164">빈칸 8바이트</text>
+  </g>
+  <path d="M516,37 H522 V211 H516" fill="none" stroke="#555555" stroke-width="1"/>
+  <text x="530" y="120" font-size="12" font-weight="500" fill="#555555">메모리 크기</text>
+  <text x="530" y="137" font-size="12" font-weight="700" fill="#111111">0x4010</text>
+</svg>

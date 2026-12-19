@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 296" width="612" height="296" role="img" aria-labelledby="q2map-title q2map-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q2map-title">boot.s의 줄이 만드는 메모리 자리</title>
+  <desc id="q2map-desc">.skip STACK_SIZE 한 줄이 0x101010부터 0x105010까지 16KB 스택 자리를 만들고, .long 0 두 줄이 0x101000과 0x101004의 변수 두 개를, 헤더와 명령 줄이 0x100000부터의 .text를 만든다.</desc>
+  <defs>
+    <marker id="q2map-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <text x="8" y="20" font-size="13" font-weight="700" fill="#111111">boot.s에 쓴 줄</text>
+  <text x="276" y="20" font-size="13" font-weight="700" fill="#111111">메모리 <tspan font-size="12" font-weight="500" fill="#555555">위가 높은 주소 · 비율 무시</tspan></text>
+
+  <!-- 줄에서 자리로 -->
+  <g fill="none" stroke="#555555" stroke-width="1.2">
+    <line x1="208" y1="88" x2="274" y2="88" marker-end="url(#q2map-arrow)"/>
+    <line x1="208" y1="174" x2="274" y2="174" marker-end="url(#q2map-arrow)"/>
+    <line x1="208" y1="202" x2="274" y2="202" marker-end="url(#q2map-arrow)"/>
+    <line x1="208" y1="264" x2="274" y2="264" marker-end="url(#q2map-arrow)"/>
+  </g>
+
+  <!-- 소스 줄 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="8" y="72" width="200" height="32" rx="6"/>
+    <rect x="8" y="160" width="200" height="56" rx="6"/>
+    <rect x="8" y="248" width="200" height="32" rx="6"/>
+  </g>
+  <g font-family="'JetBrains Mono', 'Noto Sans Mono', monospace" font-size="12" fill="#111111">
+    <text x="20" y="92" font-weight="700">.skip STACK_SIZE</text>
+    <text x="20" y="178">saved_boot_info: .long 0</text>
+    <text x="20" y="206">saved_magic: .long 0</text>
+  </g>
+  <text x="20" y="268" font-size="12" font-weight="600" fill="#111111">헤더 줄과 명령 줄</text>
+  <g font-size="12" font-weight="600" fill="#555555">
+    <text x="8" y="64">.bss</text>
+    <text x="8" y="152">.data</text>
+    <text x="8" y="240">.text</text>
+  </g>
+
+  <!-- 메모리 -->
+  <rect x="276" y="136" width="160" height="24" fill="#ececec" stroke="#111111" stroke-width="1"/>
+  <rect x="276" y="160" width="160" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="276" y="188" width="160" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <g stroke="#8a8a8a" stroke-width="1" stroke-dasharray="2,3"><line x1="276" y1="216" x2="276" y2="240"/><line x1="436" y1="216" x2="436" y2="240"/></g>
+  <rect x="276" y="240" width="160" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <!-- 스택 자리 (파랑은 여기 한 곳) -->
+  <rect x="276" y="40" width="160" height="96" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <g text-anchor="middle" fill="#111111">
+    <text x="356" y="84" font-size="13" font-weight="700">스택 자리</text>
+    <text x="356" y="102" font-size="12" font-weight="500" fill="#555555">16KB 빈자리</text>
+    <text x="356" y="152" font-size="12" font-weight="500" fill="#555555">빈칸 8바이트</text>
+    <text x="356" y="178" font-size="12" font-weight="600">saved_boot_info</text>
+    <text x="356" y="206" font-size="12" font-weight="600">saved_magic</text>
+    <text x="356" y="260" font-size="12" font-weight="600">헤더와 코드</text>
+    <text x="356" y="277" font-size="12" font-weight="500" fill="#555555">헤더 24바이트</text>
+  </g>
+
+  <!-- 주소 -->
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="444" y="44">0x105010 <tspan font-weight="700" fill="#111111">stack_top</tspan></text>
+    <text x="444" y="140">0x101010 <tspan font-weight="700" fill="#111111">stack_bottom</tspan></text>
+    <text x="444" y="192">0x101004</text>
+    <text x="444" y="220">0x101000</text>
+    <text x="444" y="292">0x100000</text>
+  </g>
+</svg>

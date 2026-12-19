@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 280" width="612" height="280" role="img" aria-labelledby="q2stl-title q2stl-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q2stl-title">스택은 낮은 주소 쪽으로 자람</title>
+  <desc id="q2stl-desc">16KB 스택의 위 끝 stack_top은 0x105010, 아래 끝 stack_bottom은 0x101010이다. 처음 esp는 stack_top을 가리키고, 값을 하나 쌓으면 4 줄어 0x10500C가 된다. 아래 끝을 넘으면 .data의 변수가 있다.</desc>
+  <defs>
+    <marker id="q2stl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+    <marker id="q2stl-arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2F6FD0"/>
+    </marker>
+  </defs>
+  <text x="312" y="16" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">높은 주소</text>
+  <!-- 메모리 막대 -->
+  <rect x="224" y="40" width="176" height="200" fill="#ffffff"/>
+  <g stroke="#8a8a8a" stroke-width="1" stroke-dasharray="2,3"><line x1="224" y1="24" x2="224" y2="40"/><line x1="400" y1="24" x2="400" y2="40"/><line x1="224" y1="88" x2="224" y2="200"/><line x1="400" y1="88" x2="400" y2="200"/><line x1="224" y1="240" x2="224" y2="256"/><line x1="400" y1="240" x2="400" y2="256"/></g>
+  <rect x="224" y="40" width="176" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="224" y="200" width="176" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="312" y="60" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">쌓은 값</text>
+  <text x="312" y="78" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" style="font-variant-numeric: tabular-nums">0x10500C ~ 0x10500F</text>
+  <path d="M260,108 V180" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q2stl-arrow)"/>
+  <text x="276" y="148" font-size="12" font-weight="600" fill="#555555">자라는 방향</text>
+  <text x="312" y="225" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">변수 (.data)</text>
+  <text x="312" y="272" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">낮은 주소</text>
+  <!-- 주소 -->
+  <text x="212" y="44" font-size="12" font-weight="500" fill="#555555" text-anchor="end" style="font-variant-numeric: tabular-nums"><tspan font-weight="700" fill="#111111">stack_top</tspan> 0x105010</text>
+  <text x="212" y="92" font-size="12" font-weight="500" fill="#555555" text-anchor="end" style="font-variant-numeric: tabular-nums">0x10500C</text>
+  <text x="212" y="204" font-size="12" font-weight="500" fill="#555555" text-anchor="end" style="font-variant-numeric: tabular-nums"><tspan font-weight="700" fill="#111111">stack_bottom</tspan> 0x101010</text>
+  <text x="212" y="244" font-size="12" font-weight="500" fill="#555555" text-anchor="end" style="font-variant-numeric: tabular-nums">0x101000</text>
+  <path d="M60,40 H52 V200 H60" fill="none" stroke="#555555" stroke-width="1"/>
+  <text x="44" y="116" font-size="13" font-weight="700" fill="#111111" text-anchor="end">스택</text>
+  <text x="44" y="134" font-size="12" font-weight="500" fill="#555555" text-anchor="end">16KB</text>
+  <!-- esp (파랑은 여기 한 곳) -->
+  <path d="M444,40 H404" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q2stl-arrow)"/>
+  <text x="452" y="44" font-size="12" font-weight="600" fill="#555555">처음 esp</text>
+  <path d="M464,52 V72" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q2stl-arrow)"/>
+  <text x="476" y="66" font-size="12" font-weight="600" fill="#555555">값 하나 쌓으면 4 줄어듦</text>
+  <path d="M444,88 H404" fill="none" stroke="#2F6FD0" stroke-width="1.6" marker-end="url(#q2stl-arrow-blue)"/>
+  <text x="452" y="93" font-size="16" font-weight="700" fill="#2F6FD0">esp</text>
+  <text x="412" y="224" font-size="12" font-weight="500" fill="#555555">아래 끝을 넘으면 변수가 있음</text>
+</svg>

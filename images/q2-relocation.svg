@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 212" width="612" height="212" role="img" aria-labelledby="q2rel-title q2rel-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q2rel-title">빈 주소 자리를 채우는 재배치</title>
+  <desc id="q2rel-desc">mov $stack_top, %esp의 기계어가 boot.o에서는 bc 00 00 00 00이고 stack_top 주소를 채워 달라는 재배치 쪽지가 붙는다. ld를 지난 kernel.elf에서는 0x105010이 리틀 엔디언으로 채워져 bc 10 50 10 00이 된다.</desc>
+  <defs>
+    <marker id="q2rel-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <line x1="188" y1="88" x2="252" y2="88" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q2rel-arrow)"/>
+  <line x1="360" y1="88" x2="424" y2="88" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q2rel-arrow)"/>
+  <line x1="116" y1="132" x2="116" y2="112" fill="none" stroke="#555555" stroke-width="1.2"/>
+  <text x="306" y="20" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">mov $stack_top, %esp</text>
+  <text x="8" y="56" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111">boot.o</text>
+  <text x="188" y="56" font-size="12" font-weight="500" fill="#555555" text-anchor="end">주소 자리가 비어 있음</text>
+  <rect x="8" y="64" width="180" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <g stroke="#bdbdbd" stroke-width="1"><line x1="44" y1="64" x2="44" y2="112"/><line x1="80" y1="64" x2="80" y2="112"/><line x1="116" y1="64" x2="116" y2="112"/><line x1="152" y1="64" x2="152" y2="112"/></g>
+  <text x="26" y="94" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">bc</text>
+  <text x="62" y="94" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">00</text>
+  <text x="98" y="94" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">00</text>
+  <text x="134" y="94" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">00</text>
+  <text x="170" y="94" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">00</text>
+  <rect x="44" y="132" width="144" height="72" fill="#ffffff" stroke="#111111" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="116" y="154" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">재배치 쪽지</text>
+  <text x="116" y="174" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">여기에 stack_top</text>
+  <text x="116" y="191" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">주소를 채워 달라</text>
+  <rect x="252" y="56" width="108" height="64" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="306" y="88" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="22" font-weight="700" fill="#111111" text-anchor="middle">ld</text>
+  <text x="306" y="108" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">주소를 채움</text>
+  <text x="424" y="56" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111">kernel.elf</text>
+  <rect x="424" y="64" width="36" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="460" y="64" width="144" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <g stroke="#bdbdbd" stroke-width="1"><line x1="496" y1="65" x2="496" y2="111"/><line x1="532" y1="65" x2="532" y2="111"/><line x1="568" y1="65" x2="568" y2="111"/></g>
+  <text x="442" y="94" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">bc</text>
+  <text x="478" y="94" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">10</text>
+  <text x="514" y="94" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">50</text>
+  <text x="550" y="94" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">10</text>
+  <text x="586" y="94" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">00</text>
+  <text x="532" y="136" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">0x105010</text>
+  <text x="532" y="156" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">리틀 엔디언으로 채움</text>
+</svg>
