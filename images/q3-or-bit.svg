@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 228" width="612" height="228" role="img" aria-labelledby="q3orb-title q3orb-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q3orb-title">or로 CR0의 31번 비트만 켜기</title>
+  <desc id="q3orb-desc">0x00000011에 0x80000000을 or 하면 0x80000011이 되어 31번 비트만 0에서 1로 바뀌고 4번과 0번 비트의 1을 포함한 나머지는 그대로다.</desc>
+  <text x="8" y="20" font-size="13" font-weight="700" fill="#111111">CR0</text>
+  <text x="254.0" y="20" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">31번</text>
+  <text x="334.0" y="20" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">30~5번</text>
+  <text x="414.0" y="20" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">4번</text>
+  <text x="490.0" y="20" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">3~1번</text>
+  <text x="566.0" y="20" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0번</text>
+  <!-- 켜기 전 -->
+  <text x="8" y="57" font-size="12" font-weight="500" fill="#555555">켜기 전</text>
+  <text x="96" y="57" font-size="14" font-weight="700" fill="#111111">0x00000011</text>
+  <rect x="528" y="32" width="76" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="566.0" y="58" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <rect x="452" y="32" width="76" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="472.0" y="58" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">0</text>
+  <text x="490.0" y="58" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">0</text>
+  <text x="508.0" y="58" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">0</text>
+  <rect x="376" y="32" width="76" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="414.0" y="58" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <rect x="292" y="32" width="84" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="312.0" y="58" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">0</text>
+  <g fill="#555555"><circle cx="329.0" cy="52" r="1.3"/><circle cx="334.0" cy="52" r="1.3"/><circle cx="339.0" cy="52" r="1.3"/></g>
+  <text x="356.0" y="58" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">0</text>
+  <rect x="216" y="32" width="76" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="254.0" y="58" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">0</text>
+  <!-- or -->
+  <text x="8" y="109" font-size="13" font-weight="700" fill="#111111">or</text>
+  <text x="96" y="109" font-size="14" font-weight="700" fill="#111111">0x80000000</text>
+  <rect x="528" y="84" width="76" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="566.0" y="110" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">0</text>
+  <rect x="452" y="84" width="76" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="472.0" y="110" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">0</text>
+  <text x="490.0" y="110" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">0</text>
+  <text x="508.0" y="110" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">0</text>
+  <rect x="376" y="84" width="76" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="414.0" y="110" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">0</text>
+  <rect x="292" y="84" width="84" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="312.0" y="110" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">0</text>
+  <g fill="#555555"><circle cx="329.0" cy="104" r="1.3"/><circle cx="334.0" cy="104" r="1.3"/><circle cx="339.0" cy="104" r="1.3"/></g>
+  <text x="356.0" y="110" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">0</text>
+  <rect x="216" y="84" width="76" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="254.0" y="110" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <!-- 켠 뒤 -->
+  <text x="8" y="173" font-size="12" font-weight="500" fill="#555555">켠 뒤</text>
+  <text x="96" y="173" font-size="14" font-weight="700" fill="#111111">0x80000011</text>
+  <rect x="528" y="148" width="76" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="566.0" y="174" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <rect x="452" y="148" width="76" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="472.0" y="174" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">0</text>
+  <text x="490.0" y="174" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">0</text>
+  <text x="508.0" y="174" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">0</text>
+  <rect x="376" y="148" width="76" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="414.0" y="174" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <rect x="292" y="148" width="84" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="312.0" y="174" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">0</text>
+  <g fill="#555555"><circle cx="329.0" cy="168" r="1.3"/><circle cx="334.0" cy="168" r="1.3"/><circle cx="339.0" cy="168" r="1.3"/></g>
+  <text x="356.0" y="174" font-size="18" font-weight="500" fill="#555555" text-anchor="middle">0</text>
+  <!-- 켜진 31번 비트 (파랑은 여기 한 곳) -->
+  <rect x="216" y="148" width="76" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="254.0" y="174" font-size="18" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <!-- 셈 줄 -->
+  <line x1="8" y1="136" x2="604" y2="136" stroke="#555555" stroke-width="1.2"/>
+  <!-- 바뀐 곳과 그대로인 곳 -->
+  <text x="254" y="208" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0에서 1로</text>
+  <path d="M300,196 L300,202 L604,202 L604,196" fill="none" stroke="#555555" stroke-width="1.2"/>
+  <text x="452" y="220" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">그대로</text>
+</svg>

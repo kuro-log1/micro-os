@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 168" width="612" height="168" role="img" aria-labelledby="q3arg-title q3arg-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q3arg-title">확인 값이 C 함수의 첫째 인자가 되는 길</title>
+  <desc id="q3arg-desc">GRUB이 eax에 넣은 0x36D76289는 saved_magic 변수(0x102000)를 거쳐 rdi의 아래 절반인 edi에 들어가 kernel_main의 첫째 인자 magic이 된다. ebx의 부팅 정보 주소는 saved_boot_info(0x102004)와 esi를 거쳐 둘째 인자 boot_info가 된다.</desc>
+  <defs>
+    <marker id="q3arg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <line x1="120" y1="70" x2="156" y2="70" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q3arg-arrow)"/>
+  <line x1="300" y1="70" x2="336" y2="70" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q3arg-arrow)"/>
+  <line x1="456" y1="70" x2="492" y2="70" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q3arg-arrow)"/>
+  <line x1="120" y1="130" x2="156" y2="130" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q3arg-arrow)"/>
+  <line x1="300" y1="130" x2="336" y2="130" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q3arg-arrow)"/>
+  <line x1="456" y1="130" x2="492" y2="130" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#q3arg-arrow)"/>
+  <text x="8" y="20" font-size="14" font-weight="700" fill="#111111">GRUB이 넣음</text>
+  <text x="156" y="20" font-size="14" font-weight="700" fill="#111111">메모리 변수</text>
+  <text x="336" y="20" font-size="14" font-weight="700" fill="#111111">레지스터</text>
+  <text x="492" y="20" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111">kernel_main</text>
+  <rect x="8" y="40" width="112" height="120" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="8" y1="100" x2="120" y2="100" stroke="#bdbdbd" stroke-width="1"/>
+  <rect x="156" y="40" width="144" height="120" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="156" y1="100" x2="300" y2="100" stroke="#bdbdbd" stroke-width="1"/>
+  <rect x="336" y="40" width="120" height="120" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="336" y1="100" x2="456" y2="100" stroke="#bdbdbd" stroke-width="1"/>
+  <rect x="492" y="40" width="112" height="120" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <line x1="492" y1="100" x2="604" y2="100" stroke="#bdbdbd" stroke-width="1"/>
+  <path d="M336,100 V46 Q336,40 342,40 H450 Q456,40 456,46 V100 Z" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="20" y="65" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111">eax</text>
+  <text x="108" y="65" font-size="12" font-weight="500" fill="#555555" text-anchor="end">확인 값</text>
+  <text x="20" y="86" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111">0x36D76289</text>
+  <text x="20" y="125" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111">ebx</text>
+  <text x="20" y="146" font-size="12" font-weight="500" fill="#555555">부팅 정보 주소</text>
+  <text x="168" y="65" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111">saved_magic</text>
+  <text x="168" y="86" font-size="12" font-weight="500" fill="#555555">0x102000</text>
+  <text x="168" y="125" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111">saved_boot_info</text>
+  <text x="168" y="146" font-size="12" font-weight="500" fill="#555555">0x102004</text>
+  <text x="348" y="65" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="16" font-weight="700" fill="#111111">edi</text>
+  <text x="348" y="86" font-size="12" font-weight="700" fill="#111111">rdi의 아래 절반</text>
+  <text x="348" y="135" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="16" font-weight="700" fill="#111111">esi</text>
+  <text x="504" y="65" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111">magic</text>
+  <text x="504" y="86" font-size="12" font-weight="500" fill="#555555">첫째 인자</text>
+  <text x="504" y="125" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111">boot_info</text>
+  <text x="504" y="146" font-size="12" font-weight="500" fill="#555555">둘째 인자</text>
+</svg>

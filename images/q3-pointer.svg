@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 244" width="612" height="244" role="img" aria-labelledby="q3ptr-title q3ptr-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q3ptr-title">주소를 담은 변수, 포인터</title>
+  <desc id="q3ptr-desc">포인터 second_line에는 화면 둘째 줄 첫 칸의 주소 0xB80A0이 들어 있다. second_line[0]은 0xB80A0의 2바이트 48 0F, second_line[1]은 0xB80A2의 2바이트 65 0F로, 첨자가 1 늘면 주소는 2 늘어난다.</desc>
+  <defs>
+    <marker id="q3ptr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+
+  <!-- 포인터가 가리키는 곳 -->
+  <line x1="152" y1="76" x2="152" y2="115" stroke="#111111" stroke-width="1.2" marker-end="url(#q3ptr-arrow)"/>
+
+  <!-- 포인터: 유일한 파랑 -->
+  <text x="8" y="57" font-size="13" font-weight="700" fill="#111111">포인터</text>
+  <text x="152" y="20" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">second_line</text>
+  <rect x="88" y="28" width="128" height="48" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="152" y="58" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle">0xB80A0</text>
+  <text x="232" y="48" font-size="13" font-weight="700" fill="#111111">화면 둘째 줄 첫 칸의 주소</text>
+  <text x="232" y="67" font-size="12" font-weight="500" fill="#555555">0xB8000 + 80칸 × 2바이트</text>
+
+  <!-- 메모리 -->
+  <text x="8" y="149" font-size="13" font-weight="700" fill="#111111">메모리</text>
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="88" y="116" width="256" height="56"/>
+    <rect x="344" y="116" width="256" height="56"/>
+  </g>
+  <g stroke="#bdbdbd" stroke-width="1">
+    <line x1="216" y1="117" x2="216" y2="171"/>
+    <line x1="472" y1="117" x2="472" y2="171"/>
+  </g>
+  <g font-size="16" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="152" y="141">48</text>
+    <text x="280" y="141">0F</text>
+    <text x="408" y="141">65</text>
+    <text x="536" y="141">0F</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555" text-anchor="middle">
+    <text x="152" y="161">글자 H</text>
+    <text x="280" y="161">색</text>
+    <text x="408" y="161">글자 e</text>
+    <text x="536" y="161">색</text>
+    <text x="152" y="194">0xB80A0</text>
+    <text x="408" y="194">0xB80A2</text>
+  </g>
+
+  <!-- 주소는 2, 첨자는 1 -->
+  <g stroke="#111111" stroke-width="1.2" fill="none">
+    <line x1="188" y1="190" x2="246" y2="190"/>
+    <line x1="314" y1="190" x2="372" y2="190" marker-end="url(#q3ptr-arrow)"/>
+    <line x1="280" y1="230" x2="312" y2="230"/>
+    <line x1="376" y1="230" x2="408" y2="230" marker-end="url(#q3ptr-arrow)"/>
+  </g>
+  <g stroke="#555555" stroke-width="1.2" fill="none">
+    <path d="M88,204 V212 H340 V204"/>
+    <path d="M348,204 V212 H600 V204"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="280" y="194">주소 +2</text>
+    <text x="344" y="234">첨자 +1</text>
+    <text x="216" y="234" font-family="'JetBrains Mono', 'SUIT', monospace">second_line[0]</text>
+    <text x="472" y="234" font-family="'JetBrains Mono', 'SUIT', monospace">second_line[1]</text>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 152" width="612" height="152" role="img" aria-labelledby="q3mod-title q3mod-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q3mod-title">리얼 모드에서 롱 모드까지</title>
+  <desc id="q3mod-desc">전원 직후의 16비트 리얼 모드를 GRUB이 32비트 보호 모드로 바꾸고, 1-3의 커널이 직접 64비트 롱 모드로 바꾼다.</desc>
+  <defs>
+    <marker id="q3mod-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <g stroke="#555555" stroke-width="1.2">
+    <line x1="172" y1="88" x2="220" y2="88" marker-end="url(#q3mod-arrow)"/>
+    <line x1="392" y1="88" x2="440" y2="88" marker-end="url(#q3mod-arrow)"/>
+  </g>
+  <g font-size="12" font-weight="600" fill="#555555" text-anchor="middle">
+    <text x="90" y="20">전원 직후</text>
+    <text x="306" y="20">GRUB이 바꾼 뒤</text>
+    <text x="522" y="20">1-3의 커널이 직접 바꾼 뒤</text>
+  </g>
+  <rect x="8" y="32" width="164" height="112" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="220" y="32" width="172" height="112" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <!-- 롱 모드 (파랑은 여기 한 곳) -->
+  <rect x="440" y="32" width="164" height="112" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <g font-size="16" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="90" y="68">리얼 모드</text>
+    <text x="306" y="68">보호 모드</text>
+    <text x="522" y="68">롱 모드</text>
+  </g>
+  <g font-size="13" font-weight="500" fill="#555555" text-anchor="middle">
+    <text x="90" y="97">16비트</text>
+    <text x="90" y="119">1MB까지</text>
+    <text x="306" y="97">32비트</text>
+    <text x="306" y="119">4GB까지</text>
+    <text x="522" y="97">64비트</text>
+    <text x="522" y="119">4GB 넘게</text>
+  </g>
+</svg>

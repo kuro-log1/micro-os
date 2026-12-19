@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 200" width="612" height="200" role="img" aria-labelledby="q3tra-title q3tra-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q3tra-title">페이지 테이블이 주소를 번역한다</title>
+  <desc id="q3tra-desc">프로그램이 쓴 가상 주소를 CPU가 페이지 테이블에서 찾아 물리 주소로 바꾸고, 그 주소로 실제 RAM에 닿는다.</desc>
+  <defs>
+    <marker id="q3tra-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <g stroke="#555555" stroke-width="1.2">
+    <line x1="124" y1="114" x2="220" y2="114" marker-end="url(#q3tra-arrow)"/>
+    <line x1="392" y1="114" x2="488" y2="114" marker-end="url(#q3tra-arrow)"/>
+  </g>
+  <g font-size="14" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="170" y="102">가상 주소</text>
+    <text x="438" y="102">물리 주소</text>
+  </g>
+  <rect x="8" y="86" width="116" height="56" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="66" y="119" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">프로그램</text>
+  <!-- 페이지 테이블 (파랑은 여기 한 곳) -->
+  <rect x="220" y="12" width="172" height="156" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="306" y="38" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">페이지 테이블</text>
+  <text x="306" y="58" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">번역표</text>
+  <rect x="236" y="72" width="140" height="84" fill="#ffffff" stroke="#8a8a8a" stroke-width="1"/>
+  <g stroke="#8a8a8a" stroke-width="1">
+    <line x1="236" y1="100" x2="376" y2="100"/>
+    <line x1="236" y1="128" x2="376" y2="128"/>
+    <line x1="306" y1="72" x2="306" y2="156"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="271" y="119">가상</text>
+    <text x="341" y="119">물리</text>
+  </g>
+  <g fill="#8a8a8a">
+    <circle cx="264" cy="86" r="1.3"/><circle cx="271" cy="86" r="1.3"/><circle cx="278" cy="86" r="1.3"/>
+    <circle cx="334" cy="86" r="1.3"/><circle cx="341" cy="86" r="1.3"/><circle cx="348" cy="86" r="1.3"/>
+    <circle cx="264" cy="142" r="1.3"/><circle cx="271" cy="142" r="1.3"/><circle cx="278" cy="142" r="1.3"/>
+    <circle cx="334" cy="142" r="1.3"/><circle cx="341" cy="142" r="1.3"/><circle cx="348" cy="142" r="1.3"/>
+  </g>
+  <text x="306" y="189" font-size="12" font-weight="600" fill="#555555" text-anchor="middle">CPU가 여기서 찾아봄</text>
+  <!-- RAM -->
+  <text x="546" y="52" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">실제 RAM</text>
+  <g stroke="#8a8a8a" stroke-width="1" stroke-dasharray="2,3"><line x1="488" y1="62" x2="488" y2="72"/><line x1="604" y1="62" x2="604" y2="72"/><line x1="488" y1="156" x2="488" y2="166"/><line x1="604" y1="156" x2="604" y2="166"/></g>
+  <rect x="488" y="72" width="116" height="84" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <g stroke="#111111" stroke-width="1"><line x1="488" y1="100" x2="604" y2="100"/><line x1="488" y1="128" x2="604" y2="128"/></g>
+  <text x="546" y="119" font-size="13" font-weight="500" fill="#555555" text-anchor="middle">실제 자리</text>
+</svg>

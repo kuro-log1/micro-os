@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 304" width="612" height="304" role="img" aria-labelledby="q3map-title q3map-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="q3map-title">1-3 커널의 메모리 배치</title>
+  <desc id="q3map-desc">아래부터 .text 0x100000, .rodata 0x101000, .data 0x102000, .bss 0x103000 순서로 놓인다. 1-3에서 .rodata의 문자열, .data의 GDT, .bss의 페이지 테이블 pml4, pdpt, pd가 새로 생겼고, 그 위 0x106000부터 0x10A000까지가 스택이다.</desc>
+  <text x="144" y="20" font-size="13" font-weight="700" fill="#111111">메모리 <tspan font-size="12" font-weight="500" fill="#555555">위가 높은 주소 · 비율 무시</tspan></text>
+
+  <!-- 섹션 묶음 -->
+  <g fill="none" stroke="#555555" stroke-width="1.2">
+    <path d="M140,36 H132 V148 H140"/>
+    <path d="M140,160 H132 V212 H140"/>
+    <path d="M140,224 H132 V252 H140"/>
+    <path d="M140,264 H132 V292 H140"/>
+  </g>
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111">
+    <text x="8" y="96">.bss</text>
+    <text x="8" y="190">.data</text>
+    <text x="8" y="242">.rodata</text>
+    <text x="8" y="282">.text</text>
+  </g>
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="72" y="96">읽기·쓰기</text>
+    <text x="72" y="190">읽기·쓰기</text>
+    <text x="72" y="242">읽기</text>
+    <text x="72" y="282">읽기·실행</text>
+  </g>
+
+  <!-- 메모리 칸 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="144" y="36" width="360" height="34"/>
+    <rect x="144" y="160" width="360" height="26"/>
+    <rect x="144" y="186" width="360" height="26"/>
+    <rect x="144" y="224" width="360" height="28"/>
+    <rect x="144" y="264" width="360" height="28"/>
+  </g>
+  <!-- 페이지 테이블 세 개: 유일한 파랑 -->
+  <rect x="144" y="70" width="360" height="78" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <g stroke="#bdbdbd" stroke-width="1">
+    <line x1="145" y1="96" x2="503" y2="96"/>
+    <line x1="145" y1="122" x2="503" y2="122"/>
+  </g>
+  <g font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">
+    <text x="156" y="87">pd</text>
+    <text x="156" y="113">pdpt</text>
+    <text x="156" y="139">pml4</text>
+    <text x="156" y="177">GDT</text>
+    <text x="156" y="203">saved_magic, saved_boot_info</text>
+    <text x="156" y="242">"Hello from 64-bit C! …"</text>
+    <text x="156" y="282"><tspan font-family="'SUIT', 'Noto Sans KR', sans-serif">헤더</tspan>, _start, kernel_main</text>
+  </g>
+  <text x="156" y="57" font-size="13" font-weight="700" fill="#111111">스택</text>
+  <g font-size="12" font-weight="500" fill="#555555" text-anchor="end">
+    <text x="492" y="113"><tspan font-size="13" font-weight="700" fill="#2F6FD0">페이지 테이블 세 개</tspan><tspan dx="8">새로 생김</tspan></text>
+    <text x="492" y="177">새로 생김</text>
+    <text x="492" y="242">새로 생김</text>
+  </g>
+
+  <!-- 시작 주소 (칸 아래 변) -->
+  <g font-size="12" font-weight="500" fill="#555555">
+    <text x="512" y="40">0x10A000</text>
+    <text x="512" y="74">0x106000</text>
+    <text x="512" y="100">0x105000</text>
+    <text x="512" y="126">0x104000</text>
+    <text x="512" y="152">0x103000</text>
+    <text x="512" y="190">0x102010</text>
+    <text x="512" y="216">0x102000</text>
+    <text x="512" y="256">0x101000</text>
+    <text x="512" y="296">0x100000</text>
+  </g>
+</svg>
