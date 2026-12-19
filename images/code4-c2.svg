@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 312" width="612" height="312" role="img" aria-labelledby="code4-c2-title code4-c2-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code4-c2-title">커서가 움직이는 네 경우</title>
+  <desc id="code4-c2-desc">보통 글자는 오른쪽 한 칸, 79칸에 쓰면 다음 줄 0칸, 줄바꿈은 다음 줄 0칸, 24줄을 넘으면 스크롤한 뒤 24줄 0칸으로 커서가 옮겨 간다.</desc>
+  <defs>
+    <marker id="code4-c2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8.4" markerHeight="8.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+    <marker id="code4-c2-arrow-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8.4" markerHeight="8.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2F6FD0"/></marker>
+  </defs>
+  <rect x="48" y="28" width="556" height="236" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="40" y="47" font-size="12" font-weight="500" fill="#555555" text-anchor="end">0줄</text>
+  <text x="40" y="99" font-size="12" font-weight="500" fill="#555555" text-anchor="end">1줄</text>
+  <text x="40" y="147" font-size="12" font-weight="500" fill="#555555" text-anchor="end">3줄</text>
+  <text x="40" y="199" font-size="12" font-weight="500" fill="#555555" text-anchor="end">4줄</text>
+  <text x="40" y="255" font-size="12" font-weight="500" fill="#555555" text-anchor="end">24줄</text>
+  <text x="68" y="20" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0칸</text>
+  <text x="108" y="20" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">1칸</text>
+  <text x="584" y="20" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">79칸</text>
+  <rect x="48" y="28" width="40" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="68" y="47" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">O</text>
+  <rect x="88" y="28" width="40" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M96,49 L120,49" fill="none" stroke="#111111" stroke-width="3"/>
+  <path d="M76,38 L104,38" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code4-c2-arrow)"/>
+  <text x="140" y="47" font-size="13" font-weight="700" fill="#111111">보통 글자는 오른쪽 한 칸</text>
+  <rect x="564" y="28" width="40" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="584" y="47" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">X</text>
+  <text x="552" y="47" font-size="13" font-weight="700" fill="#111111" text-anchor="end">79칸에 쓰면 다음 줄 0칸</text>
+  <path d="M584,56 L584,58 Q584,64 578,64 L74,64 Q68,64 68,70 L68,79" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code4-c2-arrow)"/>
+  <rect x="48" y="80" width="40" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M56,101 L80,101" fill="none" stroke="#111111" stroke-width="3"/>
+  <rect x="200" y="128" width="40" height="28" fill="none" stroke="#555555" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="220" y="147" font-size="14" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">\n</text>
+  <text x="252" y="147" font-size="13" font-weight="700" fill="#111111">\n은 쓰지 않고 다음 줄 0칸</text>
+  <text x="220" y="122" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">10칸</text>
+  <path d="M220,156 L220,158 Q220,164 214,164 L74,164 Q68,164 68,170 L68,179" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code4-c2-arrow)"/>
+  <rect x="48" y="180" width="40" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M56,201 L80,201" fill="none" stroke="#111111" stroke-width="3"/>
+  <circle cx="68" cy="217" r="1.3" fill="#555555"/>
+  <circle cx="68" cy="222" r="1.3" fill="#555555"/>
+  <circle cx="68" cy="227" r="1.3" fill="#555555"/>
+  <rect x="160" y="236" width="40" height="28" fill="none" stroke="#555555" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="180" y="255" font-size="14" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">\n</text>
+  <text x="180" y="230" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">5칸</text>
+  <path d="M180,264 L180,280 Q180,288 172,288 L76,288 Q68,288 68,280 L68,265" fill="none" stroke="#2F6FD0" stroke-width="1.6" marker-end="url(#code4-c2-arrow-b)"/>
+  <rect x="48" y="236" width="40" height="28" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <path d="M56,257 L80,257" fill="none" stroke="#2F6FD0" stroke-width="3"/>
+  <text x="192" y="284" font-size="13" font-weight="700" fill="#111111">24줄을 넘으면 한 줄 올리고 24줄 0칸</text>
+  <text x="192" y="302" font-size="12" font-weight="500" fill="#555555">화면 밖으로 나간 커서를 맨 아랫줄로 되돌림</text>
+  <path d="M468,241 L492,241" fill="none" stroke="#111111" stroke-width="3"/>
+  <text x="500" y="245" font-size="12" font-weight="500" fill="#555555">다음 커서 자리</text>
+</svg>

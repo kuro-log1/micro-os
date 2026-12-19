@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 316" width="612" height="316" role="img" aria-labelledby="code4-c10-title code4-c10-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code4-c10-title">gcc는 main.c 하나만 본다</title>
+  <desc id="code4-c10-desc">#include가 있으면 vga.h의 선언이 main.c 안으로 들어와 통과하고, 없으면 vga.c에 함수가 있어도 gcc에는 보이지 않아 오류가 난다.</desc>
+  <defs>
+    <marker id="code4-c10-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8.4" markerHeight="8.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="8" y="20" font-size="13" font-weight="700" fill="#111111">#include가 있으면</text>
+  <rect x="8" y="36" width="280" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="20" y="57" font-size="13" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">vga.h</text>
+  <text x="276" y="57" font-size="12" font-weight="500" fill="#555555" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace">void vga_init(void);</text>
+  <rect x="8" y="108" width="280" height="124" fill="none" stroke="#111111" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="276" y="98" font-size="12" font-weight="700" fill="#111111" text-anchor="end">gcc가 보는 범위</text>
+  <rect x="20" y="120" width="256" height="76" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="32" y="147" font-size="13" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">main.c</text>
+  <rect x="96" y="128" width="168" height="28" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="180" y="147" font-size="12" font-weight="700" fill="#2F6FD0" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">void vga_init(void);</text>
+  <path d="M120,68 L120,127" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code4-c10-arrow)"/>
+  <text x="108" y="92" font-size="12" font-weight="500" fill="#555555" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace">#include</text>
+  <text x="32" y="220" font-size="13" font-weight="700" fill="#111111">선언이 보임</text>
+  <text x="264" y="220" font-size="14" font-weight="700" fill="#111111" text-anchor="end">통과</text>
+  <text x="116" y="182" font-size="13" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">vga_init();</text>
+  <rect x="8" y="256" width="280" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="20" y="277" font-size="13" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">vga.c</text>
+  <text x="276" y="277" font-size="12" font-weight="500" fill="#555555" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace">void vga_init(void) {…}</text>
+  <text x="148" y="308" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">범위 밖이라 gcc는 보지 않음</text>
+  <text x="324" y="20" font-size="13" font-weight="700" fill="#111111">#include를 지우면</text>
+  <rect x="324" y="36" width="280" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="336" y="57" font-size="13" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">vga.h</text>
+  <text x="592" y="57" font-size="12" font-weight="500" fill="#555555" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace">void vga_init(void);</text>
+  <rect x="324" y="108" width="280" height="124" fill="none" stroke="#111111" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="592" y="98" font-size="12" font-weight="700" fill="#111111" text-anchor="end">gcc가 보는 범위</text>
+  <rect x="336" y="120" width="256" height="76" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="348" y="147" font-size="13" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">main.c</text>
+  <rect x="412" y="128" width="168" height="28" fill="#ffffff" stroke="#555555" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="496" y="147" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">선언 없음</text>
+  <path d="M436,68 L436,84" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <path d="M431,85 L441,95 M441,85 L431,95" fill="none" stroke="#111111" stroke-width="2"/>
+  <text x="348" y="220" font-size="12" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">implicit declaration</text>
+  <text x="580" y="220" font-size="14" font-weight="700" fill="#111111" text-anchor="end">오류</text>
+  <text x="432" y="182" font-size="13" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">vga_init();</text>
+  <rect x="324" y="256" width="280" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="336" y="277" font-size="13" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">vga.c</text>
+  <text x="592" y="277" font-size="12" font-weight="500" fill="#555555" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace">void vga_init(void) {…}</text>
+  <text x="464" y="308" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">함수가 있어도 gcc에는 보이지 않음</text>
+</svg>

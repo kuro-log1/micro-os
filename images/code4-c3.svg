@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 312" width="612" height="312" role="img" aria-labelledby="code4-c3-title code4-c3-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code4-c3-title">복사 순서가 결과를 바꾼다</title>
+  <desc id="code4-c3-desc">네 줄로 줄인 예. 윗줄부터 복사하면 B C D와 빈 줄이 되지만, 아랫줄부터 복사하면 C가 먼저 덮여 D D D와 빈 줄이 된다.</desc>
+  <defs>
+    <marker id="code4-c3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8.4" markerHeight="8.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="604" y="16" font-size="12" font-weight="500" fill="#555555" text-anchor="end">4줄로 줄인 예</text>
+  <text x="8" y="16" font-size="13" font-weight="700" fill="#111111">윗줄부터 복사</text>
+  <text x="104" y="16" font-size="12" font-weight="500" fill="#555555">아랫줄이 아직 그대로라 제대로 올라감</text>
+  <text x="92" y="40" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">처음</text>
+  <text x="208" y="40" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">1줄을 0줄에</text>
+  <text x="324" y="40" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">2줄을 1줄에</text>
+  <text x="440" y="40" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">3줄을 2줄에</text>
+  <text x="556" y="40" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">맨 아래 비움</text>
+  <text x="36" y="65" font-size="12" font-weight="500" fill="#555555" text-anchor="end">0줄</text>
+  <text x="36" y="89" font-size="12" font-weight="500" fill="#555555" text-anchor="end">1줄</text>
+  <text x="36" y="113" font-size="12" font-weight="500" fill="#555555" text-anchor="end">2줄</text>
+  <text x="36" y="137" font-size="12" font-weight="500" fill="#555555" text-anchor="end">3줄</text>
+  <rect x="44" y="48" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="92" y="66" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">A</text>
+  <rect x="44" y="72" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="92" y="90" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">B</text>
+  <rect x="44" y="96" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="92" y="114" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">C</text>
+  <rect x="44" y="120" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="92" y="138" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">D</text>
+  <rect x="160" y="48" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="208" y="66" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">B</text>
+  <rect x="160" y="72" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="208" y="90" font-size="15" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">B</text>
+  <rect x="160" y="96" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="208" y="114" font-size="15" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">C</text>
+  <rect x="160" y="120" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="208" y="138" font-size="15" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">D</text>
+  <rect x="276" y="48" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="324" y="66" font-size="15" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">B</text>
+  <rect x="276" y="72" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="324" y="90" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">C</text>
+  <rect x="276" y="96" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="324" y="114" font-size="15" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">C</text>
+  <rect x="276" y="120" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="324" y="138" font-size="15" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">D</text>
+  <rect x="392" y="48" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="440" y="66" font-size="15" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">B</text>
+  <rect x="392" y="72" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="440" y="90" font-size="15" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">C</text>
+  <rect x="392" y="96" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="440" y="114" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">D</text>
+  <rect x="392" y="120" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="440" y="138" font-size="15" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">D</text>
+  <rect x="508" y="48" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="556" y="66" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">B</text>
+  <rect x="508" y="72" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="556" y="90" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">C</text>
+  <rect x="508" y="96" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="556" y="114" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">D</text>
+  <rect x="508" y="120" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="556" y="137" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">빈 줄</text>
+  <path d="M140,84 L142,84 Q146,84 146,80 L146,64 Q146,60 150,60 L159,60" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code4-c3-arrow)"/>
+  <path d="M256,108 L258,108 Q262,108 262,104 L262,88 Q262,84 266,84 L275,84" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code4-c3-arrow)"/>
+  <path d="M372,132 L374,132 Q378,132 378,128 L378,112 Q378,108 382,108 L391,108" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code4-c3-arrow)"/>
+  <text x="8" y="172" font-size="13" font-weight="700" fill="#111111">아랫줄부터 복사</text>
+  <text x="104" y="172" font-size="12" font-weight="500" fill="#555555">C를 옮기기 전에 D가 덮어써서 D만 남음</text>
+  <text x="92" y="196" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">처음</text>
+  <text x="208" y="196" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">3줄을 2줄에</text>
+  <text x="324" y="196" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">2줄을 1줄에</text>
+  <text x="440" y="196" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">1줄을 0줄에</text>
+  <text x="556" y="196" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">맨 아래 비움</text>
+  <text x="36" y="221" font-size="12" font-weight="500" fill="#555555" text-anchor="end">0줄</text>
+  <text x="36" y="245" font-size="12" font-weight="500" fill="#555555" text-anchor="end">1줄</text>
+  <text x="36" y="269" font-size="12" font-weight="500" fill="#555555" text-anchor="end">2줄</text>
+  <text x="36" y="293" font-size="12" font-weight="500" fill="#555555" text-anchor="end">3줄</text>
+  <rect x="44" y="204" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="92" y="222" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">A</text>
+  <rect x="44" y="228" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="92" y="246" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">B</text>
+  <rect x="44" y="252" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="92" y="270" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">C</text>
+  <rect x="44" y="276" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="92" y="294" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">D</text>
+  <rect x="160" y="204" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="208" y="222" font-size="15" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">A</text>
+  <rect x="160" y="228" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="208" y="246" font-size="15" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">B</text>
+  <rect x="160" y="252" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="208" y="270" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">D</text>
+  <rect x="160" y="276" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="208" y="294" font-size="15" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">D</text>
+  <rect x="276" y="204" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="324" y="222" font-size="15" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">A</text>
+  <rect x="276" y="228" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="324" y="246" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">D</text>
+  <rect x="276" y="252" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="324" y="270" font-size="15" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">D</text>
+  <rect x="276" y="276" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="324" y="294" font-size="15" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">D</text>
+  <rect x="392" y="204" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="440" y="222" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">D</text>
+  <rect x="392" y="228" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="440" y="246" font-size="15" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">D</text>
+  <rect x="392" y="252" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="440" y="270" font-size="15" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">D</text>
+  <rect x="392" y="276" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="440" y="294" font-size="15" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">D</text>
+  <rect x="508" y="204" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="556" y="222" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">D</text>
+  <rect x="508" y="228" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="556" y="246" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">D</text>
+  <rect x="508" y="252" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="556" y="270" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">D</text>
+  <rect x="508" y="276" width="96" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="556" y="293" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">빈 줄</text>
+  <rect x="160" y="252" width="96" height="24" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="208" y="270" font-size="15" font-weight="700" fill="#2F6FD0" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">D</text>
+  <path d="M140,288 L142,288 Q146,288 146,284 L146,268 Q146,264 150,264 L159,264" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code4-c3-arrow)"/>
+  <path d="M256,264 L258,264 Q262,264 262,260 L262,244 Q262,240 266,240 L275,240" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code4-c3-arrow)"/>
+  <path d="M372,240 L374,240 Q378,240 378,236 L378,220 Q378,216 382,216 L391,216" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code4-c3-arrow)"/>
+</svg>

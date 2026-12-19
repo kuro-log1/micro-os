@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 228" width="612" height="228" role="img" aria-labelledby="code4-c6-title code4-c6-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code4-c6-title">outb(0x3F8, 'A')의 값이 흐르는 길</title>
+  <desc id="code4-c6-desc">글자 'A'는 %0 자리의 al에 0x41로, 포트 번호 0x3F8은 %1 자리의 dx에 담기고, CPU가 outb %al, %dx로 포트 0x3F8에 1바이트를 쓴다.</desc>
+  <defs>
+    <marker id="code4-c6-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8.4" markerHeight="8.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="8" y="20" font-size="14" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">outb(0x3F8, 'A')</text>
+  <rect x="8" y="56" width="96" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="56" y="78" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">'A'</text>
+  <text x="56" y="96" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">value</text>
+  <rect x="8" y="152" width="96" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="56" y="174" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">0x3F8</text>
+  <text x="56" y="192" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">port</text>
+  <rect x="176" y="32" width="224" height="184" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="176" y="20" font-size="13" font-weight="700" fill="#111111">CPU</text>
+  <path d="M104,80 L199,80" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code4-c6-arrow)"/>
+  <text x="140" y="72" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">%0</text>
+  <rect x="200" y="56" width="176" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M248,56 L248,104" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="224" y="85" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">al</text>
+  <text x="312" y="86" font-size="16" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">0x41</text>
+  <path d="M104,176 L199,176" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code4-c6-arrow)"/>
+  <text x="140" y="168" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">%1</text>
+  <rect x="200" y="152" width="176" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M248,152 L248,200" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="224" y="181" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">dx</text>
+  <text x="312" y="182" font-size="16" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">0x3F8</text>
+  <text x="288" y="133" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">outb %al, %dx</text>
+  <text x="492" y="20" font-size="13" font-weight="700" fill="#111111">시리얼 포트</text>
+  <rect x="492" y="104" width="112" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="548" y="125" font-size="14" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">0x3F9</text>
+  <rect x="492" y="56" width="112" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="548" y="77" font-size="15" font-weight="700" fill="#2F6FD0" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">0x3F8</text>
+  <text x="548" y="96" font-size="12" font-weight="500" fill="#111111" text-anchor="middle">0x41을 받음</text>
+  <path d="M492,136 L492,160 M604,136 L604,160" fill="none" stroke="#111111" stroke-width="1"/>
+  <circle cx="548" cy="144" r="1.3" fill="#555555"/>
+  <circle cx="548" cy="149" r="1.3" fill="#555555"/>
+  <circle cx="548" cy="154" r="1.3" fill="#555555"/>
+  <path d="M376,72 L491,72" fill="none" stroke="#111111" stroke-width="1.6" marker-end="url(#code4-c6-arrow)"/>
+  <text x="446" y="62" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">1바이트</text>
+  <path d="M376,176 L452,176 Q460,176 460,168 L460,100 Q460,92 468,92 L491,92" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#code4-c6-arrow)"/>
+  <text x="448" y="196" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">어느 포트인지</text>
+</svg>
