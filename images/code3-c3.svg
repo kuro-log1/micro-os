@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 296" width="612" height="296" role="img" aria-labelledby="code3-c3-title code3-c3-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code3-c3-title">가상 주소 0x234567이 닿는 곳</title>
+  <desc id="code3-c3-desc">0x234567을 0x200000으로 나누면 몫이 1이라 pd의 1번 칸을 고르고, 나머지 0x34567은 그 칸이 가리키는 0x200000에 더해져 물리 주소 0x234567에 닿는다.</desc>
+  <defs>
+    <marker id="code3-c3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <text x="8" y="18" font-size="12" font-weight="500" fill="#555555">CR3</text>
+  <rect x="8" y="28" width="100" height="32" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="58" y="49" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x103000</text>
+  <text x="288" y="18" font-size="12" font-weight="500" fill="#555555">커널이 읽는 가상 주소</text>
+  <text x="400" y="18" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111">0x234567</text>
+  <rect x="288" y="28" width="316" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M420,28 L420,60" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="354" y="49" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x200000</text>
+  <text x="512" y="49" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x34567</text>
+  <path d="M408,60 V152 Q408,160 400,160 H389" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c3-arrow)"/>
+  <text x="400" y="82" font-size="12" font-weight="600" fill="#555555" text-anchor="end">몫 1로 1번 칸</text>
+  <path d="M588,60 V212 Q588,220 580,220 H565" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c3-arrow)"/>
+  <text x="580" y="82" font-size="12" font-weight="600" fill="#555555" text-anchor="end">나머지를 더함</text>
+  <path d="M58,60 L58,103" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c3-arrow)"/>
+  <path d="M108,126 L147,126" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c3-arrow)"/>
+  <path d="M248,126 L287,126" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c3-arrow)"/>
+  <path d="M388,184 L463,184" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c3-arrow)"/>
+  <rect x="8" y="104" width="100" height="116" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M8,148 L108,148" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="58" y="121" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0번 칸</text>
+  <circle cx="58" cy="179" r="1.3" fill="#555555"/>
+  <circle cx="58" cy="184" r="1.3" fill="#555555"/>
+  <circle cx="58" cy="189" r="1.3" fill="#555555"/>
+  <text x="8" y="240" font-size="13" font-weight="700" fill="#111111">pml4</text>
+  <text x="8" y="257" font-size="12" font-weight="500" fill="#555555">0x103000</text>
+  <rect x="148" y="104" width="100" height="116" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M148,148 L248,148" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="198" y="121" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0번 칸</text>
+  <circle cx="198" cy="179" r="1.3" fill="#555555"/>
+  <circle cx="198" cy="184" r="1.3" fill="#555555"/>
+  <circle cx="198" cy="189" r="1.3" fill="#555555"/>
+  <text x="148" y="240" font-size="13" font-weight="700" fill="#111111">pdpt</text>
+  <text x="148" y="257" font-size="12" font-weight="500" fill="#555555">0x104000</text>
+  <rect x="288" y="104" width="100" height="116" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M288,148 L388,148" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="338" y="121" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0번 칸</text>
+  <text x="288" y="240" font-size="13" font-weight="700" fill="#111111">pd</text>
+  <text x="288" y="257" font-size="12" font-weight="500" fill="#555555">0x105000</text>
+  <text x="58" y="139" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">0x104023</text>
+  <text x="198" y="139" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">0x105023</text>
+  <text x="338" y="139" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0xe3</text>
+  <path d="M288,192 L388,192" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="338" y="165" font-size="12" font-weight="600" fill="#111111" text-anchor="middle">1번 칸</text>
+  <text x="338" y="183" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">0x200083</text>
+  <circle cx="338" cy="201" r="1.3" fill="#555555"/>
+  <circle cx="338" cy="206" r="1.3" fill="#555555"/>
+  <circle cx="338" cy="211" r="1.3" fill="#555555"/>
+  <text x="426" y="177" font-size="12" font-weight="600" fill="#555555" text-anchor="middle">0x200000</text>
+  <rect x="464" y="104" width="100" height="156" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M464,184 L564,184" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="514" y="148" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">앞 2MB</text>
+  <!-- 닿은 곳 (파랑은 여기 한 곳) -->
+  <rect x="464" y="208" width="100" height="24" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="514" y="225" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x234567</text>
+  <text x="464" y="280" font-size="13" font-weight="700" fill="#111111">물리 메모리</text>
+</svg>

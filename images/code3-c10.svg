@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 292" width="612" height="292" role="img" aria-labelledby="code3-c10-title code3-c10-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code3-c10-title">kernel_main 자리를 채우는 ld</title>
+  <desc id="code3-c10-desc">boot.o에는 kernel_main의 주소가 들어갈 자리가 비어 있다. main.o를 함께 넘기면 ld가 그 자리를 채워 kernel.elf를 만들고, 빠뜨리면 undefined reference 오류로 멈춘다.</desc>
+  <defs>
+    <marker id="code3-c10-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <text x="8" y="18" font-size="13" font-weight="700" fill="#111111">main.o를 함께 넘김</text>
+  <path d="M284,52 L319,52" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c10-arrow)"/>
+  <path d="M376,80 L407,80" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c10-arrow)"/>
+  <rect x="8" y="30" width="276" height="44" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="20" y="57" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111">boot.o</text>
+  <text x="80" y="56" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">call</text>
+  <rect x="116" y="40" width="156" height="24" fill="#ffffff" stroke="#555555" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="194" y="56" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">kernel_main 자리 비어 있음</text>
+  <rect x="320" y="30" width="56" height="100" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="348" y="78" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">ld</text>
+  <text x="348" y="96" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">링커</text>
+  <text x="8" y="170" font-size="13" font-weight="700" fill="#111111">main.o를 빠뜨림</text>
+  <path d="M284,204 L319,204" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c10-arrow)"/>
+  <path d="M376,232 L407,232" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c10-arrow)"/>
+  <rect x="8" y="182" width="276" height="44" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="20" y="209" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111">boot.o</text>
+  <text x="80" y="208" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">call</text>
+  <rect x="116" y="192" width="156" height="24" fill="#ffffff" stroke="#555555" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="194" y="208" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">kernel_main 자리 비어 있음</text>
+  <rect x="320" y="182" width="56" height="100" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="348" y="230" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">ld</text>
+  <text x="348" y="248" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">링커</text>
+  <path d="M284,108 L319,108" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c10-arrow)"/>
+  <rect x="8" y="86" width="276" height="44" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="20" y="113" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111">main.o</text>
+  <rect x="116" y="96" width="156" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="194" y="112" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">kernel_main</text>
+  <rect x="8" y="238" width="276" height="44" rx="6" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="20" y="265" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#555555">main.o</text>
+  <text x="194" y="264" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">넘기지 않음</text>
+  <rect x="408" y="38" width="196" height="84" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="506" y="61" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">kernel.elf</text>
+  <text x="432" y="89" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">call</text>
+  <rect x="468" y="73" width="112" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="524" y="89" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">kernel_main</text>
+  <text x="506" y="113" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">ld가 자리를 채움</text>
+  <path d="M8,146 L604,146" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <!-- 오류 (파랑은 여기 한 곳) -->
+  <rect x="408" y="190" width="196" height="84" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="506" y="214" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">undefined reference</text>
+  <text x="506" y="234" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">to `kernel_main'</text>
+  <text x="506" y="258" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">채울 주소를 못 찾아 멈춤</text>
+</svg>

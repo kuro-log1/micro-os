@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 268" width="612" height="268" role="img" aria-labelledby="code3-c5-title code3-c5-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code3-c5-title">한 줄을 빠뜨렸을 때의 두 갈래</title>
+  <desc id="code3-c5-desc">or $EFER_LME 줄이 있으면 페이징을 켤 때 롱 모드로 들어간다. 빠뜨리면 CPU가 표를 다른 형식으로 읽어 페이지 폴트, 더블 폴트, 트리플 폴트가 이어지고 재부팅된다.</desc>
+  <defs>
+    <marker id="code3-c5-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <text x="8" y="18" font-size="13" font-weight="700" fill="#111111">줄이 있을 때</text>
+  <text x="8" y="110" font-size="13" font-weight="700" fill="#111111">줄을 빠뜨렸을 때</text>
+  <path d="M160,54 L195,54" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c5-arrow)"/>
+  <path d="M340,54 L375,54" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c5-arrow)"/>
+  <path d="M160,146 L195,146" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c5-arrow)"/>
+  <path d="M340,146 L375,146" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c5-arrow)"/>
+  <path d="M490,172 V182 Q490,190 482,190 H72 Q64,190 64,198 V207" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c5-arrow)"/>
+  <path d="M120,234 L183,234" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c5-arrow)"/>
+  <path d="M296,234 L359,234" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c5-arrow)"/>
+  <path d="M472,234 L495,234" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c5-arrow)"/>
+  <rect x="8" y="28" width="152" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="84" y="50" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">or $EFER_LME, %eax</text>
+  <text x="84" y="69" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">롱 모드를 예약함</text>
+  <rect x="196" y="28" width="144" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="268" y="50" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">or $CR0_PG, %eax</text>
+  <text x="268" y="69" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">페이징을 켬</text>
+  <rect x="376" y="28" width="228" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="490" y="50" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">롱 모드로 들어감</text>
+  <text x="490" y="69" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">다음 명령을 찾아 계속 실행</text>
+  <!-- 빠뜨린 줄 (파랑은 여기 한 곳) -->
+  <rect x="8" y="120" width="152" height="52" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <text x="84" y="142" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" text-decoration="line-through">or $EFER_LME, %eax</text>
+  <text x="84" y="161" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">예약하지 않음</text>
+  <rect x="196" y="120" width="144" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="268" y="142" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">or $CR0_PG, %eax</text>
+  <text x="268" y="161" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">페이징을 켬</text>
+  <rect x="376" y="120" width="228" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="490" y="142" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">표를 다른 형식으로 읽음</text>
+  <text x="490" y="161" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">다음 명령을 찾지 못함</text>
+  <rect x="8" y="208" width="112" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="64" y="230" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">페이지 폴트</text>
+  <text x="64" y="249" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">v=0e</text>
+  <rect x="184" y="208" width="112" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="240" y="230" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">더블 폴트</text>
+  <text x="240" y="249" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">v=08</text>
+  <rect x="360" y="208" width="112" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="416" y="230" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">트리플 폴트</text>
+  <text x="416" y="249" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">CPU 재설정</text>
+  <rect x="496" y="208" width="108" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="550" y="230" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">재부팅</text>
+  <text x="550" y="249" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">처음부터 되풀이</text>
+  <text x="150" y="226" font-size="12" font-weight="600" fill="#555555" text-anchor="middle">처리기</text>
+  <text x="150" y="250" font-size="12" font-weight="600" fill="#555555" text-anchor="middle">없음</text>
+  <text x="326" y="226" font-size="12" font-weight="600" fill="#555555" text-anchor="middle">처리기</text>
+  <text x="326" y="250" font-size="12" font-weight="600" fill="#555555" text-anchor="middle">없음</text>
+</svg>

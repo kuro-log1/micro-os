@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 260" width="612" height="260" role="img" aria-labelledby="code3-d1-title code3-d1-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code3-d1-title">ljmpl을 경계로 나눈 전체 흐름</title>
+  <desc id="code3-d1-desc">ljmpl 앞에서는 32비트 명령으로 페이지 테이블을 채우고 롱 모드를 켜고 lgdt를 한다. ljmpl 뒤에서는 64비트 명령으로 세그먼트, 스택, 인자를 맞추고 kernel_main을 부른다.</desc>
+  <defs>
+    <marker id="code3-d1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <text x="8" y="18" font-size="14" font-weight="700" fill="#111111">32비트 명령</text>
+  <path d="M8,124 L424,124" fill="none" stroke="#111111" stroke-width="1" stroke-dasharray="5,4"/>
+  <path d="M188,56 L215,56" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-d1-arrow)"/>
+  <path d="M396,56 L423,56" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-d1-arrow)"/>
+  <path d="M514,84 L514,99" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-d1-arrow)"/>
+  <path d="M514,148 V156 Q514,164 506,164 H78 Q70,164 70,172 V187" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-d1-arrow)"/>
+  <rect x="8" y="28" width="180" height="56" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="98" y="52" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">페이지 테이블 채움</text>
+  <text x="98" y="71" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">pml4, pdpt, pd</text>
+  <rect x="216" y="28" width="180" height="56" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="306" y="52" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">롱 모드 켬</text>
+  <text x="306" y="71" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">CR4, CR3, EFER, CR0</text>
+  <rect x="424" y="28" width="180" height="56" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="514" y="52" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">새 GDT 알림</text>
+  <text x="514" y="71" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">lgdt gdt64_pointer</text>
+  <text x="8" y="112" font-size="12" font-weight="500" fill="#555555">롱 모드가 켜진 뒤에도 여기까지는 32비트로 읽음</text>
+  <text x="8" y="148" font-size="14" font-weight="700" fill="#111111">64비트 명령</text>
+  <!-- 경계 (파랑은 여기 한 곳) -->
+  <rect x="424" y="100" width="180" height="48" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="514" y="121" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">ljmpl</text>
+  <text x="514" y="139" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">CS를 0x08로 바꾸며 점프</text>
+  <rect x="8" y="188" width="124" height="56" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="70" y="212" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">세그먼트 맞춤</text>
+  <text x="70" y="231" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">%ds … %ss</text>
+  <path d="M132,216 L155,216" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-d1-arrow)"/>
+  <rect x="156" y="188" width="124" height="56" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="218" y="212" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">스택 다시 잡음</text>
+  <text x="218" y="231" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">%rsp, %rbp</text>
+  <path d="M280,216 L303,216" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-d1-arrow)"/>
+  <rect x="304" y="188" width="124" height="56" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="366" y="212" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">인자 넣음</text>
+  <text x="366" y="231" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">%edi, %esi</text>
+  <path d="M428,216 L451,216" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-d1-arrow)"/>
+  <rect x="452" y="188" width="152" height="56" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="528" y="212" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">C 함수 부름</text>
+  <text x="528" y="231" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">call kernel_main</text>
+</svg>

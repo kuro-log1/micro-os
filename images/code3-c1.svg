@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 292" width="612" height="292" role="img" aria-labelledby="code3-c1-title code3-c1-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code3-c1-title">주소와 표시를 합친 칸 값</title>
+  <desc id="code3-c1-desc">pdpt의 주소 0x104000은 아래 12비트가 비어 있어, or로 표시 0x3을 넣으면 0x104003이 되고 pml4의 0번 칸에 적힌다. 같은 식으로 pdpt의 0번 칸에는 0x105003이 적힌다.</desc>
+  <defs>
+    <marker id="code3-c1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <!-- 자리 이름 -->
+  <text x="244" y="16" font-size="13" font-weight="700" fill="#111111">주소 자리</text>
+  <text x="306" y="16" font-size="12" font-weight="500" fill="#555555">63~12번 비트</text>
+  <text x="476" y="16" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">표시 자리</text>
+  <text x="476" y="32" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">11~0번</text>
+  <path d="M244,40 V34 H448 V40" fill="none" stroke="#555555" stroke-width="1.2"/>
+  <!-- 조립하는 세 줄 -->
+  <rect x="244" y="44" width="208" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="244" y="136" width="208" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <!-- 표시 자리 (파랑은 여기 한 곳) -->
+  <rect x="452" y="44" width="48" height="120" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="252" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="268" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="284" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="300" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="316" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="332" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="348" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="364" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="380" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="396" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="412" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="428" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">0</text>
+  <text x="444" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">4</text>
+  <text x="460" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="476" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="492" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="460" y="115" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="476" y="115" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="492" y="115" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">3</text>
+  <text x="252" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="268" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="284" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="300" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="316" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="332" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="348" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="364" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="380" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="396" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="412" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="428" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">0</text>
+  <text x="444" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">4</text>
+  <text x="460" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="476" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="492" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">3</text>
+  <path d="M244,130 L500,130" fill="none" stroke="#555555" stroke-width="1"/>
+  <text x="8" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">mov $pdpt, %eax</text>
+  <text x="8" y="115" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">or $(PRESENT | WRITABLE), %eax</text>
+  <text x="8" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">mov %eax, pml4</text>
+  <text x="442" y="89" font-size="12" font-weight="500" fill="#555555" text-anchor="end">4,096의 배수라 아래 12비트가 늘 0</text>
+  <text x="442" y="115" font-size="12" font-weight="500" fill="#555555" text-anchor="end">비어 있는 자리에 0x3을 넣음</text>
+  <!-- 들어가는 칸 -->
+  <path d="M500,150 L519,150" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c1-arrow)"/>
+  <text x="520" y="110" font-size="13" font-weight="700" fill="#111111">pml4</text>
+  <text x="520" y="127" font-size="12" font-weight="500" fill="#555555">0x103000</text>
+  <rect x="520" y="136" width="84" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="562" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">0x104003</text>
+  <path d="M520,164 L520,176" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <path d="M604,164 L604,176" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="562" y="181" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0번 칸</text>
+  <path d="M8,196 L604,196" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <!-- 같은 식으로 pdpt의 0번 칸 -->
+  <text x="8" y="230" font-size="12" font-weight="500" fill="#555555">pd의 주소 0x105000도 같은 식으로</text>
+  <text x="8" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">mov %eax, pdpt</text>
+  <rect x="244" y="236" width="208" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="452" y="236" width="48" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="252" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="268" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="284" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="300" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="316" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="332" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="348" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="364" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="380" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="396" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="412" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="428" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">0</text>
+  <text x="444" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">5</text>
+  <text x="460" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="476" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="492" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">3</text>
+  <path d="M500,250 L519,250" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c1-arrow)"/>
+  <text x="520" y="212" font-size="13" font-weight="700" fill="#111111">pdpt</text>
+  <text x="520" y="229" font-size="12" font-weight="500" fill="#555555">0x104000</text>
+  <rect x="520" y="236" width="84" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="562" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">0x105003</text>
+  <path d="M520,264 L520,276" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <path d="M604,264 L604,276" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="562" y="281" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0번 칸</text>
+</svg>

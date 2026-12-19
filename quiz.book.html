@@ -768,7 +768,105 @@
 
 <span class="k">mov</span>  $pd, <span class="r">%eax</span>
 <span class="k">or</span>   $(<span class="n">PRESENT</span> | <span class="n">WRITABLE</span>), <span class="r">%eax</span>
-<span class="k">mov</span>  <span class="r">%eax</span>, pdpt</pre></div><div class="pa"><span class="al">답</span><p><code>pml4</code>의 0번 칸에 <code>pdpt</code>의 주소를, <code>pdpt</code>의 0번 칸에 <code>pd</code>의 주소를 적고, <code>0x3</code>으로 "있는 칸이고 써도 된다"는 표시를 켜요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>칸</th><th>적는 주소</th><th>표시</th><th>칸에 든 값</th></tr></thead><tbody><tr><td><code>pml4</code>의 0번</td><td><code>0x104000</code> (<code>pdpt</code>)</td><td><code>0x3</code></td><td><code>0x104003</code></td></tr><tr><td><code>pdpt</code>의 0번</td><td><code>0x105000</code> (<code>pd</code>)</td><td><code>0x3</code></td><td><code>0x105003</code></td></tr></tbody></table>
+<span class="k">mov</span>  <span class="r">%eax</span>, pdpt</pre></div><div class="pa"><span class="al">답</span><p><code>pml4</code>의 0번 칸에 <code>pdpt</code>의 주소를, <code>pdpt</code>의 0번 칸에 <code>pd</code>의 주소를 적고, <code>0x3</code>으로 "있는 칸이고 써도 된다"는 표시를 켜요.</p><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 292" width="612" height="292" role="img" aria-labelledby="code3-c1-title code3-c1-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code3-c1-title">주소와 표시를 합친 칸 값</title>
+  <desc id="code3-c1-desc">pdpt의 주소 0x104000은 아래 12비트가 비어 있어, or로 표시 0x3을 넣으면 0x104003이 되고 pml4의 0번 칸에 적힌다. 같은 식으로 pdpt의 0번 칸에는 0x105003이 적힌다.</desc>
+  <defs>
+    <marker id="code3-c1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <!-- 자리 이름 -->
+  <text x="244" y="16" font-size="13" font-weight="700" fill="#111111">주소 자리</text>
+  <text x="306" y="16" font-size="12" font-weight="500" fill="#555555">63~12번 비트</text>
+  <text x="476" y="16" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">표시 자리</text>
+  <text x="476" y="32" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">11~0번</text>
+  <path d="M244,40 V34 H448 V40" fill="none" stroke="#555555" stroke-width="1.2"/>
+  <!-- 조립하는 세 줄 -->
+  <rect x="244" y="44" width="208" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="244" y="136" width="208" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <!-- 표시 자리 (파랑은 여기 한 곳) -->
+  <rect x="452" y="44" width="48" height="120" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="252" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="268" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="284" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="300" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="316" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="332" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="348" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="364" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="380" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="396" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="412" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="428" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">0</text>
+  <text x="444" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">4</text>
+  <text x="460" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="476" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="492" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="460" y="115" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="476" y="115" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="492" y="115" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">3</text>
+  <text x="252" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="268" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="284" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="300" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="316" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="332" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="348" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="364" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="380" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="396" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="412" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="428" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">0</text>
+  <text x="444" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">4</text>
+  <text x="460" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="476" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="492" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">3</text>
+  <path d="M244,130 L500,130" fill="none" stroke="#555555" stroke-width="1"/>
+  <text x="8" y="63" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">mov $pdpt, %eax</text>
+  <text x="8" y="115" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">or $(PRESENT | WRITABLE), %eax</text>
+  <text x="8" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">mov %eax, pml4</text>
+  <text x="442" y="89" font-size="12" font-weight="500" fill="#555555" text-anchor="end">4,096의 배수라 아래 12비트가 늘 0</text>
+  <text x="442" y="115" font-size="12" font-weight="500" fill="#555555" text-anchor="end">비어 있는 자리에 0x3을 넣음</text>
+  <!-- 들어가는 칸 -->
+  <path d="M500,150 L519,150" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c1-arrow)"/>
+  <text x="520" y="110" font-size="13" font-weight="700" fill="#111111">pml4</text>
+  <text x="520" y="127" font-size="12" font-weight="500" fill="#555555">0x103000</text>
+  <rect x="520" y="136" width="84" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="562" y="155" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">0x104003</text>
+  <path d="M520,164 L520,176" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <path d="M604,164 L604,176" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="562" y="181" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0번 칸</text>
+  <path d="M8,196 L604,196" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <!-- 같은 식으로 pdpt의 0번 칸 -->
+  <text x="8" y="230" font-size="12" font-weight="500" fill="#555555">pd의 주소 0x105000도 같은 식으로</text>
+  <text x="8" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">mov %eax, pdpt</text>
+  <rect x="244" y="236" width="208" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="452" y="236" width="48" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="252" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="268" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="284" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="300" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="316" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="332" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="348" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="364" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="380" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="396" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="412" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="428" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">0</text>
+  <text x="444" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">5</text>
+  <text x="460" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="476" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="500" fill="#8a8a8a" text-anchor="middle">0</text>
+  <text x="492" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">3</text>
+  <path d="M500,250 L519,250" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c1-arrow)"/>
+  <text x="520" y="212" font-size="13" font-weight="700" fill="#111111">pdpt</text>
+  <text x="520" y="229" font-size="12" font-weight="500" fill="#555555">0x104000</text>
+  <rect x="520" y="236" width="84" height="28" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="562" y="255" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">0x105003</text>
+  <path d="M520,264 L520,276" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <path d="M604,264 L604,276" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="562" y="281" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0번 칸</text>
+</svg><figcaption>pdpt의 주소에서 비어 있는 아래 12비트에 표시 0x3을 넣으면 0x104003이 되어 pml4의 0번 칸에 들어간다.</figcaption></figure>
+<table><thead><tr><th>칸</th><th>적는 주소</th><th>표시</th><th>칸에 든 값</th></tr></thead><tbody><tr><td><code>pml4</code>의 0번</td><td><code>0x104000</code> (<code>pdpt</code>)</td><td><code>0x3</code></td><td><code>0x104003</code></td></tr><tr><td><code>pdpt</code>의 0번</td><td><code>0x105000</code> (<code>pd</code>)</td><td><code>0x3</code></td><td><code>0x105003</code></td></tr></tbody></table>
 <p>표는 4,096의 배수 주소에 놓여서 주소의 아래 12비트가 늘 0이에요. 그래서 그 빈자리에 표시를 넣을 수 있어요. 표를 <code>.align PAGE_SIZE</code>로 정렬한 까닭이에요. 멈춘 뒤 QEMU로 보면 <code>0x104023</code>처럼 <code>0x20</code>이 더 켜져 있는데, CPU가 "이 칸을 쓴 적 있음"이라고 남긴 표시예요.</p></div></div></article>
 <article class="prob" data-rm='{"g": "C 코드 해석", "n": "C2", "t": "페이지 테이블", "i": 2, "of": 10}'><header class="ph" id="p-C2"><span class="pn">C2</span><h2>페이지 테이블</h2><span class="lv" title="난이도"><i class="on"></i><i></i><i></i><i></i><i></i></span></header><div class="pq"><p>아래는 셋째 표 <code>pd</code>를 채우는 반복문이에요. <code>loop</code>는 <code>ecx</code>를 1 줄이고 0이 아니면 라벨로 돌아가는 명령이에요. 이 반복문이 끝나면 <code>pd</code>에는 무엇이 적혀 있고, 메모리를 얼마나 덮을까요?</p>
 <pre class="code">    <span class="k">mov</span>  $pd, <span class="r">%edi</span>
@@ -779,14 +877,145 @@
     <span class="k">movl</span> <span class="n">$0</span>, <span class="n">4</span>(<span class="r">%edi</span>)
     <span class="k">add</span>  <span class="n">$ENTRY_SIZE</span>, <span class="r">%edi</span>
     <span class="k">add</span>  <span class="n">$SIZE_2MB</span>, <span class="r">%eax</span>
-    <span class="k">loop</span> fill_pd</pre></div><div class="pa"><span class="al">답</span><p>512칸에 0, 2MB, 4MB처럼 2MB씩 커지는 주소가 표시 <code>0x83</code>과 함께 적혀서, 0부터 1GB까지를 같은 주소로 번역해요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>바퀴</th><th><code>edi</code> (쓸 칸)</th><th><code>eax</code> (적는 값)</th><th>남은 <code>ecx</code></th></tr></thead><tbody><tr><td>1</td><td><code>0x105000</code></td><td><code>0x00000083</code></td><td>512</td></tr><tr><td>2</td><td><code>0x105008</code></td><td><code>0x00200083</code></td><td>511</td></tr><tr><td>3</td><td><code>0x105010</code></td><td><code>0x00400083</code></td><td>510</td></tr><tr><td>512</td><td><code>0x105FF8</code></td><td><code>0x3FE00083</code></td><td>1</td></tr></tbody></table>
+    <span class="k">loop</span> fill_pd</pre></div><div class="pa"><span class="al">답</span><p>512칸에 0, 2MB, 4MB처럼 2MB씩 커지는 주소가 표시 <code>0x83</code>과 함께 적혀서, 0부터 1GB까지를 같은 주소로 번역해요.</p><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 276" width="612" height="276" role="img" aria-labelledby="code3-c2-title code3-c2-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code3-c2-title">반복문이 pd를 채우는 순서</title>
+  <desc id="code3-c2-desc">한 바퀴마다 edi는 8바이트 뒤의 칸으로, eax는 2MB 뒤의 주소로 옮겨 간다. 0x83, 0x200083, 0x400083부터 0x3FE00083까지 512칸이 적히고, 칸마다 물리 메모리 2MB 조각을 가리킨다.</desc>
+  <defs>
+    <marker id="code3-c2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <text x="8" y="16" font-size="13" font-weight="700" fill="#111111">edi가 가리키는 칸</text>
+  <text x="8" y="36" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#111111">add $ENTRY_SIZE, %edi</text>
+  <text x="196" y="16" font-size="13" font-weight="700" fill="#111111">pd에 적힌 eax 값</text>
+  <text x="196" y="36" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#111111">add $SIZE_2MB, %eax</text>
+  <text x="472" y="16" font-size="13" font-weight="700" fill="#111111">물리 메모리</text>
+  <text x="472" y="36" font-size="12" font-weight="500" fill="#555555">칸마다 2MB 조각</text>
+  <!-- 채워지는 pd (파랑은 여기 한 곳) -->
+  <rect x="196" y="48" width="132" height="220" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <rect x="472" y="48" width="132" height="220" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M196,96 L328,96" fill="none" stroke="#2F6FD0" stroke-width="1"/>
+  <path d="M472,96 L604,96" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M196,144 L328,144" fill="none" stroke="#2F6FD0" stroke-width="1"/>
+  <path d="M472,144 L604,144" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M196,192 L328,192" fill="none" stroke="#2F6FD0" stroke-width="1"/>
+  <path d="M472,192 L604,192" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M196,220 L328,220" fill="none" stroke="#2F6FD0" stroke-width="1"/>
+  <path d="M472,220 L604,220" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M144,72 L195,72" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c2-arrow)"/>
+  <path d="M328,72 L471,72" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c2-arrow)"/>
+  <text x="8" y="76" font-size="12" font-weight="600" fill="#555555">1바퀴</text>
+  <rect x="60" y="59" width="84" height="26" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="102" y="76" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">0x105000</text>
+  <text x="262" y="77" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x00000083</text>
+  <text x="538" y="77" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="500" fill="#111111" text-anchor="middle">0x00000000</text>
+  <path d="M102,85 L102,106" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c2-arrow)"/>
+  <text x="110" y="100" font-size="12" font-weight="600" fill="#555555">+8</text>
+  <path d="M328,84 H338 Q344,84 344,90 V102 Q344,108 338,108 H329" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c2-arrow)"/>
+  <text x="352" y="100" font-size="12" font-weight="600" fill="#555555">+0x200000</text>
+  <path d="M144,120 L195,120" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c2-arrow)"/>
+  <path d="M328,120 L471,120" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c2-arrow)"/>
+  <text x="8" y="124" font-size="12" font-weight="600" fill="#555555">2바퀴</text>
+  <rect x="60" y="107" width="84" height="26" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="102" y="124" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">0x105008</text>
+  <text x="262" y="125" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x00200083</text>
+  <text x="538" y="125" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="500" fill="#111111" text-anchor="middle">0x00200000</text>
+  <path d="M102,133 L102,154" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c2-arrow)"/>
+  <text x="110" y="148" font-size="12" font-weight="600" fill="#555555">+8</text>
+  <path d="M328,132 H338 Q344,132 344,138 V150 Q344,156 338,156 H329" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c2-arrow)"/>
+  <text x="352" y="148" font-size="12" font-weight="600" fill="#555555">+0x200000</text>
+  <path d="M144,168 L195,168" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c2-arrow)"/>
+  <path d="M328,168 L471,168" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c2-arrow)"/>
+  <text x="8" y="172" font-size="12" font-weight="600" fill="#555555">3바퀴</text>
+  <rect x="60" y="155" width="84" height="26" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="102" y="172" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">0x105010</text>
+  <text x="262" y="173" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x00400083</text>
+  <text x="538" y="173" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="500" fill="#111111" text-anchor="middle">0x00400000</text>
+  <path d="M144,244 L195,244" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c2-arrow)"/>
+  <path d="M328,244 L471,244" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c2-arrow)"/>
+  <text x="8" y="248" font-size="12" font-weight="600" fill="#555555">512바퀴</text>
+  <rect x="60" y="231" width="84" height="26" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="102" y="248" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">0x105FF8</text>
+  <text x="262" y="249" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x3FE00083</text>
+  <text x="538" y="249" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="500" fill="#111111" text-anchor="middle">0x3FE00000</text>
+  <circle cx="102" cy="201" r="1.3" fill="#555555"/>
+  <circle cx="102" cy="206" r="1.3" fill="#555555"/>
+  <circle cx="102" cy="211" r="1.3" fill="#555555"/>
+  <circle cx="262" cy="201" r="1.3" fill="#555555"/>
+  <circle cx="262" cy="206" r="1.3" fill="#555555"/>
+  <circle cx="262" cy="211" r="1.3" fill="#555555"/>
+  <circle cx="538" cy="201" r="1.3" fill="#555555"/>
+  <circle cx="538" cy="206" r="1.3" fill="#555555"/>
+  <circle cx="538" cy="211" r="1.3" fill="#555555"/>
+</svg><figcaption>한 바퀴마다 edi는 다음 칸으로, eax는 다음 2MB로 옮겨 가며 pd의 512칸을 채운다.</figcaption></figure>
+<table><thead><tr><th>바퀴</th><th><code>edi</code> (쓸 칸)</th><th><code>eax</code> (적는 값)</th><th>남은 <code>ecx</code></th></tr></thead><tbody><tr><td>1</td><td><code>0x105000</code></td><td><code>0x00000083</code></td><td>512</td></tr><tr><td>2</td><td><code>0x105008</code></td><td><code>0x00200083</code></td><td>511</td></tr><tr><td>3</td><td><code>0x105010</code></td><td><code>0x00400083</code></td><td>510</td></tr><tr><td>512</td><td><code>0x105FF8</code></td><td><code>0x3FE00083</code></td><td>1</td></tr></tbody></table>
 <p>칸은 8바이트인데 <code>eax</code>는 4바이트라서 두 번에 나눠 써요. 앞 4바이트에는 값을, 뒤 4바이트에는 0을 넣어요.</p></div></div></article>
 <article class="prob" data-rm='{"g": "C 코드 해석", "n": "C3", "t": "페이지 테이블", "i": 3, "of": 10}'><header class="ph" id="p-C3"><span class="pn">C3</span><h2>페이지 테이블</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>아래는 커널이 멈춘 뒤 QEMU로 페이지 테이블의 앞쪽 칸을 읽은 값이에요. 칸의 아래 12비트는 표시이고, 그 위가 주소예요. <code>pd</code>의 칸 하나는 2MB(<code>0x200000</code>)를 가리켜요. 커널이 가상 주소 <code>0x234567</code>을 읽으면 <code>pd</code>의 몇 번 칸을 거쳐 어느 물리 주소에 닿을까요?</p>
 <pre class="code">pml4  0번 칸   0x0000000000104023
 pdpt  0번 칸   0x0000000000105023
 pd    0번 칸   0x00000000000000e3
 pd    1번 칸   0x0000000000200083
-pd    2번 칸   0x0000000000400083</pre></div><div class="pa"><span class="al">답</span><p>1번 칸의 <code>0x200000</code>에 남은 거리 <code>0x34567</code>을 더해서, 똑같은 물리 주소 <code>0x234567</code>에 닿아요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>단계</th><th>읽은 칸</th><th>얻은 주소</th></tr></thead><tbody><tr><td>1</td><td><code>CR3</code>이 가리키는 <code>pml4</code>의 0번</td><td><code>0x104000</code> (<code>pdpt</code>)</td></tr><tr><td>2</td><td><code>pdpt</code>의 0번</td><td><code>0x105000</code> (<code>pd</code>)</td></tr><tr><td>3</td><td><code>pd</code>의 1번 (<code>0x234567</code> ÷ <code>0x200000</code> = 1)</td><td><code>0x200000</code></td></tr><tr><td>4</td><td>나머지 <code>0x34567</code>을 더함</td><td><code>0x234567</code></td></tr></tbody></table>
+pd    2번 칸   0x0000000000400083</pre></div><div class="pa"><span class="al">답</span><p>1번 칸의 <code>0x200000</code>에 남은 거리 <code>0x34567</code>을 더해서, 똑같은 물리 주소 <code>0x234567</code>에 닿아요.</p><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 296" width="612" height="296" role="img" aria-labelledby="code3-c3-title code3-c3-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code3-c3-title">가상 주소 0x234567이 닿는 곳</title>
+  <desc id="code3-c3-desc">0x234567을 0x200000으로 나누면 몫이 1이라 pd의 1번 칸을 고르고, 나머지 0x34567은 그 칸이 가리키는 0x200000에 더해져 물리 주소 0x234567에 닿는다.</desc>
+  <defs>
+    <marker id="code3-c3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <text x="8" y="18" font-size="12" font-weight="500" fill="#555555">CR3</text>
+  <rect x="8" y="28" width="100" height="32" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="58" y="49" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x103000</text>
+  <text x="288" y="18" font-size="12" font-weight="500" fill="#555555">커널이 읽는 가상 주소</text>
+  <text x="400" y="18" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111">0x234567</text>
+  <rect x="288" y="28" width="316" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M420,28 L420,60" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="354" y="49" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x200000</text>
+  <text x="512" y="49" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x34567</text>
+  <path d="M408,60 V152 Q408,160 400,160 H389" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c3-arrow)"/>
+  <text x="400" y="82" font-size="12" font-weight="600" fill="#555555" text-anchor="end">몫 1로 1번 칸</text>
+  <path d="M588,60 V212 Q588,220 580,220 H565" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c3-arrow)"/>
+  <text x="580" y="82" font-size="12" font-weight="600" fill="#555555" text-anchor="end">나머지를 더함</text>
+  <path d="M58,60 L58,103" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c3-arrow)"/>
+  <path d="M108,126 L147,126" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c3-arrow)"/>
+  <path d="M248,126 L287,126" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c3-arrow)"/>
+  <path d="M388,184 L463,184" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c3-arrow)"/>
+  <rect x="8" y="104" width="100" height="116" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M8,148 L108,148" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="58" y="121" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0번 칸</text>
+  <circle cx="58" cy="179" r="1.3" fill="#555555"/>
+  <circle cx="58" cy="184" r="1.3" fill="#555555"/>
+  <circle cx="58" cy="189" r="1.3" fill="#555555"/>
+  <text x="8" y="240" font-size="13" font-weight="700" fill="#111111">pml4</text>
+  <text x="8" y="257" font-size="12" font-weight="500" fill="#555555">0x103000</text>
+  <rect x="148" y="104" width="100" height="116" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M148,148 L248,148" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="198" y="121" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0번 칸</text>
+  <circle cx="198" cy="179" r="1.3" fill="#555555"/>
+  <circle cx="198" cy="184" r="1.3" fill="#555555"/>
+  <circle cx="198" cy="189" r="1.3" fill="#555555"/>
+  <text x="148" y="240" font-size="13" font-weight="700" fill="#111111">pdpt</text>
+  <text x="148" y="257" font-size="12" font-weight="500" fill="#555555">0x104000</text>
+  <rect x="288" y="104" width="100" height="116" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M288,148 L388,148" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="338" y="121" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0번 칸</text>
+  <text x="288" y="240" font-size="13" font-weight="700" fill="#111111">pd</text>
+  <text x="288" y="257" font-size="12" font-weight="500" fill="#555555">0x105000</text>
+  <text x="58" y="139" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">0x104023</text>
+  <text x="198" y="139" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">0x105023</text>
+  <text x="338" y="139" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0xe3</text>
+  <path d="M288,192 L388,192" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="338" y="165" font-size="12" font-weight="600" fill="#111111" text-anchor="middle">1번 칸</text>
+  <text x="338" y="183" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">0x200083</text>
+  <circle cx="338" cy="201" r="1.3" fill="#555555"/>
+  <circle cx="338" cy="206" r="1.3" fill="#555555"/>
+  <circle cx="338" cy="211" r="1.3" fill="#555555"/>
+  <text x="426" y="177" font-size="12" font-weight="600" fill="#555555" text-anchor="middle">0x200000</text>
+  <rect x="464" y="104" width="100" height="156" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M464,184 L564,184" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="514" y="148" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">앞 2MB</text>
+  <!-- 닿은 곳 (파랑은 여기 한 곳) -->
+  <rect x="464" y="208" width="100" height="24" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="514" y="225" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x234567</text>
+  <text x="464" y="280" font-size="13" font-weight="700" fill="#111111">물리 메모리</text>
+</svg><figcaption>0x234567을 나눈 몫 1이 pd의 1번 칸을 고르고, 나머지 0x34567이 0x200000에 더해진다.</figcaption></figure>
+<table><thead><tr><th>단계</th><th>읽은 칸</th><th>얻은 주소</th></tr></thead><tbody><tr><td>1</td><td><code>CR3</code>이 가리키는 <code>pml4</code>의 0번</td><td><code>0x104000</code> (<code>pdpt</code>)</td></tr><tr><td>2</td><td><code>pdpt</code>의 0번</td><td><code>0x105000</code> (<code>pd</code>)</td></tr><tr><td>3</td><td><code>pd</code>의 1번 (<code>0x234567</code> ÷ <code>0x200000</code> = 1)</td><td><code>0x200000</code></td></tr><tr><td>4</td><td>나머지 <code>0x34567</code>을 더함</td><td><code>0x234567</code></td></tr></tbody></table>
 <p><code>pd</code>의 0번 칸만 <code>83</code>이 아니라 <code>e3</code>인 건, 커널이 이미 그 2MB를 읽고 써서 CPU가 "쓴 적 있음" 표시를 남겼기 때문이에요.</p></div></div></article>
 <article class="prob" data-rm='{"g": "C 코드 해석", "n": "C4", "t": "롱 모드 켜기", "i": 4, "of": 10}'><header class="ph" id="p-C4"><span class="pn">C4</span><h2>롱 모드 켜기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header><div class="pq"><p>아래는 CPU를 롱 모드로 바꾸는 코드예요. <code>CR</code>로 시작하는 레지스터와 <code>EFER</code>는 값을 읽고, 고치고, 다시 쓰는 방식으로 바꿔요. 번호가 붙은 네 부분은 각각 무엇을 하고, (4)를 맨 마지막에 두는 이유는 무엇일까요?</p>
 <pre class="code"><span class="k">mov</span>  <span class="r">%cr4</span>, <span class="r">%eax</span>              <span class="c"># (1)</span>
@@ -863,7 +1092,59 @@ pd    2번 칸   0x0000000000400083</pre></div><div class="pa"><span class="al">
 
 <span class="k">mov</span>  <span class="r">%cr0</span>, <span class="r">%eax</span>
 <span class="k">or</span>   <span class="n">$CR0_PG</span>, <span class="r">%eax</span>
-<span class="k">mov</span>  <span class="r">%eax</span>, <span class="r">%cr0</span></pre></div><div class="pa"><span class="al">답</span><p>롱 모드를 예약하지 않은 채 페이징이 켜져서 CPU가 표를 다른 형식으로 읽고, 다음 명령을 찾지 못해 예외가 세 번 겹치며 재부팅돼요.</p><div class="pe"><span class="el">해설</span><p>QEMU에 예외 기록을 켜고 실제로 돌린 결과예요(<code>-d int</code>, 필요한 부분만).</p>
+<span class="k">mov</span>  <span class="r">%eax</span>, <span class="r">%cr0</span></pre></div><div class="pa"><span class="al">답</span><p>롱 모드를 예약하지 않은 채 페이징이 켜져서 CPU가 표를 다른 형식으로 읽고, 다음 명령을 찾지 못해 예외가 세 번 겹치며 재부팅돼요.</p><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 268" width="612" height="268" role="img" aria-labelledby="code3-c5-title code3-c5-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code3-c5-title">한 줄을 빠뜨렸을 때의 두 갈래</title>
+  <desc id="code3-c5-desc">or $EFER_LME 줄이 있으면 페이징을 켤 때 롱 모드로 들어간다. 빠뜨리면 CPU가 표를 다른 형식으로 읽어 페이지 폴트, 더블 폴트, 트리플 폴트가 이어지고 재부팅된다.</desc>
+  <defs>
+    <marker id="code3-c5-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <text x="8" y="18" font-size="13" font-weight="700" fill="#111111">줄이 있을 때</text>
+  <text x="8" y="110" font-size="13" font-weight="700" fill="#111111">줄을 빠뜨렸을 때</text>
+  <path d="M160,54 L195,54" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c5-arrow)"/>
+  <path d="M340,54 L375,54" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c5-arrow)"/>
+  <path d="M160,146 L195,146" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c5-arrow)"/>
+  <path d="M340,146 L375,146" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c5-arrow)"/>
+  <path d="M490,172 V182 Q490,190 482,190 H72 Q64,190 64,198 V207" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c5-arrow)"/>
+  <path d="M120,234 L183,234" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c5-arrow)"/>
+  <path d="M296,234 L359,234" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c5-arrow)"/>
+  <path d="M472,234 L495,234" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c5-arrow)"/>
+  <rect x="8" y="28" width="152" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="84" y="50" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">or $EFER_LME, %eax</text>
+  <text x="84" y="69" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">롱 모드를 예약함</text>
+  <rect x="196" y="28" width="144" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="268" y="50" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">or $CR0_PG, %eax</text>
+  <text x="268" y="69" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">페이징을 켬</text>
+  <rect x="376" y="28" width="228" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="490" y="50" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">롱 모드로 들어감</text>
+  <text x="490" y="69" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">다음 명령을 찾아 계속 실행</text>
+  <!-- 빠뜨린 줄 (파랑은 여기 한 곳) -->
+  <rect x="8" y="120" width="152" height="52" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <text x="84" y="142" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle" text-decoration="line-through">or $EFER_LME, %eax</text>
+  <text x="84" y="161" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">예약하지 않음</text>
+  <rect x="196" y="120" width="144" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="268" y="142" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">or $CR0_PG, %eax</text>
+  <text x="268" y="161" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">페이징을 켬</text>
+  <rect x="376" y="120" width="228" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="490" y="142" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">표를 다른 형식으로 읽음</text>
+  <text x="490" y="161" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">다음 명령을 찾지 못함</text>
+  <rect x="8" y="208" width="112" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="64" y="230" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">페이지 폴트</text>
+  <text x="64" y="249" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">v=0e</text>
+  <rect x="184" y="208" width="112" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="240" y="230" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">더블 폴트</text>
+  <text x="240" y="249" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">v=08</text>
+  <rect x="360" y="208" width="112" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="416" y="230" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">트리플 폴트</text>
+  <text x="416" y="249" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">CPU 재설정</text>
+  <rect x="496" y="208" width="108" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="550" y="230" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">재부팅</text>
+  <text x="550" y="249" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">처음부터 되풀이</text>
+  <text x="150" y="226" font-size="12" font-weight="600" fill="#555555" text-anchor="middle">처리기</text>
+  <text x="150" y="250" font-size="12" font-weight="600" fill="#555555" text-anchor="middle">없음</text>
+  <text x="326" y="226" font-size="12" font-weight="600" fill="#555555" text-anchor="middle">처리기</text>
+  <text x="326" y="250" font-size="12" font-weight="600" fill="#555555" text-anchor="middle">없음</text>
+</svg><figcaption>롱 모드를 예약하는 한 줄이 빠지면 페이징을 켜자마자 예외가 세 번 겹쳐 재부팅을 되풀이한다.</figcaption></figure>
+<p>QEMU에 예외 기록을 켜고 실제로 돌린 결과예요(<code>-d int</code>, 필요한 부분만).</p>
 <pre class="code">v=0e  IP=0010:00000000001000ab   (페이지 폴트)
 v=08  IP=0010:00000000001000ab   (더블 폴트)
 Triple fault</pre>
@@ -983,7 +1264,61 @@ Triple fault</pre>
 <span class="d">.bss</span>    <span class="k">ALIGN</span>(<span class="n">PAGE_SIZE</span>) : { *(<span class="k">COMMON</span>) *(<span class="d">.bss</span>*) }
 
 . = <span class="k">ALIGN</span>(<span class="n">PAGE_SIZE</span>);
-_kernel_end = .;</pre></div><div class="pa"><span class="al">답</span><p>문자열은 읽기만 해야 해서 권한을 따로 주려고 페이지를 나누고, <code>_kernel_end</code>는 커널이 끝나고 빈 메모리가 시작되는 주소를 알려 줘요.</p><div class="pe"><span class="el">해설</span><p>빌드한 kernel.elf를 <code>readelf -lW</code>로 본 결과예요.</p>
+_kernel_end = .;</pre></div><div class="pa"><span class="al">답</span><p>문자열은 읽기만 해야 해서 권한을 따로 주려고 페이지를 나누고, <code>_kernel_end</code>는 커널이 끝나고 빈 메모리가 시작되는 주소를 알려 줘요.</p><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 276" width="612" height="276" role="img" aria-labelledby="code3-c8-title code3-c8-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code3-c8-title">페이지마다 다른 권한과 커널의 끝</title>
+  <desc id="code3-c8-desc">linker.ld의 줄마다 새 페이지가 시작된다. 0x100000의 헤더와 코드는 읽기와 실행, 0x101000의 문자열은 읽기, 0x102000부터의 변수와 표와 스택은 읽기와 쓰기가 되고, 0x10A000의 _kernel_end부터는 빈 메모리다.</desc>
+  <defs>
+    <marker id="code3-c8-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <text x="8" y="18" font-size="13" font-weight="700" fill="#111111">linker.ld</text>
+  <text x="272" y="18" font-size="13" font-weight="700" fill="#111111">메모리</text>
+  <text x="318" y="18" font-size="12" font-weight="500" fill="#555555">위가 높은 주소</text>
+  <text x="472" y="18" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">읽기</text>
+  <text x="528" y="18" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">쓰기</text>
+  <text x="584" y="18" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">실행</text>
+  <rect x="272" y="76" width="152" height="180" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M272,30 L272,76" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="3,3"/>
+  <path d="M424,30 L424,76" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="348" y="50" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">빈 메모리</text>
+  <text x="348" y="67" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">커널 밖</text>
+  <text x="528" y="58" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">2단계에서 나눠 줄 자리</text>
+  <path d="M272,124 L424,124" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <path d="M272,164 L424,164" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M272,212 L424,212" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="348" y="104" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">페이지 테이블, 스택</text>
+  <text x="348" y="148" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">변수, GDT</text>
+  <text x="348" y="192" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">문자열</text>
+  <text x="348" y="238" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">헤더와 코드</text>
+  <text x="8" y="260" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">.text</text>
+  <path d="M52,256 L271,256" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c8-arrow)"/>
+  <text x="264" y="250" font-size="12" font-weight="500" fill="#555555" text-anchor="end">0x100000</text>
+  <text x="8" y="216" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">.rodata ALIGN(PAGE_SIZE)</text>
+  <path d="M192,212 L271,212" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c8-arrow)"/>
+  <text x="264" y="206" font-size="12" font-weight="500" fill="#555555" text-anchor="end">0x101000</text>
+  <text x="8" y="168" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">.data   ALIGN(PAGE_SIZE)</text>
+  <path d="M192,164 L271,164" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c8-arrow)"/>
+  <text x="264" y="158" font-size="12" font-weight="500" fill="#555555" text-anchor="end">0x102000</text>
+  <text x="8" y="128" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">.bss    ALIGN(PAGE_SIZE)</text>
+  <path d="M192,124 L271,124" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c8-arrow)"/>
+  <text x="264" y="118" font-size="12" font-weight="500" fill="#555555" text-anchor="end">0x103000</text>
+  <path d="M432,164 L604,164" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <path d="M432,212 L604,212" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <path d="M432,256 L604,256" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <circle cx="472" cy="120" r="6" fill="#111111" stroke="#111111" stroke-width="1.2"/>
+  <circle cx="528" cy="120" r="6" fill="#111111" stroke="#111111" stroke-width="1.2"/>
+  <circle cx="584" cy="120" r="6" fill="none" stroke="#8a8a8a" stroke-width="1.2"/>
+  <circle cx="472" cy="188" r="6" fill="#111111" stroke="#111111" stroke-width="1.2"/>
+  <circle cx="528" cy="188" r="6" fill="none" stroke="#8a8a8a" stroke-width="1.2"/>
+  <circle cx="584" cy="188" r="6" fill="none" stroke="#8a8a8a" stroke-width="1.2"/>
+  <circle cx="472" cy="234" r="6" fill="#111111" stroke="#111111" stroke-width="1.2"/>
+  <circle cx="528" cy="234" r="6" fill="none" stroke="#8a8a8a" stroke-width="1.2"/>
+  <circle cx="584" cy="234" r="6" fill="#111111" stroke="#111111" stroke-width="1.2"/>
+  <!-- 커널의 끝 (파랑은 여기 한 곳) -->
+  <path d="M128,76 L604,76" fill="none" stroke="#2F6FD0" stroke-width="2"/>
+  <text x="8" y="80" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#2F6FD0">_kernel_end = .;</text>
+  <text x="264" y="70" font-size="12" font-weight="700" fill="#2F6FD0" text-anchor="end">0x10A000</text>
+</svg><figcaption>linker.ld의 줄마다 새 페이지가 시작되어 권한이 갈리고, _kernel_end부터는 빈 메모리다.</figcaption></figure>
+<p>빌드한 kernel.elf를 <code>readelf -lW</code>로 본 결과예요.</p>
 <table><thead><tr><th>시작 주소</th><th>들어 있는 것</th><th>권한</th></tr></thead><tbody><tr><td><code>0x100000</code></td><td>헤더와 코드</td><td>읽기, 실행</td></tr><tr><td><code>0x101000</code></td><td>문자열 (<code>.rodata</code>)</td><td>읽기</td></tr><tr><td><code>0x102000</code></td><td>변수, GDT, 표, 스택</td><td>읽기, 쓰기</td></tr><tr><td><code>0x10A000</code></td><td><code>_kernel_end</code></td><td>(커널 밖)</td></tr></tbody></table>
 <p><code>_kernel_end</code>는 변수가 아니라 링커가 이름을 붙인 주소예요. 2단계에서 메모리를 나눠 줄 때, 커널이 쓰는 자리를 피하는 데 써요.</p></div></div></article>
 <article class="prob" data-rm='{"g": "C 코드 해석", "n": "C9", "t": "실행 결과 읽기", "i": 9, "of": 10}'><header class="ph" id="p-C9"><span class="pn">C9</span><h2>실행 결과 읽기</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>아래는 1-3 커널이 멈춘 뒤 QEMU 모니터에서 <code>info registers</code>로 본 값의 일부예요. <code>stack_top</code>은 <code>0x10A000</code>이에요. <code>CS</code>, <code>CR3</code>, <code>RDI</code>의 값은 코드의 어느 줄이 만들었고, <code>RSP</code>가 <code>stack_top</code>보다 8 작은 이유는 무엇일까요?</p>
@@ -991,7 +1326,58 @@ _kernel_end = .;</pre></div><div class="pa"><span class="al">답</span><p>문자
 RBP=0000000000000000  RSP=0000000000109ff8
 CS =0008 ... CS64
 CR0=80000011  CR3=0000000000103000  CR4=00000020
-EFER=0000000000000500</pre></div><div class="pa"><span class="al">답</span><p><code>CS</code>는 <code>ljmpl</code>, <code>CR3</code>은 <code>mov %eax, %cr3</code>, <code>RDI</code>는 <code>movl saved_magic(%rip), %edi</code>가 만들었고, <code>RSP</code>는 <code>call</code>이 8바이트짜리 돌아올 주소를 스택에 넣어서 8 줄었어요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>값</th><th>만든 코드</th><th>뜻</th></tr></thead><tbody><tr><td><code>CS=0008</code>, <code>CS64</code></td><td><code>ljmpl $CODE_SEGMENT, $start64</code></td><td>64비트 코드 칸을 쓰는 중</td></tr><tr><td><code>CR0=80000011</code></td><td><code>or $CR0_PG, %eax</code></td><td>31번 비트가 켜져 페이징 중</td></tr><tr><td><code>CR3=103000</code></td><td><code>mov $pml4, %eax</code> 다음 줄</td><td>첫째 표의 주소</td></tr><tr><td><code>CR4=20</code></td><td><code>or $CR4_PAE, %eax</code></td><td>8바이트 칸</td></tr><tr><td><code>EFER=500</code></td><td><code>or $EFER_LME, %eax</code></td><td>커널이 켠 <code>0x100</code> + CPU가 켠 <code>0x400</code></td></tr><tr><td><code>RDI=36d76289</code></td><td><code>movl saved_magic(%rip), %edi</code></td><td>첫째 인자, GRUB의 확인 값</td></tr></tbody></table>
+EFER=0000000000000500</pre></div><div class="pa"><span class="al">답</span><p><code>CS</code>는 <code>ljmpl</code>, <code>CR3</code>은 <code>mov %eax, %cr3</code>, <code>RDI</code>는 <code>movl saved_magic(%rip), %edi</code>가 만들었고, <code>RSP</code>는 <code>call</code>이 8바이트짜리 돌아올 주소를 스택에 넣어서 8 줄었어요.</p><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 288" width="612" height="288" role="img" aria-labelledby="code3-c9-title code3-c9-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code3-c9-title">call 앞뒤의 스택</title>
+  <desc id="code3-c9-desc">call 전에는 RSP가 stack_top인 0x10A000을 가리킨다. call이 8바이트짜리 돌아올 주소를 넣으면 RSP는 0x109FF8이 된다. CR3, CS, RDI의 값도 각각 코드 한 줄이 만들었다.</desc>
+  <defs>
+    <marker id="code3-c9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <text x="172" y="18" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">call 전</text>
+  <text x="440" y="18" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">call 뒤</text>
+  <rect x="112" y="40" width="120" height="96" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M112,88 L232,88" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M112,136 L112,152" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="3,3"/>
+  <path d="M232,136 L232,152" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="3,3"/>
+  <rect x="380" y="40" width="120" height="96" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M380,88 L500,88" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M380,136 L380,152" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="3,3"/>
+  <path d="M500,136 L500,152" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="172" y="68" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">비어 있음</text>
+  <text x="172" y="116" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">비어 있음</text>
+  <text x="440" y="116" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">비어 있음</text>
+  <!-- call이 넣은 값 (파랑은 여기 한 곳) -->
+  <rect x="380" y="40" width="120" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="440" y="62" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">돌아올 주소</text>
+  <text x="440" y="79" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">8바이트</text>
+  <text x="8" y="44" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111">RSP</text>
+  <text x="8" y="62" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">0x10A000</text>
+  <text x="8" y="79" font-size="12" font-weight="500" fill="#555555">stack_top</text>
+  <path d="M44,40 L111,40" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c9-arrow)"/>
+  <path d="M242,64 L370,64" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c9-arrow)"/>
+  <text x="306" y="54" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">call kernel_main</text>
+  <text x="306" y="82" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">주소를 넣고 점프</text>
+  <text x="508" y="44" font-size="12" font-weight="500" fill="#555555">0x10A000</text>
+  <path d="M564,88 L501,88" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c9-arrow)"/>
+  <text x="571" y="92" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111">RSP</text>
+  <text x="538" y="110" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">0x109FF8</text>
+  <text x="306" y="126" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">아래로 갈수록</text>
+  <text x="306" y="143" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">낮은 주소</text>
+  <path d="M8,168 L604,168" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="8" y="192" font-size="13" font-weight="700" fill="#111111">나머지 값을 만든 줄</text>
+  <text x="8" y="216" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#111111">mov %eax, %cr3</text>
+  <path d="M62,224 L62,247" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c9-arrow)"/>
+  <rect x="8" y="248" width="108" height="32" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="62" y="269" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">CR3=103000</text>
+  <text x="148" y="216" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#111111">ljmpl $CODE_SEGMENT, $start64</text>
+  <path d="M202,224 L202,247" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c9-arrow)"/>
+  <rect x="148" y="248" width="108" height="32" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="202" y="269" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">CS=0008</text>
+  <text x="402" y="216" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#111111">movl saved_magic(%rip), %edi</text>
+  <path d="M456,224 L456,247" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c9-arrow)"/>
+  <rect x="402" y="248" width="108" height="32" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="456" y="269" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">RDI=36d76289</text>
+</svg><figcaption>call이 8바이트짜리 돌아올 주소를 넣어 RSP가 0x10A000에서 0x109FF8로 내려간다.</figcaption></figure>
+<table><thead><tr><th>값</th><th>만든 코드</th><th>뜻</th></tr></thead><tbody><tr><td><code>CS=0008</code>, <code>CS64</code></td><td><code>ljmpl $CODE_SEGMENT, $start64</code></td><td>64비트 코드 칸을 쓰는 중</td></tr><tr><td><code>CR0=80000011</code></td><td><code>or $CR0_PG, %eax</code></td><td>31번 비트가 켜져 페이징 중</td></tr><tr><td><code>CR3=103000</code></td><td><code>mov $pml4, %eax</code> 다음 줄</td><td>첫째 표의 주소</td></tr><tr><td><code>CR4=20</code></td><td><code>or $CR4_PAE, %eax</code></td><td>8바이트 칸</td></tr><tr><td><code>EFER=500</code></td><td><code>or $EFER_LME, %eax</code></td><td>커널이 켠 <code>0x100</code> + CPU가 켠 <code>0x400</code></td></tr><tr><td><code>RDI=36d76289</code></td><td><code>movl saved_magic(%rip), %edi</code></td><td>첫째 인자, GRUB의 확인 값</td></tr></tbody></table>
 <p>1-2에서 "<code>call</code>은 돌아올 주소를 스택에 넣는다"고 배운 것이 실제 숫자로 보이는 자리예요. 64비트라서 4가 아니라 8이 줄어요.</p></div></div></article>
 <article class="prob" data-rm='{"g": "C 코드 해석", "n": "C10", "t": "빌드", "i": 10, "of": 10}'><header class="ph" id="p-C10"><span class="pn">C10</span><h2>빌드</h2><span class="lv" title="난이도"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></header><div class="pq"><p>아래는 C 파일이 생기면서 Makefile에서 바뀐 부분이에요. 빌드 옵션은 중요한 것만 남겼어요. 만약 <code>ld</code> 줄에서 <code>build/kernel/main.o</code>를 빠뜨리면 빌드의 어느 단계에서 무슨 문제가 생길까요?</p>
 <pre class="code"><span class="l">iso/boot/kernel.elf</span>: build/boot/boot.o build/kernel/main.o linker.ld
@@ -1001,7 +1387,56 @@ EFER=0000000000000500</pre></div><div class="pa"><span class="al">답</span><p><
 
 <span class="l">build/kernel/main.o</span>: kernel/main.c
 	<span class="k">gcc</span> <span class="d">-ffreestanding</span> <span class="d">-mno-red-zone</span> <span class="d">-m64</span> <span class="d">-O2</span> \
-	    <span class="d">-c</span> kernel/main.c <span class="d">-o</span> build/kernel/main.o</pre></div><div class="pa"><span class="al">답</span><p><code>as</code>와 <code>gcc</code>는 성공하지만, <code>ld</code>가 boot.o의 <code>call kernel_main</code>에 채울 주소를 찾지 못해 링크 단계에서 오류가 나요.</p><div class="pe"><span class="el">해설</span><pre class="code">ld: build/boot/boot.o: in function `start64':
+	    <span class="d">-c</span> kernel/main.c <span class="d">-o</span> build/kernel/main.o</pre></div><div class="pa"><span class="al">답</span><p><code>as</code>와 <code>gcc</code>는 성공하지만, <code>ld</code>가 boot.o의 <code>call kernel_main</code>에 채울 주소를 찾지 못해 링크 단계에서 오류가 나요.</p><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 292" width="612" height="292" role="img" aria-labelledby="code3-c10-title code3-c10-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code3-c10-title">kernel_main 자리를 채우는 ld</title>
+  <desc id="code3-c10-desc">boot.o에는 kernel_main의 주소가 들어갈 자리가 비어 있다. main.o를 함께 넘기면 ld가 그 자리를 채워 kernel.elf를 만들고, 빠뜨리면 undefined reference 오류로 멈춘다.</desc>
+  <defs>
+    <marker id="code3-c10-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <text x="8" y="18" font-size="13" font-weight="700" fill="#111111">main.o를 함께 넘김</text>
+  <path d="M284,52 L319,52" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c10-arrow)"/>
+  <path d="M376,80 L407,80" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c10-arrow)"/>
+  <rect x="8" y="30" width="276" height="44" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="20" y="57" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111">boot.o</text>
+  <text x="80" y="56" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">call</text>
+  <rect x="116" y="40" width="156" height="24" fill="#ffffff" stroke="#555555" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="194" y="56" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">kernel_main 자리 비어 있음</text>
+  <rect x="320" y="30" width="56" height="100" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="348" y="78" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">ld</text>
+  <text x="348" y="96" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">링커</text>
+  <text x="8" y="170" font-size="13" font-weight="700" fill="#111111">main.o를 빠뜨림</text>
+  <path d="M284,204 L319,204" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c10-arrow)"/>
+  <path d="M376,232 L407,232" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c10-arrow)"/>
+  <rect x="8" y="182" width="276" height="44" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="20" y="209" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111">boot.o</text>
+  <text x="80" y="208" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">call</text>
+  <rect x="116" y="192" width="156" height="24" fill="#ffffff" stroke="#555555" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="194" y="208" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">kernel_main 자리 비어 있음</text>
+  <rect x="320" y="182" width="56" height="100" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="348" y="230" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">ld</text>
+  <text x="348" y="248" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">링커</text>
+  <path d="M284,108 L319,108" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c10-arrow)"/>
+  <rect x="8" y="86" width="276" height="44" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="20" y="113" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111">main.o</text>
+  <rect x="116" y="96" width="156" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="194" y="112" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">kernel_main</text>
+  <rect x="8" y="238" width="276" height="44" rx="6" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="20" y="265" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#555555">main.o</text>
+  <text x="194" y="264" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">넘기지 않음</text>
+  <rect x="408" y="38" width="196" height="84" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="506" y="61" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">kernel.elf</text>
+  <text x="432" y="89" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">call</text>
+  <rect x="468" y="73" width="112" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="524" y="89" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">kernel_main</text>
+  <text x="506" y="113" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">ld가 자리를 채움</text>
+  <path d="M8,146 L604,146" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <!-- 오류 (파랑은 여기 한 곳) -->
+  <rect x="408" y="190" width="196" height="84" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="506" y="214" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">undefined reference</text>
+  <text x="506" y="234" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">to `kernel_main'</text>
+  <text x="506" y="258" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">채울 주소를 못 찾아 멈춤</text>
+</svg><figcaption>main.o를 함께 넘기면 ld가 boot.o의 빈자리를 채우고, 빠뜨리면 채울 주소를 못 찾아 멈춘다.</figcaption></figure>
+<pre class="code">ld: build/boot/boot.o: in function `start64':
 (.text+0xcf): undefined reference to `kernel_main'</pre>
 <ol><li><code>as</code>는 <code>kernel_main</code>이 어디 있는지 몰라도 자리를 비우고 재배치 쪽지를 남겨요.</li><li><code>ld</code>는 모든 <code>.o</code>를 모아 그 이름을 찾는데, main.o가 없으니 찾지 못해요.</li></ol>
 <table><thead><tr><th>옵션</th><th>까닭</th></tr></thead><tbody><tr><td><code>-ffreestanding</code></td><td>운영체제와 표준 라이브러리가 없는 곳에서 돌 코드라고 알림</td></tr><tr><td><code>-mno-red-zone</code></td><td>스택 아래쪽을 몰래 쓰지 않게 함. 인터럽트가 덮어쓸 수 있어서</td></tr><tr><td><code>-c</code></td><td>링크하지 말고 <code>.o</code>까지만 만듦</td></tr></tbody></table></div></div></article>
@@ -1028,7 +1463,50 @@ EFER=0000000000000500</pre></div><div class="pa"><span class="al">답</span><p><
 
     <span class="k">movl</span> saved_magic(<span class="r">%rip</span>), <span class="r">%edi</span>
     <span class="k">movl</span> saved_boot_info(<span class="r">%rip</span>), <span class="r">%esi</span>
-    <span class="k">call</span> kernel_main</pre></div><div class="pa"><span class="al">답</span><p>표를 채우고 롱 모드를 켠 뒤 64비트 코드로 점프해서, 데이터 칸과 스택을 다시 맞추고 인자 두 개를 넣어 <code>kernel_main</code>을 부르며, <code>ljmpl</code> 앞은 32비트 명령이고 뒤는 64비트 명령이에요.</p><div class="pe"><span class="el">해설</span><table><thead><tr><th>줄</th><th>하는 일</th></tr></thead><tbody><tr><td><code>lgdt</code></td><td>새 GDT의 위치를 알림</td></tr><tr><td><code>ljmpl</code></td><td><code>CS</code>를 <code>0x08</code>로 바꾸며 <code>start64</code>로 점프</td></tr><tr><td><code>mov %ax, %ds</code> … <code>%ss</code></td><td>데이터 세그먼트 레지스터를 새 GDT의 <code>0x10</code> 칸으로 맞춤</td></tr><tr><td><code>lea stack_top(%rip), %rsp</code></td><td>8바이트 레지스터로 스택을 다시 잡음</td></tr><tr><td><code>movl … %edi</code>, <code>%esi</code></td><td>첫째, 둘째 인자를 넣음</td></tr><tr><td><code>call kernel_main</code></td><td>C 함수로 넘어감</td></tr></tbody></table>
+    <span class="k">call</span> kernel_main</pre></div><div class="pa"><span class="al">답</span><p>표를 채우고 롱 모드를 켠 뒤 64비트 코드로 점프해서, 데이터 칸과 스택을 다시 맞추고 인자 두 개를 넣어 <code>kernel_main</code>을 부르며, <code>ljmpl</code> 앞은 32비트 명령이고 뒤는 64비트 명령이에요.</p><div class="pe"><span class="el">해설</span><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 260" width="612" height="260" role="img" aria-labelledby="code3-d1-title code3-d1-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code3-d1-title">ljmpl을 경계로 나눈 전체 흐름</title>
+  <desc id="code3-d1-desc">ljmpl 앞에서는 32비트 명령으로 페이지 테이블을 채우고 롱 모드를 켜고 lgdt를 한다. ljmpl 뒤에서는 64비트 명령으로 세그먼트, 스택, 인자를 맞추고 kernel_main을 부른다.</desc>
+  <defs>
+    <marker id="code3-d1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <text x="8" y="18" font-size="14" font-weight="700" fill="#111111">32비트 명령</text>
+  <path d="M8,124 L424,124" fill="none" stroke="#111111" stroke-width="1" stroke-dasharray="5,4"/>
+  <path d="M188,56 L215,56" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-d1-arrow)"/>
+  <path d="M396,56 L423,56" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-d1-arrow)"/>
+  <path d="M514,84 L514,99" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-d1-arrow)"/>
+  <path d="M514,148 V156 Q514,164 506,164 H78 Q70,164 70,172 V187" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-d1-arrow)"/>
+  <rect x="8" y="28" width="180" height="56" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="98" y="52" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">페이지 테이블 채움</text>
+  <text x="98" y="71" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">pml4, pdpt, pd</text>
+  <rect x="216" y="28" width="180" height="56" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="306" y="52" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">롱 모드 켬</text>
+  <text x="306" y="71" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">CR4, CR3, EFER, CR0</text>
+  <rect x="424" y="28" width="180" height="56" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="514" y="52" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">새 GDT 알림</text>
+  <text x="514" y="71" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">lgdt gdt64_pointer</text>
+  <text x="8" y="112" font-size="12" font-weight="500" fill="#555555">롱 모드가 켜진 뒤에도 여기까지는 32비트로 읽음</text>
+  <text x="8" y="148" font-size="14" font-weight="700" fill="#111111">64비트 명령</text>
+  <!-- 경계 (파랑은 여기 한 곳) -->
+  <rect x="424" y="100" width="180" height="48" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="514" y="121" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">ljmpl</text>
+  <text x="514" y="139" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">CS를 0x08로 바꾸며 점프</text>
+  <rect x="8" y="188" width="124" height="56" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="70" y="212" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">세그먼트 맞춤</text>
+  <text x="70" y="231" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">%ds … %ss</text>
+  <path d="M132,216 L155,216" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-d1-arrow)"/>
+  <rect x="156" y="188" width="124" height="56" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="218" y="212" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">스택 다시 잡음</text>
+  <text x="218" y="231" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">%rsp, %rbp</text>
+  <path d="M280,216 L303,216" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-d1-arrow)"/>
+  <rect x="304" y="188" width="124" height="56" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="366" y="212" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">인자 넣음</text>
+  <text x="366" y="231" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">%edi, %esi</text>
+  <path d="M428,216 L451,216" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-d1-arrow)"/>
+  <rect x="452" y="188" width="152" height="56" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="528" y="212" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">C 함수 부름</text>
+  <text x="528" y="231" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">call kernel_main</text>
+</svg><figcaption>ljmpl을 경계로 앞은 32비트 명령이 롱 모드를 켜고, 뒤는 64비트 명령이 kernel_main을 부를 준비를 한다.</figcaption></figure>
+<table><thead><tr><th>줄</th><th>하는 일</th></tr></thead><tbody><tr><td><code>lgdt</code></td><td>새 GDT의 위치를 알림</td></tr><tr><td><code>ljmpl</code></td><td><code>CS</code>를 <code>0x08</code>로 바꾸며 <code>start64</code>로 점프</td></tr><tr><td><code>mov %ax, %ds</code> … <code>%ss</code></td><td>데이터 세그먼트 레지스터를 새 GDT의 <code>0x10</code> 칸으로 맞춤</td></tr><tr><td><code>lea stack_top(%rip), %rsp</code></td><td>8바이트 레지스터로 스택을 다시 잡음</td></tr><tr><td><code>movl … %edi</code>, <code>%esi</code></td><td>첫째, 둘째 인자를 넣음</td></tr><tr><td><code>call kernel_main</code></td><td>C 함수로 넘어감</td></tr></tbody></table>
 <p><code>(%rip)</code>는 "지금 실행하는 자리에서 얼마나 떨어져 있나"로 주소를 적는 64비트 방식이에요.</p>
 <p>스스로 확인할 것은 네 가지예요.</p>
 <ol><li>페이지 테이블을 롱 모드보다 먼저 채우는 이유를 말했나요?</li><li>롱 모드가 켜지는 순간과 64비트 명령을 읽기 시작하는 순간을 구별했나요?</li><li><code>kernel_main</code>을 부르기 전에 스택과 인자를 준비한다고 말했나요?</li><li>GRUB이 준 확인 값이 <code>kernel_main</code>의 첫째 인자가 되기까지를 말했나요?</li></ol></div></div></article>

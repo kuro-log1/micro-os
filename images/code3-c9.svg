@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 288" width="612" height="288" role="img" aria-labelledby="code3-c9-title code3-c9-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code3-c9-title">call 앞뒤의 스택</title>
+  <desc id="code3-c9-desc">call 전에는 RSP가 stack_top인 0x10A000을 가리킨다. call이 8바이트짜리 돌아올 주소를 넣으면 RSP는 0x109FF8이 된다. CR3, CS, RDI의 값도 각각 코드 한 줄이 만들었다.</desc>
+  <defs>
+    <marker id="code3-c9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <text x="172" y="18" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">call 전</text>
+  <text x="440" y="18" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">call 뒤</text>
+  <rect x="112" y="40" width="120" height="96" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M112,88 L232,88" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M112,136 L112,152" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="3,3"/>
+  <path d="M232,136 L232,152" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="3,3"/>
+  <rect x="380" y="40" width="120" height="96" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M380,88 L500,88" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M380,136 L380,152" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="3,3"/>
+  <path d="M500,136 L500,152" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="172" y="68" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">비어 있음</text>
+  <text x="172" y="116" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">비어 있음</text>
+  <text x="440" y="116" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">비어 있음</text>
+  <!-- call이 넣은 값 (파랑은 여기 한 곳) -->
+  <rect x="380" y="40" width="120" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="440" y="62" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">돌아올 주소</text>
+  <text x="440" y="79" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">8바이트</text>
+  <text x="8" y="44" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111">RSP</text>
+  <text x="8" y="62" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">0x10A000</text>
+  <text x="8" y="79" font-size="12" font-weight="500" fill="#555555">stack_top</text>
+  <path d="M44,40 L111,40" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c9-arrow)"/>
+  <path d="M242,64 L370,64" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c9-arrow)"/>
+  <text x="306" y="54" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">call kernel_main</text>
+  <text x="306" y="82" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">주소를 넣고 점프</text>
+  <text x="508" y="44" font-size="12" font-weight="500" fill="#555555">0x10A000</text>
+  <path d="M564,88 L501,88" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c9-arrow)"/>
+  <text x="571" y="92" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="14" font-weight="700" fill="#111111">RSP</text>
+  <text x="538" y="110" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">0x109FF8</text>
+  <text x="306" y="126" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">아래로 갈수록</text>
+  <text x="306" y="143" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">낮은 주소</text>
+  <path d="M8,168 L604,168" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="8" y="192" font-size="13" font-weight="700" fill="#111111">나머지 값을 만든 줄</text>
+  <text x="8" y="216" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#111111">mov %eax, %cr3</text>
+  <path d="M62,224 L62,247" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c9-arrow)"/>
+  <rect x="8" y="248" width="108" height="32" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="62" y="269" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">CR3=103000</text>
+  <text x="148" y="216" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#111111">ljmpl $CODE_SEGMENT, $start64</text>
+  <path d="M202,224 L202,247" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c9-arrow)"/>
+  <rect x="148" y="248" width="108" height="32" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="202" y="269" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">CS=0008</text>
+  <text x="402" y="216" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#111111">movl saved_magic(%rip), %edi</text>
+  <path d="M456,224 L456,247" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c9-arrow)"/>
+  <rect x="402" y="248" width="108" height="32" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="456" y="269" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">RDI=36d76289</text>
+</svg>

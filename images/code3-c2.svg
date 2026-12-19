@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 276" width="612" height="276" role="img" aria-labelledby="code3-c2-title code3-c2-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code3-c2-title">반복문이 pd를 채우는 순서</title>
+  <desc id="code3-c2-desc">한 바퀴마다 edi는 8바이트 뒤의 칸으로, eax는 2MB 뒤의 주소로 옮겨 간다. 0x83, 0x200083, 0x400083부터 0x3FE00083까지 512칸이 적히고, 칸마다 물리 메모리 2MB 조각을 가리킨다.</desc>
+  <defs>
+    <marker id="code3-c2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <text x="8" y="16" font-size="13" font-weight="700" fill="#111111">edi가 가리키는 칸</text>
+  <text x="8" y="36" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#111111">add $ENTRY_SIZE, %edi</text>
+  <text x="196" y="16" font-size="13" font-weight="700" fill="#111111">pd에 적힌 eax 값</text>
+  <text x="196" y="36" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="500" fill="#111111">add $SIZE_2MB, %eax</text>
+  <text x="472" y="16" font-size="13" font-weight="700" fill="#111111">물리 메모리</text>
+  <text x="472" y="36" font-size="12" font-weight="500" fill="#555555">칸마다 2MB 조각</text>
+  <!-- 채워지는 pd (파랑은 여기 한 곳) -->
+  <rect x="196" y="48" width="132" height="220" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <rect x="472" y="48" width="132" height="220" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M196,96 L328,96" fill="none" stroke="#2F6FD0" stroke-width="1"/>
+  <path d="M472,96 L604,96" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M196,144 L328,144" fill="none" stroke="#2F6FD0" stroke-width="1"/>
+  <path d="M472,144 L604,144" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M196,192 L328,192" fill="none" stroke="#2F6FD0" stroke-width="1"/>
+  <path d="M472,192 L604,192" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M196,220 L328,220" fill="none" stroke="#2F6FD0" stroke-width="1"/>
+  <path d="M472,220 L604,220" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M144,72 L195,72" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c2-arrow)"/>
+  <path d="M328,72 L471,72" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c2-arrow)"/>
+  <text x="8" y="76" font-size="12" font-weight="600" fill="#555555">1바퀴</text>
+  <rect x="60" y="59" width="84" height="26" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="102" y="76" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">0x105000</text>
+  <text x="262" y="77" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x00000083</text>
+  <text x="538" y="77" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="500" fill="#111111" text-anchor="middle">0x00000000</text>
+  <path d="M102,85 L102,106" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c2-arrow)"/>
+  <text x="110" y="100" font-size="12" font-weight="600" fill="#555555">+8</text>
+  <path d="M328,84 H338 Q344,84 344,90 V102 Q344,108 338,108 H329" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c2-arrow)"/>
+  <text x="352" y="100" font-size="12" font-weight="600" fill="#555555">+0x200000</text>
+  <path d="M144,120 L195,120" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c2-arrow)"/>
+  <path d="M328,120 L471,120" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c2-arrow)"/>
+  <text x="8" y="124" font-size="12" font-weight="600" fill="#555555">2바퀴</text>
+  <rect x="60" y="107" width="84" height="26" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="102" y="124" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">0x105008</text>
+  <text x="262" y="125" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x00200083</text>
+  <text x="538" y="125" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="500" fill="#111111" text-anchor="middle">0x00200000</text>
+  <path d="M102,133 L102,154" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c2-arrow)"/>
+  <text x="110" y="148" font-size="12" font-weight="600" fill="#555555">+8</text>
+  <path d="M328,132 H338 Q344,132 344,138 V150 Q344,156 338,156 H329" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c2-arrow)"/>
+  <text x="352" y="148" font-size="12" font-weight="600" fill="#555555">+0x200000</text>
+  <path d="M144,168 L195,168" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c2-arrow)"/>
+  <path d="M328,168 L471,168" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c2-arrow)"/>
+  <text x="8" y="172" font-size="12" font-weight="600" fill="#555555">3바퀴</text>
+  <rect x="60" y="155" width="84" height="26" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="102" y="172" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">0x105010</text>
+  <text x="262" y="173" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x00400083</text>
+  <text x="538" y="173" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="500" fill="#111111" text-anchor="middle">0x00400000</text>
+  <path d="M144,244 L195,244" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c2-arrow)"/>
+  <path d="M328,244 L471,244" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c2-arrow)"/>
+  <text x="8" y="248" font-size="12" font-weight="600" fill="#555555">512바퀴</text>
+  <rect x="60" y="231" width="84" height="26" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="102" y="248" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">0x105FF8</text>
+  <text x="262" y="249" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">0x3FE00083</text>
+  <text x="538" y="249" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="13" font-weight="500" fill="#111111" text-anchor="middle">0x3FE00000</text>
+  <circle cx="102" cy="201" r="1.3" fill="#555555"/>
+  <circle cx="102" cy="206" r="1.3" fill="#555555"/>
+  <circle cx="102" cy="211" r="1.3" fill="#555555"/>
+  <circle cx="262" cy="201" r="1.3" fill="#555555"/>
+  <circle cx="262" cy="206" r="1.3" fill="#555555"/>
+  <circle cx="262" cy="211" r="1.3" fill="#555555"/>
+  <circle cx="538" cy="201" r="1.3" fill="#555555"/>
+  <circle cx="538" cy="206" r="1.3" fill="#555555"/>
+  <circle cx="538" cy="211" r="1.3" fill="#555555"/>
+</svg>

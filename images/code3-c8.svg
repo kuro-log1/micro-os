@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 276" width="612" height="276" role="img" aria-labelledby="code3-c8-title code3-c8-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code3-c8-title">페이지마다 다른 권한과 커널의 끝</title>
+  <desc id="code3-c8-desc">linker.ld의 줄마다 새 페이지가 시작된다. 0x100000의 헤더와 코드는 읽기와 실행, 0x101000의 문자열은 읽기, 0x102000부터의 변수와 표와 스택은 읽기와 쓰기가 되고, 0x10A000의 _kernel_end부터는 빈 메모리다.</desc>
+  <defs>
+    <marker id="code3-c8-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+  </defs>
+  <text x="8" y="18" font-size="13" font-weight="700" fill="#111111">linker.ld</text>
+  <text x="272" y="18" font-size="13" font-weight="700" fill="#111111">메모리</text>
+  <text x="318" y="18" font-size="12" font-weight="500" fill="#555555">위가 높은 주소</text>
+  <text x="472" y="18" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">읽기</text>
+  <text x="528" y="18" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">쓰기</text>
+  <text x="584" y="18" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">실행</text>
+  <rect x="272" y="76" width="152" height="180" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <path d="M272,30 L272,76" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="3,3"/>
+  <path d="M424,30 L424,76" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="348" y="50" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">빈 메모리</text>
+  <text x="348" y="67" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">커널 밖</text>
+  <text x="528" y="58" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">2단계에서 나눠 줄 자리</text>
+  <path d="M272,124 L424,124" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <path d="M272,164 L424,164" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M272,212 L424,212" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="348" y="104" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">페이지 테이블, 스택</text>
+  <text x="348" y="148" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">변수, GDT</text>
+  <text x="348" y="192" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">문자열</text>
+  <text x="348" y="238" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">헤더와 코드</text>
+  <text x="8" y="260" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">.text</text>
+  <path d="M52,256 L271,256" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c8-arrow)"/>
+  <text x="264" y="250" font-size="12" font-weight="500" fill="#555555" text-anchor="end">0x100000</text>
+  <text x="8" y="216" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">.rodata ALIGN(PAGE_SIZE)</text>
+  <path d="M192,212 L271,212" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c8-arrow)"/>
+  <text x="264" y="206" font-size="12" font-weight="500" fill="#555555" text-anchor="end">0x101000</text>
+  <text x="8" y="168" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">.data   ALIGN(PAGE_SIZE)</text>
+  <path d="M192,164 L271,164" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c8-arrow)"/>
+  <text x="264" y="158" font-size="12" font-weight="500" fill="#555555" text-anchor="end">0x102000</text>
+  <text x="8" y="128" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#111111">.bss    ALIGN(PAGE_SIZE)</text>
+  <path d="M192,124 L271,124" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#code3-c8-arrow)"/>
+  <text x="264" y="118" font-size="12" font-weight="500" fill="#555555" text-anchor="end">0x103000</text>
+  <path d="M432,164 L604,164" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <path d="M432,212 L604,212" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <path d="M432,256 L604,256" fill="none" stroke="#bdbdbd" stroke-width="1"/>
+  <circle cx="472" cy="120" r="6" fill="#111111" stroke="#111111" stroke-width="1.2"/>
+  <circle cx="528" cy="120" r="6" fill="#111111" stroke="#111111" stroke-width="1.2"/>
+  <circle cx="584" cy="120" r="6" fill="none" stroke="#8a8a8a" stroke-width="1.2"/>
+  <circle cx="472" cy="188" r="6" fill="#111111" stroke="#111111" stroke-width="1.2"/>
+  <circle cx="528" cy="188" r="6" fill="none" stroke="#8a8a8a" stroke-width="1.2"/>
+  <circle cx="584" cy="188" r="6" fill="none" stroke="#8a8a8a" stroke-width="1.2"/>
+  <circle cx="472" cy="234" r="6" fill="#111111" stroke="#111111" stroke-width="1.2"/>
+  <circle cx="528" cy="234" r="6" fill="none" stroke="#8a8a8a" stroke-width="1.2"/>
+  <circle cx="584" cy="234" r="6" fill="#111111" stroke="#111111" stroke-width="1.2"/>
+  <!-- 커널의 끝 (파랑은 여기 한 곳) -->
+  <path d="M128,76 L604,76" fill="none" stroke="#2F6FD0" stroke-width="2"/>
+  <text x="8" y="80" font-family="'JetBrains Mono', 'SUIT', monospace" font-size="12" font-weight="700" fill="#2F6FD0">_kernel_end = .;</text>
+  <text x="264" y="70" font-size="12" font-weight="700" fill="#2F6FD0" text-anchor="end">0x10A000</text>
+</svg>
