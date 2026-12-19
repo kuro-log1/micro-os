@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 232" width="612" height="232" role="img" aria-labelledby="r4sta-title r4sta-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="r4sta-title">static 함수는 파일 안에서만 보인다</title>
+  <desc id="r4sta-desc">main.c는 vga.c의 vga_putchar를 부를 수 있지만 static이 붙은 scroll은 부를 수 없다. scroll은 vga.c 안에서만 부른다.</desc>
+  <defs>
+    <marker id="r4sta-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="8" y="24" font-size="14" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">main.c</text>
+  <rect x="8" y="36" width="152" height="184" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="296" y="24" font-size="14" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">vga.c</text>
+  <rect x="296" y="36" width="304" height="184" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="84" y="85" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">vga_putchar 부르기</text>
+  <text x="84" y="177" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">scroll 부르기</text>
+  <path d="M160,80 L327,80" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r4sta-arrow)"/>
+  <text x="228" y="70" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">부를 수 있음</text>
+  <path d="M160,172 L284,172" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <path d="M278,166 L290,178 M290,166 L278,178" fill="none" stroke="#111111" stroke-width="2"/>
+  <text x="220" y="162" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">막힘</text>
+  <rect x="328" y="52" width="240" height="56" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="448" y="76" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">vga_putchar</text>
+  <text x="448" y="96" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">밖에서도 보임</text>
+  <path d="M448,108 L448,143" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r4sta-arrow)"/>
+  <text x="460" y="130" font-size="13" font-weight="700" fill="#111111">부를 수 있음</text>
+  <rect x="328" y="144" width="240" height="56" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="448" y="168" font-size="15" font-weight="700" fill="#2F6FD0" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">static scroll</text>
+  <text x="448" y="188" font-size="12" font-weight="500" fill="#111111" text-anchor="middle">vga.c 안에서만 보임</text>
+</svg>

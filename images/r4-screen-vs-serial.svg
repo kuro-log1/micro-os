@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 232" width="612" height="232" role="img" aria-labelledby="r4svs-title r4svs-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="r4svs-title">화면과 시리얼에 남는 글</title>
+  <desc id="r4svs-desc">커널이 A부터 Z까지 한 줄에 하나씩 찍으면 25줄짜리 화면에서는 A와 B가 사라지고, 시리얼로 받은 터미널에는 A부터 Z까지 모두 남는다.</desc>
+  <defs>
+    <marker id="r4svs-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="8" y="20" font-size="13" font-weight="700" fill="#111111" text-anchor="start">화면</text>
+  <text x="188" y="20" font-size="12" font-weight="500" fill="#555555" text-anchor="end">25줄만 남음</text>
+  <text x="424" y="20" font-size="13" font-weight="700" fill="#111111" text-anchor="start">터미널</text>
+  <text x="604" y="20" font-size="12" font-weight="500" fill="#555555" text-anchor="end">모두 남음</text>
+  <path d="M236,144 L189,144" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r4svs-arrow)"/>
+  <path d="M376,144 L423,144" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r4svs-arrow)"/>
+  <text x="398" y="134" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">시리얼</text>
+  <rect x="236" y="116" width="140" height="56" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="306" y="140" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">커널</text>
+  <text x="306" y="159" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">A~Z를 한 줄에 하나씩</text>
+  <rect x="8" y="32" width="180" height="64" fill="none" stroke="#555555" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="98" y="68" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">A와 B는 사라짐</text>
+  <rect x="8" y="96" width="180" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="98" y="117" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">C</text>
+  <rect x="8" y="128" width="180" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="98" y="149" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">⋮</text>
+  <rect x="8" y="160" width="180" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="98" y="181" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">Z</text>
+  <rect x="8" y="192" width="180" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="98" y="212" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">빈 줄</text>
+  <rect x="424" y="96" width="180" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="514" y="117" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">C</text>
+  <rect x="424" y="128" width="180" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="514" y="149" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">⋮</text>
+  <rect x="424" y="160" width="180" height="32" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="514" y="181" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">Z</text>
+  <rect x="424" y="32" width="180" height="32" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="514" y="53" font-size="15" font-weight="700" fill="#2F6FD0" text-anchor="middle">A</text>
+  <rect x="424" y="64" width="180" height="32" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="514" y="85" font-size="15" font-weight="700" fill="#2F6FD0" text-anchor="middle">B</text>
+</svg>

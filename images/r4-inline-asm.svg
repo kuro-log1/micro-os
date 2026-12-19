@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 264" width="612" height="264" role="img" aria-labelledby="r4asm-title r4asm-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="r4asm-title">C 변수가 어셈블리 한 줄에 들어가는 길</title>
+  <desc id="r4asm-desc">value는 al을 거쳐 %0 자리에, port는 dx를 거쳐 %1 자리에 들어가 outb %al, %dx 명령이 된다.</desc>
+  <defs>
+    <marker id="r4asm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="8" y="29" font-size="13" font-weight="700" fill="#111111">C 함수</text>
+  <text x="8" y="47" font-size="12" font-weight="500" fill="#555555" font-family="'JetBrains Mono', 'SUIT', monospace">outb(port, value)</text>
+  <text x="8" y="99" font-size="13" font-weight="700" fill="#111111">레지스터</text>
+  <text x="8" y="163" font-size="13" font-weight="700" fill="#111111">코드에 쓴 한 줄</text>
+  <text x="8" y="235" font-size="13" font-weight="700" fill="#111111">결과 명령</text>
+  <rect x="316" y="12" width="104" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="368" y="35" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">value</text>
+  <path d="M368,48 L368,75" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r4asm-arrow)"/>
+  <rect x="316" y="76" width="104" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="368" y="99" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">al</text>
+  <path d="M368,112 L368,139" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r4asm-arrow)"/>
+  <rect x="448" y="12" width="104" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="500" y="35" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">port</text>
+  <path d="M500,48 L500,75" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r4asm-arrow)"/>
+  <rect x="448" y="76" width="104" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="500" y="99" font-size="14" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">dx</text>
+  <path d="M500,112 L500,139" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r4asm-arrow)"/>
+  <rect x="200" y="140" width="400" height="36" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <rect x="200" y="212" width="400" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <path d="M368,176 L368,211" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r4asm-arrow)"/>
+  <path d="M500,176 L500,211" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r4asm-arrow)"/>
+  <text x="232" y="163" font-size="16" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">"outb</text>
+  <text x="368" y="163" font-size="16" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">%0</text>
+  <text x="378" y="163" font-size="16" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">,</text>
+  <text x="500" y="163" font-size="16" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">%1</text>
+  <text x="510" y="163" font-size="16" font-weight="700" fill="#111111" font-family="'JetBrains Mono', 'SUIT', monospace">"</text>
+  <text x="232" y="238" font-size="18" font-weight="700" fill="#2F6FD0" font-family="'JetBrains Mono', 'SUIT', monospace">outb</text>
+  <text x="368" y="238" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">%al</text>
+  <text x="385" y="238" font-size="18" font-weight="700" fill="#2F6FD0" font-family="'JetBrains Mono', 'SUIT', monospace">,</text>
+  <text x="500" y="238" font-size="18" font-weight="700" fill="#2F6FD0" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">%dx</text>
+</svg>

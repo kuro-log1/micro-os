@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 256" width="612" height="256" role="img" aria-labelledby="r4drv-title r4drv-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="r4drv-title">화면이 바뀌면 고칠 곳</title>
+  <desc id="r4drv-desc">커널의 여러 곳이 저마다 화면 메모리를 직접 다루면 화면이 바뀔 때 모두 고쳐야 한다. vga.c 하나를 거치면 vga.c만 고치면 된다.</desc>
+  <defs>
+    <marker id="r4drv-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="8" y="20" font-size="13" font-weight="700" fill="#111111" text-anchor="start">저마다 화면을 직접 다룸</text>
+  <text x="328" y="20" font-size="13" font-weight="700" fill="#111111" text-anchor="start">드라이버 하나를 거침</text>
+  <path d="M50,80 L50,199" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r4drv-arrow)"/>
+  <path d="M370,80 L370,115" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r4drv-arrow)"/>
+  <path d="M146,80 L146,199" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r4drv-arrow)"/>
+  <path d="M466,80 L466,115" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r4drv-arrow)"/>
+  <path d="M242,80 L242,199" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r4drv-arrow)"/>
+  <path d="M562,80 L562,115" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r4drv-arrow)"/>
+  <path d="M466,164 L466,199" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r4drv-arrow)"/>
+  <rect x="8" y="32" width="84" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="50" y="53" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">커널 코드</text>
+  <text x="50" y="71" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">고쳐야 함</text>
+  <rect x="328" y="32" width="84" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="370" y="53" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">커널 코드</text>
+  <text x="370" y="71" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">그대로</text>
+  <rect x="104" y="32" width="84" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="146" y="53" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">커널 코드</text>
+  <text x="146" y="71" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">고쳐야 함</text>
+  <rect x="424" y="32" width="84" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="466" y="53" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">커널 코드</text>
+  <text x="466" y="71" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">그대로</text>
+  <rect x="200" y="32" width="84" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="242" y="53" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">커널 코드</text>
+  <text x="242" y="71" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">고쳐야 함</text>
+  <rect x="520" y="32" width="84" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="562" y="53" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">커널 코드</text>
+  <text x="562" y="71" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">그대로</text>
+  <rect x="328" y="116" width="276" height="48" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="466" y="137" font-size="15" font-weight="700" fill="#2F6FD0" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">vga.c</text>
+  <text x="466" y="155" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">여기만 고침</text>
+  <rect x="8" y="200" width="276" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="146" y="221" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">화면 메모리</text>
+  <text x="146" y="239" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">화면이 바뀜</text>
+  <rect x="328" y="200" width="276" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="466" y="221" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">화면 메모리</text>
+  <text x="466" y="239" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">화면이 바뀜</text>
+</svg>

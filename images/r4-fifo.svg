@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 180" width="612" height="180" role="img" aria-labelledby="r4fif-title r4fif-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="r4fif-title">먼저 들어온 글자가 먼저 나간다</title>
+  <desc id="r4fif-desc">커널이 O, K 순서로 대기 줄에 넣으면 시리얼 장치는 먼저 들어온 O부터 O, K 순서로 내보낸다.</desc>
+  <defs>
+    <marker id="r4fif-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <rect x="8" y="48" width="104" height="72" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="60" y="90" font-size="15" font-weight="700" fill="#111111" text-anchor="middle">커널</text>
+  <path d="M112,84 L215,84" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r4fif-arrow)"/>
+  <text x="160" y="74" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">넣음</text>
+  <text x="160" y="104" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">O, K 순서</text>
+  <text x="216" y="28" font-size="14" font-weight="700" fill="#111111">시리얼 장치의 대기 줄</text>
+  <rect x="216" y="40" width="276" height="88" fill="#ffffff"/>
+  <path d="M216,40 L492,40 M216,128 L492,128" fill="none" stroke="#111111" stroke-width="1.2"/>
+  <rect x="292" y="52" width="88" height="64" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="336" y="92" font-size="22" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">K</text>
+  <rect x="392" y="52" width="88" height="64" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="436" y="92" font-size="22" font-weight="700" fill="#2F6FD0" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace">O</text>
+  <path d="M492,84 L600,84" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r4fif-arrow)"/>
+  <text x="544" y="74" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">내보냄</text>
+  <text x="544" y="104" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">O, K 순서</text>
+  <text x="336" y="150" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">나중에 들어옴</text>
+  <text x="436" y="150" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">먼저 들어옴</text>
+  <text x="436" y="168" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">먼저 나감</text>
+</svg>

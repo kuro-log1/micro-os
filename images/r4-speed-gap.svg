@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 220" width="612" height="220" role="img" aria-labelledby="r4spd-title r4spd-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="r4spd-title">CPU와 시리얼의 속도 차이</title>
+  <desc id="r4spd-desc">CPU는 글자를 순식간에 쓰고, 시리얼이 그 글자를 내보내는 약 87마이크로초 동안 기다린다. 이 일이 글자마다 되풀이된다.</desc>
+  <defs>
+    <marker id="r4spd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <text x="8" y="61" font-size="13" font-weight="700" fill="#111111" text-anchor="start">CPU</text>
+  <text x="8" y="121" font-size="13" font-weight="700" fill="#111111" text-anchor="start">시리얼</text>
+  <text x="8" y="190" font-size="12" font-weight="500" fill="#555555" text-anchor="start">시간</text>
+  <path d="M48,186 L600,186" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#r4spd-arrow)"/>
+  <text x="102" y="26" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">쓰기</text>
+  <rect x="96" y="36" width="12" height="40" fill="#111111" stroke="#111111" stroke-width="1"/>
+  <rect x="108" y="36" width="156" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="186" y="61" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="middle">기다림</text>
+  <rect x="108" y="96" width="156" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="186" y="121" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">글자 1 보내는 중</text>
+  <text x="270" y="26" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">쓰기</text>
+  <rect x="264" y="36" width="12" height="40" fill="#111111" stroke="#111111" stroke-width="1"/>
+  <rect x="276" y="36" width="156" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="354" y="61" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">기다림</text>
+  <rect x="276" y="96" width="156" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="354" y="121" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">글자 2 보내는 중</text>
+  <text x="438" y="26" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">쓰기</text>
+  <rect x="432" y="36" width="12" height="40" fill="#111111" stroke="#111111" stroke-width="1"/>
+  <rect x="444" y="36" width="156" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="522" y="61" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">기다림</text>
+  <rect x="444" y="96" width="156" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="522" y="121" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">글자 3 보내는 중</text>
+  <line x1="108" y1="148" x2="264" y2="148" stroke="#555555" stroke-width="1"/>
+  <line x1="108" y1="143" x2="108" y2="153" stroke="#555555" stroke-width="1"/>
+  <line x1="264" y1="143" x2="264" y2="153" stroke="#555555" stroke-width="1"/>
+  <text x="186" y="168" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">약 87마이크로초</text>
+  <text x="600" y="212" font-size="12" font-weight="500" fill="#555555" text-anchor="end">시간 비율은 실제와 다름</text>
+</svg>
