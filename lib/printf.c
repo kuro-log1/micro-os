@@ -1,98 +1,107 @@
+/* printf.c — 서식 문자열을 읽어 값을 글자로 바꿔 찍는다 */
 #include "lib/printf.h"
 #include "drivers/vga.h"
 #include "drivers/serial.h"
 #include <stdarg.h>
 #include <stdint.h>
 
-static void emit(char c) {
+#define DECIMAL        10
+#define HEXADECIMAL    16
+#define NO_PADDING     0
+#define POINTER_DIGITS 16   /* 64비트 주소는 16진수 16자리 */
+#define MAX_DIGITS     64   /* 64비트 숫자를 2진수로 적어도 64자리 */
+
+static void put_char(char c) {
     vga_putchar(c);
     serial_putchar(c);
 }
 
-static void emit_str(const char *s) {
-    while (*s) emit(*s++);
+static void put_string(const char *text) {
+    for (int i = 0; text[i]; i++)
+        put_char(text[i]);
 }
 
-/* n을 base 진수로 출력. width만큼 '0'으로 왼쪽 채움 */
-static void emit_uint(uint64_t n, int base, int width) {
-    char buf[64];
-    int  i = 0;
-    const char digits[] = "0123456789abcdef";
+/* 숫자를 base 진법의 글자로 바꿔 찍는다. min_digits보다 짧으면 앞을 0으로 채운다 */
+static void put_number(uint64_t number, int base, int min_digits) {
+    char digits[MAX_DIGITS];
+    int count = 0;
 
-    if (n == 0) {
-        buf[i++] = '0';
-    } else {
-        while (n > 0) {
-            buf[i++] = digits[n % base];
-            n /= base;
-        }
+    /* 끝자리부터 하나씩 떼어 담는다 */
+    do {
+        digits[count++] = "0123456789abcdef"[number % base];
+        number /= base;
+    } while (number > 0);
+
+    while (count < min_digits)
+        digits[count++] = '0';
+
+    /* 거꾸로 담겼으니 뒤에서부터 찍는다 */
+    while (count > 0)
+        put_char(digits[--count]);
+}
+
+static void put_signed(int64_t number) {
+    uint64_t size = (uint64_t)number;
+    if (number < 0) {
+        put_char('-');
+        size = 0 - size;
     }
-
-    /* 왼쪽 zero-padding */
-    while (i < width) buf[i++] = '0';
-
-    /* 역순 출력 */
-    while (i-- > 0) emit(buf[i]);
+    put_number(size, DECIMAL, NO_PADDING);
 }
 
-static void emit_int(int64_t n) {
-    if (n < 0) {
-        emit('-');
-        emit_uint((uint64_t)(-n), 10, 0);
-    } else {
-        emit_uint((uint64_t)n, 10, 0);
-    }
-}
+void printf(const char *format, ...) {
+    va_list args;
+    va_start(args, format);
 
-void printf(const char *fmt, ...) {
-    va_list ap;
-    va_start(ap, fmt);
-
-    while (*fmt) {
-        if (*fmt != '%') {
-            emit(*fmt++);
+    for (int i = 0; format[i]; i++) {
+        if (format[i] != '%') {
+            put_char(format[i]);
             continue;
         }
-        fmt++;  /* '%' 다음 문자 */
+        i++;                            /* '%' 다음 글자로 */
 
         int is_long = 0;
-        if (*fmt == 'l') {
+        if (format[i] == 'l') {
             is_long = 1;
-            fmt++;
+            i++;
         }
+        if (format[i] == '\0')          /* 서식이 '%'로 끝남 */
+            break;
 
-        switch (*fmt) {
+        switch (format[i]) {
         case 'c':
-            emit((char)va_arg(ap, int));
+            put_char((char)va_arg(args, int));
             break;
         case 's':
-            emit_str(va_arg(ap, const char *));
+            put_string(va_arg(args, const char *));
             break;
         case 'd':
-            emit_int(is_long ? va_arg(ap, long) : va_arg(ap, int));
+            put_signed(is_long ? va_arg(args, long) : va_arg(args, int));
             break;
         case 'u':
-            emit_uint(is_long ? va_arg(ap, unsigned long)
-                               : va_arg(ap, unsigned int), 10, 0);
+            put_number(is_long ? va_arg(args, unsigned long)
+                               : va_arg(args, unsigned int),
+                       DECIMAL, NO_PADDING);
             break;
         case 'x':
-            emit_uint(is_long ? va_arg(ap, unsigned long)
-                               : va_arg(ap, unsigned int), 16, 0);
+            put_number(is_long ? va_arg(args, unsigned long)
+                               : va_arg(args, unsigned int),
+                       HEXADECIMAL, NO_PADDING);
             break;
         case 'p':
-            emit_str("0x");
-            emit_uint((uint64_t)(uintptr_t)va_arg(ap, void *), 16, 16);
+            put_string("0x");
+            put_number((uint64_t)va_arg(args, void *),
+                       HEXADECIMAL, POINTER_DIGITS);
             break;
         case '%':
-            emit('%');
+            put_char('%');
             break;
-        default:
-            emit('%');
-            emit(*fmt);
+        default:                        /* 모르는 서식은 그대로 찍는다 */
+            put_char('%');
+            put_char(format[i]);
             break;
         }
-        fmt++;
     }
 
-    va_end(ap);
+    va_end(args);
 }
