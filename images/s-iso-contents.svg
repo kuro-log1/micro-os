@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 308" width="612" height="308" role="img" aria-labelledby="sisoc-title sisoc-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="sisoc-title">micro.iso에 들어가는 것</title>
+  <desc id="sisoc-desc">grub-mkrescue가 우리 iso/ 폴더와 내 컴퓨터에 설치된 GRUB을 합쳐 micro.iso를 만든다. iso/ 폴더는 CD의 뿌리 /가 되고, kernel.elf와 grub.cfg 옆에 GRUB이 든 i386-pc/ 폴더가 더해진다.</desc>
+  <defs>
+    <marker id="sisoc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <!-- 화살표 -->
+  <line x1="212" y1="52" x2="364" y2="52" fill="none" stroke="#555555" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#sisoc-arrow)"/>
+  <line x1="212" y1="132" x2="232" y2="132" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#sisoc-arrow)"/>
+  <path d="M212,240 H280 Q288,240 288,232 V160" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#sisoc-arrow)"/>
+  <line x1="344" y1="132" x2="364" y2="132" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#sisoc-arrow)"/>
+
+  <!-- 재료 1. 우리 것 (iso/ 폴더) -->
+  <text x="8" y="20" font-size="13" font-weight="700" fill="#111111">우리 것</text>
+  <rect x="8" y="32" width="204" height="144" rx="8" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <g fill="none" stroke="#8a8a8a" stroke-width="1"><path d="M24,60 V76 H32"/><path d="M40,84 V132 H48 M40,104 H48"/><path d="M56,140 V156 H64"/></g>
+  <g font-size="13" font-weight="600" fill="#111111">
+    <text x="20" y="56">iso/</text>
+    <text x="36" y="80">boot/</text>
+    <text x="52" y="136">grub/</text>
+  </g>
+  <rect x="48" y="92" width="80" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="88" y="109" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">kernel.elf</text>
+  <text x="136" y="108" font-size="12" font-weight="500" fill="#555555">우리 커널</text>
+  <rect x="64" y="144" width="80" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="104" y="161" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">grub.cfg</text>
+  <text x="152" y="160" font-size="12" font-weight="500" fill="#555555">메뉴 설정</text>
+
+  <!-- 재료 2. 설치된 GRUB -->
+  <text x="8" y="208" font-size="13" font-weight="700" fill="#111111">내 컴퓨터에 설치된 GRUB</text>
+  <rect x="8" y="220" width="204" height="40" rx="8" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="20" y="244" font-size="13" font-weight="600" fill="#111111">/usr/lib/grub/i386-pc</text>
+
+  <!-- 합치는 도구 -->
+  <rect x="232" y="104" width="112" height="56" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="288" y="129" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">grub-mkrescue</text>
+  <text x="288" y="147" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">둘을 합침</text>
+
+  <!-- 결과 micro.iso -->
+  <text x="364" y="20" font-size="13" font-weight="700" fill="#111111">micro.iso <tspan font-size="12" font-weight="500" fill="#555555">CD 이미지</tspan></text>
+  <rect x="364" y="32" width="240" height="268" rx="8" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <!-- grub-mkrescue가 더한 GRUB (파랑은 여기 한 곳) -->
+  <rect x="420" y="176" width="176" height="116" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <g fill="none" stroke="#8a8a8a" stroke-width="1"><path d="M380,60 V76 H388"/><path d="M396,84 V132 H404 M396,104 H404"/><path d="M412,140 V192 H420 M412,156 H420"/></g>
+  <g font-size="13" font-weight="600" fill="#111111">
+    <text x="376" y="56">/</text>
+    <text x="392" y="80">boot/</text>
+    <text x="408" y="136">grub/</text>
+    <text x="428" y="196">i386-pc/</text>
+  </g>
+  <text x="388" y="56" font-size="12" font-weight="500" fill="#555555">CD의 뿌리</text>
+  <rect x="404" y="92" width="80" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="444" y="109" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">kernel.elf</text>
+  <text x="492" y="108" font-size="12" font-weight="500" fill="#555555">우리가 넣은 것</text>
+  <rect x="420" y="144" width="80" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="460" y="161" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">grub.cfg</text>
+  <text x="508" y="160" font-size="12" font-weight="500" fill="#555555">우리가 넣은 것</text>
+
+  <text x="428" y="216" font-size="12" font-weight="600" fill="#111111">eltorito.img</text>
+  <rect x="428" y="224" width="88" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="472" y="241" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">GRUB 첫 조각</text>
+  <rect x="516" y="224" width="72" height="24" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="552" y="241" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">GRUB 본체</text>
+  <text x="428" y="265" font-size="12" font-weight="600" fill="#111111">GRUB 모듈들</text>
+  <text x="428" y="284" font-size="12" font-weight="500" fill="#555555">grub-mkrescue가 더한 것</text>
+
+  <!-- 뿌리 글 -->
+  <text x="288" y="28" font-size="12" font-weight="600" fill="#555555" text-anchor="middle">iso/ 폴더가</text>
+  <text x="288" y="44" font-size="12" font-weight="600" fill="#555555" text-anchor="middle">CD의 뿌리 /가 됨</text>
+</svg>

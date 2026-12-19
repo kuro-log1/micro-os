@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 300" width="612" height="300" role="img" aria-labelledby="sisob-title sisob-desc" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="sisob-title">micro.iso가 메모리로 올라가는 순서</title>
+  <desc id="sisob-desc">BIOS가 GRUB 첫 조각을 0x7C00에 올려 실행하고, GRUB 첫 조각이 GRUB 본체를 1MB 아래에 올린다. GRUB 본체는 grub.cfg를 읽어 메뉴를 띄우고, kernel.elf를 1MB에 올린 뒤 _start로 점프한다.</desc>
+  <defs>
+    <marker id="sisob-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+    </marker>
+  </defs>
+  <!-- 디스크 micro.iso -->
+  <text x="8" y="20" font-size="13" font-weight="700" fill="#111111">micro.iso <tspan font-size="12" font-weight="500" fill="#555555">CD 이미지</tspan></text>
+  <rect x="8" y="32" width="144" height="260" rx="8" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+
+  <!-- 화살표 -->
+  <line x1="136" y1="68" x2="428" y2="68" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#sisob-arrow)"/>
+  <path d="M428,164 H412 Q404,164 404,156 V136 Q404,128 396,128 H136" fill="none" stroke="#555555" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#sisob-arrow)"/>
+  <line x1="136" y1="188" x2="428" y2="188" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#sisob-arrow)"/>
+  <line x1="136" y1="248" x2="428" y2="248" fill="none" stroke="#555555" stroke-width="1.2" marker-end="url(#sisob-arrow)"/>
+
+  <!-- 디스크에 든 것 -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="1">
+    <rect x="24" y="56" width="112" height="24"/>
+    <rect x="24" y="116" width="112" height="24"/>
+    <rect x="24" y="176" width="112" height="24"/>
+    <rect x="24" y="236" width="112" height="24"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#111111" text-anchor="middle">
+    <text x="80" y="73">kernel.elf</text>
+    <text x="80" y="133">grub.cfg</text>
+    <text x="80" y="193">GRUB 본체</text>
+    <text x="80" y="253">GRUB 첫 조각</text>
+  </g>
+  <text x="80" y="278" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">2048바이트</text>
+
+  <!-- 메모리 -->
+  <text x="428" y="20" font-size="13" font-weight="700" fill="#111111">메모리 <tspan font-size="12" font-weight="500" fill="#555555">위가 높은 주소</tspan></text>
+  <g stroke="#8a8a8a" stroke-width="1" stroke-dasharray="2,3"><line x1="428" y1="32" x2="428" y2="44"/><line x1="604" y1="32" x2="604" y2="44"/><line x1="428" y1="92" x2="428" y2="152"/><line x1="604" y1="92" x2="604" y2="152"/><line x1="428" y1="200" x2="428" y2="224"/><line x1="604" y1="200" x2="604" y2="224"/><line x1="428" y1="272" x2="428" y2="292"/><line x1="604" y1="272" x2="604" y2="292"/></g>
+  <rect x="428" y="44" width="176" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="516" y="65" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">커널 (kernel.elf)</text>
+  <text x="516" y="83" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">1MB (0x100000)</text>
+  <!-- GRUB 본체 (파랑은 여기 한 곳) -->
+  <rect x="428" y="152" width="176" height="48" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="516" y="173" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">GRUB 본체</text>
+  <text x="516" y="191" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">1MB 아래</text>
+  <rect x="428" y="224" width="176" height="48" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="516" y="245" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">GRUB 첫 조각</text>
+  <text x="516" y="263" font-size="12" font-weight="500" fill="#555555" text-anchor="middle">0x7C00</text>
+
+  <!-- 단계 글 -->
+  <g font-size="12" font-weight="600" fill="#555555">
+    <text x="168" y="58">④ GRUB 본체가 올리고 _start로 점프</text>
+    <text x="168" y="118">③ GRUB 본체가 읽어 메뉴를 띄움</text>
+    <text x="168" y="178">② GRUB 첫 조각이 올림</text>
+    <text x="168" y="238">① BIOS가 올려 실행</text>
+  </g>
+</svg>

@@ -260,7 +260,7 @@ Executable and Linkable Format의 약어예요. GRUB은 여기 적힌 대로 커
 
 ### A16
 
-커널 파일만으로는 컴퓨터를 켤 수 없고, GRUB까지 들어 있는 부팅 디스크가 필요해요. 그래서 빌드의 마지막 단계에서 kernel.elf와 grub.cfg가 든 `iso/` 폴더에 GRUB을 더해 부팅 CD 이미지 micro.iso를 만들어요. 이 이미지를 만드는 명령은 무엇일까요?
+BIOS는 커널 파일을 찾지 못해서, 컴퓨터를 켤 때 읽는 CD 안에 커널과 함께 GRUB도 넣어 둬야 해요. 그래서 빌드의 마지막 단계에서 kernel.elf와 grub.cfg가 든 `iso/` 폴더에 GRUB을 더해 CD 이미지 micro.iso를 만들어요. 이 이미지를 만드는 명령은 무엇일까요?
 
 **답**
 
@@ -268,13 +268,13 @@ Executable and Linkable Format의 약어예요. GRUB은 여기 적힌 대로 커
 
 **해설**
 
-`iso/` 폴더가 CD 안에서는 뿌리(`/`)가 돼요.
+우리가 `iso/`에 넣은 건 파일 두 개뿐이에요. GRUB은 `grub-mkrescue`가 내 컴퓨터에 설치된 것을 복사해 넣어요.
 
-| 프로젝트 | CD 안 |
-|---|---|
-| `iso/` | `/` |
-| `iso/boot/kernel.elf` | `/boot/kernel.elf` |
-| `iso/boot/grub/grub.cfg` | `/boot/grub/grub.cfg` |
+![grub-mkrescue가 우리 iso/ 폴더에 GRUB을 더해 부팅되는 CD 이미지 micro.iso를 만든다. 글꼴 같은 작은 파일은 뺐다.](images/s-iso-contents.svg)
+
+이 CD로 전원을 켜면, 안에 든 GRUB이 아래처럼 메모리로 올라가요. 번호 순서대로 읽어요.
+
+![전원을 켜면 BIOS, GRUB 첫 조각, GRUB 본체가 차례로 다음 것을 메모리에 올려 커널까지 이어진다. 디스크 안의 순서는 실제와 다르다.](images/s-iso-boot.svg)
 
 ### A17
 
