@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 304" width="612" height="304" role="img" aria-labelledby="code1-d1-title code1-d1-desc" style="max-width:100%;height:auto" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code1-d1-title">빌드에서 hlt까지</title>
+  <desc id="code1-d1-desc">빌드는 boot.s를 boot.o, kernel.elf를 거쳐 micro.iso로 만들고, 부팅은 그 micro.iso에서 시작해 BIOS, GRUB, 커널 _start를 거쳐 hlt에서 쉰다.</desc>
+  <defs>
+    <marker id="code1-d1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+    <marker id="code1-d1-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+    <marker id="code1-d1-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2F6FD0"/></marker>
+  </defs>
+  <text x="8" y="52" font-size="14" font-weight="700" fill="#111111" text-anchor="start">빌드</text>
+  <path d="M100,96 H132" fill="none" stroke="#111111" stroke-width="1" marker-end="url(#code1-d1-ink)"/>
+  <path d="M228,96 H260" fill="none" stroke="#111111" stroke-width="1" marker-end="url(#code1-d1-ink)"/>
+  <path d="M372,96 H476" fill="none" stroke="#111111" stroke-width="1" marker-end="url(#code1-d1-ink)"/>
+  <rect x="8" y="64" width="92" height="68" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="20" y="86" font-size="13" font-weight="700" fill="#111111" text-anchor="start">boot.s</text>
+  <text x="20" y="105" font-size="12" font-weight="500" fill="#555555" text-anchor="start">헤더와 명령</text>
+  <rect x="136" y="64" width="92" height="68" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="148" y="86" font-size="13" font-weight="700" fill="#111111" text-anchor="start">boot.o</text>
+  <text x="148" y="105" font-size="12" font-weight="500" fill="#555555" text-anchor="start">기계어</text>
+  <rect x="264" y="64" width="108" height="68" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="276" y="86" font-size="13" font-weight="700" fill="#111111" text-anchor="start">kernel.elf</text>
+  <text x="276" y="105" font-size="12" font-weight="500" fill="#555555" text-anchor="start">1MB부터 배치</text>
+  <text x="276" y="122" font-size="12" font-weight="500" fill="#555555" text-anchor="start">진입점 0x100018</text>
+  <rect x="480" y="64" width="124" height="68" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="492" y="86" font-size="13" font-weight="700" fill="#111111" text-anchor="start">micro.iso</text>
+  <text x="492" y="105" font-size="12" font-weight="500" fill="#555555" text-anchor="start">GRUB과 커널을</text>
+  <text x="492" y="122" font-size="12" font-weight="500" fill="#555555" text-anchor="start">함께 담은 CD</text>
+  <text x="116" y="114" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">as</text>
+  <text x="244" y="114" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">ld</text>
+  <text x="426" y="114" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">grub-mkrescue</text>
+  <rect x="210" y="8" width="68" height="26" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="244" y="25" font-size="12" font-weight="600" fill="#111111" text-anchor="middle">linker.ld</text>
+  <path d="M244,34 V92" fill="none" stroke="#555555" stroke-width="1" marker-end="url(#code1-d1-gray)"/>
+  <rect x="392" y="8" width="68" height="26" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="426" y="25" font-size="12" font-weight="600" fill="#111111" text-anchor="middle">grub.cfg</text>
+  <path d="M426,34 V92" fill="none" stroke="#555555" stroke-width="1" marker-end="url(#code1-d1-gray)"/>
+  <text x="434" y="56" font-size="12" font-weight="700" fill="#111111" text-anchor="start">cp</text>
+  <path d="M542,134 V152 Q542,160 534,160 H62 Q54,160 54,168 V200" fill="none" stroke="#2F6FD0" stroke-width="1.6" marker-end="url(#code1-d1-blue)"/>
+  <text x="296" y="178" font-size="12" font-weight="600" fill="#2F6FD0" text-anchor="middle">make qemu가 이 CD로 가상 컴퓨터를 켬</text>
+  <text x="8" y="194" font-size="14" font-weight="700" fill="#111111" text-anchor="start">부팅</text>
+  <path d="M136,248.0 H160" fill="none" stroke="#111111" stroke-width="1" marker-end="url(#code1-d1-ink)"/>
+  <path d="M292,248.0 H316" fill="none" stroke="#111111" stroke-width="1" marker-end="url(#code1-d1-ink)"/>
+  <path d="M448,248.0 H472" fill="none" stroke="#111111" stroke-width="1" marker-end="url(#code1-d1-ink)"/>
+  <rect x="8" y="204" width="128" height="88" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="20" y="226" font-size="13" font-weight="700" fill="#111111" text-anchor="start">BIOS</text>
+  <text x="20" y="245" font-size="12" font-weight="500" fill="#555555" text-anchor="start">CD의 GRUB</text>
+  <text x="20" y="262" font-size="12" font-weight="500" fill="#555555" text-anchor="start">첫 조각을 실행</text>
+  <rect x="164" y="204" width="128" height="88" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="176" y="226" font-size="13" font-weight="700" fill="#111111" text-anchor="start">GRUB</text>
+  <text x="176" y="245" font-size="12" font-weight="500" fill="#555555" text-anchor="start">grub.cfg 읽음</text>
+  <text x="176" y="262" font-size="12" font-weight="500" fill="#555555" text-anchor="start">헤더 확인</text>
+  <text x="176" y="279" font-size="12" font-weight="500" fill="#555555" text-anchor="start">1MB에 올려 점프</text>
+  <rect x="320" y="204" width="128" height="88" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="332" y="226" font-size="13" font-weight="700" fill="#111111" text-anchor="start">커널 _start</text>
+  <text x="332" y="245" font-size="12" font-weight="500" fill="#555555" text-anchor="start">cli로</text>
+  <text x="332" y="262" font-size="12" font-weight="500" fill="#555555" text-anchor="start">인터럽트를 막음</text>
+  <rect x="476" y="204" width="128" height="88" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="488" y="226" font-size="13" font-weight="700" fill="#111111" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">hlt</text>
+  <text x="488" y="245" font-size="12" font-weight="500" fill="#555555" text-anchor="start">CPU가 쉼</text>
+  <text x="488" y="262" font-size="12" font-weight="500" fill="#555555" text-anchor="start">깨어나면 jmp로</text>
+  <text x="488" y="279" font-size="12" font-weight="500" fill="#555555" text-anchor="start">다시 hlt</text>
+</svg>

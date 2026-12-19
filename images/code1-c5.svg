@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 232" width="612" height="232" role="img" aria-labelledby="code1-c5-title code1-c5-desc" style="max-width:100%;height:auto" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code1-c5-title">hlt에서 쉬는 순간의 EIP</title>
+  <desc id="code1-c5-desc">GRUB이 점프한 뒤 EIP는 0x100018, cli를 실행한 뒤 0x100019, hlt를 실행한 뒤 0x10001a를 가리키고, CPU는 hlt에서 쉰다.</desc>
+  <defs>
+    <marker id="code1-c5-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+    <marker id="code1-c5-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <circle cx="61" cy="22" r="9" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="61" y="26" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <text x="77" y="27" font-size="13" font-weight="700" fill="#111111" text-anchor="start">GRUB이 점프</text>
+  <path d="M160,22 H246" fill="none" stroke="#555555" stroke-width="1" marker-end="url(#code1-c5-gray)"/>
+  <rect x="52" y="48" width="140" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  
+  <text x="62" y="72" font-size="12" font-weight="500" fill="#555555" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">0x100018</text>
+  <text x="130" y="72" font-size="13" font-weight="700" fill="#111111" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">cli</text>
+  <rect x="52" y="88" width="140" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  
+  <text x="62" y="112" font-size="12" font-weight="500" fill="#555555" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">0x100019</text>
+  <text x="130" y="112" font-size="13" font-weight="700" fill="#111111" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">hlt</text>
+  <rect x="52" y="128" width="140" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  
+  <text x="62" y="152" font-size="12" font-weight="500" fill="#555555" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">0x10001a</text>
+  <text x="130" y="152" font-size="13" font-weight="700" fill="#111111" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">jmp</text>
+  <text x="8" y="72" font-size="12" font-weight="700" fill="#111111" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">EIP</text>
+  <path d="M33,68 H49" fill="none" stroke="#111111" stroke-width="1.6" marker-end="url(#code1-c5-ink)"/>
+  <circle cx="261" cy="22" r="9" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="261" y="26" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">2</text>
+  <text x="277" y="27" font-size="13" font-weight="700" fill="#111111" text-anchor="start">cli 실행</text>
+  <path d="M332,22 H446" fill="none" stroke="#555555" stroke-width="1" marker-end="url(#code1-c5-gray)"/>
+  <rect x="252" y="48" width="140" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  
+  <text x="262" y="72" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">0x100018</text>
+  <text x="330" y="72" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">cli</text>
+  <text x="384" y="72" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="end">끝남</text>
+  <rect x="252" y="88" width="140" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  
+  <text x="262" y="112" font-size="12" font-weight="500" fill="#555555" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">0x100019</text>
+  <text x="330" y="112" font-size="13" font-weight="700" fill="#111111" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">hlt</text>
+  <rect x="252" y="128" width="140" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  
+  <text x="262" y="152" font-size="12" font-weight="500" fill="#555555" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">0x10001a</text>
+  <text x="330" y="152" font-size="13" font-weight="700" fill="#111111" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">jmp</text>
+  <text x="208" y="112" font-size="12" font-weight="700" fill="#111111" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">EIP</text>
+  <path d="M233,108 H249" fill="none" stroke="#111111" stroke-width="1.6" marker-end="url(#code1-c5-ink)"/>
+  <circle cx="461" cy="22" r="9" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="461" y="26" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">3</text>
+  <text x="477" y="27" font-size="13" font-weight="700" fill="#111111" text-anchor="start">hlt 실행</text>
+  <rect x="452" y="48" width="140" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  
+  <text x="462" y="72" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">0x100018</text>
+  <text x="530" y="72" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">cli</text>
+  <text x="584" y="72" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="end">끝남</text>
+  
+  <rect x="452" y="128" width="140" height="40" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  
+  <text x="462" y="152" font-size="12" font-weight="500" fill="#555555" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">0x10001a</text>
+  <text x="530" y="152" font-size="13" font-weight="700" fill="#111111" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">jmp</text>
+  <text x="408" y="152" font-size="12" font-weight="700" fill="#111111" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">EIP</text>
+  <path d="M433,148 H449" fill="none" stroke="#111111" stroke-width="1.6" marker-end="url(#code1-c5-ink)"/>
+  <rect x="452" y="88" width="140" height="40" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="462" y="112" font-size="12" font-weight="500" fill="#555555" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">0x100019</text>
+  <text x="530" y="112" font-size="13" font-weight="700" fill="#111111" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">hlt</text>
+  <text x="586" y="112" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="end">쉼</text>
+  <text x="52" y="192" font-size="12" font-weight="500" fill="#555555" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">EIP=00100018</text>
+  <text x="252" y="192" font-size="12" font-weight="500" fill="#555555" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">EIP=00100019</text>
+  <text x="452" y="192" font-size="12" font-weight="700" fill="#111111" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">EIP=0010001a</text>
+  <text x="592" y="192" font-size="12" font-weight="700" fill="#111111" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">HLT=1</text>
+  <path d="M592,156 H596 Q604,156 604,148 V116 Q604,108 596,108 H595" fill="none" stroke="#555555" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#code1-c5-gray)"/>
+  <text x="592" y="218" font-size="12" font-weight="500" fill="#555555" text-anchor="end">깨어나면 jmp가 다시 hlt로 보냄</text>
+</svg>

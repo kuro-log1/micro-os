@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 276" width="612" height="276" role="img" aria-labelledby="code1-c4-title code1-c4-desc" style="max-width:100%;height:auto" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code1-c4-title">objdump 28바이트에서 명령 4바이트 찾기</title>
+  <desc id="code1-c4-desc">objdump가 보여 준 28바이트 가운데 0x100000부터 24바이트는 헤더이고 0x100018부터 fa, f4, eb fd 4바이트는 cli, hlt, jmp 명령이다. 헤더 첫 네 바이트 d6 50 52 e8은 거꾸로 읽으면 0xE85250D6이다.</desc>
+  <defs>
+    <marker id="code1-c4-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <g transform="translate(0,-26)">
+  <path d="M210,46 H102" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code1-c4-ink)"/>
+  <text x="224" y="50" font-size="13" font-weight="700" fill="#111111" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">0xE85250D6</text>
+  <text x="312" y="50" font-size="12" font-weight="500" fill="#555555" text-anchor="start">거꾸로 읽은 매직 넘버</text>
+  <text x="84" y="80" font-size="12" font-weight="600" fill="#555555" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">100000</text>
+  <text x="84" y="124" font-size="12" font-weight="600" fill="#555555" text-anchor="end" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">100010</text>
+  <rect x="96" y="60" width="30" height="32" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="111.0" y="80" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">d6</text>
+  <rect x="126" y="60" width="30" height="32" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="141.0" y="80" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">50</text>
+  <rect x="156" y="60" width="30" height="32" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="171.0" y="80" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">52</text>
+  <rect x="186" y="60" width="30" height="32" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="201.0" y="80" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">e8</text>
+  <rect x="216" y="60" width="30" height="32" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="231.0" y="80" font-size="13" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">00</text>
+  <rect x="246" y="60" width="30" height="32" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="261.0" y="80" font-size="13" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">00</text>
+  <rect x="276" y="60" width="30" height="32" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="291.0" y="80" font-size="13" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">00</text>
+  <rect x="306" y="60" width="30" height="32" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="321.0" y="80" font-size="13" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">00</text>
+  <rect x="336" y="60" width="30" height="32" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="351.0" y="80" font-size="13" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">18</text>
+  <rect x="366" y="60" width="30" height="32" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="381.0" y="80" font-size="13" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">00</text>
+  <rect x="396" y="60" width="30" height="32" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="411.0" y="80" font-size="13" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">00</text>
+  <rect x="426" y="60" width="30" height="32" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="441.0" y="80" font-size="13" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">00</text>
+  <rect x="456" y="60" width="30" height="32" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="471.0" y="80" font-size="13" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">12</text>
+  <rect x="486" y="60" width="30" height="32" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="501.0" y="80" font-size="13" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">af</text>
+  <rect x="516" y="60" width="30" height="32" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="531.0" y="80" font-size="13" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">ad</text>
+  <rect x="546" y="60" width="30" height="32" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="561.0" y="80" font-size="13" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">17</text>
+  <rect x="96" y="104" width="30" height="32" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="111.0" y="124" font-size="13" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">00</text>
+  <rect x="126" y="104" width="30" height="32" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="141.0" y="124" font-size="13" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">00</text>
+  <rect x="156" y="104" width="30" height="32" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="171.0" y="124" font-size="13" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">00</text>
+  <rect x="186" y="104" width="30" height="32" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="201.0" y="124" font-size="13" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">00</text>
+  <rect x="216" y="104" width="30" height="32" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="231.0" y="124" font-size="13" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">08</text>
+  <rect x="246" y="104" width="30" height="32" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="261.0" y="124" font-size="13" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">00</text>
+  <rect x="276" y="104" width="30" height="32" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="291.0" y="124" font-size="13" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">00</text>
+  <rect x="306" y="104" width="30" height="32" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="321.0" y="124" font-size="13" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">00</text>
+  <rect x="336" y="104" width="30" height="32" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="351.0" y="124" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">fa</text>
+  <rect x="366" y="104" width="30" height="32" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="381.0" y="124" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">f4</text>
+  <rect x="396" y="104" width="30" height="32" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="411.0" y="124" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">eb</text>
+  <rect x="426" y="104" width="30" height="32" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="441.0" y="124" font-size="13" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">fd</text>
+  <rect x="96" y="60" width="480" height="32" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="96" y="104" width="240" height="32" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="96" y="60" width="120" height="32" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <path d="M96,144 V150 H334 V144" fill="none" stroke="#6b6b6b" stroke-width="1"/>
+  <text x="332" y="170" font-size="13" font-weight="700" fill="#111111" text-anchor="end">헤더 24바이트는 여기까지</text>
+  <text x="468" y="125" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="start">명령 4바이트</text>
+  <path d="M351,138 V184 Q351,192 343,192 H280 Q272,192 272,200 V214" fill="none" stroke="#111111" stroke-width="1" marker-end="url(#code1-c4-ink)"/>
+  <path d="M381,138 V214" fill="none" stroke="#111111" stroke-width="1" marker-end="url(#code1-c4-ink)"/>
+  <path d="M400,142 V146 H452 V142" fill="none" stroke="#111111" stroke-width="1"/>
+  <path d="M426,146 V184 Q426,192 434,192 H488 Q496,192 496,200 V214" fill="none" stroke="#111111" stroke-width="1" marker-end="url(#code1-c4-ink)"/>
+  <rect x="222" y="218" width="100" height="76" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="272" y="238" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">fa</text>
+  <text x="272" y="260" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">cli</text>
+  <text x="272" y="282" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">0x100018</text>
+  <rect x="334" y="218" width="100" height="76" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="384" y="238" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">f4</text>
+  <text x="384" y="260" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">hlt</text>
+  <text x="384" y="282" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">0x100019</text>
+  <rect x="446" y="218" width="100" height="76" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="496" y="238" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">eb fd</text>
+  <text x="496" y="260" font-size="15" font-weight="700" fill="#111111" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">jmp</text>
+  <text x="496" y="282" font-size="12" font-weight="500" fill="#555555" text-anchor="middle" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">0x10001a</text>
+  <text x="8" y="246" font-size="13" font-weight="700" fill="#111111" text-anchor="start">CPU가 실행할 명령</text>
+  <text x="8" y="266" font-size="12" font-weight="500" fill="#555555" text-anchor="start">앞 바이트부터 차례로</text>
+  </g>
+</svg>

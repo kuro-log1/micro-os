@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 296" width="612" height="296" role="img" aria-labelledby="code1-c10-title code1-c10-desc" style="max-width:100%;height:auto" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code1-c10-title">linker.ld를 고치면 다시 도는 명령</title>
+  <desc id="code1-c10-desc">linker.ld만 고치면 그것을 재료로 쓰는 ld와, ld의 결과 kernel.elf를 재료로 쓰는 grub-mkrescue만 다시 실행되고 as와 cp는 실행되지 않는다.</desc>
+  <defs>
+    <marker id="code1-c10-soft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b6b6b"/></marker>
+    <marker id="code1-c10-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+  </defs>
+  <path d="M88,64 H108" fill="none" stroke="#6b6b6b" stroke-width="1" marker-end="url(#code1-c10-soft)"/>
+  <path d="M156,64 H176" fill="none" stroke="#6b6b6b" stroke-width="1" marker-end="url(#code1-c10-soft)"/>
+  <path d="M256,64 H280" fill="none" stroke="#6b6b6b" stroke-width="1" marker-end="url(#code1-c10-soft)"/>
+  <path d="M88,216 H108" fill="none" stroke="#6b6b6b" stroke-width="1" marker-end="url(#code1-c10-soft)"/>
+  <path d="M156,216 H320" fill="none" stroke="#6b6b6b" stroke-width="1" marker-end="url(#code1-c10-soft)"/>
+  <rect x="8" y="46" width="80" height="36" rx="6" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="48.0" y="68" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">boot.s</text>
+  <rect x="112" y="50" width="44" height="28" rx="14" fill="#ffffff" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="134.0" y="68" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">as</text>
+  <rect x="180" y="46" width="76" height="36" rx="6" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="218.0" y="68" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">boot.o</text>
+  <rect x="8" y="198" width="80" height="36" rx="6" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="48.0" y="220" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">grub.cfg</text>
+  <rect x="112" y="202" width="44" height="28" rx="14" fill="#ffffff" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="134.0" y="220" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">cp</text>
+  <rect x="324" y="198" width="116" height="36" rx="6" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="382.0" y="220" font-size="13" font-weight="500" fill="#6b6b6b" text-anchor="middle">grub.cfg 복사본</text>
+  <path d="M440,216 H452 Q460,216 460,208 V158 Q460,150 466,150 H472" fill="none" stroke="#6b6b6b" stroke-width="1" marker-end="url(#code1-c10-soft)"/>
+  <rect x="8" y="126" width="80" height="36" rx="6" fill="#EFF4FB" stroke="#2F6FD0" stroke-width="1.6"/>
+  <text x="48" y="148" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="middle">linker.ld</text>
+  <text x="48" y="118" font-size="12" font-weight="700" fill="#2F6FD0" text-anchor="middle">고친 파일</text>
+  <path d="M90,144 H298 Q306,144 306,136 V82" fill="none" stroke="#111111" stroke-width="1.6" marker-end="url(#code1-c10-ink)"/>
+  <rect x="284" y="50" width="44" height="28" rx="14" fill="#111111" stroke="#111111" stroke-width="1"/>
+  <text x="306.0" y="68" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">ld</text>
+  <path d="M328,64 H348" fill="none" stroke="#111111" stroke-width="1.6" marker-end="url(#code1-c10-ink)"/>
+  <rect x="352" y="46" width="88" height="36" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <text x="396.0" y="68" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">kernel.elf</text>
+  <path d="M441,64 H452 Q460,64 460,72 V130 Q460,138 466,138 H472" fill="none" stroke="#111111" stroke-width="1.6" marker-end="url(#code1-c10-ink)"/>
+  <rect x="476" y="130" width="128" height="28" rx="14" fill="#111111" stroke="#111111" stroke-width="1"/>
+  <text x="540.0" y="148" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">grub-mkrescue</text>
+  <path d="M540,158 V194" fill="none" stroke="#111111" stroke-width="1.6" marker-end="url(#code1-c10-ink)"/>
+  <rect x="492" y="198" width="96" height="36" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <text x="540.0" y="220" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">micro.iso</text>
+  <text x="134" y="96" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">안 돌림</text>
+  <text x="134" y="248" font-size="12" font-weight="500" fill="#6b6b6b" text-anchor="middle">안 돌림</text>
+  <text x="306" y="40" font-size="12" font-weight="600" fill="#111111" text-anchor="middle">첫 번째로 실행</text>
+  <text x="540" y="120" font-size="12" font-weight="600" fill="#111111" text-anchor="middle">두 번째로 실행</text>
+  <text x="8" y="18" font-size="13" font-weight="700" fill="#111111" text-anchor="start">재료에서 결과로</text>
+  <rect x="8" y="268" width="36" height="16" rx="8" fill="#111111" stroke="#111111" stroke-width="1"/>
+  <text x="52" y="280" font-size="12" font-weight="500" fill="#555555" text-anchor="start">다시 실행한 명령</text>
+  <rect x="164" y="268" width="36" height="16" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <text x="208" y="280" font-size="12" font-weight="500" fill="#555555" text-anchor="start">다시 만든 파일</text>
+  <rect x="312" y="268" width="36" height="16" rx="4" fill="#ffffff" stroke="#bdbdbd" stroke-width="1"/>
+  <text x="356" y="280" font-size="12" font-weight="500" fill="#555555" text-anchor="start">그대로 둔 것</text>
+</svg>

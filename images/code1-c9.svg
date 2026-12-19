@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 296" width="612" height="296" role="img" aria-labelledby="code1-c9-title code1-c9-desc" style="max-width:100%;height:auto" font-family="'SUIT', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">
+  <title id="code1-c9-title">grub.cfg 네 설정이 하는 일</title>
+  <desc id="code1-c9-desc">timeout은 메뉴의 3초, menuentry는 micro-os 항목, multiboot2는 CD의 /boot/kernel.elf를 메모리로 올리는 일, boot는 커널로 점프하는 일이 된다.</desc>
+  <defs>
+    <marker id="code1-c9-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
+    <marker id="code1-c9-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker>
+    <marker id="code1-c9-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2F6FD0"/></marker>
+  </defs>
+  <text x="4" y="18" font-size="13" font-weight="700" fill="#111111" text-anchor="start">grub.cfg</text>
+  <text x="292" y="18" font-size="13" font-weight="700" fill="#111111" text-anchor="start">GRUB 메뉴 화면</text>
+  <rect x="4" y="32" width="232" height="184" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="14" y="60" font-size="12" font-weight="700" fill="#111111" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">set timeout=3</text>
+  <text x="14" y="108" font-size="12" font-weight="700" fill="#111111" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">menuentry "micro-os" {</text>
+  <text x="14" y="136" font-size="12" font-weight="700" fill="#111111" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">  multiboot2 /boot/kernel.elf</text>
+  <text x="14" y="164" font-size="12" font-weight="700" fill="#111111" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">  boot</text>
+  <text x="14" y="192" font-size="12" font-weight="500" fill="#555555" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">}</text>
+  <rect x="292" y="32" width="312" height="104" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="308" y="60" font-size="12" font-weight="500" fill="#555555" text-anchor="start">3초 기다린 뒤 시작</text>
+  <rect x="304" y="84" width="288" height="32" rx="2" fill="#111111" stroke="#111111" stroke-width="1"/>
+  <text x="316" y="104" font-size="13" font-weight="700" fill="#ffffff" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">micro-os</text>
+  <path d="M114,56 H302" fill="none" stroke="#555555" stroke-width="1" marker-end="url(#code1-c9-gray)"/>
+  <path d="M180,104 H300" fill="none" stroke="#555555" stroke-width="1" marker-end="url(#code1-c9-gray)"/>
+  <path d="M228,132 H256 Q264,132 264,140 V176 Q264,184 272,184 H288" fill="none" stroke="#555555" stroke-width="1" marker-end="url(#code1-c9-gray)"/>
+  <rect x="292" y="160" width="140" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="304" y="180" font-size="13" font-weight="700" fill="#111111" text-anchor="start">CD</text>
+  <text x="304" y="198" font-size="12" font-weight="500" fill="#111111" text-anchor="start" font-family="'JetBrains Mono', 'SUIT', monospace" xml:space="preserve">/boot/kernel.elf</text>
+  <path d="M434,184 H488" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#code1-c9-ink)"/>
+  <text x="461" y="176" font-size="12" font-weight="600" fill="#111111" text-anchor="middle">올림</text>
+  <rect x="492" y="160" width="112" height="48" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+  <text x="504" y="180" font-size="13" font-weight="700" fill="#111111" text-anchor="start">메모리 1MB</text>
+  <text x="504" y="198" font-size="12" font-weight="500" fill="#555555" text-anchor="start">커널</text>
+  <text x="292" y="228" font-size="12" font-weight="500" fill="#555555" text-anchor="start">맨 앞 /는 CD의 맨 위 폴더</text>
+  <path d="M64,160 H240 Q248,160 248,168 V256 Q248,264 256,264 H540 Q548,264 548,256 V212" fill="none" stroke="#2F6FD0" stroke-width="1.6" marker-end="url(#code1-c9-blue)"/>
+  <text x="398" y="284" font-size="13" font-weight="700" fill="#2F6FD0" text-anchor="middle">커널로 점프</text>
+</svg>
